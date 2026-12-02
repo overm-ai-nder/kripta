@@ -1,0 +1,23 @@
+# Cloudflare Pages – progetto "kripta" (https://kripta.bytenooks.com)
+# Pubblicare: sh site/cloudflare/deploy-cf.sh   ·   Secret: npx wrangler pages secret put RESEND_API_KEY --project-name=kripta
+name = "kripta"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "./_deploy"
+
+# Contatore dei download (tabella downloads, app = 'kripta')
+[[d1_databases]]
+binding = "STATS"
+database_name = "bytenooks-stats"
+database_id = "5ad697f5-235f-4f73-a9aa-2affd32f5164"
+
+# File oltre 25 MiB (limite per file di Pages): .dmg e archivio dei manuali, serviti da functions/download/
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "kripta-downloads"
+
+# Modulo contatti (functions/api/contact.js, Resend con dominio bytenooks.com verificato).
+# Oggetto delle e-mail: «[Kripta] - …». La chiave è un secret: RESEND_API_KEY
+[vars]
+APP_NAME = "Kripta"
+CONTACT_FROM = "Kripta <contatti@bytenooks.com>"
+CONTACT_TO = "contatti@bytenooks.com"

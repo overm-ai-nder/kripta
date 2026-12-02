@@ -1,0 +1,437 @@
+<!-- title: Kripta — ユーザーマニュアル -->
+<div class="cover">
+  <div class="cover-top"><img class="em" src="img/emblem-1024.png" alt=""><img class="wm" src="img/wordmark-white.png" alt="Kripta"></div>
+  <h1>ユーザーマニュアル</h1>
+  <p class="sub">USB メモリとパーティションをガイドに沿って暗号化し、会社のヘルプデスク経由でパスワードを回復できます。</p>
+  <div class="shot"><img src="img/banner.png" alt=""></div>
+  <div class="foot"><span>バージョン 2.0 · Windows · macOS · Linux</span><span>2026 年 12 月</span></div>
+  <div class="bar"></div>
+</div>
+
+<section class="chapter">
+  <h2>目次</h2>
+  <ol class="toc">
+    <li><span class="n">1</span>Kripta とは<span class="d">用途と必要なもの</span></li>
+    <li><span class="n">2</span>初回起動<span class="d">企業構成とコンポーネント</span></li>
+    <li><span class="n">3</span>メインウィンドウ<span class="d">インジケーター、通知、アイコン</span></li>
+    <li><span class="n">4</span>ドライブの暗号化<span class="d">4 ステップのウィザード</span></li>
+    <li><span class="n">5</span>ディスクのパーティション分割<span class="d">暗号化領域と通常領域</span></li>
+    <li><span class="n">6</span>暗号化ドライブの使用<span class="d">ロック解除、開く、ロック</span></li>
+    <li><span class="n">7</span>パスワードの変更</li>
+    <li><span class="n">8</span>パスワードを忘れた場合<span class="d">ヘルプデスクによる回復</span></li>
+    <li><span class="n">9</span>設定<span class="d">言語、構成、更新</span></li>
+    <li><span class="n">10</span>他のコンピューターでの使用</li>
+    <li><span class="n">11</span>メッセージとトラブルシューティング</li>
+    <li><span class="n">12</span>よくある質問</li>
+    <li><span class="n">13</span>バージョン 2.0 の新機能<span class="d">役割、プロファイル、自動ロック解除、USB 保護</span></li>
+    <li><span class="n">A</span>IT 部門向け付録<span class="d">パッケージ、署名付き構成、言語</span></li>
+  </ol>
+  <div class="note" style="margin-top:22pt">
+    <b>表記について</b>
+    画面に表示される文字（ボタン、タイトル、項目）は次のように表記します：<span class="ui">ドライブを暗号化</span>。
+    画面写真は macOS 版のものです。Windows と Linux でもウィンドウは同じで、デバイス名だけが異なります
+    （例：<code>/dev/disk4s1</code> の代わりに <code>E:</code> や <code>/dev/sdb1</code>）。
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>Kripta とは</h2>
+  <p>Kripta は、<b>USB メモリ</b>や外付けディスクの<b>パーティション</b>のデータを AES-256 暗号化で保護します。
+  暗号化後は、パスワードを知っている人だけがドライブの内容を読み取れます。USB メモリを紛失しても、他の人は開けません。</p>
+  <div class="grid2">
+    <div class="card"><h4>ガイド付き暗号化</h4><p>4 ステップ：ドライブを選び、パスワードを決め、確認して、待つだけです。</p></div>
+    <div class="card"><h4>自動ロック解除</h4><p>暗号化ドライブを接続すると、Kripta がすぐにパスワードを求めて開きます。</p></div>
+    <div class="card"><h4>どこでも使える</h4><p>同じ USB メモリを Windows、macOS、Linux で開けます（標準の VeraCrypt 形式）。</p></div>
+    <div class="card"><h4>セルフインストール</h4><p>Kripta が VeraCrypt を自動でインストール・更新し、企業構成はファイルからインポートします。</p></div>
+    <div class="card"><h4>9 つの言語</h4><p>イタリア語、英語、フランス語、スペイン語、ドイツ語、ロシア語、アラビア語、中国語、日本語。さらに言語を追加できます。</p></div>
+    <div class="card"><h4>ヘルプデスクによる回復</h4><p>パスワードを忘れても、ヘルプデスクがデータを失わずに新しいパスワードを設定するお手伝いをします。</p></div>
+  </div>
+  <h3>必要なもの</h3>
+  <ul>
+    <li>コンピューターにインストールされた <b>Kripta</b>。初回起動時、暗号化エンジン <b>VeraCrypt</b>（macOS では <b>FUSE-T</b> も）がなければ、Kripta が自動でインストールします：第 2 章。</li>
+    <li>IT 部門がまだコンピューターを構成していない場合は、ヘルプデスクから受け取った<b>署名付き構成ファイル</b>（<code>.kripta-config</code>）。</li>
+    <li>新しいドライブを暗号化するときは<b>社内ネットワーク</b>（または VPN）への接続：回復キーがすぐにヘルプデスクへ送信されます。暗号化済みドライブのロック解除にはネットワークは不要です。</li>
+    <li>システムが求めたときのコンピューターの<b>管理者資格情報</b>（囲み参照）。</li>
+  </ul>
+  <div class="note">
+    <b>承認の要求</b>
+    ドライブへの直接の読み書き、コンポーネントのインストール、構成の保存には管理者権限が必要です。
+    <b>Windows</b> では起動時にユーザーアカウント制御の画面が表示されます。<b>macOS</b> と <b>Linux</b> では
+    「操作を完了するには、Kripta に管理者の承認が必要です」というメッセージが表示されます。
+    IT 部門が Kripta のシステムサービスをインストールしている場合、これらの要求は表示されません。
+  </div>
+  <h3>回復のしくみ（概要）</h3>
+  <p>暗号化の際、Kripta は 48 桁の<b>回復キー</b>を生成して保護し、ヘルプデスクのアーカイブへ送信します。
+  あなたがキーを見たり保管したりする必要はありません。本人確認の後にヘルプデスクの担当者だけが参照でき、参照はすべて記録されます。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>初回起動</h2>
+  <p>初回起動時、Kripta は 2 つのことを確認します。会社のヘルプデスクに接続されているか、そしてコンピューターに VeraCrypt があるかです。
+  不足があれば、ウィンドウ上部に解決用のボタン付きの通知が表示されます。すべてご自身で行えます。</p>
+  <figure><img src="img/{L}/noconfig.png" alt=""><figcaption>初回起動：構成のインポートと VeraCrypt のインストールが必要です。</figcaption></figure>
+
+  <h3>企業構成をインポートする</h3>
+  <p>構成は、回復キーをどのヘルプデスクのアーカイブに送るかを Kripta に伝えます。ヘルプデスクから拡張子 <code>.kripta-config</code> のファイルとして渡されます。
+  デジタル署名されているため、誰かが変更すると Kripta が検出します。</p>
+  <ol class="steps">
+    <li>受け取ったファイルをコンピューターに保存します（メール、社内ポータル、USB メモリなど）。</li>
+    <li>通知の<span class="ui">構成をインポート</span>を押すか、<span class="ui">設定</span>（右上の歯車）を開いて<span class="ui">署名付き構成をインポート…</span>を押します。</li>
+    <li>ファイルを選択します。Kripta が署名を検証し、組織、ヘルプデスクのサーバー、発行日、<b>署名のフィンガープリント</b>を表示します。</li>
+    <li>初回のインポートでは、ヘルプデスクから伝えられたフィンガープリント（電話、イントラネットなど）と<b>照合</b>します。一致したら<span class="ui">インポート</span>を押します。</li>
+    <li>システムの承認要求を確認します。<b>構成をインポートしました</b>と表示され、<span class="ui">Help Desk</span> インジケーターが緑になります。</li>
+  </ol>
+  <figure><img src="img/{L}/cfgimport.png" alt=""><figcaption>署名のフィンガープリントを確認してインポート。</figcaption></figure>
+  <div class="warn"><b>フィンガープリントが一致しない場合はインポートしないでください</b>会社から送られたファイルではない可能性があります。キャンセルしてヘルプデスクに連絡してください。
+    初回インポート後、Kripta は同じキーで署名された更新のみを受け付けます。偽のファイルは自動的に拒否されます。</div>
+
+  <h3>VeraCrypt をインストールする</h3>
+  <p>Kripta には VeraCrypt の公式インストーラー（macOS 用は FUSE-T も）が同梱されています。通知の<span class="ui">今すぐインストール</span>を押し、承認要求を確認します。
+  Kripta がインストーラーの公式署名を検証し、追加の質問なしでインストールします。</p>
+  <figure><img src="img/{L}/setup.png" alt=""><figcaption>公式署名を確認しながらコンポーネントをインストール。</figcaption></figure>
+  <p>完了すると<b>インストールが完了しました</b>と表示されます。Windows では再起動が必要な場合があります。</p>
+
+  <h3>VeraCrypt の更新</h3>
+  <p>起動するたび（その後は 1 日 1 回）、Kripta は VeraCrypt の新しいバージョンが公開されていないか確認します。新しいバージョンがあれば、
+  <span class="ui">更新</span>ボタン付きの青い通知が表示されます。新しいバージョンは公式サイトからダウンロードされ、VeraCrypt 開発者の署名が有効な場合にのみインストールされます。</p>
+  <figure><img src="img/{L}/update.png" alt=""><figcaption>VeraCrypt の更新があります。</figcaption></figure>
+  <div class="note"><b>更新の前に</b>開いている暗号化ドライブをすべてロックしてください。ロック解除中のドライブがある間、Kripta は VeraCrypt を更新しません。
+    自動確認は設定でオフにできます（第 9 章）。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>メインウィンドウ</h2>
+  <p>Kripta を開くとホーム画面が表示されます。ここで新しいドライブを暗号化したり、接続中の暗号化ドライブを管理したりできます。</p>
+  <figure><img src="img/{L}/home.png" alt=""><figcaption>暗号化ドライブが接続され、ロック解除されているホーム画面。</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:32%">要素</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">VeraCrypt</span></td><td><b style="color:var(--ok)">緑</b>の点：暗号化エンジンがインストール済み。<b style="color:var(--err)">赤</b>：未インストール（第 2 章）。マウスを重ねるとバージョンが表示されます。</td></tr>
+      <tr><td><span class="ui">Help Desk</span></td><td>緑：キーアーカイブに接続可能。赤：接続不可（ネットワークなし、VPN オフ、構成なし）。</td></tr>
+      <tr><td>歯車</td><td><span class="ui">設定</span>を開きます：言語、企業構成、コンポーネント（第 9 章）。</td></tr>
+      <tr><td><span class="ui">ドライブを暗号化</span></td><td>ウィザードを開始します（第 4 章）。Kripta が未構成か VeraCrypt がない場合は無効です。</td></tr>
+      <tr><td><span class="ui">パーティションに分割</span></td><td>USB メモリや外付けディスクを複数のパーティションに分割します（第 5 章）。</td></tr>
+      <tr><td><b>接続中の暗号化ドライブ</b></td><td>接続中の Kripta ドライブ。<span class="ui">ロック中</span>または<span class="ui">ロック解除済み</span>の状態と操作ボタンが表示されます。</td></tr>
+    </tbody>
+  </table>
+  <h3>通知</h3>
+  <p>ウィンドウ上部に、問題を解決するボタン付きの色付きの枠が表示されることがあります。</p>
+  <figure><img src="img/{L}/offline.png" alt=""><figcaption>ヘルプデスクのサーバーに接続できず、回復キーが 1 件送信待ち。</figcaption></figure>
+  <ul>
+    <li><b>ヘルプデスクのサーバーに接続できません：</b>ドライブのロック解除はできますが、新しい暗号化はできません。</li>
+    <li><b>送信待ちの回復キー：</b>Kripta が自動で再試行します。オンラインに戻ったら<span class="ui">今すぐ再試行</span>を押してください。<b>通知が消えるまで Kripta を起動したままにしてください。</b></li>
+    <li><b>Kripta がヘルプデスクに未接続 / VeraCrypt が未インストール / VeraCrypt … が利用可能：</b>第 2 章を参照してください。</li>
+  </ul>
+  <h3>Kripta のアイコン：メニューバーと通知領域</h3>
+  <p>Kripta は暗号化ドライブの接続を検知するためにバックグラウンドで動作し、エンブレムのアイコンから操作します。</p>
+  <table>
+    <thead><tr><th style="width:18%">システム</th><th style="width:36%">アイコンの場所</th><th>知っておくと便利</th></tr></thead>
+    <tbody>
+      <tr><td><b>macOS</b></td><td>右上の<b>メニューバー</b>。Kripta は <b>Dock には表示されません</b>。</td>
+        <td>ノッチ付きの MacBook では、メニューバーがいっぱいになると余ったアイコンが隠れます。使わないアイコンを削除するか、⌘ を押しながらドラッグしてください。</td></tr>
+      <tr><td><b>Windows</b></td><td>右下の時計の近くの<b>通知領域</b>。</td>
+        <td>隠れているアイコンの中にある場合は、<b>^</b> をクリックしてエンブレムをタスクバーにドラッグします。</td></tr>
+      <tr><td><b>Linux</b></td><td>パネルの<b>通知領域</b>。</td>
+        <td>素の GNOME（Fedora、Debian）では <b>AppIndicator and KStatusNotifierItem Support</b> 拡張機能が必要です。</td></tr>
+    </tbody>
+  </table>
+  <p>アイコンのメニューには<span class="ui">Kripta を開く</span>、<span class="ui">ドライブを暗号化…</span>、<span class="ui">パーティションに分割…</span>、
+  <span class="ui">すべてのドライブをロック</span>、<span class="ui">設定…</span>、<span class="ui">Kripta を終了</span>があります。項目は選択した言語で表示されます。</p>
+  <div class="note"><b>ウィンドウを閉じても Kripta は終了しません</b>Kripta はメニューバーまたは通知領域で動作し続けます。
+    ウィンドウを再び開くには<span class="ui">Kripta を開く</span>を使うか、Kripta をもう一度起動してください。実行中のウィンドウが表示されます。</div>
+  <h3>自動起動</h3>
+  <p>インストール後、Kripta は<b>サインインのたびに自動的に起動</b>し、ウィンドウを開かずに常に待機します。暗号化ドライブを接続するとすぐにパスワードを求めます。<span class="ui">設定 › 自動起動</span>でオフにできます（第 9 章）。<span class="ui">Kripta を終了</span>すると、次回のサインインまで終了します。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>ドライブの暗号化</h2>
+  <div class="danger"><b>暗号化するとドライブの内容はすべて消去されます。</b>
+    始める前に、残したいファイルを別の場所にコピーしてください。暗号化後、保護されたドライブにコピーし直せます。</div>
+  <p>USB メモリを接続し、<span class="ui">Help Desk</span> インジケーターが緑であることを確認して、<span class="ui">ドライブを暗号化</span>を押します。</p>
+  <h3>ステップ 1 — ドライブ</h3>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>暗号化するドライブの選択。</figcaption></figure>
+  <ol class="steps">
+    <li>Kripta が接続中のデバイスを一覧表示します（リムーバブルが先）。<b>システムディスクは表示されません</b>。</li>
+    <li>正しいドライブを選ぶため、<b>容量と名前</b>をよく確認してください。</li>
+    <li>USB メモリが表示されない場合は、接続し直して<span class="ui">一覧を更新</span>を押します。</li>
+    <li>ドライブを選択して<span class="ui">次へ</span>を押します。</li>
+  </ol>
+  <div class="note"><b>「暗号化済み？」ラベル</b>認識できるファイルシステムのないドライブを示します。おそらくすでに暗号化されています。
+    再度暗号化すると、現在の内容は失われます。</div>
+  <h3>ステップ 2 — パスワード</h3>
+  <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>条件を満たすとルールが緑になります。</figcaption></figure>
+  <p>パスワードは<b>12 文字以上</b>で、英小文字・英大文字・数字・記号のうち<b>3 種類以上</b>を含み、<b>アクセント記号のない半角英字のみ</b>を使います。
+  日本語などの文字は他のシステムで異なる入力になることがあります。色付きのバーは強度を示し、👁 ボタンでパスワードを表示できます。
+  2 つ目の欄にもう一度入力して<span class="ui">次へ</span>を押します。</p>
+  <div class="note"><b>ヒント</b>複数の単語を記号と数字でつないだフレーズ（例：<code>Densha-Mizuumi-Midori-47</code>）は安全で覚えやすいです。会社アカウントのパスワードは使わないでください。</div>
+  <h3>ステップ 3 — 確認</h3>
+  <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>概要と消去の確認。</figcaption></figure>
+  <p>概要を確認し、<span class="ui">ファイルを保存しました。このドライブを消去して暗号化します</span>にチェックを入れ、<span class="ui">消去して暗号化</span>を押します。
+  システムが管理者の承認を求める場合があります。</p>
+  <h3>ステップ 4 — 暗号化</h3>
+  <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>速度と残り時間付きの進行状況。</figcaption></figure>
+  <p>Kripta はドライブを準備し、全体をランダムデータで上書きし（最も時間のかかる段階）、exFAT の暗号化ボリュームを作成して、回復キーを生成しヘルプデスクへ送信します。</p>
+  <div class="warn"><b>暗号化中は</b>ドライブを取り外したり、コンピューターの電源を切ったりスリープさせたりしないでください。64 GB の USB メモリでおよそ 15 分〜1 時間かかります。</div>
+  <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>暗号化完了。</figcaption></figure>
+  <p><b>回復キーはまだ送信されていません</b>と表示されても、ドライブは暗号化されて使用できます。Kripta を起動したままネットワークに接続しておけば、できるだけ早くキーが送信されます。
+  暗号化に失敗した場合は、メッセージに理由が表示されます（第 11 章）。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>ディスクのパーティション分割</h2>
+  <p><span class="ui">パーティションに分割</span>を使うと、USB メモリや外付けディスクを、それぞれ名前とファイルシステムを持つ複数の独立した部分に分割できます。
+  典型的な使い方は、機密データ用の<b>暗号化領域</b>と、Kripta のないコンピューターとファイルを交換するための<b>通常領域</b>です。</p>
+  <div class="danger"><b>分割するとディスク全体が消去されます</b>。既存のパーティションや暗号化済みドライブも含まれます。残したいファイルは別の場所に保存してください。</div>
+  <h3>ステップ 1 — ディスク</h3>
+  <figure><img src="img/{L}/part1.png" alt=""><figcaption>現在のパーティションを確認してディスクを選択。</figcaption></figure>
+  <h3>ステップ 2 — 分割</h3>
+  <figure><img src="img/{L}/part2.png" alt=""><figcaption>色付きのバーが分割の比率を示します。</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34%">テンプレート</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">暗号化領域 + 通常領域</span></td><td>ディスクの 4 分の 3 を暗号化用、残りを exFAT の通常領域にします。最初に提案されるテンプレートです。</td></tr>
+      <tr><td><span class="ui">単一パーティション</span></td><td>ディスク全体を 1 つのパーティションにします。</td></tr>
+      <tr><td><span class="ui">2 等分 / 3 等分</span></td><td>ディスクを同じサイズに分割します。</td></tr>
+    </tbody>
+  </table>
+  <p>各パーティションの<b>名前</b>（英字、数字、<code>_</code>、<code>-</code> で 11 文字まで）、<b>サイズ</b>（最後のパーティションは残りの容量）、
+  <b>ファイルシステム</b>、<b>暗号化する</b>を設定します。<span class="ui">+ パーティションを追加</span>で追加できます（最大 8 個）。</p>
+  <table>
+    <thead><tr><th style="width:24%">ファイルシステム</th><th style="width:34%">開けるシステム</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td><b>exFAT</b>（推奨）</td><td>Windows、macOS、Linux</td><td>ファイルサイズの実質的な制限なし。</td></tr>
+      <tr><td><b>FAT32</b></td><td>ほぼすべての機器</td><td>ファイルは 4 GB まで。Windows ではパーティションは 32 GB まで。</td></tr>
+      <tr><td><b>NTFS</b></td><td>Windows、macOS は読み取り専用</td><td>Linux では <code>ntfs-3g</code> が必要。</td></tr>
+      <tr><td><b>APFS</b>、<b>Mac OS 拡張</b></td><td>Mac のみ</td><td>Mac からのみ使用可能。</td></tr>
+      <tr><td><b>ext4</b></td><td>Linux のみ</td><td>Linux からのみ使用可能。</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>MBR 方式</b>テレビ、カーオーディオ、非常に古いコンピューターで使う場合のみ有効にしてください。パーティションは最大 4 個、ディスクは 2 TB までです。</div>
+  <h3>ステップ 3 — 確認、ステップ 4 — 実行</h3>
+  <figure><img src="img/{L}/part3.png" alt=""><figcaption>消去前の概要。</figcaption></figure>
+  <p>確認のチェックボックスをオンにして<span class="ui">消去して分割</span>を押します。通常は 1 分以内に完了します。</p>
+  <figure><img src="img/{L}/pdone.png" alt=""><figcaption>パーティション作成完了：暗号化する領域に「今すぐ暗号化」ボタンがあります。</figcaption></figure>
+  <p>暗号化するパーティションの横の<span class="ui">今すぐ暗号化</span>を押すと、そのパーティションが選択された状態で暗号化（第 4 章）が始まります。</p>
+  <div class="warn"><b>暗号化するまで「暗号化する」領域は保護されていません</b>暗号化が完了するまで機密ファイルをコピーしないでください。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>暗号化ドライブの使用</h2>
+  <h3>ロック解除</h3>
+  <p>Kripta の起動中に暗号化ドライブを接続すると、パスワードの入力画面が自動的に表示されます。</p>
+  <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>接続時のパスワード入力。</figcaption></figure>
+  <ol class="steps">
+    <li>パスワードを入力して<span class="ui">ロック解除</span>（または Enter）を押します。</li>
+    <li>ドライブはエクスプローラー、Finder、Linux のファイルマネージャーで通常のディスクとして開きます。</li>
+    <li><span class="ui">無視</span>を押すと、後でメインウィンドウからロック解除できます。</li>
+  </ol>
+  <h3>ファイルの操作とロック</h3>
+  <p>ロック解除中はファイルを普通に使えます。書き込んだ内容はすべて自動で暗号化されます。作業が終わったら、開いているファイルを閉じて
+  <span class="ui">ロック</span>を押し、ドライブを取り外します。</p>
+  <div class="warn"><b>ロックせずにロック解除中のドライブを取り外さないでください</b>コピー中のファイルが失われる可能性があります。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>パスワードの変更</h2>
+  <p>現在のパスワードがわかれば、いつでも変更できます。ドライブ上のデータは変更されません。</p>
+  <figure class="half"><img src="img/{L}/change.png" alt=""><figcaption>パスワード変更の画面。</figcaption></figure>
+  <ol class="steps">
+    <li>ドライブがロック解除中の場合は、先に<span class="ui">ロック</span>を押します。</li>
+    <li>ドライブの横の<span class="ui">パスワードを変更</span>を押します。</li>
+    <li>現在のパスワードと、新しいパスワードを 2 回入力して（第 4 章と同じルール）、確定します。</li>
+  </ol>
+  <div class="note"><b>回復キーは？</b>引き続き有効です。パスワードを変更した後も、ヘルプデスクはサポートできます。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>パスワードを忘れた場合</h2>
+  <p>ヘルプデスクからドライブの回復キーを受け取れます。それを使って新しいパスワードを設定し、すべてのファイルを取り戻せます。</p>
+  <figure class="half"><img src="img/{L}/recover.png" alt=""><figcaption>ヘルプデスクによる回復。</figcaption></figure>
+  <ol class="steps">
+    <li>パスワード入力画面で<span class="ui">パスワードを忘れた</span>を選びます。</li>
+    <li>コンピューター名とドライブ名が表示されます。<span class="ui">表示</span>を押すとドライブ識別子も表示されます。</li>
+    <li><b>ヘルプデスクに連絡</b>し、これらの情報を伝えます。本人確認の後、<b>48 桁のキー</b>が読み上げられます。</li>
+    <li><span class="ui">回復キー</span>欄に入力し、新しいパスワードを設定して<span class="ui">パスワードをリセット</span>を押します。</li>
+  </ol>
+  <div class="note"><b>キーは 1 回限り</b>回復のたびに Kripta は新しいキーを生成し、ヘルプデスクへ送信します。</div>
+  <div class="warn"><b>詐欺にご注意ください</b>ヘルプデスクがパスワードを尋ねることはありません。ヘルプデスクに連絡するのはあなたの側です。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>設定</h2>
+  <p>右上の歯車、またはアイコンのメニューの<span class="ui">設定…</span>から開きます。</p>
+  <figure><img src="img/{L}/settings.png" alt=""><figcaption>設定：言語、企業構成、コンポーネント、情報。</figcaption></figure>
+  <h3>言語</h3>
+  <p>一覧から言語を選ぶと、画面、アイコンのメニュー、承認要求がすぐに切り替わります。
+  <span class="ui">自動</span>を選ぶとシステムの言語を使います。内蔵の言語：</p>
+  <p class="langs"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>Deutsch</span><span>Русский</span><span>العربية</span><span>中文</span><span>日本語</span></p>
+  <h3>言語を追加する</h3>
+  <p>翻訳は言語ごとのシンプルな <b>XML</b> ファイルです。追加の手順：</p>
+  <ol class="steps">
+    <li><span class="ui">XML テンプレートを書き出す</span>を押すと、現在の言語のファイルがダウンロードフォルダーに保存されます。</li>
+    <li>各 <code>&lt;string&gt;</code> 要素のテキストを翻訳します。<code>id</code> 属性とプレースホルダー <code>{1}</code>、<code>{2}</code> は変更しないでください。</li>
+    <li>ファイルの先頭で <code>code</code>（例：<code>pt</code> や <code>pt-BR</code>）、<code>name</code>、<code>english-name</code>、<code>dir</code>（右から左に書く言語は <code>rtl</code>）を設定します。</li>
+    <li><span class="ui">言語ファイル (XML) を読み込む…</span>を押してファイルを選びます。言語が翻訳率とともに一覧に表示されます。未翻訳のテキストは英語で表示されます。</li>
+  </ol>
+  <pre>&lt;kripta-language format="1" code="pt" name="Português" english-name="Portuguese" dir="ltr"&gt;
+  &lt;string id="home.title"&gt;Proteja os seus dados&lt;/string&gt;
+  …
+&lt;/kripta-language&gt;</pre>
+  <figure><img src="img/{L}/settings-lang.png" alt=""><figcaption>XML ファイルから読み込んだ言語と削除ボタン。</figcaption></figure>
+  <p>内蔵の言語と同じコードのファイルを読み込むと、その言語が置き換わります（用語の修正に便利）。<span class="ui">削除</span>で元に戻ります。
+  内蔵の 9 言語のファイルは、このマニュアルと同じ場所の <code>lang</code> フォルダーにあります。</p>
+  <h3>企業構成</h3>
+  <p>インストールされている構成の組織、ヘルプデスクのサーバー、日付、フィンガープリントを表示します。<span class="ui">構成を更新…</span>でヘルプデスクから受け取った新しいファイルをインポートします（第 2 章）。</p>
+  <h3>コンポーネント</h3>
+  <p>インストール済みの VeraCrypt、Kripta に同梱のバージョン、最新のバージョンを表示します。<span class="ui">今すぐ確認</span>ですぐに確認し、
+  <span class="ui">インストール</span> / <span class="ui">VeraCrypt を更新</span>でインストールを開始します。<span class="ui">起動するたびに…確認する</span>のチェックで自動確認をオン・オフできます。</p>
+  <h3>自動起動</h3>
+  <p><span class="ui">サインイン時に Kripta を自動的に起動する</span>チェックボックスは既定でオンです。その下に、自動起動がシステムに登録されているかが表示されます。オフにすると、Kripta を開くまで暗号化ドライブは検出されません。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>他のコンピューターでの使用</h2>
+  <p>Kripta で暗号化したドライブは、標準の <b>VeraCrypt</b> 形式と <b>exFAT</b> ファイルシステムを使っているため、Windows、macOS、Linux で開けます。</p>
+  <table>
+    <thead><tr><th style="width:32%">コンピューター</th><th>ドライブを接続したときの動作</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta が構成済み</td><td>パスワードの入力画面が表示されます。すべて自動です。</td></tr>
+      <tr><td>Kripta はあるが<b>企業構成がない</b>（自宅など）</td><td>パスワードの入力画面は表示され、ドライブのロックを解除できます。
+        VeraCrypt がなければ、Kripta が<span class="ui">今すぐインストール</span>を提案します。構成がないと、新しいドライブの暗号化やパスワードの回復はできません。</td></tr>
+      <tr><td>VeraCrypt のみ</td><td>VeraCrypt を開き、空きスロットを選んで<b>デバイスの選択</b>から USB メモリのパーティションを選び、<b>マウント</b>してパスワードを入力します。</td></tr>
+      <tr><td>Kripta も VeraCrypt もない</td><td>何も表示されません。OS は USB メモリからプログラムを自動起動しません。
+        システムがドライブの<b>フォーマット</b>を提案することがありますが、<b>必ず拒否してください</b>。Kripta（社内サイトから入手）をインストールして、ドライブを接続し直してください。</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>管理者権限</b>どのコンピューターでも、暗号化ドライブを開くには管理者権限が必要です。VeraCrypt がシステムドライバーを使うためです。
+    資格情報を持っていないコンピューターでは、ドライブを開けません。</div>
+  <div class="note"><b>交換用の通常領域</b>Kripta のないコンピューターをよく使う場合は、<span class="ui">暗号化領域 + 通常領域</span>テンプレートで USB メモリを分割してください（第 5 章）。
+    通常領域に Kripta のインストーラーをコピーしておくこともできます。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>メッセージとトラブルシューティング</h2>
+  <table>
+    <thead><tr><th style="width:42%">メッセージまたは状況</th><th>対処方法</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta はまだ会社のヘルプデスクに接続されていません</td><td>ヘルプデスクから受け取った <code>.kripta-config</code> ファイルをインポートしてください（第 2 章）。</td></tr>
+      <tr><td>パッケージの署名が無効です</td><td>ファイルが変更されたか破損しています。ヘルプデスクに再送を依頼してください。</td></tr>
+      <tr><td>パッケージが異なるキー / 未承認のキーで署名されています</td><td>会社からのファイルではありません。使用せず、ヘルプデスクに連絡してください。</td></tr>
+      <tr><td>構成は IT 部門が管理しているため置き換えられません</td><td>コンピューターは一元管理されています。インポートは不要です。</td></tr>
+      <tr><td>暗号化エンジン VeraCrypt がインストールされていません</td><td><span class="ui">今すぐインストール</span>を押してください。ボタンがない場合はヘルプデスクに連絡してください。</td></tr>
+      <tr><td>VeraCrypt の公式署名が無効 / ファイルが署名済みバージョンと一致しません</td><td>ダウンロードが改ざんされたか不完全です。インストールは中止されました。後でもう一度お試しください。</td></tr>
+      <tr><td>VeraCrypt を更新する前に、すべての暗号化ドライブをロックしてください</td><td>開いているドライブで<span class="ui">ロック</span>を押し、更新をやり直してください。</td></tr>
+      <tr><td>更新を完了するにはコンピューターを再起動してください（Windows）</td><td>作業を保存して再起動してください。</td></tr>
+      <tr><td>ヘルプデスクのサーバーに接続できません。暗号化は開始されませんでした。</td><td>社内ネットワークまたは VPN に接続して再試行してください。ドライブのデータは変更されていません。</td></tr>
+      <tr><td>送信待ちの回復キーがあります</td><td>ネットワークに接続して<span class="ui">今すぐ再試行</span>を押してください。通知が消えるまで Kripta を起動したままにしてください。</td></tr>
+      <tr><td>使用できるドライブがありません</td><td>USB メモリを接続し直し（別の USB ポートも試してください）、<span class="ui">一覧を更新</span>を押してください。</td></tr>
+      <tr><td>管理者の承認がキャンセルされた / タイムアウトしました</td><td>操作をやり直し、システムの要求を承認してください。</td></tr>
+      <tr><td>ボリュームをマウント解除 / ロックできません</td><td>ドライブから開いた文書やウィンドウを閉じてから再試行してください。</td></tr>
+      <tr><td>パスワードが正しくありません</td><td>Caps Lock とキーボード配列を確認してください。忘れた場合は第 8 章を参照してください。</td></tr>
+      <tr><td>回復キーが正しくありません</td><td>担当者と数字をもう一度確認してください。<b>最新</b>のキーが必要です。</td></tr>
+      <tr><td>ディスクにロック解除中の Kripta ドライブがあります</td><td>ホーム画面でロックしてから、分割をやり直してください。</td></tr>
+      <tr><td>システムが新しいパーティションを検出しませんでした</td><td>ドライブを取り外して接続し直してください。</td></tr>
+      <tr><td>言語ファイルが有効な XML ではない / 使用できない要素があります</td><td>メッセージに示されたファイルを修正してください。プレーンテキストの <code>&lt;string&gt;</code> 要素のみ使用できます。</td></tr>
+      <tr><td>接続してもロック解除の画面が表示されません</td><td>Kripta が起動していること（バーのアイコン）を確認し、メインウィンドウの<span class="ui">ロック解除</span>を使ってください。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>よくある質問</h2>
+  <h3>ファイルが入った USB メモリを、ファイルを失わずに暗号化できますか？</h3>
+  <p>できません。暗号化するとドライブは消去されます。ファイルを別の場所にコピーし、暗号化してから戻してください。</p>
+  <h3>コンピューターの内蔵ディスクを暗号化できますか？</h3>
+  <p>できません。Kripta は USB メモリと外付けディスク向けです。システムディスクは表示されません。</p>
+  <h3>ヘルプデスクは私のファイルを読めますか？</h3>
+  <p>ヘルプデスクが保管するのは回復キーだけで、あなたの依頼があった場合にのみ参照でき、アクセスはすべて記録されます。</p>
+  <h3>回復キーを書き留める必要がありますか？</h3>
+  <p>いいえ。キーを見ることはなく、保管する必要もありません。ヘルプデスクに保管されています。</p>
+  <h3>Kripta はコンピューターにプログラムをインストールしますか？</h3>
+  <p>VeraCrypt（macOS では FUSE-T も）のみです。あなたの確認後、かつ開発者の公式署名が有効な場合に限ります。</p>
+  <h3>自宅のコンピューターで USB メモリを使えますか？</h3>
+  <p>はい。Kripta または VeraCrypt をインストールすれば使えます（第 10 章）。社外でのデータ利用に関する会社の規則は必ず守ってください。</p>
+  <h3>必要な言語がありません。どうすればよいですか？</h3>
+  <p>XML テンプレートを翻訳して設定から読み込むか（第 9 章）、IT 部門に配布を依頼してください。</p>
+  <h3>なぜパスワードに日本語やアクセント付きの文字を使えないのですか？</h3>
+  <p>Windows、macOS、Linux でエンコードが異なる場合があり、別のシステムで同じパスワードを入力しても認識されないことがあるためです。</p>
+  <h3>暗号化でどのくらい容量が減りますか？</h3>
+  <p>ごくわずかです。ボリュームヘッダーに数百 KB を使うだけです。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>バージョン 2.0 の新機能</h2>
+  <p>バージョン 2.0 は単一のアプリです。同じパッケージがヘルプデスクの<b>サーバー</b>、<b>個人用クライアント</b>(サーバーなし)、<b>企業用クライアント</b>として動作します。この章では新機能を説明します。</p>
+  <h3>初回起動:役割の選択</h3>
+  <p>初回起動時に、Kripta はこのコンピューターの使い方を尋ねます。企業では通常何もする必要はありません。ヘルプデスクがインストール時に Kripta を導入し、構成ファイルをインポートします(ファイルはその後削除されます)。個人用から企業用への切り替えはできますが、逆はできません。</p>
+  <figure><img src="img/{L}/firstrun.png" alt=""><figcaption>初回起動時の役割の選択。</figcaption></figure>
+  <figure><img src="img/{L}/mode.png" alt=""><figcaption>クライアント:個人用または企業用。</figcaption></figure>
+  <h3>個人用:回復キー</h3>
+  <p>サーバーがない場合、暗号化の最後に Kripta が 48 桁の<b>回復キー</b>を表示します。保存(ファイルまたは印刷)して確認してください。保管するのはあなただけです。パスワードとキーの両方を失うとデータは復元できません。</p>
+  <figure><img src="img/{L}/keydone.png" alt=""><figcaption>保存すべき回復キー(個人用)。</figcaption></figure>
+  <h3>暗号化プロファイル</h3>
+  <p><span class="ui">設定 › 新しいドライブの暗号化</span>でプロファイルを選びます(社内コンピューターでは組織が決定)。ドライブは常に標準の VeraCrypt ボリュームです。</p>
+  <ul>
+    <li><b>標準</b>:AES、最速。</li>
+    <li><b>高</b>:3 つのアルゴリズムのカスケード(AES-Twofish-Serpent)と PIM 1000。パスワードの推測が大幅に遅くなります。</li>
+    <li><b>最大</b>:高と同様で PIM 2000、さらに Kripta が保管する<b>キーファイル</b>を使用。個人用では、Kripta が勧めたらコピーを保存してください。別のコンピューターで開くときに必要です。</li>
+  </ul>
+  <p>高と最大では、ファイルのコピーが 2~3 倍遅くなり、ロック解除に数秒余分にかかります。</p>
+  <figure><img src="img/{L}/protect.png" alt=""><figcaption>個人用の設定:USB 保護と暗号化プロファイル。</figcaption></figure>
+  <h3>社内コンピューター:自動ロック解除</h3>
+  <p>組織が有効にしている場合、新しいドライブには誰も知らないランダムなパスワードが設定され、手順 2 でパスワードを選ぶ必要はありません。社内コンピューターではドライブを接続すると自動的に開きます(Kripta がサーバーにパスワードを要求します。ネットワークがない場合は保存された承認が数日間有効です)。それ以外のコンピューターでは読めません。必要に応じてヘルプデスクが回復手順を案内します(第 8 章)。</p>
+  <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>自動ロック解除が有効なときの手順 2。</figcaption></figure>
+  <p>組織が<b>社内ドライブへの書き込みのみ</b>を許可している場合、その他の USB ドライブ(自宅で暗号化したものも含む)は<b>読み取り専用</b>で開きます。ファイルを読むことはできますが、新しいファイルはコピーできません。</p>
+  <h3>キーファイル付きのドライブを別のコンピューターで使う</h3>
+  <p>キーファイルを保管していないコンピューターに最大プロファイルのドライブを接続すると、パスワードの後に保存したコピーを選ぶよう求められます。</p>
+  <figure class="half"><img src="img/{L}/unlockkf.png" alt=""><figcaption>キーファイルの要求。</figcaption></figure>
+  <h3>USB 保護</h3>
+  <p>Kripta は危険な USB メモリからコンピューターを守ります。プログラムの自動実行とキーボードを装うデバイス(BadUSB)をブロックし、接続時とロック解除後にドライブを検査します(Windows は Microsoft Defender、macOS と Linux は ClamAV)。脅威が見つかると警告し、設定に応じてドライブを取り出します。社内コンピューターではこれらの設定は組織が決定します。</p>
+  <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>社内コンピューターの設定:組織が決めたポリシー。</figcaption></figure>
+  <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>USB メモリで見つかった脅威。</figcaption></figure>
+  <h3>ヘルプデスク向け:サーバーの役割</h3>
+  <p>初回起動時に<span class="ui">サーバー</span>を選ぶと、Kripta はヘルプデスクサーバー(単一の TLS ポート、SQLite・PostgreSQL・SQL Server のストレージ、システムサービス)を構成し、Web コンソールを開きます。回復キー、端末、トークン、ポリシー、バックアップ、サーバーキーの保管をここで管理します。詳細はヘルプデスクガイドを参照してください。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">A</span>IT 部門向け付録</h2>
+  <h3>パッケージ</h3>
+  <table>
+    <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+    </tbody>
+  </table>
+  <h3>署名付き構成</h3>
+  <p>escrow サーバーで一度だけ署名キーを生成し、クライアント構成に署名します（テンプレートは <code>deploy/client/kripta.toml.example</code>）。</p>
+  <pre>kripta-escrow keygen-sign            # 秘密鍵（オフライン保管）+ 公開鍵 + フィンガープリント
+kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+  <p><code>acme.kripta-config</code> をユーザーに配布し、信頼できる経路（イントラネット、ヘルプデスクの電話）で<b>フィンガープリント</b>を公開してください。
+  Kripta は特権プロセスを通じて構成をシステムの場所（<code>%ProgramData%\Kripta</code>、<code>/Library/Application Support/Kripta</code>、
+  <code>/etc/kripta</code>）に署名者のキーとともに保存します。以降の更新には同じ署名が必要です。
+  ユーザーによるフィンガープリントの照合に頼らない場合は、<code>KRIPTA_PROVISIONING_KEYS=&lt;公開鍵&gt;</code> を指定して Kripta をビルドしてください。そのキーのみが受け付けられます。
+  IT 部門が手動でコピーした（署名なしの）構成は、パッケージで置き換えられません。</p>
+  <h3>VeraCrypt のインストールと更新</h3>
+  <ul>
+    <li>同梱のインストーラーは、ビルド時に <code>scripts/fetch-veracrypt.py</code> で用意します。</li>
+    <li>インストール前に、特権プロセスが組み込みの IDRIX キー（フィンガープリント <code>5069 A233 D55A 0EEB 174A 5FC3 821A CD02 680D 16DE</code>）で
+        公式 SHA-256 リストの OpenPGP 署名と、ファイルのハッシュを検証します。</li>
+    <li><code>kripta.toml</code> のオプション：<code>veracrypt_update_check = false</code> で更新確認を無効化。
+        <code>veracrypt_release_api = "https://mirror.internal/…"</code> で GitHub API と同じ形式の社内ミラーを使用。</li>
+  </ul>
+  <h3>言語</h3>
+  <p>言語の XML ファイルは <code>app/ui/lang/</code>（アプリに同梱）と <code>docs/manuale/lang/</code> にあります。ユーザーが読み込んだ言語は
+  ユーザーのデータフォルダー（<code>languages/</code>）に保存されます。新しい言語を全員に配布するには、ファイルを <code>app/ui/lang/</code> に追加し、
+  そのコードを <code>app/ui/i18n.js</code> の一覧に加えてください。</p>
+  <h3>オプションのコンポーネント</h3>
+  <ul>
+    <li>メニューバー / 通知領域での<b>サインイン時の起動</b>（<code>kripta --background</code>）：<b>自動</b>。Kripta は起動のたびに登録します（macOS：<code>~/Library/LaunchAgents/com.kripta.agent.plist</code>、異常終了時は再起動；Windows：サインイン時に最上位の特権で実行するタスク「Kripta」、インストーラーでも作成され、アンインストール時に削除；Linux：.deb/.rpm パッケージの <code>/etc/xdg/autostart/kripta.desktop</code>、AppImage は <code>~/.config/autostart/kripta.desktop</code>）。設定でオフにできます。</li>
+    <li>サービスとしての<b>特権ヘルパー</b>（パスワードの要求なし）：<code>deploy/macos/com.kripta.helper.plist</code>、<code>deploy/linux/kripta-helper.service</code>。</li>
+  </ul>
+  <h3 id="licenza">ソフトウェアのライセンス</h3>
+  <p>kripta.bytenooks.comからダウンロードした Kripta アプリケーションは無料で、誰でも、業務や商用を含むあらゆる目的に使用できます。再配布は無償で、改変せず、kripta.bytenooks.comを入手元として明記する場合に限り認められ、販売はできません。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">ソースコード</a>は検証のために <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> ライセンスで公開されています。読む、ビルドする、非商用目的で使用することはできますが、改変や再配布はできません。ソフトウェアは「現状のまま」提供され、商品性、特定目的への適合性、権利非侵害の保証を含め、明示または黙示を問わずいかなる保証もありません。作者はいかなる場合も、ソフトウェアの使用から生じた損害について責任を負いません。 パッケージには、VeraCrypt（IDRIX、Apache License 2.0 および TrueCrypt License 3.0）と FUSE-T の公式インストーラーが改変なしで含まれており、それぞれ固有のライセンスに従います。</p>
+</section>

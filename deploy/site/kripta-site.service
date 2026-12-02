@@ -1,0 +1,23 @@
+# /etc/systemd/system/kripta-site.service : sito di Kripta con contatori di download
+# Installare il sito generato (site/out) in /srv/kripta-site/out e lo script in /srv/kripta-site/serve.py.
+# Modulo contatti: /api/contact, chiave Resend in /etc/kripta-site/contact.env.
+# Dietro nginx: proxy_pass http://127.0.0.1:8080; proxy_set_header X-Forwarded-For $remote_addr;
+[Unit]
+Description=Kripta: sito e contatori di download
+After=network.target
+
+[Service]
+User=kripta-site
+ExecStart=/usr/bin/python3 /srv/kripta-site/serve.py --host 127.0.0.1 --port 8080 --root /srv/kripta-site/out --db /var/lib/kripta-site/downloads.sqlite --trust-proxy
+StateDirectory=kripta-site
+Environment=KRIPTA_SITE_QUIET=1
+# Modulo contatti (Resend): file con RESEND_API_KEY=... (ed eventualmente CONTACT_FROM, CONTACT_TO), permessi 600
+EnvironmentFile=-/etc/kripta-site/contact.env
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

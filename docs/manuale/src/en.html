@@ -1,0 +1,448 @@
+<!-- title: Kripta — User manual -->
+<div class="cover">
+  <div class="cover-top"><img class="em" src="img/emblem-1024.png" alt=""><img class="wm" src="img/wordmark-white.png" alt="Kripta"></div>
+  <h1>User manual</h1>
+  <p class="sub">Guided encryption of USB sticks and partitions, with password recovery through your company Help Desk.</p>
+  <div class="shot"><img src="img/banner.png" alt=""></div>
+  <div class="foot"><span>Version 2.0 · Windows · macOS · Linux</span><span>December 2026</span></div>
+  <div class="bar"></div>
+</div>
+
+<section class="chapter">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><span class="n">1</span>What Kripta is<span class="d">what it does, what you need</span></li>
+    <li><span class="n">2</span>First start<span class="d">company configuration and components</span></li>
+    <li><span class="n">3</span>The main window<span class="d">indicators, alerts, menu bar icon</span></li>
+    <li><span class="n">4</span>Encrypting a drive<span class="d">the 4-step wizard</span></li>
+    <li><span class="n">5</span>Splitting a disk into partitions<span class="d">encrypted area and free area</span></li>
+    <li><span class="n">6</span>Using an encrypted drive<span class="d">unlock, open, lock</span></li>
+    <li><span class="n">7</span>Changing the password</li>
+    <li><span class="n">8</span>I forgot the password<span class="d">recovery with the Help Desk</span></li>
+    <li><span class="n">9</span>Settings<span class="d">language, configuration, updates</span></li>
+    <li><span class="n">10</span>Using the drive on other computers</li>
+    <li><span class="n">11</span>Messages and troubleshooting</li>
+    <li><span class="n">12</span>Frequently asked questions</li>
+    <li><span class="n">13</span>What's new in version 2.0<span class="d">roles, profiles, automatic unlock, USB protection</span></li>
+    <li><span class="n">A</span>Appendix for IT<span class="d">packages, signed configuration, languages</span></li>
+  </ol>
+  <div class="note" style="margin-top:22pt">
+    <b>Conventions</b>
+    Text shown on screen (buttons, titles, items) is written like this: <span class="ui">Encrypt a drive</span>.
+    Screenshots come from the macOS version: on Windows and Linux the window is identical,
+    only device names differ (for example <code>E:</code> or <code>/dev/sdb1</code> instead of <code>/dev/disk4s1</code>).
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>What Kripta is</h2>
+  <p>Kripta protects the data on your <b>USB sticks</b> and on <b>partitions</b> of external disks with AES-256 encryption.
+  After encryption, the content of the drive can only be read by someone who knows the password: if you lose the stick, nobody else can open it.</p>
+  <div class="grid2">
+    <div class="card"><h4>Guided encryption</h4><p>Four steps: choose the drive, choose the password, confirm, wait.</p></div>
+    <div class="card"><h4>Automatic unlock</h4><p>When you connect an encrypted drive, Kripta asks for the password right away and opens it.</p></div>
+    <div class="card"><h4>Works everywhere</h4><p>The same stick opens on Windows, macOS and Linux (standard VeraCrypt format).</p></div>
+    <div class="card"><h4>Self-service setup</h4><p>Kripta installs and updates VeraCrypt by itself; the company configuration is imported from a file.</p></div>
+    <div class="card"><h4>Nine languages</h4><p>Italian, English, French, Spanish, German, Russian, Arabic, Chinese and Japanese, plus any you add.</p></div>
+    <div class="card"><h4>Recovery with the Help Desk</h4><p>If you forget the password, the Help Desk can help you set a new one without losing data.</p></div>
+  </div>
+  <h3>What you need</h3>
+  <ul>
+    <li><b>Kripta</b> installed on the computer. At first start Kripta installs <b>VeraCrypt</b>, the encryption engine
+        (on macOS also <b>FUSE-T</b>), if it is missing: chapter 2.</li>
+    <li>The <b>signed configuration file</b> (<code>.kripta-config</code>) received from the Help Desk, unless IT has already configured the computer.</li>
+    <li>A <b>connection to the company network</b> (or VPN) when you encrypt a new drive: the recovery key is sent to the Help Desk immediately.
+        Unlocking an already encrypted drive does not need the network.</li>
+    <li>The computer's <b>administrator credentials</b>, when the system asks for them (see box).</li>
+  </ul>
+  <div class="note">
+    <b>Authorization requests</b>
+    To read and write directly on the drive, install components and save the configuration, Kripta needs administrator rights.
+    On <b>Windows</b> the User Account Control window appears at start. On <b>macOS</b> and <b>Linux</b> the message
+    “Kripta needs administrator authorization to complete the operation” appears.
+    If IT has installed the Kripta system service, these requests do not appear.
+  </div>
+  <h3>How recovery works, in short</h3>
+  <p>During encryption Kripta generates a 48-digit <b>recovery key</b>, protects it and sends it to the Help Desk archive.
+  You never need to see or keep it. Only Help Desk operators can look it up, after verifying your identity, and every lookup is logged.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>First start</h2>
+  <p>At first start Kripta checks two things: whether it is connected to your company Help Desk and whether VeraCrypt is on the computer.
+  If something is missing, an alert with a button to fix it appears at the top of the window. You can do everything yourself.</p>
+  <figure><img src="img/{L}/noconfig.png" alt=""><figcaption>First start: configuration to import and VeraCrypt to install.</figcaption></figure>
+
+  <h3>Importing the company configuration</h3>
+  <p>The configuration tells Kripta which Help Desk archive to send recovery keys to. The Help Desk gives it to you as a file with
+  the <code>.kripta-config</code> extension, digitally signed: nobody can change it without Kripta noticing.</p>
+  <ol class="steps">
+    <li>Save the file you received on the computer (by e-mail, from the company portal or on a stick).</li>
+    <li>Press <span class="ui">Import configuration</span> in the alert, or open <span class="ui">Settings</span> (the gear at the top right)
+        and press <span class="ui">Import signed configuration…</span>.</li>
+    <li>Choose the file. Kripta checks its signature and shows organization, Help Desk server, issue date and <b>signature fingerprint</b>.</li>
+    <li>On the first import <b>compare the fingerprint</b> with the one the Help Desk gave you (by phone, on the intranet…). If it matches, press <span class="ui">Import</span>.</li>
+    <li>Confirm the system authorization request. <b>Configuration imported</b> appears and the <span class="ui">Help Desk</span> indicator turns green.</li>
+  </ol>
+  <figure><img src="img/{L}/cfgimport.png" alt=""><figcaption>Confirming the import with the signature fingerprint.</figcaption></figure>
+  <div class="warn"><b>If the fingerprint does not match, do not import</b>The file might not come from your company. Cancel and contact the Help Desk.
+    After the first import Kripta only accepts updates signed with the same key: a forged file is rejected automatically.</div>
+
+  <h3>Installing VeraCrypt</h3>
+  <p>Kripta already contains the official VeraCrypt installer (and FUSE-T for macOS). Press <span class="ui">Install now</span>
+  in the alert and confirm the authorization request: Kripta checks the official signature of the installers and installs them without further questions.</p>
+  <figure><img src="img/{L}/setup.png" alt=""><figcaption>Installing components, with verification of the official signature.</figcaption></figure>
+  <p>When it finishes, <b>Installation completed</b> appears. On Windows a restart may be required.</p>
+
+  <h3>VeraCrypt updates</h3>
+  <p>At every start (and then once a day) Kripta checks whether a newer version of VeraCrypt has been released. If so, a blue alert appears
+  with the <span class="ui">Update</span> button. The new version is downloaded from the official site and installed only if the VeraCrypt
+  developers' signature is valid.</p>
+  <figure><img src="img/{L}/update.png" alt=""><figcaption>VeraCrypt update available.</figcaption></figure>
+  <div class="note"><b>Before updating</b>Lock all open encrypted drives: Kripta does not update VeraCrypt while a drive is unlocked.
+    You can turn off the automatic check in Settings (chapter 9).</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>The main window</h2>
+  <p>When it opens, Kripta shows the home screen. From here you can encrypt a new drive and manage the encrypted drives connected to the computer.</p>
+  <figure><img src="img/{L}/home.png" alt=""><figcaption>Home screen with an encrypted drive connected and unlocked.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:32%">Element</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">VeraCrypt</span></td><td><b style="color:var(--ok)">Green</b> dot: the encryption engine is installed. <b style="color:var(--err)">Red</b>: it is not (chapter 2). Hover to see the version.</td></tr>
+      <tr><td><span class="ui">Help Desk</span></td><td>Green: the key archive can be reached. Red: it cannot (no network, VPN off, configuration missing).</td></tr>
+      <tr><td>Gear</td><td>Opens <span class="ui">Settings</span>: language, company configuration, components (chapter 9).</td></tr>
+      <tr><td><span class="ui">Encrypt a drive</span></td><td>Starts the wizard (chapter 4). Disabled if Kripta is not configured or VeraCrypt is missing.</td></tr>
+      <tr><td><span class="ui">Split into partitions</span></td><td>Splits a USB stick or an external disk into several partitions (chapter 5).</td></tr>
+      <tr><td><b>Connected encrypted drives</b></td><td>The Kripta drives connected, with status <span class="ui">Locked</span> or <span class="ui">Unlocked</span> and their buttons.</td></tr>
+    </tbody>
+  </table>
+  <h3>Alerts</h3>
+  <p>Coloured boxes with a button to solve the problem may appear at the top of the window:</p>
+  <figure><img src="img/{L}/offline.png" alt=""><figcaption>Help Desk server unreachable and one recovery key waiting to be sent.</figcaption></figure>
+  <ul>
+    <li><b>Help Desk server unreachable:</b> you can still unlock drives, but not encrypt new ones.</li>
+    <li><b>Recovery keys waiting to be sent:</b> Kripta retries by itself; press <span class="ui">Retry now</span> when you are back online.
+        <b>Keep Kripta running until the alert disappears.</b></li>
+    <li><b>Kripta is not yet connected to the Help Desk / VeraCrypt is not installed / VeraCrypt … is available:</b> see chapter 2.</li>
+  </ul>
+  <h3>The Kripta icon: menu bar and notification area</h3>
+  <p>Kripta works in the background to notice when you connect an encrypted drive, and is controlled from an icon with the emblem:</p>
+  <table>
+    <thead><tr><th style="width:18%">System</th><th style="width:36%">Where the icon is</th><th>Good to know</th></tr></thead>
+    <tbody>
+      <tr><td><b>macOS</b></td><td>In the <b>menu bar</b> at the top right. Kripta <b>does not appear in the Dock</b>.</td>
+        <td>On MacBooks with a notch, extra icons are hidden when the bar is full: remove the ones you do not use or drag them while holding ⌘.</td></tr>
+      <tr><td><b>Windows</b></td><td>In the <b>notification area</b> at the bottom right, near the clock.</td>
+        <td>If it is among the hidden icons, click the <b>^</b> arrow and drag the emblem onto the bar.</td></tr>
+      <tr><td><b>Linux</b></td><td>In the panel's <b>notification area</b>.</td>
+        <td>On “plain” GNOME (Fedora, Debian) the <b>AppIndicator and KStatusNotifierItem Support</b> extension is needed.</td></tr>
+    </tbody>
+  </table>
+  <p>The icon menu contains <span class="ui">Open Kripta</span>, <span class="ui">Encrypt a drive…</span>, <span class="ui">Split into partitions…</span>,
+  <span class="ui">Lock all drives</span>, <span class="ui">Settings…</span> and <span class="ui">Quit Kripta</span>. The items follow the chosen language.</p>
+  <div class="note"><b>Closing the window does not quit Kripta</b>Kripta stays active in the menu bar or notification area.
+    To reopen the window use <span class="ui">Open Kripta</span>, or start Kripta again: the window already running will be shown.</div>
+  <h3>Automatic start</h3>
+  <p>After installation Kripta <b>starts by itself every time you sign in</b>, without opening the window, and keeps listening: as soon as you connect an encrypted drive it asks for the password. You can turn this off in <span class="ui">Settings › Start automatically</span> (chapter 9). <span class="ui">Quit Kripta</span> closes it until your next sign-in.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>Encrypting a drive</h2>
+  <div class="danger"><b>Encryption erases the whole content of the drive.</b>
+    Before starting, copy the files you want to keep somewhere else. After encryption you can copy them back onto the protected drive.</div>
+  <p>Connect the stick, check that the <span class="ui">Help Desk</span> indicator is green and press <span class="ui">Encrypt a drive</span>.</p>
+  <h3>Step 1 — Drive</h3>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Choosing the drive to encrypt.</figcaption></figure>
+  <ol class="steps">
+    <li>Kripta lists the connected devices, removable ones first. <b>System disks are never shown</b>.</li>
+    <li>Check <b>capacity and name</b> carefully to be sure you choose the right drive.</li>
+    <li>If the stick does not appear, reconnect it and press <span class="ui">Refresh list</span>.</li>
+    <li>Select the drive and press <span class="ui">Next</span>.</li>
+  </ol>
+  <div class="note"><b>“Encrypted?” label</b>It marks a drive without a recognizable file system: it is probably already encrypted.
+    If you encrypt it again, its current content will be lost.</div>
+  <h3>Step 2 — Password</h3>
+  <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>The rules turn green as they are met.</figcaption></figure>
+  <p>The password must have <b>at least 12 characters</b>, <b>at least three kinds</b> among lowercase, uppercase, digits and symbols, and
+  <b>no accented letters</b> (à, è, ü…), which other systems might type differently. The coloured bar shows the strength;
+  the 👁 button shows the password. Repeat it in the second field and press <span class="ui">Next</span>.</p>
+  <div class="note"><b>Tip</b>A phrase of several words joined by symbols and digits (for example <code>Train-Lake-Green-47</code>) is secure and easy to remember. Do not use your company account password.</div>
+  <h3>Step 3 — Confirm</h3>
+  <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Summary and confirmation of the erase.</figcaption></figure>
+  <p>Check the summary, tick <span class="ui">I have saved my files and I want to erase and encrypt this drive</span> and press
+  <span class="ui">Erase and encrypt</span>. The system may ask for administrator authorization.</p>
+  <h3>Step 4 — Encryption</h3>
+  <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Progress with speed and remaining time.</figcaption></figure>
+  <p>Kripta prepares the drive, overwrites it entirely with random data (the longest phase), creates the exFAT encrypted volume, generates the
+  recovery key and sends it to the Help Desk.</p>
+  <div class="warn"><b>During encryption</b>Do not disconnect the drive and do not turn off or put the computer to sleep.
+    A 64 GB stick takes roughly 15 minutes to an hour.</div>
+  <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>Encryption completed.</figcaption></figure>
+  <p>If <b>the recovery key has not been sent yet</b> appears, the drive is encrypted and usable anyway: keep Kripta running and connected,
+  it will send the key as soon as possible. If encryption fails, the message explains why (chapter 11).</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>Splitting a disk into partitions</h2>
+  <p>With <span class="ui">Split into partitions</span> you divide a USB stick or an external disk into several independent parts, each with its own
+  name and file system. The typical use is an <b>encrypted area</b> for confidential data and a <b>free area</b> to exchange files with computers without Kripta.</p>
+  <div class="danger"><b>Splitting erases the whole disk</b>, including existing partitions and already encrypted drives. Save the files you want to keep elsewhere.</div>
+  <h3>Step 1 — Disk</h3>
+  <figure><img src="img/{L}/part1.png" alt=""><figcaption>Choosing the disk, with its current partitions.</figcaption></figure>
+  <h3>Step 2 — Layout</h3>
+  <figure><img src="img/{L}/part2.png" alt=""><figcaption>The coloured bar shows the layout in proportion.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34%">Template</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Encrypted area + free area</span></td><td>Three quarters of the disk to encrypt and the rest free in exFAT. It is the template proposed at the start.</td></tr>
+      <tr><td><span class="ui">A single partition</span></td><td>The whole disk in one partition.</td></tr>
+      <tr><td><span class="ui">Two / Three equal parts</span></td><td>The disk divided into parts of equal size.</td></tr>
+    </tbody>
+  </table>
+  <p>For each partition you set <b>name</b> (up to 11 characters: letters, digits, <code>_</code> and <code>-</code>), <b>size</b> (the last one takes
+  the remaining space), <b>file system</b> and <b>To encrypt</b>. <span class="ui">+ Add partition</span> adds another one (up to 8).</p>
+  <table>
+    <thead><tr><th style="width:24%">File system</th><th style="width:34%">Opens on</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>exFAT</b> (recommended)</td><td>Windows, macOS, Linux</td><td>No practical limit on file size.</td></tr>
+      <tr><td><b>FAT32</b></td><td>Almost any device</td><td>Files up to 4 GB; on Windows partitions up to 32 GB.</td></tr>
+      <tr><td><b>NTFS</b></td><td>Windows; macOS read-only</td><td>On Linux it requires <code>ntfs-3g</code>.</td></tr>
+      <tr><td><b>APFS</b>, <b>Mac OS Extended</b></td><td>Mac only</td><td>Available only from a Mac.</td></tr>
+      <tr><td><b>ext4</b></td><td>Linux only</td><td>Available only from Linux.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>MBR scheme</b>Turn it on only if the stick must work with TVs, car radios or very old computers: at most 4 partitions and 2 TB.</div>
+  <h3>Step 3 — Confirm and step 4 — Run</h3>
+  <figure><img src="img/{L}/part3.png" alt=""><figcaption>Summary before erasing.</figcaption></figure>
+  <p>Tick the confirmation box and press <span class="ui">Erase and split</span>. It usually takes less than a minute.</p>
+  <figure><img src="img/{L}/pdone.png" alt=""><figcaption>Partitions created: the area to encrypt has the “Encrypt now” button.</figcaption></figure>
+  <p>Next to the partitions to encrypt press <span class="ui">Encrypt now</span>: encryption (chapter 4) starts with the partition already selected.</p>
+  <div class="warn"><b>Until you encrypt it, the “to encrypt” area is not protected</b>Do not copy confidential files to it before encryption is complete.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>Using an encrypted drive</h2>
+  <h3>Unlocking</h3>
+  <p>When you connect an encrypted drive while Kripta is running, the password request appears automatically.</p>
+  <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Password request when the drive is inserted.</figcaption></figure>
+  <ol class="steps">
+    <li>Type the password and press <span class="ui">Unlock</span> (or Enter).</li>
+    <li>The drive opens like a normal disk in File Explorer, Finder or the Linux file manager.</li>
+    <li>With <span class="ui">Ignore</span> you unlock it later from the main window.</li>
+  </ol>
+  <h3>Working with files and locking</h3>
+  <p>With the drive unlocked you use files normally: everything you write is encrypted transparently. When you are done, close the open files,
+  press <span class="ui">Lock</span> and disconnect the drive.</p>
+  <div class="warn"><b>Do not disconnect an unlocked drive without locking it</b>You might lose the files you were copying.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>Changing the password</h2>
+  <p>You can change the password whenever you like, if you know the current one. The data on the drive is not touched.</p>
+  <figure class="half"><img src="img/{L}/change.png" alt=""><figcaption>The Change password window.</figcaption></figure>
+  <ol class="steps">
+    <li>If the drive is unlocked, press <span class="ui">Lock</span> first.</li>
+    <li>Press <span class="ui">Change password</span> next to the drive.</li>
+    <li>Enter the current password and the new one twice (same rules as chapter 4), then confirm.</li>
+  </ol>
+  <div class="note"><b>What about the recovery key?</b>It stays valid: the Help Desk can help you even after a password change.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>I forgot the password</h2>
+  <p>The Help Desk can give you the drive's recovery key: with it you set a new password and get all your files back.</p>
+  <figure class="half"><img src="img/{L}/recover.png" alt=""><figcaption>Recovery with the Help Desk.</figcaption></figure>
+  <ol class="steps">
+    <li>In the password request choose <span class="ui">I forgot the password</span>.</li>
+    <li>The window shows the computer and drive names; <span class="ui">show</span> also displays the drive identifier.</li>
+    <li><b>Contact the Help Desk</b> and give these details. Once your identity is verified, you will be read the <b>48-digit key</b>.</li>
+    <li>Type it in the <span class="ui">Recovery key</span> field, choose a new password and press <span class="ui">Reset password</span>.</li>
+  </ol>
+  <div class="note"><b>One key, one use</b>After every recovery Kripta generates a new key and sends it to the Help Desk.</div>
+  <div class="warn"><b>Beware of scams</b>The Help Desk will never ask for your password. You contact the Help Desk, not the other way round.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>Settings</h2>
+  <p>They open with the gear at the top right or with <span class="ui">Settings…</span> in the icon menu.</p>
+  <figure><img src="img/{L}/settings.png" alt=""><figcaption>Settings: language, company configuration, components, about.</figcaption></figure>
+  <h3>Language</h3>
+  <p>Choose the language from the list: the interface, the icon menu and the authorization requests change immediately.
+  With <span class="ui">Automatic</span> Kripta uses the system language. Included languages:</p>
+  <p class="langs"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>Deutsch</span><span>Русский</span><span>العربية</span><span>中文</span><span>日本語</span></p>
+  <h3>Adding a language</h3>
+  <p>Translations are simple <b>XML</b> files, one per language. To add one:</p>
+  <ol class="steps">
+    <li>Press <span class="ui">Export XML template</span>: the file of the current language is saved in the Downloads folder.</li>
+    <li>Translate the text of every <code>&lt;string&gt;</code> element, keeping the <code>id</code> attributes and the <code>{1}</code>, <code>{2}</code> placeholders unchanged.</li>
+    <li>At the top of the file set <code>code</code> (for example <code>pt</code> or <code>pt-BR</code>), <code>name</code>, <code>english-name</code> and <code>dir</code> (<code>rtl</code> for right-to-left languages).</li>
+    <li>Press <span class="ui">Load language file (XML)…</span> and choose the file: the language appears in the list with the percentage of translated texts.
+        Missing texts are shown in English.</li>
+  </ol>
+  <pre>&lt;kripta-language format="1" code="pt" name="Português" english-name="Portuguese" dir="ltr"&gt;
+  &lt;string id="home.title"&gt;Proteja os seus dados&lt;/string&gt;
+  …
+&lt;/kripta-language&gt;</pre>
+  <figure><img src="img/{L}/settings-lang.png" alt=""><figcaption>A language loaded from an XML file, with the Remove button.</figcaption></figure>
+  <p>Loading a file with the same code as an included language replaces it (useful to fix a term); <span class="ui">Remove</span>
+  restores the original. The files of the nine included languages are next to this manual, in the <code>lang</code> folder.</p>
+  <h3>Company configuration</h3>
+  <p>Shows organization, Help Desk server, date and fingerprint of the installed configuration. <span class="ui">Update configuration…</span>
+  imports a new file received from the Help Desk (chapter 2).</p>
+  <h3>Components</h3>
+  <p>Shows the installed VeraCrypt version, the one included in Kripta and the latest available. <span class="ui">Check now</span> checks immediately,
+  <span class="ui">Install</span> / <span class="ui">Update VeraCrypt</span> starts the installation. The
+  <span class="ui">Check at every start…</span> box turns the automatic check on or off.</p>
+  <h3>Start automatically</h3>
+  <p>The <span class="ui">Start Kripta automatically when I sign in</span> box is on by default. Below it you can see whether automatic start is registered in the system. If you turn it off, Kripta does not detect encrypted drives until you open it.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>Using the drive on other computers</h2>
+  <p>Drives encrypted by Kripta use the standard <b>VeraCrypt</b> format with the <b>exFAT</b> file system: they open on Windows, macOS and Linux.</p>
+  <table>
+    <thead><tr><th style="width:32%">Computer</th><th>What happens when you insert the drive</th></tr></thead>
+    <tbody>
+      <tr><td>With Kripta configured</td><td>The password request appears: everything is automatic.</td></tr>
+      <tr><td>With Kripta installed but <b>without company configuration</b> (for example at home)</td><td>The password request still appears
+        and the drive unlocks. If VeraCrypt is missing, Kripta offers <span class="ui">Install now</span>. Without configuration you cannot encrypt new drives or recover passwords.</td></tr>
+      <tr><td>With VeraCrypt only</td><td>Open VeraCrypt, choose a free slot, <b>Select Device</b>, choose the stick's partition, then <b>Mount</b> and enter the password.</td></tr>
+      <tr><td>Without Kripta or VeraCrypt</td><td>No request appears: operating systems do not start programs from USB sticks.
+        The system may offer to <b>format</b> the drive: <b>always refuse</b>. Install Kripta (from the company site) and connect the drive again.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Administrator rights</b>Opening an encrypted drive on any computer requires administrator rights,
+    because VeraCrypt uses a system driver. On a computer whose credentials you do not have, the drive cannot be opened.</div>
+  <div class="note"><b>Free area for exchange</b>If you often use computers without Kripta, split the stick with the
+    <span class="ui">Encrypted area + free area</span> template (chapter 5): you can also copy the Kripta installer to the free area.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>Messages and troubleshooting</h2>
+  <table>
+    <thead><tr><th style="width:42%">Message or situation</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta is not yet connected to your company Help Desk</td><td>Import the <code>.kripta-config</code> file received from the Help Desk (chapter 2).</td></tr>
+      <tr><td>The package signature is not valid</td><td>The file has been modified or damaged: ask the Help Desk for it again.</td></tr>
+      <tr><td>The package is signed with a different key / not with an approved key</td><td>The file does not come from your company. Do not use it and contact the Help Desk.</td></tr>
+      <tr><td>The configuration is managed by IT and cannot be replaced</td><td>The computer is configured centrally: nothing to import.</td></tr>
+      <tr><td>The VeraCrypt encryption engine is not installed</td><td>Press <span class="ui">Install now</span>. If there is no button, contact the Help Desk.</td></tr>
+      <tr><td>The official VeraCrypt signature is not valid / the file does not match the signed version</td><td>The download was altered or incomplete: installation was cancelled. Try again later.</td></tr>
+      <tr><td>Lock all encrypted drives before updating VeraCrypt</td><td>Press <span class="ui">Lock</span> on the open drives, then repeat the update.</td></tr>
+      <tr><td>Restart the computer to complete the update (Windows)</td><td>Save your work and restart.</td></tr>
+      <tr><td>The Help Desk server cannot be reached. Encryption has not started.</td><td>Connect to the company network or VPN and try again. The data on the drive has not been touched.</td></tr>
+      <tr><td>Recovery keys waiting to be sent</td><td>Connect to the network and press <span class="ui">Retry now</span>. Keep Kripta running until the alert disappears.</td></tr>
+      <tr><td>No drive available</td><td>Reconnect the stick (try another USB port) and press <span class="ui">Refresh list</span>.</td></tr>
+      <tr><td>Administrator authorization cancelled / Timed out</td><td>Repeat the operation and confirm the system request.</td></tr>
+      <tr><td>Cannot unmount / lock the volume</td><td>Close the documents and windows opened from the drive, then try again.</td></tr>
+      <tr><td>Wrong password</td><td>Check Caps Lock and the keyboard layout. If you do not remember it, see chapter 8.</td></tr>
+      <tr><td>Wrong recovery key</td><td>Check the digits with the operator again: you need the <b>most recent</b> key.</td></tr>
+      <tr><td>The disk contains an unlocked Kripta drive</td><td>Lock it on the home screen, then repeat the splitting.</td></tr>
+      <tr><td>The system did not detect the new partitions</td><td>Disconnect and reconnect the drive.</td></tr>
+      <tr><td>The language file is not valid XML / element not allowed</td><td>Fix the file indicated in the message: only <code>&lt;string&gt;</code> elements with plain text are allowed.</td></tr>
+      <tr><td>The unlock window does not appear when inserting the drive</td><td>Check that Kripta is running (icon in the bar) and use <span class="ui">Unlock</span> in the main window.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>Frequently asked questions</h2>
+  <h3>Can I encrypt a stick that already contains files without losing them?</h3>
+  <p>No. Encryption erases the drive. Copy the files elsewhere, encrypt the drive and then copy them back.</p>
+  <h3>Can I encrypt my computer's internal disk?</h3>
+  <p>No. Kripta is designed for sticks and external disks; system disks are not shown.</p>
+  <h3>Can the Help Desk read my files?</h3>
+  <p>The Help Desk only keeps the recovery key and can look it up only at your request, with every access logged.</p>
+  <h3>Do I need to write down the recovery key?</h3>
+  <p>No. You never see it and do not need to keep it: it is stored at the Help Desk.</p>
+  <h3>Does Kripta install programs on my computer?</h3>
+  <p>Only VeraCrypt (and FUSE-T on macOS), after your confirmation and only if the developers' official signature is valid.</p>
+  <h3>Can I use the stick on a home computer?</h3>
+  <p>Yes, by installing Kripta or VeraCrypt (chapter 10). Always follow company rules on using data off-site.</p>
+  <h3>The language I need is missing. What can I do?</h3>
+  <p>You can translate the XML template and load it from Settings (chapter 9), or ask IT to distribute one.</p>
+  <h3>Why can't I use accented letters in the password?</h3>
+  <p>Windows, macOS and Linux may encode them differently: the same password typed on another system might not be recognized.</p>
+  <h3>How much space do I lose with encryption?</h3>
+  <p>Very little: a few hundred kilobytes for the volume headers.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>What's new in version 2.0</h2>
+  <p>Version 2.0 is a single app: the same package works as the Help Desk <b>Server</b>, as a <b>Personal client</b> (no server) or as a <b>Company client</b>. This chapter describes the new features.</p>
+  <h3>First start: choosing the role</h3>
+  <p>On first start Kripta asks how the computer will be used. In companies you usually don't have to do anything: the Help Desk installs Kripta and imports the configuration file during installation (the file is then deleted). You can switch from personal to company use, not the other way round.</p>
+  <figure><img src="img/{L}/firstrun.png" alt=""><figcaption>Choosing the role on first start.</figcaption></figure>
+  <figure><img src="img/{L}/mode.png" alt=""><figcaption>Client: personal or company use.</figcaption></figure>
+  <h3>Personal use: the recovery key</h3>
+  <p>Without a server, at the end of encryption Kripta shows the 48-digit <b>recovery key</b>: save it (file or print) and confirm you did. Only you keep it: if you lose both password and key, the data cannot be recovered.</p>
+  <figure><img src="img/{L}/keydone.png" alt=""><figcaption>Recovery key to save (personal use).</figcaption></figure>
+  <h3>Encryption profiles</h3>
+  <p>In <span class="ui">Settings › Encryption of new drives</span> choose the profile (on company computers your organization decides). Drives are always standard VeraCrypt volumes.</p>
+  <ul>
+    <li><b>Standard</b>: AES, the fastest.</li>
+    <li><b>High</b>: three cascaded algorithms (AES-Twofish-Serpent) and PIM 1000: guessing passwords becomes much slower.</li>
+    <li><b>Maximum</b>: like High with PIM 2000 plus a <b>keyfile</b>, a secret file kept by Kripta. In personal use, save a copy of the keyfile when Kripta offers it: you need it to open the drive on another computer.</li>
+  </ul>
+  <p>With High and Maximum, copying files to the drive is 2–3 times slower and unlocking takes a few extra seconds.</p>
+  <figure><img src="img/{L}/protect.png" alt=""><figcaption>Settings in personal use: USB protection and encryption profile.</figcaption></figure>
+  <h3>Company computers: automatic unlock</h3>
+  <p>If your organization enabled it, new drives get a random password that nobody knows: in step 2 you don't choose one. On company computers the drive opens by itself as soon as you plug it in (Kripta asks the server for the password; without network a saved authorization is valid for a few days). On any other computer the drive is unreadable; if needed, the Help Desk helps you with the recovery procedure (chapter 8).</p>
+  <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Step 2 with automatic unlock active.</figcaption></figure>
+  <p>If your organization allows writing <b>only to company drives</b>, other USB drives (even those encrypted at home) open <b>read-only</b>: you can read files but not copy new ones.</p>
+  <h3>Drives with a keyfile on another computer</h3>
+  <p>If you plug a Maximum drive into a computer that does not hold its keyfile, after the password Kripta asks you to choose the copy you saved.</p>
+  <figure class="half"><img src="img/{L}/unlockkf.png" alt=""><figcaption>Keyfile request.</figcaption></figure>
+  <h3>USB protection</h3>
+  <p>Kripta protects the computer from dangerous USB drives: it blocks automatic execution of programs and devices pretending to be keyboards (BadUSB), and checks drives when inserted and after unlocking (Microsoft Defender on Windows, ClamAV on macOS and Linux). If it finds a threat it warns you and, if configured, ejects the drive. On company computers these settings are decided by your organization.</p>
+  <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>Settings on a company computer: policies set by the organization.</figcaption></figure>
+  <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>Threat found on a USB drive.</figcaption></figure>
+  <h3>For the Help Desk: the Server role</h3>
+  <p>Choosing <span class="ui">Server</span> on first start, Kripta sets up the Help Desk server (single TLS port, SQLite, PostgreSQL or SQL Server storage, system service) and opens the web console, where recovery keys, workstations, tokens, policies, backups and custody of the server key are managed. Details are in the Help Desk guide.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">A</span>Appendix for IT</h2>
+  <h3>Packages</h3>
+  <table>
+    <thead><tr><th style="width:22%">System</th><th style="width:38%">Package</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
+      <tr><td>Other distributions</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Portable executable.</td></tr>
+    </tbody>
+  </table>
+  <h3>Signed configuration</h3>
+  <p>On the escrow server, once, generate the signing key; then sign the client configuration (template in <code>deploy/client/kripta.toml.example</code>):</p>
+  <pre>kripta-escrow keygen-sign            # private key (keep offline) + public key + fingerprint
+kripta-escrow sign-config client.toml signing.key "ACME Ltd" acme.kripta-config</pre>
+  <p>Distribute <code>acme.kripta-config</code> to users and publish the <b>fingerprint</b> on a trusted channel (intranet, Help Desk phone).
+  Kripta saves the configuration in the system location (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
+  <code>/etc/kripta</code>) through the privileged process, together with the signer's key: later updates must carry the same signature.
+  To avoid relying on users checking the fingerprint, build Kripta with
+  <code>KRIPTA_PROVISIONING_KEYS=&lt;public key&gt;</code>: only those keys will be accepted.
+  A configuration copied by hand by IT (unsigned) cannot be replaced by a package.</p>
+  <h3>VeraCrypt installation and updates</h3>
+  <ul>
+    <li>The included installers are prepared with <code>scripts/fetch-veracrypt.py</code> at build time.</li>
+    <li>Before installing, the privileged process verifies the OpenPGP signature of the official SHA-256 list with the embedded IDRIX key
+        (fingerprint <code>5069 A233 D55A 0EEB 174A 5FC3 821A CD02 680D 16DE</code>) and the file hash.</li>
+    <li>Options in <code>kripta.toml</code>: <code>veracrypt_update_check = false</code> turns off the update check;
+        <code>veracrypt_release_api = "https://mirror.internal/…"</code> uses an internal mirror with the same format as the GitHub API.</li>
+  </ul>
+  <h3>Languages</h3>
+  <p>The language XML files are in <code>app/ui/lang/</code> (included in the app) and in <code>docs/manuale/lang/</code>. Languages loaded by users
+  are saved in the user data folder (<code>languages/</code>). To distribute a new language to everyone, add the file to
+  <code>app/ui/lang/</code> and its code to the list in <code>app/ui/i18n.js</code>.</p>
+  <h3>Optional components</h3>
+  <ul>
+    <li><b>Start at sign-in</b> in the menu bar / notification area (<code>kripta --background</code>): <b>automatic</b>. Kripta registers it at every start (macOS: <code>~/Library/LaunchAgents/com.kripta.agent.plist</code>, restarted if it terminates abnormally; Windows: scheduled task “Kripta” at logon with highest privileges, also created by the installer and removed on uninstall; Linux: <code>/etc/xdg/autostart/kripta.desktop</code> from the .deb/.rpm packages, <code>~/.config/autostart/kripta.desktop</code> for the AppImage). It can be turned off in Settings.</li>
+    <li><b>Privileged helper</b> as a service (no password requests): <code>deploy/macos/com.kripta.helper.plist</code>, <code>deploy/linux/kripta-helper.service</code>.</li>
+  </ul>
+  <h3 id="licenza">Software licence</h3>
+  <p>The Kripta application downloaded from kripta.bytenooks.com is free and may be used by anyone, for any purpose, including professional or commercial use. It may be redistributed free of charge only unmodified and naming kripta.bytenooks.com as the source; it may not be sold. The <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">source code</a> is published for verification under the <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> license: you may read it, build it and use it for noncommercial purposes, but not modify or redistribute it. The software is provided “as is”, without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. In no event shall the authors be liable for damages arising from the use of the software. The packages include, unmodified, the official installers of VeraCrypt (IDRIX, Apache License 2.0 and TrueCrypt License 3.0) and of FUSE-T, each subject to its own licence.</p>
+</section>

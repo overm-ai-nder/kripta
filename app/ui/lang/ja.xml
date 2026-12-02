@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kripta — file di lingua / language file.
+     Per aggiungere una lingua: copia questo file, traduci il testo di ogni <string> lasciando invariati
+     gli attributi id e i segnaposto {1}, {2}… ({1:size} dimensione, {1:dur} durata, {1:date} data;
+     **testo** = grassetto), cambia code / name / english-name / dir e caricalo da
+     Kripta › Impostazioni › Lingua › Carica file di lingua.
+     To add a language: copy this file, translate each <string>, keep ids and placeholders, change
+     code / name / english-name / dir (ltr or rtl) and load it from Kripta › Settings › Language. -->
+<kripta-language format="1" code="ja" name="日本語" english-name="Japanese" dir="ltr" app-version="2.0.0">
+  <string id="pill.vc_title">暗号化エンジン</string>
+  <string id="pill.srv_title">回復キーのアーカイブ</string>
+
+  <string id="set.title">設定</string>
+
+  <string id="home.title">データを守りましょう</string>
+  <string id="home.subtitle">USB メモリやパーティションを数ステップで暗号化します。Windows、macOS、Linux で開くにはパスワードが必要です。</string>
+  <string id="home.encrypt">ドライブを暗号化</string>
+  <string id="home.partition">パーティションに分割</string>
+  <string id="home.list_title">接続中の暗号化ドライブ</string>
+
+  <string id="common.refresh">更新</string>
+
+  <string id="home.list_empty">暗号化ドライブは接続されていません。Kripta で暗号化した USB メモリを差し込むとロックを解除できます。</string>
+  <string id="home.f1_title">AES-256 暗号化</string>
+  <string id="home.f1_text">VeraCrypt 標準</string>
+  <string id="home.f2_title">ファイルは常に機密</string>
+  <string id="home.f2_text">パスワードなしでは読み取れません</string>
+  <string id="home.f3_title">どこでも</string>
+  <string id="home.f3_text">Windows、macOS、Linux</string>
+  <string id="home.f4_title">回復</string>
+  <string id="home.f4_text">ヘルプデスク経由</string>
+
+  <string id="wiz.s1">ドライブ</string>
+  <string id="wiz.s2">パスワード</string>
+  <string id="wiz.s3">確認</string>
+  <string id="wiz.s4">暗号化</string>
+  <string id="wiz.pick_title">どのドライブを暗号化しますか？</string>
+
+  <string id="common.refresh_list">一覧を更新</string>
+
+  <string id="wiz.pick_hint">USB メモリを接続するか、パーティションを選択してください。システムディスクは表示されません。</string>
+  <string id="wiz.pick_empty">使用できるドライブがありません。USB メモリを接続して「一覧を更新」を押してください。</string>
+
+  <string id="common.cancel">キャンセル</string>
+  <string id="common.next">次へ</string>
+
+  <string id="wiz.pw_title">パスワードを設定</string>
+  <string id="wiz.pw_hint">ドライブを接続するたびに必要になります。忘れた場合は、ヘルプデスクがリセットをお手伝いします。</string>
+
+  <string id="common.password">パスワード</string>
+  <string id="common.show_password">パスワードを表示</string>
+
+  <string id="wiz.rule_len">12 文字以上</string>
+  <string id="wiz.rule_mix">英小文字・英大文字・数字・記号のうち 3 種類以上</string>
+  <string id="wiz.rule_ascii">アクセント記号なしの半角英字のみ（どのシステムでも使えるように）</string>
+
+  <string id="common.repeat_password">パスワードをもう一度入力</string>
+  <string id="common.back">戻る</string>
+
+  <string id="wiz.danger_title">注意：ドライブ上のすべてのデータが完全に消去されます。</string>
+  <string id="wiz.danger_text">続行する前に、残したいファイルを別の場所にコピーしてください。暗号化後、保護されたドライブにコピーし直せます。</string>
+  <string id="wiz.confirm_check">ファイルを保存しました。このドライブを消去して暗号化します</string>
+  <string id="wiz.go">消去して暗号化</string>
+  <string id="wiz.run_title">暗号化中…</string>
+  <string id="wiz.run_hint">ドライブを取り外したり、コンピューターの電源を切ったりしないでください。その間もコンピューターは使用できます。</string>
+  <string id="wiz.ph_prepare">ドライブの準備</string>
+  <string id="wiz.ph_wipe">安全な消去とランダムデータの書き込み</string>
+  <string id="wiz.ph_create">暗号化ボリュームの作成</string>
+  <string id="wiz.ph_recovery">回復キーの生成</string>
+  <string id="wiz.ph_escrow">ヘルプデスクへのキーの送信</string>
+  <string id="wiz.done_title">ドライブを暗号化しました</string>
+
+  <string id="common.finish">完了</string>
+
+  <string id="wiz.fail_title">暗号化に失敗しました</string>
+
+  <string id="common.home">ホームに戻る</string>
+  <string id="common.retry">再試行</string>
+
+  <string id="part.s1">ディスク</string>
+  <string id="part.s2">分割</string>
+  <string id="part.s3">確認</string>
+  <string id="part.s4">実行</string>
+  <string id="part.pick_title">どのディスクを分割しますか？</string>
+  <string id="part.pick_hint">USB メモリや外付けディスクを複数のパーティションに分割できます。たとえば Kripta で暗号化する領域と、ファイル交換用の通常の領域です。システムディスクは表示されません。</string>
+  <string id="part.pick_empty">使用できるディスクがありません。USB メモリまたは外付けディスクを接続して「一覧を更新」を押してください。</string>
+  <string id="part.layout_title">どのように分割しますか？</string>
+  <string id="part.presets">クイックテンプレート：</string>
+  <string id="part.preset_secure">暗号化領域 + 通常領域</string>
+  <string id="part.preset_one">単一パーティション</string>
+  <string id="part.preset_two">2 等分</string>
+  <string id="part.preset_three">3 等分</string>
+  <string id="part.add">+ パーティションを追加</string>
+  <string id="part.mbr">MBR 方式（テレビ、カーオーディオ、古い機器用のみ）</string>
+  <string id="part.danger_title">注意：既存のパーティションを含め、ディスクの内容がすべて完全に消去されます。</string>
+  <string id="part.danger_text">続行する前に、残したいファイルを別の場所にコピーしてください。</string>
+  <string id="part.confirm_check">ファイルを保存しました。このディスクを消去して分割します</string>
+  <string id="part.go">消去して分割</string>
+  <string id="part.run_title">分割中…</string>
+  <string id="part.run_hint">ディスクを取り外さないでください。通常は 1 分以内に完了します。</string>
+  <string id="part.ph_prepare">ディスクの確認と準備</string>
+  <string id="part.ph_partition">パーティションの作成</string>
+  <string id="part.ph_format">フォーマット</string>
+  <string id="part.ph_finish">結果の確認</string>
+  <string id="part.done_title">ディスクを分割しました</string>
+  <string id="part.done_text">新しいパーティションは次のとおりです。</string>
+  <string id="part.fail_title">分割に失敗しました</string>
+
+  <string id="set.lang_title">言語</string>
+  <string id="set.lang_hint">画面の言語を選択します。翻訳済みの XML ファイルを読み込むと、言語を追加できます。</string>
+  <string id="set.lang_load">言語ファイル (XML) を読み込む…</string>
+  <string id="set.lang_export">XML テンプレートを書き出す</string>
+  <string id="set.cfg_title">企業構成</string>
+  <string id="set.cfg_hint">受け取った署名付き構成ファイル（拡張子 .kripta-config）をインポートして、Kripta を会社のヘルプデスクに接続します。</string>
+  <string id="set.cfg_import">署名付き構成をインポート…</string>
+  <string id="set.setup_title">コンポーネント</string>
+  <string id="set.setup_hint">Kripta は暗号化ドライブのマウントに VeraCrypt を使用します。見つからない場合や新しいバージョンがある場合は、Kripta がインストールできます。</string>
+  <string id="set.setup_auto">起動するたびに VeraCrypt の新しいバージョンがあるか確認する</string>
+  <string id="set.setup_check">今すぐ確認</string>
+  <string id="set.setup_install">インストール</string>
+  <string id="set.about_title">情報</string>
+
+  <string id="unlock.title">暗号化ドライブ</string>
+  <string id="unlock.forgot">パスワードを忘れた</string>
+  <string id="unlock.ignore">無視</string>
+  <string id="unlock.go">ロック解除</string>
+
+  <string id="rec.title">ヘルプデスクによる回復</string>
+  <string id="rec.step2">本人確認の後、48 桁の**回復キー**が読み上げられます。</string>
+  <string id="rec.step3">下に入力し、新しいパスワードを設定してください。</string>
+  <string id="rec.volume_id">ドライブ識別子：</string>
+  <string id="rec.show">表示</string>
+  <string id="rec.key">回復キー</string>
+
+  <string id="common.new_password">新しいパスワード</string>
+  <string id="common.repeat_new_password">新しいパスワードをもう一度入力</string>
+  <string id="common.close">閉じる</string>
+
+  <string id="rec.go">パスワードをリセット</string>
+
+  <string id="chg.title">パスワードを変更</string>
+  <string id="chg.old">現在のパスワード</string>
+
+  <string id="cfgdlg.title">この構成をインポートしますか？</string>
+  <string id="cfgdlg.go">インポート</string>
+
+  <string id="setupdlg.title">コンポーネントのインストール</string>
+
+  <string id="pill.vc_missing">VeraCrypt が未インストール</string>
+  <string id="pill.srv_ok">キーアーカイブに接続可能</string>
+  <string id="pill.srv_bad">接続できません</string>
+
+  <string id="alert.no_config">Kripta はまだ会社のヘルプデスクに接続されていません：{1}</string>
+  <string id="alert.import_config">構成をインポート</string>
+  <string id="alert.vc_missing">暗号化エンジン VeraCrypt がインストールされていません。</string>
+  <string id="alert.fuse_missing">FUSE-T がありません。VeraCrypt が macOS でドライブを開くためのコンポーネントです。</string>
+  <string id="alert.can_install">Kripta が今すぐインストールできます。</string>
+  <string id="alert.contact_helpdesk">インストールはヘルプデスクにお問い合わせください。</string>
+  <string id="alert.install_now">今すぐインストール</string>
+  <string id="alert.vc_update">VeraCrypt {2} が利用可能です（インストール済み：{1}）。</string>
+  <string id="alert.update_now">更新</string>
+  <string id="alert.server_down">ヘルプデスクのサーバーに接続できません。ドライブのロック解除はできますが、接続が回復するまで新しいドライブは暗号化できません。</string>
+  <string id="alert.pending">ヘルプデスクへの送信待ちの回復キー：{1} 件。</string>
+  <string id="alert.retry_now">今すぐ再試行</string>
+
+  <string id="home.opened_in">{1} で開いています</string>
+  <string id="home.unlocked">ロック解除済み</string>
+  <string id="home.locked">ロック中</string>
+  <string id="home.lock">ロック</string>
+  <string id="home.lock_failed">一部のドライブをロックできませんでした：</string>
+
+  <string id="common.open">開く</string>
+
+  <string id="dev.removable">リムーバブル</string>
+  <string id="dev.internal">内蔵ディスク</string>
+  <string id="dev.no_fs_maybe_encrypted">ファイルシステムのないドライブ（暗号化済みの可能性）</string>
+  <string id="dev.unnamed">名前のないパーティション</string>
+  <string id="dev.no_fs">ファイルシステムなし</string>
+  <string id="dev.mounted_at">{1} にマウント</string>
+  <string id="dev.encrypted_q">暗号化済み？</string>
+  <string id="dev.drive">ドライブ</string>
+
+  <string id="wiz.searching">ドライブを検索中…</string>
+  <string id="wiz.waiting_auth">承認を待っています…</string>
+  <string id="wiz.done_text">「{1}」は保護されました。接続すると Kripta がパスワードを求めます。</string>
+  <string id="wiz.escrow_ok">回復キーはヘルプデスクに安全に保管されました。ご自身で保管する必要はありません。</string>
+  <string id="wiz.escrow_pending">回復キーはまだ送信されていません（{1}）。サーバーに接続でき次第 Kripta が自動的に送信します。Kripta を起動したままにしてください。</string>
+
+  <string id="sum.drive">ドライブ</string>
+  <string id="sum.path">パス</string>
+  <string id="sum.capacity">容量</string>
+  <string id="sum.content">現在の内容</string>
+  <string id="sum.no_fs">認識できるファイルシステムなし</string>
+  <string id="sum.encryption">暗号化</string>
+  <string id="sum.encryption_value">AES-256 (VeraCrypt) · exFAT ファイルシステム</string>
+  <string id="sum.recovery">回復キー</string>
+  <string id="sum.recovery_value">ヘルプデスクに自動で保管</string>
+
+  <string id="rec.step1">ヘルプデスクに連絡し、ユーザー名、コンピューター名（**{1}**）、ドライブ（**{2}**）を伝えてください。</string>
+  <string id="rec.not_kripta">Kripta のドライブではありません</string>
+  <string id="rec.ok">パスワードをリセットしました。新しいパスワードでドライブのロックを解除できます。</string>
+  <string id="rec.ok_escrowed">新しい回復キーを生成して保管しました。</string>
+  <string id="rec.ok_pending">新しい回復キーはできるだけ早くヘルプデスクに送信されます。</string>
+
+  <string id="chg.ok">パスワードを変更しました。</string>
+
+  <string id="part.searching">ディスクを検索中…</string>
+  <string id="part.current">現在のパーティション：{1}</string>
+  <string id="part.encrypted_q">暗号化済み？</string>
+  <string id="part.unnamed">名前なし</string>
+  <string id="part.no_usable">使用できるパーティションがありません</string>
+  <string id="part.label_private">PRIVATE</string>
+  <string id="part.label_exchange">EXCHANGE</string>
+  <string id="part.label_data">DATA</string>
+  <string id="part.err_none">パーティションを 1 つ以上追加してください。</string>
+  <string id="part.err_no_space_last">最後のパーティションの空き容量がありません。前のパーティションを小さくしてください。</string>
+  <string id="part.err_fs">パーティション {1} のファイルシステムはこのコンピューターでは使用できません。</string>
+  <string id="part.err_fs_limit">パーティション {1} はこのシステムでの {2} の上限（{3}）を超えています。</string>
+  <string id="part.encrypted">暗号化</string>
+  <string id="part.reserved">システム用の予約領域</string>
+  <string id="part.name">名前</string>
+  <string id="part.remaining">残りの容量</string>
+  <string id="part.encrypted_with_kripta">Kripta で暗号化</string>
+  <string id="part.encrypt_after">この後すぐにパスワードで暗号化されます</string>
+  <string id="part.to_encrypt">暗号化する</string>
+  <string id="part.remove">削除</string>
+  <string id="part.scheme">方式</string>
+  <string id="part.scheme_mbr">MBR（古い機器との互換性）</string>
+  <string id="part.scheme_gpt">GPT（推奨）</string>
+  <string id="part.partition_n">パーティション {1}</string>
+  <string id="part.to_encrypt_kripta">Kripta で暗号化予定</string>
+  <string id="part.detecting">検出中…</string>
+  <string id="part.encrypt_now">今すぐ暗号化</string>
+  <string id="part.encrypt_unavailable">暗号化できません。VeraCrypt とヘルプデスクへの接続を確認してください。</string>
+
+  <string id="fs.note.exfat">推奨：Windows、macOS、Linux、ファイルサイズの制限なし</string>
+  <string id="fs.note.fat32">最大の互換性（テレビ、カーオーディオ、プリンター）、ファイルは 4 GB まで</string>
+  <string id="fs.note.ntfs_win">Windows のみ（macOS では読み取り専用）</string>
+  <string id="fs.note.ntfs_linux">Windows、macOS では読み取り専用</string>
+  <string id="fs.note.apfs">Mac のみ</string>
+  <string id="fs.note.hfs">Mac のみ、古いバージョンにも対応</string>
+  <string id="fs.note.ext4">Linux のみ</string>
+  <string id="fs.name.hfs">Mac OS 拡張（ジャーナリング）</string>
+
+  <string id="set.lang_auto">自動（システムの言語）</string>
+  <string id="set.lang_custom_meta">読み込んだファイル · テキスト {1} 件 · 翻訳率 {2}%</string>
+  <string id="set.lang_replaces">内蔵の言語を置き換えます</string>
+  <string id="set.lang_remove">削除</string>
+  <string id="set.lang_loaded">言語「{1}」を読み込みました（翻訳率 {2}%）。未翻訳のテキストは英語で表示されます。</string>
+  <string id="set.lang_exported">テンプレートを保存しました：{1}</string>
+  <string id="set.cfg_state">状態</string>
+  <string id="set.cfg_none">未構成</string>
+  <string id="set.cfg_signed">署名付き構成</string>
+  <string id="set.cfg_manual">IT 部門がインストール</string>
+  <string id="set.cfg_org">組織</string>
+  <string id="set.cfg_server">ヘルプデスクのサーバー</string>
+  <string id="set.cfg_issued">発行日</string>
+  <string id="set.cfg_fingerprint">署名のフィンガープリント</string>
+  <string id="set.cfg_update">構成を更新…</string>
+  <string id="set.cfg_done">構成をインポートしました。Kripta はヘルプデスクに接続されています。</string>
+
+  <string id="cfgdlg.trust_new">初回のインポートです。上の署名のフィンガープリントを、ヘルプデスクから伝えられたものと照合し、一致する場合のみインポートしてください。以降、Kripta は同じキーで署名された構成のみを受け付けます。</string>
+  <string id="cfgdlg.trust_pinned">インストール済みの構成と同じキーで署名されています。</string>
+  <string id="cfgdlg.trust_embedded">会社が承認したキーで署名されています。</string>
+
+  <string id="set.setup_installed">インストール済み、バージョン {1}</string>
+  <string id="set.setup_not_installed">未インストール</string>
+  <string id="set.setup_present">あり</string>
+  <string id="set.setup_bundled">Kripta に同梱のバージョン</string>
+  <string id="set.setup_none">なし</string>
+  <string id="set.setup_latest">最新のバージョン</string>
+  <string id="set.setup_checked">{1} に確認</string>
+  <string id="set.setup_check_failed">確認に失敗しました（{1}）</string>
+  <string id="set.setup_auto_install">自動インストール</string>
+  <string id="set.setup_unsupported">このシステムでは使用できません。VeraCrypt を手動でインストールしてください</string>
+  <string id="set.setup_update">VeraCrypt を更新</string>
+  <string id="set.setup_uptodate">VeraCrypt は最新です。</string>
+  <string id="set.about_os">システム</string>
+  <string id="set.about_host">コンピューター名</string>
+  <string id="set.about_lang">言語</string>
+
+  <string id="setupdlg.title_update">VeraCrypt の更新</string>
+  <string id="setupdlg.from_bundle">Kripta パッケージから</string>
+  <string id="setupdlg.from_download">公式サイトからダウンロードして検証済み</string>
+  <string id="setupdlg.done">インストールが完了しました：{1}。</string>
+  <string id="setupdlg.reboot">更新を完了するにはコンピューターを再起動してください。</string>
+
+  <string id="time.hm">{1} 時間 {2} 分</string>
+  <string id="time.ms">{1} 分 {2} 秒</string>
+
+  <string id="tray.open">Kripta を開く</string>
+  <string id="tray.encrypt">ドライブを暗号化…</string>
+  <string id="tray.partition">パーティションに分割…</string>
+  <string id="tray.lock_all">すべてのドライブをロック</string>
+  <string id="tray.settings">設定…</string>
+  <string id="tray.quit">Kripta を終了</string>
+
+  <string id="auth.prompt">操作を完了するには、Kripta に管理者の承認が必要です。</string>
+
+  <string id="prog.prepare">ドライブを準備中…</string>
+  <string id="prog.create">暗号化ボリュームを作成中…</string>
+  <string id="prog.format">exFAT でフォーマット中…</string>
+  <string id="prog.recovery">回復キーを生成中…</string>
+  <string id="prog.recovery_done">回復キーを保護しました。</string>
+  <string id="prog.speed">{1} MB/秒 · 残り約 {2:dur}</string>
+  <string id="prog.recovery_check">回復キーを確認中…</string>
+  <string id="prog.new_password">新しいパスワードを設定中…</string>
+  <string id="prog.new_recovery">新しい回復キーを生成中…</string>
+  <string id="prog.disk_check">ディスクを確認中…</string>
+  <string id="prog.part_and_format">パーティションを作成してフォーマット中…</string>
+  <string id="prog.unmount">ドライブをマウント解除中…</string>
+  <string id="prog.wipe_table">パーティションテーブルを消去中…</string>
+  <string id="prog.part_create">パーティションを作成中…</string>
+  <string id="prog.formatting">{1}（{2}）をフォーマット中…</string>
+  <string id="prog.verify_result">結果を確認中…</string>
+  <string id="prog.download">ダウンロード：{1:size} / {2:size}</string>
+  <string id="prog.verify_installer">VeraCrypt の公式署名を確認中…</string>
+  <string id="prog.install_vc">VeraCrypt をインストール中…</string>
+  <string id="prog.install_fuse">FUSE-T をインストール中…</string>
+
+  <string id="err.pw_mismatch">パスワードが一致しません。</string>
+  <string id="err.pw_short">パスワードは 12 文字以上にしてください。</string>
+  <string id="err.pw_long">パスワードは 128 文字以内にしてください。</string>
+  <string id="err.pw_ascii">アクセント記号なしの英字、数字、スペース、標準記号のみを使用してください。</string>
+  <string id="err.pw_classes">英小文字・英大文字・数字・記号のうち 3 種類以上を使用してください。</string>
+  <string id="err.config_missing">企業構成が見つかりません（{1}）。ヘルプデスクから受け取った構成ファイルをインポートしてください。</string>
+  <string id="err.config_invalid">企業構成が無効です。</string>
+  <string id="err.config_pubkey">構成内のサーバー公開鍵が無効です。</string>
+  <string id="err.config_token">構成に登録トークンがありません。</string>
+  <string id="err.config_https">サーバーのアドレスは https:// で始まる必要があります。</string>
+  <string id="err.cfg_format">このファイルは Kripta の構成パッケージではありません。</string>
+  <string id="err.cfg_too_big">ファイルが大きすぎるため、構成パッケージではありません。</string>
+  <string id="err.cfg_bad_key">パッケージの署名キーが無効です。</string>
+  <string id="err.cfg_bad_signature">パッケージの署名が無効です。ファイルが変更されたか破損しています。</string>
+  <string id="err.cfg_untrusted">パッケージは会社が承認したキーで署名されていません。</string>
+  <string id="err.cfg_other_signer">パッケージはインストール済みの構成とは異なるキーで署名されています（想定されるフィンガープリント：{1}）。ヘルプデスクにお問い合わせください。</string>
+  <string id="err.cfg_managed">このコンピューターの構成は IT 部門が管理しているため、パッケージで置き換えることはできません。</string>
+  <string id="err.cfg_older">パッケージはインストール済みの構成より古いものです。</string>
+  <string id="err.busy">別の操作が実行中です。</string>
+  <string id="err.server_unreachable_encrypt">ヘルプデスクのサーバーに接続できません（{1}）。暗号化は開始されませんでした。</string>
+  <string id="err.not_unlocked">このドライブは Kripta でロック解除されていません。</string>
+  <string id="err.disk_has_unlocked">ディスクにロック解除中の Kripta ドライブがあります。続行する前にロックしてください。</string>
+  <string id="err.ca_read">会社の CA 証明書を読み取れません。</string>
+  <string id="err.server_rejected">サーバーがキーを拒否しました：{1}</string>
+  <string id="err.vc_missing">このコンピューターには VeraCrypt がインストールされていません。</string>
+  <string id="err.not_kripta">選択したドライブは Kripta で暗号化されたドライブではありません。</string>
+  <string id="err.wrong_password">パスワードが正しくありません。</string>
+  <string id="err.slot_verify">回復領域の検証に失敗しました。</string>
+  <string id="err.recovery_verify">回復キーの検証に失敗しました。</string>
+  <string id="err.dismount_busy">ドライブをマウント解除できません。開いているファイルを閉じてから再試行してください。</string>
+  <string id="err.dismount_busy_at">{1} をマウント解除できません。開いているファイルを閉じてから再試行してください。</string>
+  <string id="err.too_small">ドライブが小さすぎます（16 MB 以上が必要）。</string>
+  <string id="err.volume_verify">作成したボリュームの検証に失敗しました。</string>
+  <string id="err.volume_params">予期しないボリュームパラメーターです。</string>
+  <string id="err.recovery_format">回復キーは 48 桁の数字です。</string>
+  <string id="err.recovery_wrong">回復キーが正しくありません。</string>
+  <string id="err.new_password_verify">新しいパスワードの検証に失敗しました。</string>
+  <string id="err.old_password_wrong">現在のパスワードが正しくありません。</string>
+  <string id="err.need_admin">Kripta は管理者として実行する必要があります。</string>
+  <string id="err.helper_died">特権プロセスが予期せず終了しました。</string>
+  <string id="err.auth_cancelled">管理者の承認がキャンセルされたか、許可されませんでした。</string>
+  <string id="err.auth_timeout">承認の待機がタイムアウトしました。</string>
+  <string id="err.helper_auth">特権プロセスを認証できませんでした。</string>
+  <string id="err.tool_missing">システムプログラムを使用できません：{1}</string>
+  <string id="err.tool_failed">{1} に失敗しました：{2}</string>
+  <string id="err.device_not_found">デバイス {1} が見つからないか、許可されていません（システムディスク？）。</string>
+  <string id="err.open_device">{1} を開けません。</string>
+  <string id="err.lock_volume_busy">ボリュームをロックできません。ドライブを使用しているウィンドウやプログラムを閉じてから再試行してください。</string>
+  <string id="err.vc_start">VeraCrypt を起動できません。</string>
+  <string id="err.no_drive_letter">空いているドライブ文字がありません。</string>
+  <string id="err.vc_mount_failed">VeraCrypt がボリュームをマウントしませんでした（パスワードの誤り、または VeraCrypt ドライバーが動作していません）。</string>
+  <string id="err.format_failed">フォーマットに失敗しました：{1}</string>
+  <string id="err.part_scheme">パーティション方式が無効です。</string>
+  <string id="err.part_none">パーティションを 1 つ以上指定してください。</string>
+  <string id="err.part_max">{1} 方式で作成できるパーティションは最大 {2} 個です。</string>
+  <string id="err.part_mbr_2tb">MBR 方式は 2 TB を超えるディスクに対応していません。GPT を使用してください。</string>
+  <string id="err.part_fs_unavailable">ファイルシステム「{1}」はこのコンピューターでは使用できません。</string>
+  <string id="err.part_too_small">パーティション {1} が小さすぎます（{2} MB 以上が必要）。</string>
+  <string id="err.part_too_small_last">パーティション {1} が小さすぎます（{2} MB 以上が必要）。前のパーティションを小さくしてください。</string>
+  <string id="err.part_too_big">パーティション {1} が {2} の最大サイズ（このシステムでは {3} GB）を超えています。</string>
+  <string id="err.part_over_capacity">パーティションの合計がディスク容量を超えています。</string>
+  <string id="err.disk_mismatch">接続されているディスクが選択したディスクと一致しません。一覧を更新して再試行してください。</string>
+  <string id="err.parts_not_detected">システムが新しいパーティションを検出しませんでした。ドライブを取り外して再接続してください。</string>
+  <string id="err.fuse_missing">FUSE-T がインストールされておらず、Kripta のパッケージにも含まれていません。ヘルプデスクにお問い合わせください。</string>
+  <string id="err.vc_no_installer">このコンピューターに適した VeraCrypt のインストーラーがありません。</string>
+  <string id="err.vc_signature">VeraCrypt の公式署名が無効です。インストールを中止しました。</string>
+  <string id="err.vc_hash">ファイル {1} が VeraCrypt の署名済みバージョンと一致しません。インストールを中止しました。</string>
+  <string id="err.vc_release">VeraCrypt の最新公開バージョンを取得できません。</string>
+  <string id="err.vc_update_mounted">VeraCrypt を更新する前に、すべての暗号化ドライブをロックしてください。</string>
+  <string id="err.lang_too_big">言語ファイルが大きすぎます（最大 512 KB）。</string>
+  <string id="err.lang_xml">言語ファイルが有効な XML ではありません。{1}</string>
+  <string id="err.lang_root">このファイルは Kripta の言語ファイルではありません（ルート要素 &lt;kripta-language&gt; がありません）。</string>
+  <string id="err.lang_format">サポートされていない言語ファイル形式のバージョンです。</string>
+  <string id="err.lang_code">無効な言語コード：「{1}」（有効な例：pt、pt-BR、zh-Hant）。</string>
+  <string id="err.lang_name">言語名がありません（name 属性）。</string>
+  <string id="err.lang_dir">dir 属性は「ltr」または「rtl」にしてください。</string>
+  <string id="err.lang_element">言語ファイルで使用できない要素です：&lt;{1}&gt;。</string>
+  <string id="err.lang_id">無効なテキスト識別子：「{1}」。</string>
+  <string id="err.lang_markup">テキスト「{1}」にマークアップが含まれています。プレーンテキストのみ使用できます。</string>
+  <string id="err.lang_empty">言語ファイルにテキストがありません。</string>
+
+  <!-- 1.2: avvio automatico -->
+  <string id="set.startup_title">自動起動</string>
+  <string id="set.startup_hint">Kripta はサインイン時に起動し、メニューバー（macOS）または通知領域（Windows、Linux）で待機して、暗号化ドライブを接続するとすぐにパスワードを求めます。</string>
+  <string id="set.startup_auto">サインイン時に Kripta を自動的に起動する</string>
+  <string id="set.startup_on">オン：次回のサインイン時に Kripta が起動します。</string>
+  <string id="set.startup_off">オフ：Kripta はサインイン時に起動せず、開くまでドライブを検出しません。</string>
+  <string id="err.autostart">自動起動を変更できませんでした：{1}</string>
+
+  <!-- 2.0 -->
+  <string id="su.title">Kripta へようこそ</string>
+  <string id="su.hint">このコンピューターでの Kripta の使い方を選んでください。選択は一度だけです。</string>
+  <string id="su.client">クライアント</string>
+  <string id="su.client_text">このコンピューターで USB ドライブやパーティションを暗号化します。</string>
+  <string id="su.server">サーバー</string>
+  <string id="su.server_text">社内端末の回復キーを保管し、トークンと端末を管理します。常時稼働するコンピューターにインストールしてください。</string>
+  <string id="su.mode_title">個人用ですか、会社用ですか？</string>
+  <string id="su.personal">個人用</string>
+  <string id="su.personal_text">サーバーは不要です。暗号化のたびに回復キーが表示され、ご自身で保管します。</string>
+  <string id="su.enterprise">会社用</string>
+  <string id="su.enterprise_text">ヘルプデスクが署名した構成ファイル（.kripta-config）が必要です。回復キーは会社のサーバーに保管されます。</string>
+  <string id="su.personal_title">個人用</string>
+  <string id="su.personal_warn_title">回復キーを持つのはあなただけです。</string>
+  <string id="su.personal_warn">暗号化のたびに、パスワードをリセットできる 48 桁の回復キーが表示されます。Kripta はこれを保存せず、誰にも送信しません。パスワードとキーの両方を失うと、ドライブのデータは復元できません。</string>
+  <string id="su.personal_ack">理解しました：回復キーは自己責任で保管します</string>
+  <string id="su.confirm">確認</string>
+  <string id="su.enterprise_title">会社の構成</string>
+  <string id="su.enterprise_hint">ヘルプデスクから受け取った .kripta-config ファイルをインポートします。インポート後、ファイルはこのコンピューターから削除されます。</string>
+  <string id="su.pick_file">構成ファイルを選択…</string>
+  <string id="su.server_title">サーバーの設定</string>
+  <string id="su.server_hint">Kripta はサーバーの鍵、暗号化チャネル用の証明書、管理者アカウントを作成し、システムサービスとしてインストールされます。端末はこのポートだけを使い、検証済みの TLS チャネルでサーバーと通信します。</string>
+  <string id="su.srv_host">サーバー名またはアドレス（端末からの接続先）</string>
+  <string id="su.srv_host_hint">複数の名前やアドレスをカンマ区切りで入力できます。最初のものが構成ファイルに書き込まれます。</string>
+  <string id="su.srv_port">ポート</string>
+  <string id="su.srv_org">組織</string>
+  <string id="su.srv_admin">コンソールの管理者ユーザー</string>
+  <string id="su.srv_go">サーバーを設定</string>
+  <string id="su.srv_working">設定中…</string>
+  <string id="su.srv_pw_short">管理者パスワードは 12 文字以上にしてください。</string>
+  <string id="su.srv_host_missing">サーバー名またはアドレスを入力してください。</string>
+  <string id="su.srv_done">サーバーを設定し、起動しました</string>
+  <string id="su.srv_backup_title">今すぐサーバーの秘密鍵をバックアップしてください。</string>
+  <string id="su.srv_backup">ファイル {1} は保管された回復キーを復号します。サーバーとは別の安全な場所（金庫内の暗号化ドライブなど）にコピーしてください。これがないと、キーもバックアップも復元できません。</string>
+  <string id="srv.title">Kripta Server</string>
+  <string id="srv.state">状態</string>
+  <string id="srv.console">管理コンソールを開く</string>
+  <string id="srv.console_hint">コンソールはブラウザーで開きます。初回アクセス時、ブラウザーが不明な証明書を警告します。フィンガープリントが上記と一致することを確認して続行してください。</string>
+  <string id="srv.howto">端末の接続方法</string>
+  <string id="srv.howto1">管理者アカウントでコンソールにサインインします。</string>
+  <string id="srv.howto2">「トークンと構成」を開き、トークンを作成します（有効期限と最大端末数を指定）。</string>
+  <string id="srv.howto3">ダウンロードした .kripta-config ファイルを、端末に Kripta をインストールする担当者に渡します。インストーラーがインポートした後に削除します。</string>
+  <string id="srv.howto4">登録済みの端末は「端末」に表示され、そこで失効できます。</string>
+  <string id="srv.up">サーバーはポート {1} で稼働中です。</string>
+  <string id="srv.down">サーバーが応答しません：{1}</string>
+  <string id="srv.no_service">システムサービスがインストールされていません。サーバーは自動起動しません。</string>
+  <string id="srv.org">組織</string>
+  <string id="srv.address">アドレス</string>
+  <string id="srv.legacy">廃止予定のポート</string>
+  <string id="srv.legacy_until">{1}、{2} まで有効</string>
+  <string id="srv.fingerprint">証明書のフィンガープリント</string>
+  <string id="srv.signing">署名のフィンガープリント</string>
+  <string id="srv.config">構成</string>
+  <string id="key.title">あなたの回復キー</string>
+  <string id="key.text">今すぐドライブとは別の安全な場所（印刷、パスワードマネージャーなど）に保存してください。パスワードを忘れたときのリセットに必要です。Kripta は保存しません。表示されるのは今回だけです。</string>
+  <string id="key.volume">ドライブ ID：{1}</string>
+  <string id="key.copy">コピー</string>
+  <string id="key.copied">コピーしました</string>
+  <string id="key.save">ファイルに保存…</string>
+  <string id="key.saved">保存しました</string>
+  <string id="key.ack">回復キーを安全な場所に保存しました</string>
+  <string id="key.file">Kripta — 回復キー\n\nドライブ：{1}\nドライブ ID：{2}\n回復キー：{3}\n作成日時：{4}\n\n使い方：Kripta › ロック解除 › パスワードを忘れた。使用後、Kripta は新しいキーを生成します。\nこのファイルはドライブと別に保管し、印刷したら削除してください。\n</string>
+  <string id="rec.title_personal">回復キーによる回復</string>
+  <string id="rec.personal_hint">ドライブを暗号化したときに保存した 48 桁の回復キーを入力し、新しいパスワードを設定してください。</string>
+  <string id="rec.ok_personal">使用したキーは無効になりました。下の新しいキーを保存してください。</string>
+  <string id="wiz.pw_hint_personal">ドライブを接続するたびに必要です。忘れた場合は、最後に Kripta が表示する回復キーでリセットできます。</string>
+  <string id="home.f4_text_personal">あなたの回復キーで</string>
+  <string id="set.cfg_cert">サーバー証明書のフィンガープリント</string>
+  <string id="set.cfg_device">端末</string>
+  <string id="set.cfg_dev_registered">登録済み</string>
+  <string id="set.cfg_dev_revoked">管理者により失効</string>
+  <string id="set.cfg_dev_pending">次回サーバー接続時に登録</string>
+  <string id="set.cfg_personal">個人用（サーバーなし）。.kripta-config ファイルをインポートすると会社の構成に切り替えられます。</string>
+  <string id="set.cfg_deleted">構成ファイルを削除しました。</string>
+  <string id="set.cfg_not_deleted">構成ファイルを削除できませんでした（{1}）。手動で削除してください。</string>
+  <string id="set.cfg_enrolled">端末をサーバーに登録しました。</string>
+  <string id="set.cfg_enroll_later">サーバーへの登録に失敗しました。再試行します：{1}</string>
+  <string id="alert.device_revoked">この端末は管理者により失効されています。回復キーを預けられません。新しい構成ファイルをヘルプデスクに依頼してください。</string>
+  <string id="err.config_host">会社の構成が無効です：サーバーのアドレスまたはポート</string>
+  <string id="err.config_pin">会社の構成が無効です：サーバー証明書のフィンガープリントがないか誤っています</string>
+  <string id="err.role_mode">個人用か会社用かを選択してください。</string>
+  <string id="err.role_needs_config">会社用にはヘルプデスクの構成ファイルをインポートしてください。</string>
+  <string id="err.role_locked">このコンピューターは会社が管理しています。モードは変更できません。</string>
+  <string id="err.role_already_set">このコンピューターの役割はすでに選択されています。変更するには管理者が「kripta setup --reset」を実行する必要があります。</string>
+  <string id="err.role_is_server">このコンピューターは Kripta Server として設定されています。</string>
+  <string id="err.role_missing">Kripta はまだ設定されていません。このコンピューターの役割を選択してください。</string>
+  <string id="err.role_server_setup">サーバーの役割は、サーバーの設定を完了すると有効になります。</string>
+  <string id="err.server_service">サーバーは設定されましたが、システムサービスのインストールに失敗しました</string>
+  <string id="err.server_unreachable">サーバーに接続できません：{1}</string>
+  <string id="err.server_info">サーバー情報が見つかりません（{1}）。サーバーは設定済みですか？</string>
+  <string id="err.srv_token_invalid">構成ファイルのトークンが無効か失効しています。新しいファイルをヘルプデスクに依頼してください。</string>
+  <string id="err.srv_token_expired">構成ファイルのトークンの有効期限が切れています。新しいファイルをヘルプデスクに依頼してください。</string>
+  <string id="err.srv_token_exhausted">構成ファイルはすでに最大数の端末で使用されています。新しいファイルをヘルプデスクに依頼してください。</string>
+  <string id="err.srv_device_revoked">この端末は管理者により失効されています。</string>
+  <string id="err.srv_device_conflict">この端末の ID が登録済みの別の端末と競合しています。ヘルプデスクに連絡してください。</string>
+  <string id="err.srv_device_unknown">端末がサーバーに登録されていません。</string>
+  <string id="err.srv_pin_mismatch">サーバー証明書が会社の構成と一致しません。接続を拒否しました（傍受またはサーバーの置き換えの可能性）。ヘルプデスクに連絡してください。</string>
+  <string id="err.no_device_identity">端末の ID がありません。構成ファイルを再度インポートしてください。</string>
+  <string id="err.need_service">Kripta Helper サービスが実行されていません。Kripta を再インストールするか、管理者に「Kripta Helper」サービスの起動を依頼してください。</string>
+
+  <!-- 2.0 fase 2 -->
+  <string id="su.db_title">キーの保管先</string>
+  <string id="su.db_sqlite">内蔵データベース（推奨）：インストール不要、毎日自動バックアップ</string>
+  <string id="su.db_pg">社内の PostgreSQL</string>
+  <string id="su.db_ms">社内の Microsoft SQL Server</string>
+  <string id="su.db_host">データベースサーバー</string>
+  <string id="su.db_name">データベース名</string>
+  <string id="su.db_user">ユーザー</string>
+  <string id="su.db_tls">接続の暗号化</string>
+  <string id="su.db_tls_require">暗号化（推奨）</string>
+  <string id="su.db_tls_verify">暗号化と証明書の検証</string>
+  <string id="su.db_tls_disable">暗号化しない（信頼できるネットワークのみ）</string>
+  <string id="su.db_hint">ユーザーにはデータベースでテーブルを作成する権限が必要です（Kripta が初回起動時に作成します）。データベースのバックアップは会社の責任です。Kripta のバックアップは追加のコピーとして引き続き利用できます。</string>
+  <string id="su.db_test">接続をテスト</string>
+  <string id="su.db_test_ok">接続に成功しました：{1}</string>
+  <string id="srv.storage_title">保管先とバックアップ</string>
+  <string id="srv.storage_hint">バックアップの保存先、時刻、保持期間、メール通知はコンソール（「バックアップ」タブ）で設定します。このコンピューターで開いた同じコンソールから、秘密鍵の保管シートを印刷できます（「サーバーキー」タブ）。</string>
+  <string id="srv.storage">保管先</string>
+  <string id="srv.bk_dest">バックアップ</string>
+  <string id="srv.bk_off">無効</string>
+  <string id="srv.bk_last">最後に成功したバックアップ</string>
+  <string id="srv.bk_never">なし</string>
+  <string id="srv.bk_next">次回のバックアップ</string>
+  <string id="srv.bk_failed">前回のバックアップに失敗しました：{1}</string>
+  <string id="srv.bk_same_disk">バックアップがサーバーと同じディスクにあります。コンソールでネットワークフォルダー、S3 ストレージ、または SFTP サーバーを設定してください。</string>
+  <string id="srv.bk_external">保管先は社内データベースです。そのバックアップは会社の責任です。コンソールから Kripta のバックアップも有効にできます。</string>
+
+  <!-- 2.0 fase 3 -->
+  <string id="prot.title">USB 保護</string>
+  <string id="prot.hint">感染または改ざんされたドライブからコンピューターを守ります。プログラムの自動実行やキーボードを装うデバイス（BadUSB）をブロックし、接続時にドライブを検査します。</string>
+  <string id="prot.locked">会社が設定したポリシーです。このコンピューターでは変更できません。</string>
+  <string id="prot.autorun">ドライブからのプログラムの自動実行をブロック</string>
+  <string id="prot.hid">キーボードとして認識される新しいデバイスをブロック（BadUSB）</string>
+  <string id="prot.hid_hint">使用済みのキーボードとマウスは引き続き使えます。新しいものの接続には管理者が必要です。</string>
+  <string id="prot.av">リムーバブルドライブを接続時とロック解除後に検査</string>
+  <string id="prot.action">脅威が見つかった場合</string>
+  <string id="prot.action_warn">通知する</string>
+  <string id="prot.action_eject">通知してドライブを取り出す</string>
+  <string id="prot.save">適用</string>
+  <string id="prot.saved">設定を適用しました。</string>
+  <string id="prot.engine">ウイルス対策エンジン：{1}</string>
+  <string id="prot.no_engine">ウイルス対策エンジンが見つかりません。疑わしいファイルの検査のみ行います。完全な検査には ClamAV をインストールしてください（macOS：brew install clamav、Linux：apt/dnf install clamav）。</string>
+  <string id="prot.no_engine_win">Microsoft Defender を利用できません。疑わしいファイルの検査のみ行います。</string>
+  <string id="prot.st_active">有効</string>
+  <string id="prot.st_inactive">無効</string>
+  <string id="prot.st_not_needed">このシステムでは不要</string>
+  <string id="prot.st_managed_by_os">オペレーティングシステムが管理</string>
+  <string id="prot.st_unavailable">利用できません：{1}</string>
+  <string id="prot.st_error">エラー：{1}</string>
+  <string id="scan.running">「{1}」をウイルス検査中…</string>
+  <string id="scan.meta">{2} 項目中 {1} 個の危険なファイルを検査 · {3}。</string>
+  <string id="scan.heuristics_only">疑わしいファイルの検査のみ</string>
+  <string id="scan.truncated">部分的な検査：ドライブが非常に大きいため。</string>
+  <string id="scan.threats">「{1}」の脅威：{2} 件。</string>
+  <string id="scan.threats_ejected">「{1}」の脅威：{2} 件。ドライブを取り出しました。</string>
+  <string id="scan.warnings">「{1}」の疑わしい項目：{2} 件。</string>
+  <string id="scan.clean">「{1}」に脅威はありません。</string>
+  <string id="scan.engine_error">ウイルス対策エンジンが問題を報告しました：{1}</string>
+  <string id="scan.details">詳細</string>
+  <string id="scan.eject">ドライブを取り出す</string>
+  <string id="scan.dlg_threats">脅威が見つかりました</string>
+  <string id="scan.dlg_warnings">疑わしい項目</string>
+  <string id="scan.dlg_threats_text">ドライブ「{1}」に感染したファイルがあります。開かずにドライブをヘルプデスクに渡してください。</string>
+  <string id="scan.dlg_threats_ejected">ドライブ「{1}」に感染したファイルがあったため取り出しました。ヘルプデスクに渡してください。</string>
+  <string id="scan.dlg_warnings_text">ドライブ「{1}」に感染ドライブによくある項目があります。出所がわからない場合は開かないでください。</string>
+  <string id="scan.w_autorun">autorun.inf：自動実行ファイル（ほぼマルウェアのみが使用）</string>
+  <string id="scan.w_double_ext">二重拡張子：文書を装ったプログラム</string>
+  <string id="scan.w_rtlo">文字の向きを反転させる文字を含む名前：文書を装ったプログラム</string>
+  <string id="scan.w_lnk_worm">隠しフォルダーの横のショートカット：USB ワームの典型的なパターン</string>
+  <string id="scan.e_no_db">ウイルス定義がありません：freshclam を実行してください</string>
+  <string id="err.policy_format">保護ポリシーが無効です</string>
+  <string id="err.policy_signature">保護ポリシーの署名が無効です</string>
+  <string id="err.policy_not_enterprise">会社のポリシーは社内端末にのみ適用されます</string>
+  <string id="err.policy_untrusted">認識されない鍵で署名されたポリシーです</string>
+  <string id="err.policy_older">インストール済みのものより古いポリシーです</string>
+
+  <!-- Fase 4: profili di cifratura, sblocco automatico, keyfile -->
+  <string id="enc.title">新しいドライブの暗号化</string>
+  <string id="enc.hint">ドライブは常に標準の VeraCrypt ボリュームで、Windows・macOS・Linux で開けます。強いプロファイルほどパスワードの推測を遅らせますが、ロック解除に数秒余分にかかります。</string>
+  <string id="enc.locked">プロファイルは組織が決定しています。このコンピューターでは変更できません。</string>
+  <string id="enc.profile">プロファイル</string>
+  <string id="enc.standard">標準 — AES(最速)</string>
+  <string id="enc.elevato">高 — AES-Twofish-Serpent カスケード、高い PIM</string>
+  <string id="enc.massimo">最大 — カスケード、さらに高い PIM とキーファイル</string>
+  <string id="enc.saved">プロファイルを保存しました。今後暗号化するドライブに適用されます。</string>
+  <string id="enc.f_aes">ハードウェア高速化対応の AES-256</string>
+  <string id="enc.f_pim0">VeraCrypt の既定の反復回数(500,000)</string>
+  <string id="enc.f_fast">ロック解除と転送が最も高速</string>
+  <string id="enc.f_cascade">3 つのアルゴリズムのカスケード:Serpent、Twofish、AES</string>
+  <string id="enc.f_pim1000">PIM 1000:反復回数は約 2 倍(1,015,000)</string>
+  <string id="enc.f_pim2000">PIM 2000:反復回数は約 4 倍(2,015,000)</string>
+  <string id="enc.f_keyfile">キーファイル:パスワードに加え、Kripta が保管する秘密ファイルが必要</string>
+  <string id="enc.f_slower">転送は 2~3 倍遅く、ロック解除に数秒余分にかかります</string>
+  <string id="enc.f_keyfile_personal">Kripta が勧めたらキーファイルのコピーを保存してください。ないと、このコンピューターでしか(または回復キーでしか)開けません。</string>
+  <string id="enc.auto_on">社内コンピューターで自動ロック解除が有効です(オフラインキャッシュ:{1} 日)。</string>
+  <string id="enc.auto_off">自動ロック解除は無効です。ドライブはパスワードで開きます。</string>
+  <string id="enc.store_keychain">端末の秘密情報はシステムキーチェーンに保存されています。</string>
+  <string id="enc.store_dpapi">端末の秘密情報は DPAPI で保護され、Kripta サービスのみがアクセスできます。</string>
+  <string id="enc.store_systemd-creds">端末の秘密情報は systemd-creds で暗号化されています(TPM2 があれば使用)。</string>
+  <string id="enc.store_file">端末の秘密情報は管理者のみが読めるファイルに保存されています。</string>
+  <string id="sum.enc_standard">標準:AES-256(VeraCrypt)· exFAT</string>
+  <string id="sum.enc_elevato">高:AES-Twofish-Serpent、PIM 1000(VeraCrypt)· exFAT</string>
+  <string id="sum.enc_massimo">最大:AES-Twofish-Serpent、PIM 2000 + キーファイル(VeraCrypt)· exFAT</string>
+  <string id="sum.unlock">ロック解除</string>
+  <string id="sum.unlock_auto">社内コンピューターで自動(ランダムなパスワード)</string>
+  <string id="wiz.pw_auto">自動ロック解除が有効です。Kripta は誰も知らないランダムなパスワードをドライブに設定します。社内コンピューターでは自動的に開き、それ以外では読めません。</string>
+  <string id="wiz.auto_done">このドライブは社内コンピューターでパスワードなしで自動的に開きます。</string>
+  <string id="kf.save_hint">最大プロファイル:キーファイルのコピーを安全な場所に保存してください(ドライブ自体には置かないこと)。別のコンピューターで開くときに必要です。</string>
+  <string id="kf.save">キーファイルを保存…</string>
+  <string id="kf.saved">キーファイルを保存しました</string>
+  <string id="unlock.kf_hint">このドライブは最大プロファイルを使用しており、キーファイルも必要ですが、このコンピューターにはありません。保存したコピーを選んでください。</string>
+  <string id="unlock.kf_pick">キーファイルを選択…</string>
+  <string id="unlock.readonly">ドライブは読み取り専用で開かれました。このコンピューターでは、組織の暗号化ドライブにのみ書き込みが許可されています。</string>
+  <string id="home.readonly">読み取り専用</string>
+  <string id="rec.auto">自動ロック解除のドライブ:回復後、Kripta が新しいランダムなパスワードを設定し、引き続き社内コンピューターで自動的に開きます。</string>
+  <string id="rec.ok_auto">ドライブを回復しました。新しいランダムなパスワードを設定しました。</string>
+  <string id="prot.company">組織の暗号化ドライブにのみ書き込みを許可</string>
+  <string id="err.keyfile_needed">このドライブにはキーファイルも必要です(最大プロファイル)。下で選択してください。</string>
+  <string id="err.keyfile_invalid">選択したキーファイルが空か、読み取れません。</string>
+  <string id="err.keyfile_missing">このコンピューターにはドライブのキーファイルがありません。</string>
+  <string id="err.auto_unlock_unavailable">このドライブは自動ロック解除を使用しません。パスワードを入力してください。</string>
+  <string id="err.auto_unlock_unknown">サーバーはこのドライブを組織のドライブとして認識していません。ヘルプデスクに連絡してください。</string>
+  <string id="err.auto_unlock_mismatch">サーバーから受け取ったパスワードではドライブを開けません。ヘルプデスクに連絡してください。</string>
+  <string id="err.auto_unlock_no_password">このドライブは自動的にロック解除されるため、変更するパスワードはありません。</string>
+  <string id="err.unlock_offline">サーバーに接続できず、このドライブの有効なキャッシュ承認もありません({1})。</string>
+</kripta-language>

@@ -1,0 +1,22 @@
+# Kripta Server — configurazione (generata da `kripta-escrow init` / `kripta setup --role server`).
+# I percorsi relativi sono relativi a questa cartella, che deve essere accessibile solo agli amministratori.
+organization = "ACME S.p.A."
+public_host = "kripta.azienda.local"     # nome/IP scritto nei file .kripta-config per i client
+listen = "0.0.0.0:443"                   # porta unica; cambiarla dalla console (Server › Porta di rete)
+database = "kripta-escrow.db"
+private_key_file = "private.key"         # X25519: decifra le chiavi di ripristino. COPIA DI SICUREZZA SEPARATA!
+signing_key_file = "signing.key"         # Ed25519: firma i file .kripta-config
+tls_cert_file = "tls-cert.pem"           # autofirmato (i client verificano l'impronta) o aziendale
+tls_key_file = "tls-key.pem"
+# info_file = "/etc/kripta/server-info.json"   # informazioni pubbliche per l'app (nessun segreto)
+session_minutes = 30
+secure_cookies = true
+# Solo configurazioni 1.x: token statici accettati per il deposito (output di `kripta-escrow token`).
+# enrollment_token_sha256 = []
+# Solo dietro reverse proxy (senza TLS integrato: niente registrazione delle postazioni):
+# trust_forwarded_for = true
+
+# Porte in dismissione (gestite automaticamente dal cambio porta):
+# [[legacy_listen]]
+# listen = "0.0.0.0:8443"
+# until_unix = 1798275300

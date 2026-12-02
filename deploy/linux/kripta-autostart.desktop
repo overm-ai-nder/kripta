@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kripta
+Comment=Kripta
+Exec=kripta --background
+Icon=kripta
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

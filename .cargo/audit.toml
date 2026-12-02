@@ -1,0 +1,13 @@
+# Avvisi esaminati il 2026-12-02 e non sfruttabili in Kripta (rivalutare a ogni aggiornamento).
+[advisories]
+ignore = [
+    # rsa 0.9 (Marvin, tempi della decifratura/firma RSA): usato solo da `pgp` per VERIFICARE con la
+    # chiave pubblica IDRIX la firma dei pacchetti VeraCrypt; nessuna chiave privata RSA in gioco.
+    # Nessuna versione di pgp con rsa 0.10 disponibile.
+    "RUSTSEC-2023-0071",
+    # crypto-bigint 0.5 (tempi non costanti): stessa catena `pgp` (verifica di firme pubbliche).
+    "RUSTSEC-2026-0387",
+    # curve25519-dalek 4.1 (errore nel backend AVX-512): il backend esiste solo compilando con
+    # rustc nightly (cfg `nightly` in build.rs); Kripta si compila con rustc stable.
+    "RUSTSEC-2026-0620",
+]

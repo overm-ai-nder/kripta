@@ -1,0 +1,13 @@
+{
+  "bundle": {
+    "resources": {
+      "resources/veracrypt/windows/": "veracrypt/"
+    },
+    "windows": {
+      "nsis": {
+        "installerHooks": "installer/windows-hooks.nsh",
+        "installMode": "perMachine"
+      }
+    }
+  }
+}

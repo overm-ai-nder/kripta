@@ -1,0 +1,4 @@
+# Toglie dai binari distribuiti i percorsi locali delle dipendenze (contengono il nome utente
+# del computer di build). I sorgenti del progetto sono già passati a rustc con percorsi relativi.
+[build]
+rustflags = ["--remap-path-prefix=/Users/overminder/.cargo/registry/src=/cargo/registry/src", "--remap-path-prefix=/Users/overminder/.cargo/git/checkouts=/cargo/git", "--remap-path-prefix=/Users/overminder/.rustup=/rustup"]

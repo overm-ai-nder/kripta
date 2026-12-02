@@ -1,0 +1,1037 @@
+{
+  "it": {
+    "title": "Cifratura guidata di chiavette USB e partizioni",
+    "subtitle": "Kripta protegge le tue unità con VeraCrypt in quattro passaggi, su Windows, macOS e Linux. Un'unica app per uso personale, per le postazioni aziendali e per il server dell'Help Desk.",
+    "badge": "Versione {v} · Windows · macOS · Linux",
+    "cta": "Scarica Kripta",
+    "nav_features": "Funzioni",
+    "nav_download": "Download",
+    "nav_manuals": "Manuali",
+    "nav_languages": "Lingue",
+    "nav_it": "Per l'IT",
+    "features_title": "Cosa fa Kripta",
+    "features": [
+      [
+        "App unica",
+        "Lo stesso pacchetto è Server dell'Help Desk, client personale o client aziendale: si sceglie al primo avvio."
+      ],
+      [
+        "Tre profili di cifratura",
+        "Standard (AES), Elevato (cascata AES-Twofish-Serpent) e Massimo (con keyfile): sempre volumi VeraCrypt standard."
+      ],
+      [
+        "Sblocco automatico aziendale",
+        "Le chiavette aziendali si aprono da sole sui PC dell'azienda e restano illeggibili altrove."
+      ],
+      [
+        "Protezione USB",
+        "Blocco dell'esecuzione automatica e dei finti dispositivi tastiera, controllo antivirus all'inserimento, scrittura solo sulle unità aziendali."
+      ],
+      [
+        "Server Help Desk",
+        "Canale cifrato su una sola porta, console web, archivio SQLite, PostgreSQL o SQL Server, backup sigillati."
+      ],
+      [
+        "Funziona ovunque",
+        "Formato VeraCrypt standard, 9 lingue più nuove lingue in XML, sempre attivo nella barra dei menu."
+      ]
+    ],
+    "shot_home": "Schermata iniziale",
+    "shot_setup": "Primo avvio: configurazione e componenti",
+    "shot_settings": "Impostazioni",
+    "steps_title": "Inizia in tre passi",
+    "steps": [
+      [
+        "Installa Kripta",
+        "Scarica il pacchetto per il tuo sistema e installalo."
+      ],
+      [
+        "Scegli il ruolo",
+        "Uso personale, postazione aziendale (l'Help Desk importa la configurazione firmata) o Server."
+      ],
+      [
+        "Cifra la prima unità",
+        "Kripta installa VeraCrypt se manca, poi la procedura guidata fa il resto."
+      ]
+    ],
+    "download_title": "Download",
+    "download_hint": "I pacchetti per postazione includono già gli installer ufficiali di VeraCrypt (e FUSE-T per macOS).",
+    "col_system": "Sistema",
+    "col_file": "File",
+    "col_size": "Dimensione",
+    "download": "Scarica",
+    "no_packages": "Nessun pacchetto presente: eseguire la build e rigenerare il sito.",
+    "checksums": "impronte SHA-256 per verificare l'integrità dei file.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "Installer x64 per tutto il computer, con servizio Kripta Helper"
+      ],
+      "macos": [
+        "macOS 11+",
+        "Universale (Apple Silicon e Intel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        "Pacchetto .deb"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        "Pacchetto .rpm"
+      ],
+      "appimage": [
+        "Altre distribuzioni Linux",
+        "AppImage portabile"
+      ],
+      "server_linux": [
+        "Server Help Desk · Linux",
+        "kripta-escrow, x64"
+      ],
+      "server_macos": [
+        "Server Help Desk · macOS",
+        "kripta-escrow, universale"
+      ],
+      "server_windows": [
+        "Server Help Desk · Windows",
+        "kripta-escrow.exe, x64"
+      ],
+      "macos_pkg": [
+        "macOS · installazione aziendale",
+        ".pkg: importa da solo il file .kripta-config posto accanto"
+      ]
+    },
+    "manuals_title": "Manuali utente",
+    "manuals_hint": "Il manuale completo, con schermate, in tutte le lingue dell'app.",
+    "zip_manuals": "Tutti i manuali (ZIP)",
+    "languages_title": "File di lingua (XML)",
+    "languages_hint": "Ogni lingua dell'app è un file XML. Scarica un file, traducilo e caricalo da Impostazioni › Lingua per aggiungere una nuova lingua.",
+    "zip_langs": "Tutte le lingue (ZIP)",
+    "it_title": "Per l'IT: server e postazioni aziendali",
+    "it_text": "Installa Kripta sul server e scegli «Server»: la console web crea i token e i file .kripta-config firmati, decide profilo di cifratura, sblocco automatico e criteri USB per tutte le postazioni. Le postazioni si registrano con un certificato proprio e si possono revocare una per una.",
+    "it_more": "Dettagli nella guida Help Desk e nell'Appendice del manuale: installazione silenziosa (/CONFIG=), .pkg con configurazione accanto, kripta setup su Linux, backup e custodia della chiave del server.",
+    "footer": "sito locale, consultabile senza connessione",
+    "dl_count": "Numero di download",
+    "dl_total": "Download totali",
+    "source": "Codice sorgente pubblico su GitHub, per chi vuole verificarlo (licenza PolyForm Strict 1.0.0)."
+  },
+  "en": {
+    "title": "Guided encryption for USB sticks and partitions",
+    "subtitle": "Kripta protects your drives with VeraCrypt in four steps, on Windows, macOS and Linux. One app for personal use, company workstations and the Help Desk server.",
+    "badge": "Version {v} · Windows · macOS · Linux",
+    "cta": "Download Kripta",
+    "nav_features": "Features",
+    "nav_download": "Download",
+    "nav_manuals": "Manuals",
+    "nav_languages": "Languages",
+    "nav_it": "For IT",
+    "features_title": "What Kripta does",
+    "features": [
+      [
+        "One app",
+        "The same package is the Help Desk Server, a personal client or a company client: you choose on first start."
+      ],
+      [
+        "Three encryption profiles",
+        "Standard (AES), High (AES-Twofish-Serpent cascade) and Maximum (with keyfile): always standard VeraCrypt volumes."
+      ],
+      [
+        "Company automatic unlock",
+        "Company drives open by themselves on company PCs and stay unreadable elsewhere."
+      ],
+      [
+        "USB protection",
+        "Blocks autorun and fake keyboard devices, antivirus check on insertion, writing only to company drives."
+      ],
+      [
+        "Help Desk server",
+        "Encrypted channel on a single port, web console, SQLite, PostgreSQL or SQL Server storage, sealed backups."
+      ],
+      [
+        "Works everywhere",
+        "Standard VeraCrypt format, 9 languages plus new ones as XML, always on in the menu bar."
+      ]
+    ],
+    "shot_home": "Home screen",
+    "shot_setup": "First start: configuration and components",
+    "shot_settings": "Settings",
+    "steps_title": "Get started in three steps",
+    "steps": [
+      [
+        "Install Kripta",
+        "Download the package for your system and install it."
+      ],
+      [
+        "Choose the role",
+        "Personal use, company workstation (the Help Desk imports the signed configuration) or Server."
+      ],
+      [
+        "Encrypt your first drive",
+        "Kripta installs VeraCrypt if missing, then the wizard does the rest."
+      ]
+    ],
+    "download_title": "Download",
+    "download_hint": "Workstation packages already include the official VeraCrypt installers (and FUSE-T for macOS).",
+    "col_system": "System",
+    "col_file": "File",
+    "col_size": "Size",
+    "download": "Download",
+    "no_packages": "No packages found: run the build and regenerate the site.",
+    "checksums": "SHA-256 checksums to verify file integrity.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "x64 installer for the whole computer, with the Kripta Helper service"
+      ],
+      "macos": [
+        "macOS 11+",
+        "Universal (Apple Silicon and Intel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        ".deb package"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        ".rpm package"
+      ],
+      "appimage": [
+        "Other Linux distributions",
+        "Portable AppImage"
+      ],
+      "server_linux": [
+        "Help Desk server · Linux",
+        "kripta-escrow, x64"
+      ],
+      "server_macos": [
+        "Help Desk server · macOS",
+        "kripta-escrow, universal"
+      ],
+      "server_windows": [
+        "Help Desk server · Windows",
+        "kripta-escrow.exe, x64"
+      ],
+      "macos_pkg": [
+        "macOS · company installation",
+        ".pkg: automatically imports the .kripta-config file placed next to it"
+      ]
+    },
+    "manuals_title": "User manuals",
+    "manuals_hint": "The complete manual, with screenshots, in every app language.",
+    "zip_manuals": "All manuals (ZIP)",
+    "languages_title": "Language files (XML)",
+    "languages_hint": "Every app language is an XML file. Download one, translate it and load it from Settings › Language to add a new language.",
+    "zip_langs": "All languages (ZIP)",
+    "it_title": "For IT: server and company workstations",
+    "it_text": "Install Kripta on the server and choose “Server”: the web console creates tokens and signed .kripta-config files and sets the encryption profile, automatic unlock and USB policies for all workstations. Workstations enroll with their own certificate and can be revoked one by one.",
+    "it_more": "Details in the Help Desk guide and in the manual's appendix: silent installation (/CONFIG=), .pkg with configuration alongside, kripta setup on Linux, backups and custody of the server key.",
+    "footer": "local site, works offline",
+    "dl_count": "Number of downloads",
+    "dl_total": "Total downloads",
+    "source": "Public source code on GitHub, for anyone who wants to verify it (PolyForm Strict 1.0.0 licence)."
+  },
+  "fr": {
+    "title": "Chiffrement guidé des clés USB et des partitions",
+    "subtitle": "Kripta protège vos supports avec VeraCrypt en quatre étapes, sous Windows, macOS et Linux. Une seule application pour l'usage personnel, les postes d'entreprise et le serveur du Help Desk.",
+    "badge": "Version {v} · Windows · macOS · Linux",
+    "cta": "Télécharger Kripta",
+    "nav_features": "Fonctions",
+    "nav_download": "Téléchargement",
+    "nav_manuals": "Manuels",
+    "nav_languages": "Langues",
+    "nav_it": "Pour l'informatique",
+    "features_title": "Ce que fait Kripta",
+    "features": [
+      [
+        "Application unique",
+        "Le même paquet est Serveur du Help Desk, client personnel ou client entreprise : le choix se fait au premier lancement."
+      ],
+      [
+        "Trois profils de chiffrement",
+        "Standard (AES), Élevé (cascade AES-Twofish-Serpent) et Maximum (avec fichier clé) : toujours des volumes VeraCrypt standard."
+      ],
+      [
+        "Déverrouillage automatique",
+        "Les clés de l'entreprise s'ouvrent toutes seules sur ses ordinateurs et restent illisibles ailleurs."
+      ],
+      [
+        "Protection USB",
+        "Blocage de l'exécution automatique et des faux claviers, contrôle antivirus à l'insertion, écriture uniquement sur les supports de l'entreprise."
+      ],
+      [
+        "Serveur Help Desk",
+        "Canal chiffré sur un seul port, console web, stockage SQLite, PostgreSQL ou SQL Server, sauvegardes scellées."
+      ],
+      [
+        "Fonctionne partout",
+        "Format VeraCrypt standard, 9 langues et de nouvelles en XML, toujours actif dans la barre des menus."
+      ]
+    ],
+    "shot_home": "Écran d'accueil",
+    "shot_setup": "Premier démarrage : configuration et composants",
+    "shot_settings": "Paramètres",
+    "steps_title": "Démarrez en trois étapes",
+    "steps": [
+      [
+        "Installez Kripta",
+        "Téléchargez le paquet pour votre système et installez-le."
+      ],
+      [
+        "Choisissez le rôle",
+        "Usage personnel, poste d'entreprise (le Help Desk importe la configuration signée) ou Serveur."
+      ],
+      [
+        "Chiffrez un premier support",
+        "Kripta installe VeraCrypt si besoin, puis l'assistant fait le reste."
+      ]
+    ],
+    "download_title": "Téléchargement",
+    "download_hint": "Les paquets pour postes de travail incluent déjà les programmes d'installation officiels de VeraCrypt (et FUSE-T pour macOS).",
+    "col_system": "Système",
+    "col_file": "Fichier",
+    "col_size": "Taille",
+    "download": "Télécharger",
+    "no_packages": "Aucun paquet trouvé : lancez la compilation et régénérez le site.",
+    "checksums": "empreintes SHA-256 pour vérifier l'intégrité des fichiers.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "Programme d'installation x64 pour tout l'ordinateur, avec le service Kripta Helper"
+      ],
+      "macos": [
+        "macOS 11+",
+        "Universel (Apple Silicon et Intel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        "Paquet .deb"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        "Paquet .rpm"
+      ],
+      "appimage": [
+        "Autres distributions Linux",
+        "AppImage portable"
+      ],
+      "server_linux": [
+        "Serveur Help Desk · Linux",
+        "kripta-escrow, x64"
+      ],
+      "server_macos": [
+        "Serveur Help Desk · macOS",
+        "kripta-escrow, universel"
+      ],
+      "server_windows": [
+        "Serveur Help Desk · Windows",
+        "kripta-escrow.exe, x64"
+      ],
+      "macos_pkg": [
+        "macOS · installation entreprise",
+        ".pkg : importe tout seul le fichier .kripta-config placé à côté"
+      ]
+    },
+    "manuals_title": "Manuels utilisateur",
+    "manuals_hint": "Le manuel complet, avec captures d'écran, dans toutes les langues de l'application.",
+    "zip_manuals": "Tous les manuels (ZIP)",
+    "languages_title": "Fichiers de langue (XML)",
+    "languages_hint": "Chaque langue de l'application est un fichier XML. Téléchargez-en un, traduisez-le et chargez-le depuis Paramètres › Langue pour ajouter une langue.",
+    "zip_langs": "Toutes les langues (ZIP)",
+    "it_title": "Pour l'IT : serveur et postes d'entreprise",
+    "it_text": "Installez Kripta sur le serveur et choisissez « Serveur » : la console web crée les jetons et les fichiers .kripta-config signés et définit profil de chiffrement, déverrouillage automatique et règles USB pour tous les postes. Les postes s'enregistrent avec leur propre certificat et peuvent être révoqués un par un.",
+    "it_more": "Détails dans le guide Help Desk et l'annexe du manuel : installation silencieuse (/CONFIG=), .pkg avec configuration à côté, kripta setup sous Linux, sauvegardes et garde de la clé du serveur.",
+    "footer": "site local, consultable sans connexion",
+    "dl_count": "Nombre de téléchargements",
+    "dl_total": "Téléchargements au total",
+    "source": "Code source public sur GitHub, pour qui veut le vérifier (licence PolyForm Strict 1.0.0)."
+  },
+  "es": {
+    "title": "Cifrado guiado de memorias USB y particiones",
+    "subtitle": "Kripta protege tus unidades con VeraCrypt en cuatro pasos, en Windows, macOS y Linux. Una sola aplicación para uso personal, equipos de empresa y el servidor del Help Desk.",
+    "badge": "Versión {v} · Windows · macOS · Linux",
+    "cta": "Descargar Kripta",
+    "nav_features": "Funciones",
+    "nav_download": "Descargas",
+    "nav_manuals": "Manuales",
+    "nav_languages": "Idiomas",
+    "nav_it": "Para TI",
+    "features_title": "Qué hace Kripta",
+    "features": [
+      [
+        "Aplicación única",
+        "El mismo paquete es Servidor del Help Desk, cliente personal o cliente de empresa: se elige en el primer inicio."
+      ],
+      [
+        "Tres perfiles de cifrado",
+        "Estándar (AES), Elevado (cascada AES-Twofish-Serpent) y Máximo (con archivo de claves): siempre volúmenes VeraCrypt estándar."
+      ],
+      [
+        "Desbloqueo automático",
+        "Las memorias de la empresa se abren solas en sus equipos y son ilegibles en cualquier otro."
+      ],
+      [
+        "Protección USB",
+        "Bloqueo de la ejecución automática y de falsos teclados, control antivirus al conectar, escritura solo en las unidades de la empresa."
+      ],
+      [
+        "Servidor Help Desk",
+        "Canal cifrado en un solo puerto, consola web, almacenamiento SQLite, PostgreSQL o SQL Server, copias selladas."
+      ],
+      [
+        "Funciona en todas partes",
+        "Formato VeraCrypt estándar, 9 idiomas y otros nuevos en XML, siempre activo en la barra de menús."
+      ]
+    ],
+    "shot_home": "Pantalla de inicio",
+    "shot_setup": "Primer inicio: configuración y componentes",
+    "shot_settings": "Ajustes",
+    "steps_title": "Empieza en tres pasos",
+    "steps": [
+      [
+        "Instala Kripta",
+        "Descarga el paquete para tu sistema e instálalo."
+      ],
+      [
+        "Elige el rol",
+        "Uso personal, equipo de empresa (el Help Desk importa la configuración firmada) o Servidor."
+      ],
+      [
+        "Cifra tu primera unidad",
+        "Kripta instala VeraCrypt si falta y el asistente hace el resto."
+      ]
+    ],
+    "download_title": "Descargas",
+    "download_hint": "Los paquetes para puestos de trabajo ya incluyen los instaladores oficiales de VeraCrypt (y FUSE-T para macOS).",
+    "col_system": "Sistema",
+    "col_file": "Archivo",
+    "col_size": "Tamaño",
+    "download": "Descargar",
+    "no_packages": "No hay paquetes: ejecuta la compilación y vuelve a generar el sitio.",
+    "checksums": "huellas SHA-256 para verificar la integridad de los archivos.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "Instalador x64 para todo el equipo, con el servicio Kripta Helper"
+      ],
+      "macos": [
+        "macOS 11+",
+        "Universal (Apple Silicon e Intel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        "Paquete .deb"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        "Paquete .rpm"
+      ],
+      "appimage": [
+        "Otras distribuciones Linux",
+        "AppImage portátil"
+      ],
+      "server_linux": [
+        "Servidor Help Desk · Linux",
+        "kripta-escrow, x64"
+      ],
+      "server_macos": [
+        "Servidor Help Desk · macOS",
+        "kripta-escrow, universal"
+      ],
+      "server_windows": [
+        "Servidor Help Desk · Windows",
+        "kripta-escrow.exe, x64"
+      ],
+      "macos_pkg": [
+        "macOS · instalación de empresa",
+        ".pkg: importa solo el archivo .kripta-config colocado al lado"
+      ]
+    },
+    "manuals_title": "Manuales de usuario",
+    "manuals_hint": "El manual completo, con capturas, en todos los idiomas de la aplicación.",
+    "zip_manuals": "Todos los manuales (ZIP)",
+    "languages_title": "Archivos de idioma (XML)",
+    "languages_hint": "Cada idioma de la aplicación es un archivo XML. Descarga uno, tradúcelo y cárgalo desde Ajustes › Idioma para añadir un idioma nuevo.",
+    "zip_langs": "Todos los idiomas (ZIP)",
+    "it_title": "Para TI: servidor y equipos de empresa",
+    "it_text": "Instala Kripta en el servidor y elige «Servidor»: la consola web crea los tokens y los archivos .kripta-config firmados y define el perfil de cifrado, el desbloqueo automático y los criterios USB de todos los equipos. Los equipos se registran con su propio certificado y se pueden revocar uno a uno.",
+    "it_more": "Detalles en la guía del Help Desk y en el apéndice del manual: instalación silenciosa (/CONFIG=), .pkg con la configuración al lado, kripta setup en Linux, copias de seguridad y custodia de la clave del servidor.",
+    "footer": "sitio local, se puede consultar sin conexión",
+    "dl_count": "Número de descargas",
+    "dl_total": "Descargas totales",
+    "source": "Código fuente público en GitHub, para quien quiera verificarlo (licencia PolyForm Strict 1.0.0)."
+  },
+  "de": {
+    "title": "Geführte Verschlüsselung für USB-Sticks und Partitionen",
+    "subtitle": "Kripta schützt Ihre Laufwerke mit VeraCrypt in vier Schritten, unter Windows, macOS und Linux. Eine App für private Nutzung, Firmenarbeitsplätze und den Helpdesk-Server.",
+    "badge": "Version {v} · Windows · macOS · Linux",
+    "cta": "Kripta herunterladen",
+    "nav_features": "Funktionen",
+    "nav_download": "Download",
+    "nav_manuals": "Handbücher",
+    "nav_languages": "Sprachen",
+    "nav_it": "Für die IT",
+    "features_title": "Was Kripta kann",
+    "features": [
+      [
+        "Eine App",
+        "Dasselbe Paket ist Helpdesk-Server, privater Client oder Unternehmens-Client: Die Wahl erfolgt beim ersten Start."
+      ],
+      [
+        "Drei Verschlüsselungsprofile",
+        "Standard (AES), Hoch (Kaskade AES-Twofish-Serpent) und Maximal (mit Schlüsseldatei): immer Standard-VeraCrypt-Volumes."
+      ],
+      [
+        "Automatisches Entsperren",
+        "Firmenlaufwerke öffnen sich auf Firmencomputern von selbst und bleiben anderswo unlesbar."
+      ],
+      [
+        "USB-Schutz",
+        "Blockiert Autostart und falsche Tastaturgeräte, Virenprüfung beim Anschließen, Schreiben nur auf Firmenlaufwerke."
+      ],
+      [
+        "Helpdesk-Server",
+        "Verschlüsselter Kanal über einen Port, Webkonsole, Speicher SQLite, PostgreSQL oder SQL Server, versiegelte Backups."
+      ],
+      [
+        "Läuft überall",
+        "Standard-VeraCrypt-Format, 9 Sprachen plus neue als XML, immer aktiv in der Menüleiste."
+      ]
+    ],
+    "shot_home": "Startseite",
+    "shot_setup": "Erster Start: Konfiguration und Komponenten",
+    "shot_settings": "Einstellungen",
+    "steps_title": "In drei Schritten starten",
+    "steps": [
+      [
+        "Kripta installieren",
+        "Laden Sie das Paket für Ihr System herunter und installieren Sie es."
+      ],
+      [
+        "Rolle wählen",
+        "Privat, Firmenarbeitsplatz (der Helpdesk importiert die signierte Konfiguration) oder Server."
+      ],
+      [
+        "Erstes Laufwerk verschlüsseln",
+        "Kripta installiert VeraCrypt bei Bedarf, der Assistent erledigt den Rest."
+      ]
+    ],
+    "download_title": "Download",
+    "download_hint": "Die Arbeitsplatzpakete enthalten bereits die offiziellen VeraCrypt-Installationsprogramme (und FUSE-T für macOS).",
+    "col_system": "System",
+    "col_file": "Datei",
+    "col_size": "Größe",
+    "download": "Herunterladen",
+    "no_packages": "Keine Pakete gefunden: Build ausführen und Website neu erzeugen.",
+    "checksums": "SHA-256-Prüfsummen zur Überprüfung der Dateien.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "x64-Installer für den ganzen Computer, mit dem Dienst Kripta Helper"
+      ],
+      "macos": [
+        "macOS 11+",
+        "Universal (Apple Silicon und Intel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        ".deb-Paket"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        ".rpm-Paket"
+      ],
+      "appimage": [
+        "Andere Linux-Distributionen",
+        "Portables AppImage"
+      ],
+      "server_linux": [
+        "Help-Desk-Server · Linux",
+        "kripta-escrow, x64"
+      ],
+      "server_macos": [
+        "Help-Desk-Server · macOS",
+        "kripta-escrow, universal"
+      ],
+      "server_windows": [
+        "Help-Desk-Server · Windows",
+        "kripta-escrow.exe, x64"
+      ],
+      "macos_pkg": [
+        "macOS · Firmeninstallation",
+        ".pkg: importiert die daneben liegende .kripta-config-Datei automatisch"
+      ]
+    },
+    "manuals_title": "Benutzerhandbücher",
+    "manuals_hint": "Das vollständige Handbuch mit Bildschirmfotos in allen Sprachen der App.",
+    "zip_manuals": "Alle Handbücher (ZIP)",
+    "languages_title": "Sprachdateien (XML)",
+    "languages_hint": "Jede Sprache der App ist eine XML-Datei. Laden Sie eine herunter, übersetzen Sie sie und laden Sie sie unter Einstellungen › Sprache, um eine neue Sprache hinzuzufügen.",
+    "zip_langs": "Alle Sprachen (ZIP)",
+    "it_title": "Für die IT: Server und Firmenarbeitsplätze",
+    "it_text": "Installieren Sie Kripta auf dem Server und wählen Sie „Server“: Die Webkonsole erstellt Token und signierte .kripta-config-Dateien und legt Verschlüsselungsprofil, automatisches Entsperren und USB-Richtlinien für alle Arbeitsplätze fest. Arbeitsplätze registrieren sich mit eigenem Zertifikat und können einzeln gesperrt werden.",
+    "it_more": "Details im Helpdesk-Leitfaden und im Anhang des Handbuchs: stille Installation (/CONFIG=), .pkg mit Konfiguration daneben, kripta setup unter Linux, Backups und Verwahrung des Serverschlüssels.",
+    "footer": "lokale Website, auch offline nutzbar",
+    "dl_count": "Anzahl der Downloads",
+    "dl_total": "Downloads insgesamt",
+    "source": "Öffentlicher Quellcode auf GitHub, für alle, die ihn prüfen möchten (Lizenz PolyForm Strict 1.0.0)."
+  },
+  "ru": {
+    "title": "Пошаговое шифрование USB-накопителей и разделов",
+    "subtitle": "Kripta защищает ваши носители с помощью VeraCrypt за четыре шага — в Windows, macOS и Linux. Одно приложение для личного использования, корпоративных рабочих станций и сервера службы поддержки.",
+    "badge": "Версия {v} · Windows · macOS · Linux",
+    "cta": "Скачать Kripta",
+    "nav_features": "Возможности",
+    "nav_download": "Загрузки",
+    "nav_manuals": "Руководства",
+    "nav_languages": "Языки",
+    "nav_it": "Для ИТ",
+    "features_title": "Что умеет Kripta",
+    "features": [
+      [
+        "Единое приложение",
+        "Один пакет — это сервер службы поддержки, личный или корпоративный клиент: выбор при первом запуске."
+      ],
+      [
+        "Три профиля шифрования",
+        "Стандартный (AES), Повышенный (каскад AES-Twofish-Serpent) и Максимальный (с ключевым файлом): всегда стандартные тома VeraCrypt."
+      ],
+      [
+        "Автоматическая разблокировка",
+        "Корпоративные носители открываются сами на компьютерах организации и нечитаемы в других местах."
+      ],
+      [
+        "Защита USB",
+        "Блокировка автозапуска и поддельных клавиатур, антивирусная проверка при подключении, запись только на носители организации."
+      ],
+      [
+        "Сервер службы поддержки",
+        "Зашифрованный канал на одном порту, веб-консоль, хранилище SQLite, PostgreSQL или SQL Server, запечатанные резервные копии."
+      ],
+      [
+        "Работает везде",
+        "Стандартный формат VeraCrypt, 9 языков и новые в XML, всегда активен в строке меню."
+      ]
+    ],
+    "shot_home": "Начальный экран",
+    "shot_setup": "Первый запуск: конфигурация и компоненты",
+    "shot_settings": "Настройки",
+    "steps_title": "Начните за три шага",
+    "steps": [
+      [
+        "Установите Kripta",
+        "Скачайте пакет для своей системы и установите его."
+      ],
+      [
+        "Выберите роль",
+        "Личное использование, корпоративная рабочая станция (служба поддержки импортирует подписанную конфигурацию) или сервер."
+      ],
+      [
+        "Зашифруйте первый носитель",
+        "Kripta установит VeraCrypt при необходимости, остальное сделает мастер."
+      ]
+    ],
+    "download_title": "Загрузки",
+    "download_hint": "Пакеты для рабочих станций уже содержат официальные установщики VeraCrypt (и FUSE-T для macOS).",
+    "col_system": "Система",
+    "col_file": "Файл",
+    "col_size": "Размер",
+    "download": "Скачать",
+    "no_packages": "Пакеты не найдены: выполните сборку и заново создайте сайт.",
+    "checksums": "контрольные суммы SHA-256 для проверки целостности файлов.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "Установщик x64 для всего компьютера, со службой Kripta Helper"
+      ],
+      "macos": [
+        "macOS 11+",
+        "Универсальный (Apple Silicon и Intel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        "Пакет .deb"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        "Пакет .rpm"
+      ],
+      "appimage": [
+        "Другие дистрибутивы Linux",
+        "Переносимый AppImage"
+      ],
+      "server_linux": [
+        "Сервер службы поддержки · Linux",
+        "kripta-escrow, x64"
+      ],
+      "server_macos": [
+        "Сервер службы поддержки · macOS",
+        "kripta-escrow, универсальный"
+      ],
+      "server_windows": [
+        "Сервер службы поддержки · Windows",
+        "kripta-escrow.exe, x64"
+      ],
+      "macos_pkg": [
+        "macOS · корпоративная установка",
+        ".pkg: сам импортирует файл .kripta-config, лежащий рядом"
+      ]
+    },
+    "manuals_title": "Руководства пользователя",
+    "manuals_hint": "Полное руководство со снимками экрана на всех языках приложения.",
+    "zip_manuals": "Все руководства (ZIP)",
+    "languages_title": "Языковые файлы (XML)",
+    "languages_hint": "Каждый язык приложения — это XML-файл. Скачайте файл, переведите его и загрузите в «Настройки › Язык», чтобы добавить новый язык.",
+    "zip_langs": "Все языки (ZIP)",
+    "it_title": "Для ИТ: сервер и корпоративные рабочие станции",
+    "it_text": "Установите Kripta на сервер и выберите «Сервер»: веб-консоль создаёт токены и подписанные файлы .kripta-config, задаёт профиль шифрования, автоматическую разблокировку и политики USB для всех рабочих станций. Рабочие станции регистрируются с собственным сертификатом, их можно отзывать по одной.",
+    "it_more": "Подробности — в руководстве службы поддержки и приложении к руководству: тихая установка (/CONFIG=), .pkg с конфигурацией рядом, kripta setup в Linux, резервные копии и хранение ключа сервера.",
+    "footer": "локальный сайт, работает без интернета",
+    "dl_count": "Количество загрузок",
+    "dl_total": "Всего загрузок",
+    "source": "Открытый для просмотра исходный код на GitHub — для всех, кто хочет его проверить (лицензия PolyForm Strict 1.0.0)."
+  },
+  "ar": {
+    "title": "تشفير موجَّه لذاكرات USB والأقسام",
+    "subtitle": "يحمي Kripta وحداتك باستخدام VeraCrypt في أربع خطوات على Windows وmacOS وLinux. تطبيق واحد للاستخدام الشخصي ولمحطات عمل المؤسسة ولخادم مكتب المساعدة.",
+    "badge": "الإصدار {v} · Windows · macOS · Linux",
+    "cta": "تنزيل Kripta",
+    "nav_features": "الميزات",
+    "nav_download": "التنزيل",
+    "nav_manuals": "الأدلة",
+    "nav_languages": "اللغات",
+    "nav_it": "لتقنية المعلومات",
+    "features_title": "ماذا يفعل Kripta",
+    "features": [
+      [
+        "تطبيق واحد",
+        "الحزمة نفسها خادم لمكتب المساعدة أو عميل شخصي أو عميل للمؤسسة: يُختار ذلك عند التشغيل الأول."
+      ],
+      [
+        "ثلاثة ملفات تشفير",
+        "قياسي (AES) ومرتفع (تسلسل AES-Twofish-Serpent) وأقصى (مع ملف مفتاح): دائمًا وحدات VeraCrypt قياسية."
+      ],
+      [
+        "فتح القفل التلقائي",
+        "تُفتح وحدات المؤسسة تلقائيًا على أجهزتها وتبقى غير مقروءة في أي مكان آخر."
+      ],
+      [
+        "حماية USB",
+        "منع التشغيل التلقائي ولوحات المفاتيح المزيفة، وفحص مضاد للفيروسات عند التوصيل، والكتابة على وحدات المؤسسة فقط."
+      ],
+      [
+        "خادم مكتب المساعدة",
+        "قناة مشفرة على منفذ واحد، وحدة تحكم على الويب، تخزين SQLite أو PostgreSQL أو SQL Server، نسخ احتياطية مختومة."
+      ],
+      [
+        "يعمل في كل مكان",
+        "تنسيق VeraCrypt قياسي، 9 لغات ولغات جديدة بملفات XML، يعمل دائمًا في شريط القوائم."
+      ]
+    ],
+    "shot_home": "الشاشة الرئيسية",
+    "shot_setup": "التشغيل الأول: الإعدادات والمكوّنات",
+    "shot_settings": "الإعدادات",
+    "steps_title": "ابدأ في ثلاث خطوات",
+    "steps": [
+      [
+        "ثبّت Kripta",
+        "نزّل الحزمة الخاصة بنظامك وثبّتها."
+      ],
+      [
+        "اختر الدور",
+        "استخدام شخصي أو محطة عمل مؤسسة (يستورد مكتب المساعدة الإعداد الموقّع) أو خادم."
+      ],
+      [
+        "شفّر وحدتك الأولى",
+        "يثبّت Kripta برنامج VeraCrypt إن لم يكن موجودًا ثم يتولى المعالج الباقي."
+      ]
+    ],
+    "download_title": "التنزيل",
+    "download_hint": "تتضمن حزم محطات العمل مسبقًا المثبّتات الرسمية لـ VeraCrypt (وFUSE-T لنظام macOS).",
+    "col_system": "النظام",
+    "col_file": "الملف",
+    "col_size": "الحجم",
+    "download": "تنزيل",
+    "no_packages": "لا توجد حزم: نفّذ البناء ثم أعد إنشاء الموقع.",
+    "checksums": "بصمات SHA-256 للتحقق من سلامة الملفات.",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "مثبّت x64 للكمبيوتر بأكمله مع خدمة Kripta Helper"
+      ],
+      "macos": [
+        "macOS 11+",
+        "عام (Apple Silicon وIntel)"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        "حزمة ‎.deb"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        "حزمة ‎.rpm"
+      ],
+      "appimage": [
+        "توزيعات Linux أخرى",
+        "AppImage محمول"
+      ],
+      "server_linux": [
+        "خادم مكتب الدعم · Linux",
+        "kripta-escrow، x64"
+      ],
+      "server_macos": [
+        "خادم مكتب الدعم · macOS",
+        "kripta-escrow، عام"
+      ],
+      "server_windows": [
+        "خادم مكتب الدعم · Windows",
+        "kripta-escrow.exe، x64"
+      ],
+      "macos_pkg": [
+        "macOS · تثبيت المؤسسة",
+        "‏.pkg: يستورد تلقائيًا ملف ‎.kripta-config الموضوع بجانبه"
+      ]
+    },
+    "manuals_title": "أدلة المستخدم",
+    "manuals_hint": "الدليل الكامل مع الصور بجميع لغات التطبيق.",
+    "zip_manuals": "جميع الأدلة (ZIP)",
+    "languages_title": "ملفات اللغة (XML)",
+    "languages_hint": "كل لغة في التطبيق هي ملف XML. نزّل ملفًا وترجمه ثم حمّله من الإعدادات › اللغة لإضافة لغة جديدة.",
+    "zip_langs": "جميع اللغات (ZIP)",
+    "it_title": "لفريق تقنية المعلومات: الخادم ومحطات عمل المؤسسة",
+    "it_text": "ثبّت Kripta على الخادم واختر «خادم»: تنشئ وحدة التحكم على الويب الرموز وملفات ‎.kripta-config الموقّعة وتحدد ملف التشفير وفتح القفل التلقائي وسياسات USB لكل المحطات. تُسجَّل المحطات بشهادة خاصة بكل منها ويمكن إلغاؤها واحدة تلو الأخرى.",
+    "it_more": "التفاصيل في دليل مكتب المساعدة وفي ملحق الدليل: التثبيت الصامت (/CONFIG=)، و‎.pkg مع الإعداد بجانبه، وkripta setup على Linux، والنسخ الاحتياطي وحفظ مفتاح الخادم.",
+    "footer": "موقع محلي يعمل دون اتصال",
+    "dl_count": "عدد التنزيلات",
+    "dl_total": "إجمالي التنزيلات",
+    "source": "الشيفرة المصدرية منشورة على GitHub لمن يريد التحقق منها (ترخيص PolyForm Strict 1.0.0)."
+  },
+  "zh": {
+    "title": "U 盘与分区的引导式加密",
+    "subtitle": "Kripta 只需四步即可用 VeraCrypt 保护你的驱动器,支持 Windows、macOS 和 Linux。一个应用同时适用于个人、公司工作站和服务台服务器。",
+    "badge": "版本 {v} · Windows · macOS · Linux",
+    "cta": "下载 Kripta",
+    "nav_features": "功能",
+    "nav_download": "下载",
+    "nav_manuals": "手册",
+    "nav_languages": "语言",
+    "nav_it": "IT 专区",
+    "features_title": "Kripta 能做什么",
+    "features": [
+      [
+        "单一应用",
+        "同一安装包可作为服务台服务器、个人客户端或企业客户端:首次启动时选择。"
+      ],
+      [
+        "三种加密配置",
+        "标准(AES)、增强(AES-Twofish-Serpent 级联)和最高(含密钥文件):始终是标准 VeraCrypt 卷。"
+      ],
+      [
+        "企业自动解锁",
+        "公司驱动器在公司电脑上自动打开,在其他地方无法读取。"
+      ],
+      [
+        "USB 防护",
+        "阻止自动运行和伪装键盘设备,插入时进行病毒检查,仅允许写入公司驱动器。"
+      ],
+      [
+        "服务台服务器",
+        "单端口加密通道、网页控制台、SQLite/PostgreSQL/SQL Server 存储、密封备份。"
+      ],
+      [
+        "随处可用",
+        "标准 VeraCrypt 格式,9 种语言并可用 XML 添加,常驻菜单栏。"
+      ]
+    ],
+    "shot_home": "主页",
+    "shot_setup": "首次启动：配置与组件",
+    "shot_settings": "设置",
+    "steps_title": "三步开始使用",
+    "steps": [
+      [
+        "安装 Kripta",
+        "下载适合你系统的安装包并安装。"
+      ],
+      [
+        "选择角色",
+        "个人用途、公司工作站(服务台导入签名配置)或服务器。"
+      ],
+      [
+        "加密第一个驱动器",
+        "如缺少 VeraCrypt,Kripta 会自动安装,其余由向导完成。"
+      ]
+    ],
+    "download_title": "下载",
+    "download_hint": "工作站安装包已包含 VeraCrypt 官方安装程序（macOS 版还包含 FUSE-T）。",
+    "col_system": "系统",
+    "col_file": "文件",
+    "col_size": "大小",
+    "download": "下载",
+    "no_packages": "未找到安装包：请先构建，再重新生成网站。",
+    "checksums": "用于校验文件完整性的 SHA-256 值。",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "面向整台电脑的 x64 安装程序,含 Kripta Helper 服务"
+      ],
+      "macos": [
+        "macOS 11+",
+        "通用版（Apple Silicon 和 Intel）"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        ".deb 软件包"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        ".rpm 软件包"
+      ],
+      "appimage": [
+        "其他 Linux 发行版",
+        "便携式 AppImage"
+      ],
+      "server_linux": [
+        "技术支持中心服务器 · Linux",
+        "kripta-escrow，x64"
+      ],
+      "server_macos": [
+        "技术支持中心服务器 · macOS",
+        "kripta-escrow，通用版"
+      ],
+      "server_windows": [
+        "技术支持中心服务器 · Windows",
+        "kripta-escrow.exe，x64"
+      ],
+      "macos_pkg": [
+        "macOS · 企业安装",
+        ".pkg:自动导入放在旁边的 .kripta-config 文件"
+      ]
+    },
+    "manuals_title": "用户手册",
+    "manuals_hint": "包含截图的完整手册，提供应用支持的所有语言版本。",
+    "zip_manuals": "全部手册（ZIP）",
+    "languages_title": "语言文件（XML）",
+    "languages_hint": "应用的每种语言都是一个 XML 文件。下载并翻译后，在“设置 › 语言”中加载即可添加新语言。",
+    "zip_langs": "全部语言（ZIP）",
+    "it_title": "面向 IT:服务器和公司工作站",
+    "it_text": "在服务器上安装 Kripta 并选择“服务器”:网页控制台会创建令牌和签名的 .kripta-config 文件,并为所有工作站设定加密配置、自动解锁和 USB 策略。工作站使用各自的证书注册,可逐台撤销。",
+    "it_more": "详见服务台指南和手册附录:静默安装(/CONFIG=)、配置文件放在旁边的 .pkg、Linux 上的 kripta setup、备份及服务器密钥保管。",
+    "footer": "本地网站，可离线浏览",
+    "dl_count": "下载次数",
+    "dl_total": "总下载次数",
+    "source": "源代码公开在 GitHub 上，供任何人查验（PolyForm Strict 1.0.0 许可证）。"
+  },
+  "ja": {
+    "title": "USB メモリとパーティションのガイド付き暗号化",
+    "subtitle": "Kripta は 4 ステップで VeraCrypt によりドライブを保護します。Windows・macOS・Linux 対応。個人用、社内端末、ヘルプデスクサーバーを 1 つのアプリで。",
+    "badge": "バージョン {v} · Windows · macOS · Linux",
+    "cta": "Kripta をダウンロード",
+    "nav_features": "機能",
+    "nav_download": "ダウンロード",
+    "nav_manuals": "マニュアル",
+    "nav_languages": "言語",
+    "nav_it": "IT 部門向け",
+    "features_title": "Kripta でできること",
+    "features": [
+      [
+        "単一のアプリ",
+        "同じパッケージがヘルプデスクサーバー、個人用クライアント、企業用クライアントになります。初回起動時に選択。"
+      ],
+      [
+        "3 つの暗号化プロファイル",
+        "標準(AES)、高(AES-Twofish-Serpent カスケード)、最大(キーファイル付き)。常に標準の VeraCrypt ボリューム。"
+      ],
+      [
+        "社内の自動ロック解除",
+        "社内ドライブは社内コンピューターで自動的に開き、それ以外では読めません。"
+      ],
+      [
+        "USB 保護",
+        "自動実行と偽キーボードをブロックし、接続時にウイルス検査、社内ドライブにのみ書き込みを許可。"
+      ],
+      [
+        "ヘルプデスクサーバー",
+        "単一ポートの暗号化チャネル、Web コンソール、SQLite・PostgreSQL・SQL Server ストレージ、封印バックアップ。"
+      ],
+      [
+        "どこでも動作",
+        "標準の VeraCrypt 形式、9 言語と XML による追加言語、メニューバーで常駐。"
+      ]
+    ],
+    "shot_home": "ホーム画面",
+    "shot_setup": "初回起動：構成とコンポーネント",
+    "shot_settings": "設定",
+    "steps_title": "3 ステップで開始",
+    "steps": [
+      [
+        "Kripta をインストール",
+        "お使いのシステム用パッケージをダウンロードしてインストールします。"
+      ],
+      [
+        "役割を選択",
+        "個人用、社内端末(ヘルプデスクが署名済み構成をインポート)、またはサーバー。"
+      ],
+      [
+        "最初のドライブを暗号化",
+        "VeraCrypt がなければ Kripta がインストールし、あとはウィザードにお任せ。"
+      ]
+    ],
+    "download_title": "ダウンロード",
+    "download_hint": "端末用パッケージには VeraCrypt の公式インストーラー（macOS 用は FUSE-T も）が同梱されています。",
+    "col_system": "システム",
+    "col_file": "ファイル",
+    "col_size": "サイズ",
+    "download": "ダウンロード",
+    "no_packages": "パッケージがありません。ビルドしてからサイトを再生成してください。",
+    "checksums": "ファイルの完全性を確認するための SHA-256 ハッシュ。",
+    "pkg": {
+      "windows": [
+        "Windows 10/11",
+        "コンピューター全体向け x64 インストーラー(Kripta Helper サービス付き)"
+      ],
+      "macos": [
+        "macOS 11+",
+        "ユニバーサル（Apple Silicon と Intel）"
+      ],
+      "deb": [
+        "Debian / Ubuntu",
+        ".deb パッケージ"
+      ],
+      "rpm": [
+        "Fedora / RHEL",
+        ".rpm パッケージ"
+      ],
+      "appimage": [
+        "その他の Linux ディストリビューション",
+        "ポータブル AppImage"
+      ],
+      "server_linux": [
+        "ヘルプデスクサーバー · Linux",
+        "kripta-escrow、x64"
+      ],
+      "server_macos": [
+        "ヘルプデスクサーバー · macOS",
+        "kripta-escrow、ユニバーサル"
+      ],
+      "server_windows": [
+        "ヘルプデスクサーバー · Windows",
+        "kripta-escrow.exe、x64"
+      ],
+      "macos_pkg": [
+        "macOS · 企業向けインストール",
+        ".pkg:隣に置いた .kripta-config ファイルを自動的にインポート"
+      ]
+    },
+    "manuals_title": "ユーザーマニュアル",
+    "manuals_hint": "画面写真付きの完全なマニュアルを、アプリのすべての言語で用意しています。",
+    "zip_manuals": "すべてのマニュアル（ZIP）",
+    "languages_title": "言語ファイル（XML）",
+    "languages_hint": "アプリの各言語は XML ファイルです。ダウンロードして翻訳し、設定 › 言語 から読み込むと新しい言語を追加できます。",
+    "zip_langs": "すべての言語（ZIP）",
+    "it_title": "IT 向け:サーバーと社内端末",
+    "it_text": "サーバーに Kripta をインストールして「サーバー」を選ぶと、Web コンソールでトークンと署名済み .kripta-config ファイルを作成し、全端末の暗号化プロファイル、自動ロック解除、USB ポリシーを設定できます。端末は個別の証明書で登録され、1 台ずつ失効できます。",
+    "it_more": "詳細はヘルプデスクガイドとマニュアルの付録へ:サイレントインストール(/CONFIG=)、構成ファイルを隣に置く .pkg、Linux の kripta setup、バックアップとサーバーキーの保管。",
+    "footer": "ローカルサイト（オフラインで閲覧可能）",
+    "dl_count": "ダウンロード数",
+    "dl_total": "合計ダウンロード数",
+    "source": "ソースコードは検証したい方のために GitHub で公開しています（PolyForm Strict 1.0.0 ライセンス）。"
+  }
+}

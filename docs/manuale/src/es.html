@@ -1,0 +1,448 @@
+<!-- title: Kripta — Manual de usuario -->
+<div class="cover">
+  <div class="cover-top"><img class="em" src="img/emblem-1024.png" alt=""><img class="wm" src="img/wordmark-white.png" alt="Kripta"></div>
+  <h1>Manual de usuario</h1>
+  <p class="sub">Cifrado guiado de memorias USB y particiones, con recuperación de la contraseña a través del Help Desk de la empresa.</p>
+  <div class="shot"><img src="img/banner.png" alt=""></div>
+  <div class="foot"><span>Versión 2.0 · Windows · macOS · Linux</span><span>Diciembre de 2026</span></div>
+  <div class="bar"></div>
+</div>
+
+<section class="chapter">
+  <h2>Índice</h2>
+  <ol class="toc">
+    <li><span class="n">1</span>Qué es Kripta<span class="d">para qué sirve, qué necesitas</span></li>
+    <li><span class="n">2</span>Primer inicio<span class="d">configuración de la empresa y componentes</span></li>
+    <li><span class="n">3</span>La ventana principal<span class="d">indicadores, avisos, icono</span></li>
+    <li><span class="n">4</span>Cifrar una unidad<span class="d">el asistente en 4 pasos</span></li>
+    <li><span class="n">5</span>Dividir un disco en particiones<span class="d">área cifrada y área libre</span></li>
+    <li><span class="n">6</span>Usar una unidad cifrada<span class="d">desbloquear, abrir, bloquear</span></li>
+    <li><span class="n">7</span>Cambiar la contraseña</li>
+    <li><span class="n">8</span>He olvidado la contraseña<span class="d">recuperación con el Help Desk</span></li>
+    <li><span class="n">9</span>Ajustes<span class="d">idioma, configuración, actualizaciones</span></li>
+    <li><span class="n">10</span>Usar la unidad en otros ordenadores</li>
+    <li><span class="n">11</span>Mensajes y solución de problemas</li>
+    <li><span class="n">12</span>Preguntas frecuentes</li>
+    <li><span class="n">13</span>Novedades de la versión 2.0<span class="d">roles, perfiles, desbloqueo automático, protección USB</span></li>
+    <li><span class="n">A</span>Apéndice para TI<span class="d">paquetes, configuración firmada, idiomas</span></li>
+  </ol>
+  <div class="note" style="margin-top:22pt">
+    <b>Convenciones</b>
+    Los textos que aparecen en pantalla (botones, títulos, opciones) se escriben así: <span class="ui">Cifrar una unidad</span>.
+    Las capturas proceden de la versión para macOS: en Windows y Linux la ventana es idéntica,
+    solo cambian los nombres de los dispositivos (por ejemplo <code>E:</code> o <code>/dev/sdb1</code> en lugar de <code>/dev/disk4s1</code>).
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>Qué es Kripta</h2>
+  <p>Kripta protege los datos de tus <b>memorias USB</b> y de las <b>particiones</b> de discos externos con cifrado AES-256.
+  Tras el cifrado, el contenido de la unidad solo puede leerlo quien conoce la contraseña: si pierdes la memoria, nadie más puede abrirla.</p>
+  <div class="grid2">
+    <div class="card"><h4>Cifrado guiado</h4><p>Cuatro pasos: elige la unidad, elige la contraseña, confirma y espera.</p></div>
+    <div class="card"><h4>Desbloqueo automático</h4><p>Al conectar una unidad cifrada, Kripta te pide la contraseña al momento y la abre.</p></div>
+    <div class="card"><h4>Funciona en todas partes</h4><p>La misma memoria se abre en Windows, macOS y Linux (formato estándar VeraCrypt).</p></div>
+    <div class="card"><h4>Instalación autónoma</h4><p>Kripta instala y actualiza VeraCrypt por sí solo; la configuración de la empresa se importa desde un archivo.</p></div>
+    <div class="card"><h4>Nueve idiomas</h4><p>Italiano, inglés, francés, español, alemán, ruso, árabe, chino y japonés, más los que añadas tú.</p></div>
+    <div class="card"><h4>Recuperación con el Help Desk</h4><p>Si olvidas la contraseña, el Help Desk puede ayudarte a definir una nueva sin perder datos.</p></div>
+  </div>
+  <h3>Qué necesitas</h3>
+  <ul>
+    <li><b>Kripta</b> instalado en el ordenador. En el primer inicio Kripta instala por sí solo <b>VeraCrypt</b>, el motor de cifrado
+        (en macOS también <b>FUSE-T</b>), si falta: capítulo 2.</li>
+    <li>El <b>archivo de configuración firmado</b> (<code>.kripta-config</code>) recibido del Help Desk, si TI no ha configurado ya el ordenador.</li>
+    <li>La <b>conexión a la red de la empresa</b> (o VPN) cuando cifras una unidad nueva: la clave de recuperación se envía al Help Desk
+        de inmediato. Para desbloquear una unidad ya cifrada no hace falta la red.</li>
+    <li>Las <b>credenciales de administrador</b> del ordenador, cuando el sistema las pide (ver recuadro).</li>
+  </ul>
+  <div class="note">
+    <b>Solicitudes de autorización</b>
+    Para leer y escribir directamente en la unidad, instalar componentes y guardar la configuración, Kripta necesita permisos de administrador.
+    En <b>Windows</b> aparece la ventana de Control de cuentas de usuario al iniciar. En <b>macOS</b> y <b>Linux</b> aparece el mensaje
+    «Kripta necesita la autorización de un administrador para completar la operación».
+    Si TI ha instalado el servicio del sistema de Kripta, estas solicitudes no aparecen.
+  </div>
+  <h3>Cómo funciona la recuperación, en resumen</h3>
+  <p>Durante el cifrado Kripta genera una <b>clave de recuperación</b> de 48 cifras, la protege y la envía al archivo del Help Desk.
+  No tienes que verla ni guardarla. Solo los operadores del Help Desk pueden consultarla, tras verificar tu identidad, y cada consulta queda registrada.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>Primer inicio</h2>
+  <p>En el primer inicio Kripta comprueba dos cosas: si está conectado con el Help Desk de tu empresa y si VeraCrypt está en el ordenador.
+  Si falta algo, en la parte superior de la ventana aparece un aviso con un botón para solucionarlo. Puedes hacerlo todo tú.</p>
+  <figure><img src="img/{L}/noconfig.png" alt=""><figcaption>Primer inicio: configuración por importar y VeraCrypt por instalar.</figcaption></figure>
+
+  <h3>Importar la configuración de la empresa</h3>
+  <p>La configuración indica a Kripta a qué archivo del Help Desk enviar las claves de recuperación. El Help Desk te la entrega como archivo
+  con extensión <code>.kripta-config</code>, firmado digitalmente: nadie puede modificarlo sin que Kripta lo detecte.</p>
+  <ol class="steps">
+    <li>Guarda en el ordenador el archivo recibido (por correo, desde el portal de la empresa o en una memoria).</li>
+    <li>Pulsa <span class="ui">Importar configuración</span> en el aviso, o abre <span class="ui">Ajustes</span> (el engranaje arriba a la derecha)
+        y pulsa <span class="ui">Importar configuración firmada…</span>.</li>
+    <li>Elige el archivo. Kripta verifica su firma y muestra organización, servidor del Help Desk, fecha de emisión y <b>huella de la firma</b>.</li>
+    <li>En la primera importación <b>compara la huella</b> con la que te ha comunicado el Help Desk (por teléfono, en la intranet…). Si coincide, pulsa <span class="ui">Importar</span>.</li>
+    <li>Confirma la solicitud de autorización del sistema. Aparece <b>Configuración importada</b> y el indicador <span class="ui">Help Desk</span> se pone verde.</li>
+  </ol>
+  <figure><img src="img/{L}/cfgimport.png" alt=""><figcaption>Confirmación de la importación con la huella de la firma.</figcaption></figure>
+  <div class="warn"><b>Si la huella no coincide, no importes</b>El archivo podría no proceder de tu empresa. Cancela y contacta con el Help Desk.
+    Tras la primera importación Kripta solo acepta actualizaciones firmadas con la misma clave: un archivo falso se rechaza automáticamente.</div>
+
+  <h3>Instalar VeraCrypt</h3>
+  <p>Kripta ya contiene el instalador oficial de VeraCrypt (y de FUSE-T para macOS). Pulsa <span class="ui">Instalar ahora</span>
+  en el aviso y confirma la solicitud de autorización: Kripta verifica la firma oficial de los instaladores y los instala sin más preguntas.</p>
+  <figure><img src="img/{L}/setup.png" alt=""><figcaption>Instalación de componentes con verificación de la firma oficial.</figcaption></figure>
+  <p>Al terminar aparece <b>Instalación completada</b>. En Windows puede pedirse reiniciar el ordenador.</p>
+
+  <h3>Actualizaciones de VeraCrypt</h3>
+  <p>En cada inicio (y luego una vez al día) Kripta comprueba si hay una versión más reciente de VeraCrypt. Si la hay, aparece un aviso azul
+  con el botón <span class="ui">Actualizar</span>. La nueva versión se descarga del sitio oficial y solo se instala si la firma de los
+  desarrolladores de VeraCrypt es válida.</p>
+  <figure><img src="img/{L}/update.png" alt=""><figcaption>Actualización de VeraCrypt disponible.</figcaption></figure>
+  <div class="note"><b>Antes de actualizar</b>Bloquea todas las unidades cifradas abiertas: Kripta no actualiza VeraCrypt mientras haya una unidad desbloqueada.
+    Puedes desactivar la comprobación automática en Ajustes (capítulo 9).</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>La ventana principal</h2>
+  <p>Al abrirse, Kripta muestra la pantalla de inicio. Desde aquí puedes cifrar una unidad nueva y gestionar las unidades cifradas conectadas al ordenador.</p>
+  <figure><img src="img/{L}/home.png" alt=""><figcaption>Pantalla de inicio con una unidad cifrada conectada y desbloqueada.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:32%">Elemento</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">VeraCrypt</span></td><td>Punto <b style="color:var(--ok)">verde</b>: el motor de cifrado está instalado. <b style="color:var(--err)">Rojo</b>: no lo está (capítulo 2). Al pasar el ratón ves la versión.</td></tr>
+      <tr><td><span class="ui">Help Desk</span></td><td>Verde: el archivo de claves está accesible. Rojo: no lo está (sin red, VPN apagada, falta la configuración).</td></tr>
+      <tr><td>Engranaje</td><td>Abre <span class="ui">Ajustes</span>: idioma, configuración de la empresa, componentes (capítulo 9).</td></tr>
+      <tr><td><span class="ui">Cifrar una unidad</span></td><td>Inicia el asistente (capítulo 4). Está desactivado si Kripta no está configurado o falta VeraCrypt.</td></tr>
+      <tr><td><span class="ui">Dividir en particiones</span></td><td>Divide una memoria USB o un disco externo en varias particiones (capítulo 5).</td></tr>
+      <tr><td><b>Unidades cifradas conectadas</b></td><td>Las unidades Kripta conectadas, con el estado <span class="ui">Bloqueada</span> o <span class="ui">Desbloqueada</span> y sus botones.</td></tr>
+    </tbody>
+  </table>
+  <h3>Avisos</h3>
+  <p>En la parte superior de la ventana pueden aparecer recuadros de color con un botón para resolver el problema:</p>
+  <figure><img src="img/{L}/offline.png" alt=""><figcaption>Servidor del Help Desk inaccesible y una clave de recuperación pendiente de envío.</figcaption></figure>
+  <ul>
+    <li><b>Servidor del Help Desk inaccesible:</b> puedes seguir desbloqueando unidades, pero no cifrar otras nuevas.</li>
+    <li><b>Claves de recuperación pendientes de envío:</b> Kripta reintenta solo; pulsa <span class="ui">Reintentar ahora</span> cuando vuelvas a estar conectado.
+        <b>Mantén Kripta abierto hasta que desaparezca el aviso.</b></li>
+    <li><b>Kripta aún no está conectado con el Help Desk / VeraCrypt no está instalado / VeraCrypt … está disponible:</b> ver capítulo 2.</li>
+  </ul>
+  <h3>El icono de Kripta: barra de menús y área de notificación</h3>
+  <p>Kripta trabaja en segundo plano para detectar cuándo conectas una unidad cifrada, y se controla desde un icono con el emblema:</p>
+  <table>
+    <thead><tr><th style="width:18%">Sistema</th><th style="width:36%">Dónde está el icono</th><th>Conviene saber</th></tr></thead>
+    <tbody>
+      <tr><td><b>macOS</b></td><td>En la <b>barra de menús</b> arriba a la derecha. Kripta <b>no aparece en el Dock</b>.</td>
+        <td>En los MacBook con muesca, si la barra está llena los iconos sobrantes quedan ocultos: quita los que no uses o arrástralos manteniendo pulsado ⌘.</td></tr>
+      <tr><td><b>Windows</b></td><td>En el <b>área de notificación</b> abajo a la derecha, junto al reloj.</td>
+        <td>Si está entre los iconos ocultos, haz clic en la flecha <b>^</b> y arrastra el emblema a la barra.</td></tr>
+      <tr><td><b>Linux</b></td><td>En el <b>área de notificación</b> del panel.</td>
+        <td>En GNOME «puro» (Fedora, Debian) se necesita la extensión <b>AppIndicator and KStatusNotifierItem Support</b>.</td></tr>
+    </tbody>
+  </table>
+  <p>El menú del icono contiene <span class="ui">Abrir Kripta</span>, <span class="ui">Cifrar una unidad…</span>, <span class="ui">Dividir en particiones…</span>,
+  <span class="ui">Bloquear todas las unidades</span>, <span class="ui">Ajustes…</span> y <span class="ui">Salir de Kripta</span>. Las opciones siguen el idioma elegido.</p>
+  <div class="note"><b>Cerrar la ventana no cierra Kripta</b>Kripta sigue activo en la barra de menús o el área de notificación.
+    Para volver a abrir la ventana usa <span class="ui">Abrir Kripta</span>, o inicia Kripta de nuevo: se mostrará la ventana ya activa.</div>
+  <h3>Inicio automático</h3>
+  <p>Tras la instalación, Kripta <b>se inicia solo cada vez que inicias sesión</b>, sin abrir la ventana, y permanece siempre a la escucha: en cuanto conectas una unidad cifrada te pide la contraseña. Puedes desactivarlo en <span class="ui">Configuración › Inicio automático</span> (capítulo 9). <span class="ui">Salir de Kripta</span> lo cierra hasta el próximo inicio de sesión.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>Cifrar una unidad</h2>
+  <div class="danger"><b>El cifrado borra todo el contenido de la unidad.</b>
+    Antes de empezar, copia en otro lugar los archivos que quieras conservar. Tras el cifrado podrás volver a copiarlos en la unidad protegida.</div>
+  <p>Conecta la memoria, comprueba que el indicador <span class="ui">Help Desk</span> está en verde y pulsa <span class="ui">Cifrar una unidad</span>.</p>
+  <h3>Paso 1 — Unidad</h3>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Elección de la unidad que se va a cifrar.</figcaption></figure>
+  <ol class="steps">
+    <li>Kripta muestra los dispositivos conectados, primero los extraíbles. Los <b>discos del sistema nunca se muestran</b>.</li>
+    <li>Comprueba bien la <b>capacidad y el nombre</b> para asegurarte de elegir la unidad correcta.</li>
+    <li>Si la memoria no aparece, vuelve a conectarla y pulsa <span class="ui">Actualizar lista</span>.</li>
+    <li>Selecciona la unidad y pulsa <span class="ui">Siguiente</span>.</li>
+  </ol>
+  <div class="note"><b>Etiqueta «¿Cifrada?»</b>Indica una unidad sin sistema de archivos reconocible: probablemente ya está cifrada.
+    Si la cifras de nuevo, perderás su contenido actual.</div>
+  <h3>Paso 2 — Contraseña</h3>
+  <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>Las reglas se ponen en verde a medida que se cumplen.</figcaption></figure>
+  <p>La contraseña debe tener <b>al menos 12 caracteres</b>, <b>al menos tres tipos</b> entre minúsculas, mayúsculas, números y símbolos, y
+  <b>ninguna letra acentuada</b> (á, ñ, ü…), que otros sistemas podrían teclear de forma distinta. La barra de color indica la robustez;
+  el botón 👁 muestra la contraseña. Repítela en el segundo campo y pulsa <span class="ui">Siguiente</span>.</p>
+  <div class="note"><b>Consejo</b>Una frase de varias palabras unidas por símbolos y números (por ejemplo <code>Tren-Lago-Verde-47</code>) es segura y fácil de recordar. No uses la contraseña de tu cuenta de la empresa.</div>
+  <h3>Paso 3 — Confirmación</h3>
+  <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Resumen y confirmación del borrado.</figcaption></figure>
+  <p>Revisa el resumen, marca <span class="ui">He guardado mis archivos y quiero borrar y cifrar esta unidad</span> y pulsa
+  <span class="ui">Borrar y cifrar</span>. El sistema puede pedirte autorización de administrador.</p>
+  <h3>Paso 4 — Cifrado</h3>
+  <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Progreso con velocidad y tiempo restante.</figcaption></figure>
+  <p>Kripta prepara la unidad, la sobrescribe por completo con datos aleatorios (la fase más larga), crea el volumen cifrado exFAT, genera la
+  clave de recuperación y la envía al Help Desk.</p>
+  <div class="warn"><b>Durante el cifrado</b>No desconectes la unidad ni apagues o suspendas el ordenador.
+    Una memoria de 64 GB tarda aproximadamente entre 15 minutos y una hora.</div>
+  <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>Cifrado completado.</figcaption></figure>
+  <p>Si aparece <b>la clave de recuperación aún no se ha enviado</b>, la unidad está cifrada y se puede usar igualmente: mantén Kripta abierto y conectado,
+  enviará la clave lo antes posible. Si el cifrado falla, el mensaje explica el motivo (capítulo 11).</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>Dividir un disco en particiones</h2>
+  <p>Con <span class="ui">Dividir en particiones</span> divides una memoria USB o un disco externo en varias partes independientes, cada una con su
+  nombre y su sistema de archivos. El uso típico es un <b>área cifrada</b> para los datos confidenciales y un <b>área libre</b> para intercambiar archivos con ordenadores sin Kripta.</p>
+  <div class="danger"><b>La división borra todo el disco</b>, incluidas las particiones existentes y las unidades ya cifradas. Guarda en otro lugar los archivos que quieras conservar.</div>
+  <h3>Paso 1 — Disco</h3>
+  <figure><img src="img/{L}/part1.png" alt=""><figcaption>Elección del disco, con sus particiones actuales.</figcaption></figure>
+  <h3>Paso 2 — División</h3>
+  <figure><img src="img/{L}/part2.png" alt=""><figcaption>La barra de color muestra la división en proporción.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34%">Plantilla</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Área cifrada + área libre</span></td><td>Tres cuartos del disco para cifrar y el resto libre en exFAT. Es la plantilla propuesta al principio.</td></tr>
+      <tr><td><span class="ui">Una sola partición</span></td><td>Todo el disco en una única partición.</td></tr>
+      <tr><td><span class="ui">Dos / Tres partes iguales</span></td><td>El disco dividido en partes del mismo tamaño.</td></tr>
+    </tbody>
+  </table>
+  <p>Para cada partición defines el <b>nombre</b> (hasta 11 caracteres: letras, números, <code>_</code> y <code>-</code>), el <b>tamaño</b> (la última ocupa
+  el espacio restante), el <b>sistema de archivos</b> y <b>Para cifrar</b>. <span class="ui">+ Añadir partición</span> añade otra (hasta 8).</p>
+  <table>
+    <thead><tr><th style="width:24%">Sistema de archivos</th><th style="width:34%">Se abre en</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td><b>exFAT</b> (recomendado)</td><td>Windows, macOS, Linux</td><td>Sin límite práctico en el tamaño de los archivos.</td></tr>
+      <tr><td><b>FAT32</b></td><td>Casi cualquier dispositivo</td><td>Archivos de hasta 4 GB; en Windows, particiones de hasta 32 GB.</td></tr>
+      <tr><td><b>NTFS</b></td><td>Windows; macOS solo lectura</td><td>En Linux requiere <code>ntfs-3g</code>.</td></tr>
+      <tr><td><b>APFS</b>, <b>Mac OS Plus</b></td><td>Solo Mac</td><td>Disponibles solo desde un Mac.</td></tr>
+      <tr><td><b>ext4</b></td><td>Solo Linux</td><td>Disponible solo desde Linux.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Esquema MBR</b>Actívalo solo si la memoria debe funcionar con televisores, autorradios u ordenadores muy antiguos: como máximo 4 particiones y 2 TB.</div>
+  <h3>Paso 3 — Confirmación y paso 4 — Ejecución</h3>
+  <figure><img src="img/{L}/part3.png" alt=""><figcaption>Resumen antes del borrado.</figcaption></figure>
+  <p>Marca la casilla de confirmación y pulsa <span class="ui">Borrar y dividir</span>. Normalmente basta menos de un minuto.</p>
+  <figure><img src="img/{L}/pdone.png" alt=""><figcaption>Particiones creadas: el área para cifrar tiene el botón «Cifrar ahora».</figcaption></figure>
+  <p>Junto a las particiones para cifrar pulsa <span class="ui">Cifrar ahora</span>: el cifrado (capítulo 4) comienza con la partición ya seleccionada.</p>
+  <div class="warn"><b>Hasta que la cifres, el área «para cifrar» no está protegida</b>No copies en ella archivos confidenciales antes de terminar el cifrado.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>Usar una unidad cifrada</h2>
+  <h3>Desbloquear</h3>
+  <p>Cuando conectas una unidad cifrada con Kripta en ejecución, aparece automáticamente la solicitud de la contraseña.</p>
+  <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Solicitud de la contraseña al conectar la unidad.</figcaption></figure>
+  <ol class="steps">
+    <li>Escribe la contraseña y pulsa <span class="ui">Desbloquear</span> (o Intro).</li>
+    <li>La unidad se abre como un disco normal en el Explorador de archivos, el Finder o el gestor de archivos de Linux.</li>
+    <li>Con <span class="ui">Ignorar</span> la desbloqueas más tarde desde la ventana principal.</li>
+  </ol>
+  <h3>Trabajar con los archivos y bloquear</h3>
+  <p>Con la unidad desbloqueada usas los archivos con normalidad: todo lo que escribes se cifra de forma transparente. Cuando termines, cierra los
+  archivos abiertos, pulsa <span class="ui">Bloquear</span> y desconecta la unidad.</p>
+  <div class="warn"><b>No desconectes una unidad desbloqueada sin bloquearla</b>Podrías perder los archivos que estabas copiando.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>Cambiar la contraseña</h2>
+  <p>Puedes cambiar la contraseña cuando quieras, si conoces la actual. Los datos de la unidad no se tocan.</p>
+  <figure class="half"><img src="img/{L}/change.png" alt=""><figcaption>Ventana Cambiar contraseña.</figcaption></figure>
+  <ol class="steps">
+    <li>Si la unidad está desbloqueada, pulsa antes <span class="ui">Bloquear</span>.</li>
+    <li>Pulsa <span class="ui">Cambiar contraseña</span> junto a la unidad.</li>
+    <li>Introduce la contraseña actual y dos veces la nueva (mismas reglas que en el capítulo 4), y confirma.</li>
+  </ol>
+  <div class="note"><b>¿Y la clave de recuperación?</b>Sigue siendo válida: el Help Desk podrá ayudarte también tras un cambio de contraseña.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>He olvidado la contraseña</h2>
+  <p>El Help Desk puede darte la clave de recuperación de la unidad: con ella defines una contraseña nueva y recuperas todos tus archivos.</p>
+  <figure class="half"><img src="img/{L}/recover.png" alt=""><figcaption>Recuperación con el Help Desk.</figcaption></figure>
+  <ol class="steps">
+    <li>En la solicitud de contraseña elige <span class="ui">He olvidado la contraseña</span>.</li>
+    <li>La ventana muestra el nombre del ordenador y de la unidad; con <span class="ui">mostrar</span> aparece también el identificador de la unidad.</li>
+    <li><b>Contacta con el Help Desk</b> y comunica estos datos. Tras verificar tu identidad, te dictarán la <b>clave de 48 cifras</b>.</li>
+    <li>Escríbela en el campo <span class="ui">Clave de recuperación</span>, elige una contraseña nueva y pulsa <span class="ui">Restablecer contraseña</span>.</li>
+  </ol>
+  <div class="note"><b>Una clave, un solo uso</b>Tras cada recuperación Kripta genera una clave nueva y la envía al Help Desk.</div>
+  <div class="warn"><b>Cuidado con las estafas</b>El Help Desk nunca te pedirá tu contraseña. Eres tú quien contacta con el Help Desk, no al revés.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>Ajustes</h2>
+  <p>Se abren con el engranaje arriba a la derecha o con <span class="ui">Ajustes…</span> en el menú del icono.</p>
+  <figure><img src="img/{L}/settings.png" alt=""><figcaption>Ajustes: idioma, configuración de la empresa, componentes, información.</figcaption></figure>
+  <h3>Idioma</h3>
+  <p>Elige el idioma en la lista: la interfaz, el menú del icono y las solicitudes de autorización cambian al instante.
+  Con <span class="ui">Automático</span> Kripta usa el idioma del sistema. Idiomas incluidos:</p>
+  <p class="langs"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>Deutsch</span><span>Русский</span><span>العربية</span><span>中文</span><span>日本語</span></p>
+  <h3>Añadir un idioma</h3>
+  <p>Las traducciones son simples archivos <b>XML</b>, uno por idioma. Para añadir uno:</p>
+  <ol class="steps">
+    <li>Pulsa <span class="ui">Exportar plantilla XML</span>: el archivo del idioma actual se guarda en la carpeta Descargas.</li>
+    <li>Traduce el texto de cada elemento <code>&lt;string&gt;</code> sin cambiar los atributos <code>id</code> ni los marcadores <code>{1}</code>, <code>{2}</code>.</li>
+    <li>Al principio del archivo define <code>code</code> (por ejemplo <code>pt</code> o <code>pt-BR</code>), <code>name</code>, <code>english-name</code> y <code>dir</code> (<code>rtl</code> para los idiomas que se escriben de derecha a izquierda).</li>
+    <li>Pulsa <span class="ui">Cargar archivo de idioma (XML)…</span> y elige el archivo: el idioma aparece en la lista con el porcentaje de textos traducidos.
+        Los textos que faltan se muestran en inglés.</li>
+  </ol>
+  <pre>&lt;kripta-language format="1" code="pt" name="Português" english-name="Portuguese" dir="ltr"&gt;
+  &lt;string id="home.title"&gt;Proteja os seus dados&lt;/string&gt;
+  …
+&lt;/kripta-language&gt;</pre>
+  <figure><img src="img/{L}/settings-lang.png" alt=""><figcaption>Un idioma cargado desde un archivo XML, con el botón Quitar.</figcaption></figure>
+  <p>Cargar un archivo con el mismo código que un idioma incluido lo sustituye (útil para corregir un término); <span class="ui">Quitar</span>
+  restablece el original. Los archivos de los nueve idiomas incluidos están junto a este manual, en la carpeta <code>lang</code>.</p>
+  <h3>Configuración de la empresa</h3>
+  <p>Muestra organización, servidor del Help Desk, fecha y huella de la configuración instalada. <span class="ui">Actualizar configuración…</span>
+  importa un archivo nuevo recibido del Help Desk (capítulo 2).</p>
+  <h3>Componentes</h3>
+  <p>Muestra la versión de VeraCrypt instalada, la incluida en Kripta y la última disponible. <span class="ui">Comprobar ahora</span> comprueba al momento,
+  <span class="ui">Instalar</span> / <span class="ui">Actualizar VeraCrypt</span> inicia la instalación. La casilla
+  <span class="ui">Comprobar en cada inicio…</span> activa o desactiva la comprobación automática.</p>
+  <h3>Inicio automático</h3>
+  <p>La casilla <span class="ui">Iniciar Kripta automáticamente al iniciar sesión</span> está activada de forma predeterminada. Debajo se indica si el inicio automático está registrado en el sistema. Si la desactivas, Kripta no detecta las unidades cifradas hasta que lo abras.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>Usar la unidad en otros ordenadores</h2>
+  <p>Las unidades cifradas por Kripta usan el formato estándar de <b>VeraCrypt</b> con el sistema de archivos <b>exFAT</b>: se abren en Windows, macOS y Linux.</p>
+  <table>
+    <thead><tr><th style="width:32%">Ordenador</th><th>Qué ocurre al conectar la unidad</th></tr></thead>
+    <tbody>
+      <tr><td>Con Kripta configurado</td><td>Aparece la solicitud de la contraseña: todo es automático.</td></tr>
+      <tr><td>Con Kripta instalado pero <b>sin configuración de la empresa</b> (por ejemplo en casa)</td><td>La solicitud de la contraseña aparece igualmente
+        y la unidad se desbloquea. Si falta VeraCrypt, Kripta ofrece <span class="ui">Instalar ahora</span>. Sin configuración no puedes cifrar unidades nuevas ni recuperar contraseñas.</td></tr>
+      <tr><td>Solo con VeraCrypt</td><td>Abre VeraCrypt, elige una ranura libre, <b>Seleccionar dispositivo</b>, elige la partición de la memoria, luego <b>Montar</b> e introduce la contraseña.</td></tr>
+      <tr><td>Sin Kripta ni VeraCrypt</td><td>No aparece ninguna solicitud: los sistemas operativos no inician programas desde las memorias USB.
+        El sistema podría proponerte <b>formatear</b> la unidad: <b>recházalo siempre</b>. Instala Kripta (desde el sitio de la empresa) y vuelve a conectar la unidad.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Permisos de administrador</b>Para abrir una unidad cifrada en cualquier ordenador se necesitan permisos de administrador,
+    porque VeraCrypt usa un controlador del sistema. En un ordenador del que no tengas las credenciales, la unidad no se puede abrir.</div>
+  <div class="note"><b>Área libre para intercambio</b>Si usas a menudo ordenadores sin Kripta, divide la memoria con la plantilla
+    <span class="ui">Área cifrada + área libre</span> (capítulo 5): en el área libre puedes copiar también el instalador de Kripta.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>Mensajes y solución de problemas</h2>
+  <table>
+    <thead><tr><th style="width:42%">Mensaje o situación</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta aún no está conectado con el Help Desk de tu empresa</td><td>Importa el archivo <code>.kripta-config</code> recibido del Help Desk (capítulo 2).</td></tr>
+      <tr><td>La firma del paquete no es válida</td><td>El archivo se ha modificado o está dañado: pídelo de nuevo al Help Desk.</td></tr>
+      <tr><td>El paquete está firmado con una clave distinta / no aprobada</td><td>El archivo no procede de tu empresa. No lo uses y contacta con el Help Desk.</td></tr>
+      <tr><td>La configuración la gestiona TI y no puede sustituirse</td><td>El ordenador está configurado de forma centralizada: no hay que importar nada.</td></tr>
+      <tr><td>El motor de cifrado VeraCrypt no está instalado</td><td>Pulsa <span class="ui">Instalar ahora</span>. Si no hay botón, contacta con el Help Desk.</td></tr>
+      <tr><td>La firma oficial de VeraCrypt no es válida / el archivo no coincide con la versión firmada</td><td>La descarga se ha alterado o está incompleta: la instalación se ha cancelado. Inténtalo más tarde.</td></tr>
+      <tr><td>Bloquea todas las unidades cifradas antes de actualizar VeraCrypt</td><td>Pulsa <span class="ui">Bloquear</span> en las unidades abiertas y repite la actualización.</td></tr>
+      <tr><td>Reinicia el ordenador para completar la actualización (Windows)</td><td>Guarda tu trabajo y reinicia.</td></tr>
+      <tr><td>No se puede acceder al servidor del Help Desk. El cifrado no se ha iniciado.</td><td>Conéctate a la red de la empresa o a la VPN y vuelve a intentarlo. Los datos de la unidad no se han tocado.</td></tr>
+      <tr><td>Claves de recuperación pendientes de envío</td><td>Conéctate a la red y pulsa <span class="ui">Reintentar ahora</span>. Mantén Kripta abierto hasta que desaparezca el aviso.</td></tr>
+      <tr><td>No hay ninguna unidad disponible</td><td>Vuelve a conectar la memoria (prueba otro puerto USB) y pulsa <span class="ui">Actualizar lista</span>.</td></tr>
+      <tr><td>Autorización de administrador cancelada / Tiempo agotado</td><td>Repite la operación y confirma la solicitud del sistema.</td></tr>
+      <tr><td>No se puede desmontar / bloquear el volumen</td><td>Cierra los documentos y ventanas abiertos desde la unidad y vuelve a intentarlo.</td></tr>
+      <tr><td>Contraseña incorrecta</td><td>Comprueba Bloq Mayús y la distribución del teclado. Si no la recuerdas, consulta el capítulo 8.</td></tr>
+      <tr><td>Clave de recuperación incorrecta</td><td>Vuelve a comprobar las cifras con el operador: se necesita la clave <b>más reciente</b>.</td></tr>
+      <tr><td>El disco contiene una unidad Kripta desbloqueada</td><td>Bloquéala en la pantalla de inicio y repite la división.</td></tr>
+      <tr><td>El sistema no ha detectado las nuevas particiones</td><td>Desconecta y vuelve a conectar la unidad.</td></tr>
+      <tr><td>El archivo de idioma no es un XML válido / elemento no permitido</td><td>Corrige el archivo indicado en el mensaje: solo se admiten elementos <code>&lt;string&gt;</code> con texto sin formato.</td></tr>
+      <tr><td>La ventana de desbloqueo no aparece al conectar la unidad</td><td>Comprueba que Kripta esté en ejecución (icono en la barra) y usa <span class="ui">Desbloquear</span> desde la ventana principal.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>Preguntas frecuentes</h2>
+  <h3>¿Puedo cifrar una memoria que ya contiene archivos sin perderlos?</h3>
+  <p>No. El cifrado borra la unidad. Copia los archivos en otro lugar, cifra la unidad y luego vuelve a copiarlos.</p>
+  <h3>¿Puedo cifrar el disco interno de mi ordenador?</h3>
+  <p>No. Kripta está pensado para memorias y discos externos; los discos del sistema no se muestran.</p>
+  <h3>¿Puede el Help Desk leer mis archivos?</h3>
+  <p>El Help Desk solo guarda la clave de recuperación y solo puede consultarla a petición tuya, con registro de cada acceso.</p>
+  <h3>¿Tengo que anotar la clave de recuperación?</h3>
+  <p>No. Nunca la ves y no tienes que guardarla: está archivada en el Help Desk.</p>
+  <h3>¿Kripta instala programas en mi ordenador?</h3>
+  <p>Solo VeraCrypt (y FUSE-T en macOS), tras tu confirmación y solo si la firma oficial de los desarrolladores es válida.</p>
+  <h3>¿Puedo usar la memoria en el ordenador de casa?</h3>
+  <p>Sí, instalando Kripta o VeraCrypt (capítulo 10). Respeta siempre las normas de la empresa sobre el uso de los datos fuera de la oficina.</p>
+  <h3>No está el idioma que necesito. ¿Qué puedo hacer?</h3>
+  <p>Puedes traducir la plantilla XML y cargarla desde Ajustes (capítulo 9), o pedir a TI que distribuya una.</p>
+  <h3>¿Por qué no puedo usar letras acentuadas en la contraseña?</h3>
+  <p>Windows, macOS y Linux pueden codificarlas de forma distinta: la misma contraseña tecleada en otro sistema podría no reconocerse.</p>
+  <h3>¿Cuánto espacio ocupa el cifrado?</h3>
+  <p>Muy poco: unos cientos de kilobytes para las cabeceras del volumen.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>Novedades de la versión 2.0</h2>
+  <p>La versión 2.0 es una aplicación única: el mismo paquete funciona como <b>Servidor</b> del Help Desk, como <b>Cliente personal</b> (sin servidor) o como <b>Cliente de empresa</b>. Este capítulo describe las nuevas funciones.</p>
+  <h3>Primer inicio: elegir el rol</h3>
+  <p>En el primer inicio Kripta pregunta cómo se usará el equipo. En las empresas normalmente no tienes que hacer nada: el Help Desk instala Kripta e importa el archivo de configuración durante la instalación (el archivo se borra después). Se puede pasar de personal a empresa, no al revés.</p>
+  <figure><img src="img/{L}/firstrun.png" alt=""><figcaption>Elección del rol en el primer inicio.</figcaption></figure>
+  <figure><img src="img/{L}/mode.png" alt=""><figcaption>Cliente: uso personal o de empresa.</figcaption></figure>
+  <h3>Uso personal: la clave de recuperación</h3>
+  <p>Sin servidor, al final del cifrado Kripta muestra la <b>clave de recuperación</b> de 48 cifras: guárdala (archivo o impresión) y confirma que lo has hecho. Solo tú la custodias: si pierdes contraseña y clave, los datos no se pueden recuperar.</p>
+  <figure><img src="img/{L}/keydone.png" alt=""><figcaption>Clave de recuperación que guardar (uso personal).</figcaption></figure>
+  <h3>Perfiles de cifrado</h3>
+  <p>En <span class="ui">Ajustes › Cifrado de las nuevas unidades</span> eliges el perfil (en los equipos de empresa lo decide la empresa). Las unidades siguen siendo volúmenes VeraCrypt estándar.</p>
+  <ul>
+    <li><b>Estándar</b>: AES, el más rápido.</li>
+    <li><b>Elevado</b>: tres algoritmos en cascada (AES-Twofish-Serpent) y PIM 1000: adivinar contraseñas se vuelve mucho más lento.</li>
+    <li><b>Máximo</b>: como Elevado con PIM 2000 y además un <b>archivo de claves</b>, un archivo secreto custodiado por Kripta. En uso personal guarda una copia cuando Kripta te lo proponga: sirve para abrir la unidad en otro equipo.</li>
+  </ul>
+  <p>Con Elevado y Máximo copiar archivos es 2–3 veces más lento y el desbloqueo tarda unos segundos más.</p>
+  <figure><img src="img/{L}/protect.png" alt=""><figcaption>Ajustes en uso personal: protección USB y perfil de cifrado.</figcaption></figure>
+  <h3>Equipos de empresa: desbloqueo automático</h3>
+  <p>Si la empresa lo ha activado, las nuevas unidades reciben una contraseña aleatoria que nadie conoce: en el paso 2 no eliges ninguna. En los equipos de la empresa la unidad se abre sola al conectarla (Kripta pide la contraseña al servidor; sin red vale una autorización guardada durante algunos días). En otro equipo es ilegible; si hace falta, el Help Desk te ayuda con el procedimiento de recuperación (capítulo 8).</p>
+  <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Paso 2 con el desbloqueo automático activo.</figcaption></figure>
+  <p>Si la empresa permite escribir <b>solo en sus unidades</b>, las demás memorias USB (incluso las cifradas en casa) se abren en <b>solo lectura</b>: puedes leer los archivos pero no copiar otros nuevos.</p>
+  <h3>Unidades con archivo de claves en otro equipo</h3>
+  <p>Si conectas una unidad Máximo a un equipo que no guarda su archivo de claves, después de la contraseña Kripta te pide elegir la copia que guardaste.</p>
+  <figure class="half"><img src="img/{L}/unlockkf.png" alt=""><figcaption>Solicitud del archivo de claves.</figcaption></figure>
+  <h3>Protección USB</h3>
+  <p>Kripta protege el equipo de las memorias USB peligrosas: bloquea la ejecución automática de programas y los dispositivos que se hacen pasar por teclados (BadUSB), y revisa las unidades al conectarlas y tras desbloquearlas (Microsoft Defender en Windows, ClamAV en macOS y Linux). Si encuentra una amenaza te avisa y, si está previsto, expulsa la unidad. En los equipos de empresa estos ajustes los decide la empresa.</p>
+  <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>Ajustes en un equipo de empresa: criterios decididos por la empresa.</figcaption></figure>
+  <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>Amenaza encontrada en una memoria USB.</figcaption></figure>
+  <h3>Para el Help Desk: el rol Servidor</h3>
+  <p>Eligiendo <span class="ui">Servidor</span> en el primer inicio, Kripta configura el servidor del Help Desk (puerto TLS único, almacenamiento SQLite, PostgreSQL o SQL Server, servicio del sistema) y abre la consola web, donde se gestionan claves de recuperación, equipos, tokens, criterios, copias de seguridad y custodia de la clave del servidor. Detalles en la guía del Help Desk.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">A</span>Apéndice para TI</h2>
+  <h3>Paquetes</h3>
+  <table>
+    <thead><tr><th style="width:22%">Sistema</th><th style="width:38%">Paquete</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contiene los MSI oficiales de VeraCrypt (x64 y ARM64). La aplicación se inicia con permisos de administrador.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contiene VeraCrypt (versiones FUSE-T y macFUSE) y FUSE-T, que no requiere extensiones del kernel.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contiene VeraCrypt para Ubuntu 22.04/24.04 y Debian 12/13; para otras versiones Kripta descarga el paquete verificado.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contiene VeraCrypt para Fedora 44; instalar también <code>exfatprogs</code>.</td></tr>
+      <tr><td>Otras distribuciones</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Ejecutable portátil.</td></tr>
+    </tbody>
+  </table>
+  <h3>Configuración firmada</h3>
+  <p>En el servidor escrow, una sola vez, generar la clave de firma; después firmar la configuración del cliente (plantilla en <code>deploy/client/kripta.toml.example</code>):</p>
+  <pre>kripta-escrow keygen-sign            # clave privada (guardar sin conexión) + pública + huella
+kripta-escrow sign-config client.toml firma.key "ACME S.A." acme.kripta-config</pre>
+  <p>Distribuir <code>acme.kripta-config</code> a los usuarios y publicar la <b>huella</b> en un canal fiable (intranet, teléfono del Help Desk).
+  Kripta guarda la configuración en la ubicación del sistema (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
+  <code>/etc/kripta</code>) mediante el proceso con privilegios, junto con la clave del firmante: las actualizaciones posteriores deben llevar la misma firma.
+  Para no depender de que el usuario compruebe la huella, compilar Kripta con
+  <code>KRIPTA_PROVISIONING_KEYS=&lt;clave pública&gt;</code>: solo se aceptarán esas claves.
+  Una configuración copiada a mano por TI (sin firma) no puede sustituirse con un paquete.</p>
+  <h3>Instalación y actualización de VeraCrypt</h3>
+  <ul>
+    <li>Los instaladores incluidos se preparan con <code>scripts/fetch-veracrypt.py</code> al compilar.</li>
+    <li>Antes de instalar, el proceso con privilegios verifica la firma OpenPGP de la lista SHA-256 oficial con la clave IDRIX integrada
+        (huella <code>5069 A233 D55A 0EEB 174A 5FC3 821A CD02 680D 16DE</code>) y el hash del archivo.</li>
+    <li>Opciones en <code>kripta.toml</code>: <code>veracrypt_update_check = false</code> desactiva la comprobación de actualizaciones;
+        <code>veracrypt_release_api = "https://espejo.interno/…"</code> usa un espejo interno con el mismo formato que la API de GitHub.</li>
+  </ul>
+  <h3>Idiomas</h3>
+  <p>Los archivos XML de los idiomas están en <code>app/ui/lang/</code> (incluidos en la aplicación) y en <code>docs/manuale/lang/</code>. Los idiomas cargados por
+  los usuarios se guardan en la carpeta de datos del usuario (<code>languages/</code>). Para distribuir un idioma nuevo a todos, añadir el archivo en
+  <code>app/ui/lang/</code> y su código en la lista de <code>app/ui/i18n.js</code>.</p>
+  <h3>Componentes opcionales</h3>
+  <ul>
+    <li><b>Inicio al iniciar sesión</b> en la barra de menús / área de notificación (<code>kripta --background</code>): <b>automático</b>. Kripta lo registra en cada inicio (macOS: <code>~/Library/LaunchAgents/com.kripta.agent.plist</code>, reiniciado si termina de forma anómala; Windows: tarea programada «Kripta» al iniciar sesión con privilegios máximos, creada también por el instalador y eliminada al desinstalar; Linux: <code>/etc/xdg/autostart/kripta.desktop</code> de los paquetes .deb/.rpm, <code>~/.config/autostart/kripta.desktop</code> para AppImage). Se desactiva en la Configuración.</li>
+    <li><b>Asistente con privilegios</b> como servicio (sin solicitudes de contraseña): <code>deploy/macos/com.kripta.helper.plist</code>, <code>deploy/linux/kripta-helper.service</code>.</li>
+  </ul>
+  <h3 id="licenza">Licencia del software</h3>
+  <p>La aplicación Kripta descargada de kripta.bytenooks.com es gratuita y cualquiera puede usarla para cualquier fin, también profesional o comercial. Solo puede redistribuirse gratuitamente sin modificaciones e indicando kripta.bytenooks.com como fuente; no puede venderse. El <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">código fuente</a> se publica con fines de verificación con la licencia <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a>: se puede leer, compilar y usar con fines no comerciales, pero no modificar ni redistribuir. El software se proporciona «tal cual», sin garantías de ningún tipo, expresas o implícitas, incluidas las de comerciabilidad, idoneidad para un fin concreto y no infracción. En ningún caso los autores serán responsables de los daños derivados del uso del software. Los paquetes incluyen, sin modificaciones, los instaladores oficiales de VeraCrypt (IDRIX, licencia Apache 2.0 y TrueCrypt License 3.0) y de FUSE-T, cada uno sujeto a su propia licencia.</p>
+</section>

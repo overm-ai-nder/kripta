@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kripta — file di lingua / language file.
+     Per aggiungere una lingua: copia questo file, traduci il testo di ogni <string> lasciando invariati
+     gli attributi id e i segnaposto {1}, {2}… ({1:size} dimensione, {1:dur} durata, {1:date} data;
+     **testo** = grassetto), cambia code / name / english-name / dir e caricalo da
+     Kripta › Impostazioni › Lingua › Carica file di lingua.
+     To add a language: copy this file, translate each <string>, keep ids and placeholders, change
+     code / name / english-name / dir (ltr or rtl) and load it from Kripta › Settings › Language. -->
+<kripta-language format="1" code="es" name="Español" english-name="Spanish" dir="ltr" app-version="2.0.0">
+  <string id="pill.vc_title">Motor de cifrado</string>
+  <string id="pill.srv_title">Archivo de claves de recuperación</string>
+
+  <string id="set.title">Ajustes</string>
+
+  <string id="home.title">Protege tus datos</string>
+  <string id="home.subtitle">Cifra una memoria USB o una partición en pocos pasos. Necesitarás tu contraseña para abrirla, en Windows, macOS y Linux.</string>
+  <string id="home.encrypt">Cifrar una unidad</string>
+  <string id="home.partition">Dividir en particiones</string>
+  <string id="home.list_title">Unidades cifradas conectadas</string>
+
+  <string id="common.refresh">Actualizar</string>
+
+  <string id="home.list_empty">No hay ninguna unidad cifrada conectada. Inserta una memoria USB cifrada con Kripta para desbloquearla.</string>
+  <string id="home.f1_title">Cifrado AES-256</string>
+  <string id="home.f1_text">Estándar VeraCrypt</string>
+  <string id="home.f2_title">Archivos siempre privados</string>
+  <string id="home.f2_text">Ilegibles sin la contraseña</string>
+  <string id="home.f3_title">En todas partes</string>
+  <string id="home.f3_text">Windows, macOS y Linux</string>
+  <string id="home.f4_title">Recuperación</string>
+  <string id="home.f4_text">A través del Help Desk</string>
+
+  <string id="wiz.s1">Unidad</string>
+  <string id="wiz.s2">Contraseña</string>
+  <string id="wiz.s3">Confirmación</string>
+  <string id="wiz.s4">Cifrado</string>
+  <string id="wiz.pick_title">¿Qué unidad quieres cifrar?</string>
+
+  <string id="common.refresh_list">Actualizar lista</string>
+
+  <string id="wiz.pick_hint">Conecta la memoria USB o elige la partición. Los discos del sistema no se muestran.</string>
+  <string id="wiz.pick_empty">No hay ninguna unidad disponible. Conecta una memoria USB y pulsa «Actualizar lista».</string>
+
+  <string id="common.cancel">Cancelar</string>
+  <string id="common.next">Siguiente</string>
+
+  <string id="wiz.pw_title">Elige la contraseña</string>
+  <string id="wiz.pw_hint">La necesitarás cada vez que conectes la unidad. Si la olvidas, el Help Desk podrá ayudarte a restablecerla.</string>
+
+  <string id="common.password">Contraseña</string>
+  <string id="common.show_password">Mostrar contraseña</string>
+
+  <string id="wiz.rule_len">Al menos 12 caracteres</string>
+  <string id="wiz.rule_mix">Al menos tres tipos entre minúsculas, mayúsculas, números y símbolos</string>
+  <string id="wiz.rule_ascii">Sin letras acentuadas (para usarla en todos los sistemas)</string>
+
+  <string id="common.repeat_password">Repite la contraseña</string>
+  <string id="common.back">Atrás</string>
+
+  <string id="wiz.danger_title">Atención: todos los datos de la unidad se borrarán definitivamente.</string>
+  <string id="wiz.danger_text">Copia en otro lugar los archivos que quieras conservar antes de continuar. Después del cifrado podrás volver a copiarlos en la unidad protegida.</string>
+  <string id="wiz.confirm_check">He guardado mis archivos y quiero borrar y cifrar esta unidad</string>
+  <string id="wiz.go">Borrar y cifrar</string>
+  <string id="wiz.run_title">Cifrando…</string>
+  <string id="wiz.run_hint">No desconectes la unidad ni apagues el ordenador. Mientras tanto puedes seguir usando el ordenador.</string>
+  <string id="wiz.ph_prepare">Preparación de la unidad</string>
+  <string id="wiz.ph_wipe">Borrado seguro y relleno aleatorio</string>
+  <string id="wiz.ph_create">Creación del volumen cifrado</string>
+  <string id="wiz.ph_recovery">Generación de la clave de recuperación</string>
+  <string id="wiz.ph_escrow">Envío de la clave al Help Desk</string>
+  <string id="wiz.done_title">Unidad cifrada</string>
+
+  <string id="common.finish">Finalizar</string>
+
+  <string id="wiz.fail_title">El cifrado no se completó</string>
+
+  <string id="common.home">Volver al inicio</string>
+  <string id="common.retry">Reintentar</string>
+
+  <string id="part.s1">Disco</string>
+  <string id="part.s2">División</string>
+  <string id="part.s3">Confirmación</string>
+  <string id="part.s4">Ejecución</string>
+  <string id="part.pick_title">¿Qué disco quieres dividir?</string>
+  <string id="part.pick_hint">Puedes dividir una memoria USB o un disco externo en varias particiones, por ejemplo un área cifrada con Kripta y un área libre para intercambiar archivos. Los discos del sistema no se muestran.</string>
+  <string id="part.pick_empty">No hay ningún disco disponible. Conecta una memoria USB o un disco externo y pulsa «Actualizar lista».</string>
+  <string id="part.layout_title">¿Cómo quieres dividirlo?</string>
+  <string id="part.presets">Plantillas rápidas:</string>
+  <string id="part.preset_secure">Área cifrada + área libre</string>
+  <string id="part.preset_one">Una sola partición</string>
+  <string id="part.preset_two">Dos partes iguales</string>
+  <string id="part.preset_three">Tres partes iguales</string>
+  <string id="part.add">+ Añadir partición</string>
+  <string id="part.mbr">Esquema MBR (solo para televisores, autorradios y dispositivos antiguos)</string>
+  <string id="part.danger_title">Atención: todo el contenido del disco se borrará definitivamente, incluidas las particiones existentes.</string>
+  <string id="part.danger_text">Copia en otro lugar los archivos que quieras conservar antes de continuar.</string>
+  <string id="part.confirm_check">He guardado mis archivos y quiero borrar y dividir este disco</string>
+  <string id="part.go">Borrar y dividir</string>
+  <string id="part.run_title">Dividiendo…</string>
+  <string id="part.run_hint">No desconectes el disco. La operación suele tardar menos de un minuto.</string>
+  <string id="part.ph_prepare">Comprobación y preparación del disco</string>
+  <string id="part.ph_partition">Creación de las particiones</string>
+  <string id="part.ph_format">Formateo</string>
+  <string id="part.ph_finish">Comprobación del resultado</string>
+  <string id="part.done_title">Disco dividido</string>
+  <string id="part.done_text">Estas son las nuevas particiones.</string>
+  <string id="part.fail_title">La división no se completó</string>
+
+  <string id="set.lang_title">Idioma</string>
+  <string id="set.lang_hint">Elige el idioma de la interfaz. Puedes añadir más idiomas cargando un archivo XML traducido.</string>
+  <string id="set.lang_load">Cargar archivo de idioma (XML)…</string>
+  <string id="set.lang_export">Exportar plantilla XML</string>
+  <string id="set.cfg_title">Configuración de la empresa</string>
+  <string id="set.cfg_hint">Conecta Kripta con el Help Desk de tu empresa importando el archivo de configuración firmado que has recibido (extensión .kripta-config).</string>
+  <string id="set.cfg_import">Importar configuración firmada…</string>
+  <string id="set.setup_title">Componentes</string>
+  <string id="set.setup_hint">Kripta usa VeraCrypt para montar las unidades cifradas. Si falta o hay una versión más reciente, Kripta puede instalarla por ti.</string>
+  <string id="set.setup_auto">Comprobar en cada inicio si hay una versión más reciente de VeraCrypt</string>
+  <string id="set.setup_check">Comprobar ahora</string>
+  <string id="set.setup_install">Instalar</string>
+  <string id="set.about_title">Información</string>
+
+  <string id="unlock.title">Unidad cifrada</string>
+  <string id="unlock.forgot">He olvidado la contraseña</string>
+  <string id="unlock.ignore">Ignorar</string>
+  <string id="unlock.go">Desbloquear</string>
+
+  <string id="rec.title">Recuperación con el Help Desk</string>
+  <string id="rec.step2">Tras verificar tu identidad, te dictarán una **clave de recuperación** de 48 cifras.</string>
+  <string id="rec.step3">Introdúcela abajo y elige una contraseña nueva.</string>
+  <string id="rec.volume_id">Identificador de la unidad:</string>
+  <string id="rec.show">mostrar</string>
+  <string id="rec.key">Clave de recuperación</string>
+
+  <string id="common.new_password">Nueva contraseña</string>
+  <string id="common.repeat_new_password">Repite la nueva contraseña</string>
+  <string id="common.close">Cerrar</string>
+
+  <string id="rec.go">Restablecer contraseña</string>
+
+  <string id="chg.title">Cambiar contraseña</string>
+  <string id="chg.old">Contraseña actual</string>
+
+  <string id="cfgdlg.title">¿Importar esta configuración?</string>
+  <string id="cfgdlg.go">Importar</string>
+
+  <string id="setupdlg.title">Instalación de componentes</string>
+
+  <string id="pill.vc_missing">VeraCrypt no instalado</string>
+  <string id="pill.srv_ok">Archivo de claves accesible</string>
+  <string id="pill.srv_bad">No accesible</string>
+
+  <string id="alert.no_config">Kripta aún no está conectado con el Help Desk de tu empresa: {1}</string>
+  <string id="alert.import_config">Importar configuración</string>
+  <string id="alert.vc_missing">El motor de cifrado VeraCrypt no está instalado.</string>
+  <string id="alert.fuse_missing">Falta FUSE-T, el componente que permite a VeraCrypt abrir unidades en macOS.</string>
+  <string id="alert.can_install">Kripta puede instalarlo ahora.</string>
+  <string id="alert.contact_helpdesk">Contacta con el Help Desk para instalarlo.</string>
+  <string id="alert.install_now">Instalar ahora</string>
+  <string id="alert.vc_update">VeraCrypt {2} está disponible (instalada: {1}).</string>
+  <string id="alert.update_now">Actualizar</string>
+  <string id="alert.server_down">No se puede acceder al servidor del Help Desk: podrás desbloquear unidades, pero no cifrar otras nuevas hasta que vuelva la conexión.</string>
+  <string id="alert.pending">Claves de recuperación pendientes de envío al Help Desk: {1}.</string>
+  <string id="alert.retry_now">Reintentar ahora</string>
+
+  <string id="home.opened_in">abierta en {1}</string>
+  <string id="home.unlocked">Desbloqueada</string>
+  <string id="home.locked">Bloqueada</string>
+  <string id="home.lock">Bloquear</string>
+  <string id="home.lock_failed">Algunas unidades no se han bloqueado:</string>
+
+  <string id="common.open">Abrir</string>
+
+  <string id="dev.removable">Extraíble</string>
+  <string id="dev.internal">Disco interno</string>
+  <string id="dev.no_fs_maybe_encrypted">Unidad sin sistema de archivos (quizá ya cifrada)</string>
+  <string id="dev.unnamed">Partición sin nombre</string>
+  <string id="dev.no_fs">sin sistema de archivos</string>
+  <string id="dev.mounted_at">montada en {1}</string>
+  <string id="dev.encrypted_q">¿Cifrada?</string>
+  <string id="dev.drive">Unidad</string>
+
+  <string id="wiz.searching">Buscando unidades…</string>
+  <string id="wiz.waiting_auth">Esperando la autorización…</string>
+  <string id="wiz.done_text">«{1}» ya está protegida. Cuando la conectes, Kripta te pedirá la contraseña.</string>
+  <string id="wiz.escrow_ok">La clave de recuperación se ha guardado de forma segura en el Help Desk. No necesitas conservarla.</string>
+  <string id="wiz.escrow_pending">La clave de recuperación aún no se ha enviado ({1}). Kripta la enviará automáticamente en cuanto el servidor esté accesible: mantén Kripta abierto.</string>
+
+  <string id="sum.drive">Unidad</string>
+  <string id="sum.path">Ruta</string>
+  <string id="sum.capacity">Capacidad</string>
+  <string id="sum.content">Contenido actual</string>
+  <string id="sum.no_fs">ningún sistema de archivos reconocido</string>
+  <string id="sum.encryption">Cifrado</string>
+  <string id="sum.encryption_value">AES-256 (VeraCrypt) · sistema de archivos exFAT</string>
+  <string id="sum.recovery">Clave de recuperación</string>
+  <string id="sum.recovery_value">guardada automáticamente en el Help Desk</string>
+
+  <string id="rec.step1">Contacta con el Help Desk e indica tu nombre de usuario, el nombre del ordenador (**{1}**) y la unidad (**{2}**).</string>
+  <string id="rec.not_kripta">no es una unidad Kripta</string>
+  <string id="rec.ok">Contraseña restablecida. Ya puedes desbloquear la unidad con la nueva contraseña.</string>
+  <string id="rec.ok_escrowed">Se ha generado y guardado una nueva clave de recuperación.</string>
+  <string id="rec.ok_pending">La nueva clave de recuperación se enviará al Help Desk lo antes posible.</string>
+
+  <string id="chg.ok">Contraseña cambiada.</string>
+
+  <string id="part.searching">Buscando discos…</string>
+  <string id="part.current">Particiones actuales: {1}</string>
+  <string id="part.encrypted_q">¿cifrada?</string>
+  <string id="part.unnamed">sin nombre</string>
+  <string id="part.no_usable">Ninguna partición utilizable</string>
+  <string id="part.label_private">PRIVADO</string>
+  <string id="part.label_exchange">INTERCAMBIO</string>
+  <string id="part.label_data">DATOS</string>
+  <string id="part.err_none">Añade al menos una partición.</string>
+  <string id="part.err_no_space_last">No queda espacio para la última partición: reduce las anteriores.</string>
+  <string id="part.err_fs">El sistema de archivos de la partición {1} no está disponible en este ordenador.</string>
+  <string id="part.err_fs_limit">La partición {1} supera el límite de {2} en este sistema ({3}).</string>
+  <string id="part.encrypted">cifrada</string>
+  <string id="part.reserved">Espacio reservado para el sistema</string>
+  <string id="part.name">Nombre</string>
+  <string id="part.remaining">espacio restante</string>
+  <string id="part.encrypted_with_kripta">Cifrada con Kripta</string>
+  <string id="part.encrypt_after">Cifrada justo después, con tu contraseña</string>
+  <string id="part.to_encrypt">Para cifrar</string>
+  <string id="part.remove">Quitar</string>
+  <string id="part.scheme">Esquema</string>
+  <string id="part.scheme_mbr">MBR (compatibilidad con dispositivos antiguos)</string>
+  <string id="part.scheme_gpt">GPT (recomendado)</string>
+  <string id="part.partition_n">Partición {1}</string>
+  <string id="part.to_encrypt_kripta">para cifrar con Kripta</string>
+  <string id="part.detecting">detectándose…</string>
+  <string id="part.encrypt_now">Cifrar ahora</string>
+  <string id="part.encrypt_unavailable">Cifrado no disponible: comprueba VeraCrypt y la conexión con el Help Desk.</string>
+
+  <string id="fs.note.exfat">Recomendado: Windows, macOS y Linux, archivos de cualquier tamaño</string>
+  <string id="fs.note.fat32">Máxima compatibilidad (televisores, autorradios, impresoras); archivos de hasta 4 GB</string>
+  <string id="fs.note.ntfs_win">Solo Windows (solo lectura en macOS)</string>
+  <string id="fs.note.ntfs_linux">Windows; solo lectura en macOS</string>
+  <string id="fs.note.apfs">Solo Mac</string>
+  <string id="fs.note.hfs">Solo Mac, también versiones antiguas</string>
+  <string id="fs.note.ext4">Solo Linux</string>
+  <string id="fs.name.hfs">Mac OS Plus (con registro)</string>
+
+  <string id="set.lang_auto">Automático (idioma del sistema)</string>
+  <string id="set.lang_custom_meta">Archivo cargado · {1} textos · traducido al {2} %</string>
+  <string id="set.lang_replaces">sustituye el idioma incluido</string>
+  <string id="set.lang_remove">Quitar</string>
+  <string id="set.lang_loaded">Idioma «{1}» cargado (traducido al {2} %). Los textos que faltan se muestran en inglés.</string>
+  <string id="set.lang_exported">Plantilla guardada en {1}</string>
+  <string id="set.cfg_state">Estado</string>
+  <string id="set.cfg_none">Sin configurar</string>
+  <string id="set.cfg_signed">Configuración firmada</string>
+  <string id="set.cfg_manual">Instalada por TI</string>
+  <string id="set.cfg_org">Organización</string>
+  <string id="set.cfg_server">Servidor del Help Desk</string>
+  <string id="set.cfg_issued">Emitida el</string>
+  <string id="set.cfg_fingerprint">Huella de la firma</string>
+  <string id="set.cfg_update">Actualizar configuración…</string>
+  <string id="set.cfg_done">Configuración importada. Kripta está conectado con el Help Desk.</string>
+
+  <string id="cfgdlg.trust_new">Primera importación: compara la huella de la firma de arriba con la que te ha comunicado el Help Desk. Importa solo si coinciden. A partir de entonces Kripta solo aceptará configuraciones firmadas con la misma clave.</string>
+  <string id="cfgdlg.trust_pinned">Firmada con la misma clave que la configuración ya instalada.</string>
+  <string id="cfgdlg.trust_embedded">Firmada con una clave aprobada por tu empresa.</string>
+
+  <string id="set.setup_installed">instalada, versión {1}</string>
+  <string id="set.setup_not_installed">no instalado</string>
+  <string id="set.setup_present">presente</string>
+  <string id="set.setup_bundled">Versión incluida en Kripta</string>
+  <string id="set.setup_none">ninguna</string>
+  <string id="set.setup_latest">Última versión disponible</string>
+  <string id="set.setup_checked">comprobada el {1}</string>
+  <string id="set.setup_check_failed">la comprobación ha fallado ({1})</string>
+  <string id="set.setup_auto_install">Instalación automática</string>
+  <string id="set.setup_unsupported">no disponible para este sistema: instala VeraCrypt manualmente</string>
+  <string id="set.setup_update">Actualizar VeraCrypt</string>
+  <string id="set.setup_uptodate">VeraCrypt está actualizado.</string>
+  <string id="set.about_os">Sistema</string>
+  <string id="set.about_host">Nombre del ordenador</string>
+  <string id="set.about_lang">Idioma</string>
+
+  <string id="setupdlg.title_update">Actualización de VeraCrypt</string>
+  <string id="setupdlg.from_bundle">desde el paquete de Kripta</string>
+  <string id="setupdlg.from_download">descargada del sitio oficial y verificada</string>
+  <string id="setupdlg.done">Instalación completada: {1}.</string>
+  <string id="setupdlg.reboot">Reinicia el ordenador para completar la actualización.</string>
+
+  <string id="time.hm">{1} h {2} min</string>
+  <string id="time.ms">{1} min {2} s</string>
+
+  <string id="tray.open">Abrir Kripta</string>
+  <string id="tray.encrypt">Cifrar una unidad…</string>
+  <string id="tray.partition">Dividir en particiones…</string>
+  <string id="tray.lock_all">Bloquear todas las unidades</string>
+  <string id="tray.settings">Ajustes…</string>
+  <string id="tray.quit">Salir de Kripta</string>
+
+  <string id="auth.prompt">Kripta necesita la autorización de un administrador para completar la operación.</string>
+
+  <string id="prog.prepare">Preparando la unidad…</string>
+  <string id="prog.create">Creando el volumen cifrado…</string>
+  <string id="prog.format">Formateando en exFAT…</string>
+  <string id="prog.recovery">Generando la clave de recuperación…</string>
+  <string id="prog.recovery_done">Clave de recuperación protegida.</string>
+  <string id="prog.speed">{1} MB/s · quedan unos {2:dur}</string>
+  <string id="prog.recovery_check">Comprobando la clave de recuperación…</string>
+  <string id="prog.new_password">Estableciendo la nueva contraseña…</string>
+  <string id="prog.new_recovery">Generando una nueva clave de recuperación…</string>
+  <string id="prog.disk_check">Comprobando el disco…</string>
+  <string id="prog.part_and_format">Creando particiones y formateando…</string>
+  <string id="prog.unmount">Desmontando la unidad…</string>
+  <string id="prog.wipe_table">Borrando la tabla de particiones…</string>
+  <string id="prog.part_create">Creando las particiones…</string>
+  <string id="prog.formatting">Formateando {1} ({2})…</string>
+  <string id="prog.verify_result">Comprobando el resultado…</string>
+  <string id="prog.download">Descarga: {1:size} de {2:size}</string>
+  <string id="prog.verify_installer">Comprobando la firma oficial de VeraCrypt…</string>
+  <string id="prog.install_vc">Instalando VeraCrypt…</string>
+  <string id="prog.install_fuse">Instalando FUSE-T…</string>
+
+  <string id="err.pw_mismatch">Las contraseñas no coinciden.</string>
+  <string id="err.pw_short">La contraseña debe tener al menos 12 caracteres.</string>
+  <string id="err.pw_long">La contraseña no puede superar los 128 caracteres.</string>
+  <string id="err.pw_ascii">Usa solo letras sin acentos, números, espacios y símbolos estándar.</string>
+  <string id="err.pw_classes">Usa al menos tres tipos entre: minúsculas, mayúsculas, números, símbolos.</string>
+  <string id="err.config_missing">no se encuentra la configuración de la empresa ({1}). Importa el archivo de configuración recibido del Help Desk.</string>
+  <string id="err.config_invalid">Configuración de la empresa no válida.</string>
+  <string id="err.config_pubkey">La clave pública del servidor en la configuración no es válida.</string>
+  <string id="err.config_token">Falta el token de registro en la configuración.</string>
+  <string id="err.config_https">La dirección del servidor debe empezar por https://.</string>
+  <string id="err.cfg_format">El archivo no es un paquete de configuración de Kripta.</string>
+  <string id="err.cfg_too_big">El archivo es demasiado grande para ser un paquete de configuración.</string>
+  <string id="err.cfg_bad_key">La clave de firma del paquete no es válida.</string>
+  <string id="err.cfg_bad_signature">La firma del paquete no es válida: el archivo se ha modificado o está dañado.</string>
+  <string id="err.cfg_untrusted">El paquete no está firmado con una clave aprobada por tu empresa.</string>
+  <string id="err.cfg_other_signer">El paquete está firmado con una clave distinta de la de la configuración instalada (huella esperada: {1}). Contacta con el Help Desk.</string>
+  <string id="err.cfg_managed">En este ordenador la configuración la gestiona TI y no puede sustituirse con un paquete.</string>
+  <string id="err.cfg_older">El paquete es más antiguo que la configuración instalada.</string>
+  <string id="err.busy">Ya hay otra operación en curso.</string>
+  <string id="err.server_unreachable_encrypt">No se puede acceder al servidor del Help Desk ({1}). El cifrado no se ha iniciado.</string>
+  <string id="err.not_unlocked">Unidad no desbloqueada por Kripta.</string>
+  <string id="err.disk_has_unlocked">El disco contiene una unidad Kripta desbloqueada: bloquéala antes de continuar.</string>
+  <string id="err.ca_read">No se puede leer el certificado de la CA de la empresa.</string>
+  <string id="err.server_rejected">El servidor ha rechazado la clave: {1}</string>
+  <string id="err.vc_missing">VeraCrypt no está instalado en este ordenador.</string>
+  <string id="err.not_kripta">La unidad seleccionada no es una unidad cifrada con Kripta.</string>
+  <string id="err.wrong_password">Contraseña incorrecta.</string>
+  <string id="err.slot_verify">Falló la verificación del espacio de recuperación.</string>
+  <string id="err.recovery_verify">Falló la verificación de la clave de recuperación.</string>
+  <string id="err.dismount_busy">No se puede desmontar la unidad: cierra los archivos abiertos y vuelve a intentarlo.</string>
+  <string id="err.dismount_busy_at">No se puede desmontar {1}: cierra los archivos abiertos y vuelve a intentarlo.</string>
+  <string id="err.too_small">La unidad es demasiado pequeña (mínimo 16 MB).</string>
+  <string id="err.volume_verify">Falló la verificación del volumen creado.</string>
+  <string id="err.volume_params">Parámetros del volumen inesperados.</string>
+  <string id="err.recovery_format">La clave de recuperación tiene 48 cifras.</string>
+  <string id="err.recovery_wrong">Clave de recuperación incorrecta.</string>
+  <string id="err.new_password_verify">Falló la verificación de la nueva contraseña.</string>
+  <string id="err.old_password_wrong">La contraseña actual no es correcta.</string>
+  <string id="err.need_admin">Kripta debe ejecutarse como administrador.</string>
+  <string id="err.helper_died">El proceso con privilegios terminó de forma inesperada.</string>
+  <string id="err.auth_cancelled">Autorización de administrador cancelada o denegada.</string>
+  <string id="err.auth_timeout">Se agotó el tiempo de espera de la autorización.</string>
+  <string id="err.helper_auth">No se pudo autenticar el proceso con privilegios.</string>
+  <string id="err.tool_missing">Programa del sistema no disponible: {1}</string>
+  <string id="err.tool_failed">{1} ha fallado: {2}</string>
+  <string id="err.device_not_found">Dispositivo {1} no encontrado o no permitido (¿disco del sistema?).</string>
+  <string id="err.open_device">No se puede abrir {1}.</string>
+  <string id="err.lock_volume_busy">No se puede bloquear el volumen: cierra las ventanas y programas que usan la unidad y vuelve a intentarlo.</string>
+  <string id="err.vc_start">No se puede iniciar VeraCrypt.</string>
+  <string id="err.no_drive_letter">No hay ninguna letra de unidad libre.</string>
+  <string id="err.vc_mount_failed">VeraCrypt no ha montado el volumen (contraseña incorrecta o controlador de VeraCrypt inactivo).</string>
+  <string id="err.format_failed">El formateo ha fallado: {1}</string>
+  <string id="err.part_scheme">Esquema de particiones no válido.</string>
+  <string id="err.part_none">Indica al menos una partición.</string>
+  <string id="err.part_max">Con el esquema {1} se pueden crear como máximo {2} particiones.</string>
+  <string id="err.part_mbr_2tb">El esquema MBR no admite discos de más de 2 TB: usa GPT.</string>
+  <string id="err.part_fs_unavailable">El sistema de archivos «{1}» no está disponible en este ordenador.</string>
+  <string id="err.part_too_small">La partición {1} es demasiado pequeña (mínimo {2} MB).</string>
+  <string id="err.part_too_small_last">La partición {1} es demasiado pequeña (mínimo {2} MB): reduce las particiones anteriores.</string>
+  <string id="err.part_too_big">La partición {1} supera el tamaño máximo para {2} ({3} GB en este sistema).</string>
+  <string id="err.part_over_capacity">Las particiones superan la capacidad del disco.</string>
+  <string id="err.disk_mismatch">El disco conectado no coincide con el seleccionado. Actualiza la lista y vuelve a intentarlo.</string>
+  <string id="err.parts_not_detected">El sistema no ha detectado las nuevas particiones. Desconecta y vuelve a conectar la unidad.</string>
+  <string id="err.fuse_missing">FUSE-T no está instalado y el paquete de Kripta no lo contiene. Contacta con el Help Desk.</string>
+  <string id="err.vc_no_installer">No hay ningún instalador de VeraCrypt adecuado para este ordenador.</string>
+  <string id="err.vc_signature">La firma oficial de VeraCrypt no es válida: instalación cancelada.</string>
+  <string id="err.vc_hash">El archivo {1} no coincide con la versión firmada por VeraCrypt: instalación cancelada.</string>
+  <string id="err.vc_release">No se puede leer la última versión publicada de VeraCrypt.</string>
+  <string id="err.vc_update_mounted">Bloquea todas las unidades cifradas antes de actualizar VeraCrypt.</string>
+  <string id="err.lang_too_big">El archivo de idioma es demasiado grande (máximo 512 KB).</string>
+  <string id="err.lang_xml">El archivo de idioma no es un XML válido. {1}</string>
+  <string id="err.lang_root">El archivo no es un archivo de idioma de Kripta (falta el elemento raíz &lt;kripta-language&gt;).</string>
+  <string id="err.lang_format">Versión del formato del archivo de idioma no admitida.</string>
+  <string id="err.lang_code">Código de idioma no válido: «{1}» (ejemplos válidos: pt, pt-BR, zh-Hant).</string>
+  <string id="err.lang_name">Falta el nombre del idioma (atributo name).</string>
+  <string id="err.lang_dir">El atributo dir debe ser «ltr» o «rtl».</string>
+  <string id="err.lang_element">Elemento no permitido en el archivo de idioma: &lt;{1}&gt;.</string>
+  <string id="err.lang_id">Identificador de texto no válido: «{1}».</string>
+  <string id="err.lang_markup">El texto «{1}» contiene etiquetas: solo se admite texto sin formato.</string>
+  <string id="err.lang_empty">El archivo de idioma no contiene textos.</string>
+
+  <!-- 1.2: avvio automatico -->
+  <string id="set.startup_title">Inicio automático</string>
+  <string id="set.startup_hint">Kripta se inicia al iniciar sesión y permanece a la escucha en la barra de menús (macOS) o en el área de notificación (Windows, Linux) para pedirte la contraseña en cuanto conectes una unidad cifrada.</string>
+  <string id="set.startup_auto">Iniciar Kripta automáticamente al iniciar sesión</string>
+  <string id="set.startup_on">Activado: Kripta se iniciará en el próximo inicio de sesión.</string>
+  <string id="set.startup_off">Desactivado: Kripta no se iniciará al iniciar sesión y no detectará las unidades hasta que lo abras.</string>
+  <string id="err.autostart">No se pudo cambiar el inicio automático: {1}</string>
+
+  <!-- 2.0 -->
+  <string id="su.title">Bienvenido a Kripta</string>
+  <string id="su.hint">Elige cómo usar Kripta en este ordenador. Solo se elige una vez.</string>
+  <string id="su.client">Cliente</string>
+  <string id="su.client_text">Cifra memorias USB y particiones en este ordenador.</string>
+  <string id="su.server">Servidor</string>
+  <string id="su.server_text">Guarda las claves de recuperación de los equipos de la empresa y gestiona tokens y equipos. Instálalo en un ordenador siempre encendido.</string>
+  <string id="su.mode_title">¿Uso personal o de empresa?</string>
+  <string id="su.personal">Personal</string>
+  <string id="su.personal_text">Sin servidor. La clave de recuperación se te muestra tras cada cifrado y la guardas tú.</string>
+  <string id="su.enterprise">Empresa</string>
+  <string id="su.enterprise_text">Requiere el archivo de configuración firmado por el Help Desk (.kripta-config). Las claves de recuperación se guardan en el servidor de la empresa.</string>
+  <string id="su.personal_title">Uso personal</string>
+  <string id="su.personal_warn_title">La clave de recuperación será solo tuya.</string>
+  <string id="su.personal_warn">Tras cada cifrado Kripta te muestra una clave de recuperación de 48 cifras que permite restablecer la contraseña. Kripta no la guarda ni la envía a nadie. Si pierdes la contraseña y la clave, los datos de la unidad son irrecuperables.</string>
+  <string id="su.personal_ack">Lo entiendo: guardaré la clave de recuperación bajo mi propia responsabilidad</string>
+  <string id="su.confirm">Confirmar</string>
+  <string id="su.enterprise_title">Configuración de empresa</string>
+  <string id="su.enterprise_hint">Importa el archivo .kripta-config recibido del Help Desk. Tras la importación el archivo se elimina de este ordenador.</string>
+  <string id="su.pick_file">Elegir el archivo de configuración…</string>
+  <string id="su.server_title">Configuración del servidor</string>
+  <string id="su.server_hint">Kripta crea las claves del servidor, un certificado para el canal cifrado y la cuenta de administrador, y se instala como servicio del sistema. Los equipos se comunican con el servidor solo por este puerto, mediante un canal TLS verificado.</string>
+  <string id="su.srv_host">Nombre o dirección del servidor (como lo alcanzan los equipos)</string>
+  <string id="su.srv_host_hint">Puedes indicar varios nombres o direcciones separados por comas: el primero se escribe en los archivos de configuración.</string>
+  <string id="su.srv_port">Puerto</string>
+  <string id="su.srv_org">Organización</string>
+  <string id="su.srv_admin">Usuario administrador de la consola</string>
+  <string id="su.srv_go">Configurar el servidor</string>
+  <string id="su.srv_working">Configurando…</string>
+  <string id="su.srv_pw_short">La contraseña del administrador debe tener al menos 12 caracteres.</string>
+  <string id="su.srv_host_missing">Indica el nombre o la dirección del servidor.</string>
+  <string id="su.srv_done">Servidor configurado y en marcha</string>
+  <string id="su.srv_backup_title">Haz ahora una copia de la clave privada del servidor.</string>
+  <string id="su.srv_backup">El archivo {1} descifra las claves de recuperación guardadas. Cópialo en un lugar seguro y separado del servidor (por ejemplo una memoria cifrada en una caja fuerte): sin él, las claves y las copias de seguridad son irrecuperables.</string>
+  <string id="srv.title">Kripta Server</string>
+  <string id="srv.state">Estado</string>
+  <string id="srv.console">Abrir la consola de administración</string>
+  <string id="srv.console_hint">La consola se abre en el navegador. En el primer acceso el navegador avisa de un certificado no reconocido: comprueba que la huella coincide con la de arriba y continúa.</string>
+  <string id="srv.howto">Cómo conectar los equipos</string>
+  <string id="srv.howto1">Accede a la consola con la cuenta de administrador.</string>
+  <string id="srv.howto2">Abre «Tokens y configuraciones» y crea un token (con caducidad y número máximo de equipos).</string>
+  <string id="srv.howto3">Entrega el archivo .kripta-config descargado a quien instale Kripta en los equipos: el instalador lo importa y después lo elimina.</string>
+  <string id="srv.howto4">Los equipos registrados aparecen en «Equipos», donde puedes revocarlos.</string>
+  <string id="srv.up">El servidor funciona en el puerto {1}.</string>
+  <string id="srv.down">El servidor no responde: {1}</string>
+  <string id="srv.no_service">El servicio del sistema no está instalado: el servidor no se iniciará automáticamente.</string>
+  <string id="srv.org">Organización</string>
+  <string id="srv.address">Dirección</string>
+  <string id="srv.legacy">Puerto en retirada</string>
+  <string id="srv.legacy_until">{1}, activo hasta el {2}</string>
+  <string id="srv.fingerprint">Huella del certificado</string>
+  <string id="srv.signing">Huella de la firma</string>
+  <string id="srv.config">Configuración</string>
+  <string id="key.title">Tu clave de recuperación</string>
+  <string id="key.text">Guárdala ahora en un lugar seguro, separado de la unidad (impresa, en un gestor de contraseñas). Sirve para restablecer la contraseña si la olvidas. Kripta no la guarda: es la única vez que la ves.</string>
+  <string id="key.volume">Identificador de la unidad: {1}</string>
+  <string id="key.copy">Copiar</string>
+  <string id="key.copied">Copiada</string>
+  <string id="key.save">Guardar en archivo…</string>
+  <string id="key.saved">Guardada</string>
+  <string id="key.ack">He guardado la clave de recuperación en un lugar seguro</string>
+  <string id="key.file">Kripta — clave de recuperación\n\nUnidad: {1}\nIdentificador de la unidad: {2}\nClave de recuperación: {3}\nCreada: {4}\n\nUso: Kripta › Desbloquear › He olvidado la contraseña. Tras el uso Kripta genera una nueva clave.\nGuarda este archivo lejos de la unidad y elimínalo si lo imprimes.\n</string>
+  <string id="rec.title_personal">Recuperación con la clave de recuperación</string>
+  <string id="rec.personal_hint">Introduce la clave de recuperación de 48 cifras que guardaste al cifrar la unidad y elige una nueva contraseña.</string>
+  <string id="rec.ok_personal">La clave usada ya no es válida: guarda la nueva clave aquí abajo.</string>
+  <string id="wiz.pw_hint_personal">La necesitarás cada vez que conectes la unidad. Si la olvidas, podrás restablecerla con la clave de recuperación que Kripta te mostrará al final.</string>
+  <string id="home.f4_text_personal">Con tu clave de recuperación</string>
+  <string id="set.cfg_cert">Huella del certificado del servidor</string>
+  <string id="set.cfg_device">Equipo</string>
+  <string id="set.cfg_dev_registered">registrado</string>
+  <string id="set.cfg_dev_revoked">revocado por el administrador</string>
+  <string id="set.cfg_dev_pending">registro en el próximo contacto con el servidor</string>
+  <string id="set.cfg_personal">Uso personal (sin servidor). Puedes pasar a una configuración de empresa importando un archivo .kripta-config.</string>
+  <string id="set.cfg_deleted">El archivo de configuración se ha eliminado.</string>
+  <string id="set.cfg_not_deleted">No se pudo eliminar el archivo de configuración ({1}): elimínalo manualmente.</string>
+  <string id="set.cfg_enrolled">Equipo registrado en el servidor.</string>
+  <string id="set.cfg_enroll_later">El registro en el servidor ha fallado y se reintentará: {1}</string>
+  <string id="alert.device_revoked">El administrador ha revocado este equipo: no puede depositar claves de recuperación. Contacta con el Help Desk para obtener un nuevo archivo de configuración.</string>
+  <string id="err.config_host">Configuración de empresa no válida: dirección o puerto del servidor</string>
+  <string id="err.config_pin">Configuración de empresa no válida: huella del certificado del servidor ausente o incorrecta</string>
+  <string id="err.role_mode">Elige uso personal o de empresa.</string>
+  <string id="err.role_needs_config">Para el uso de empresa importa el archivo de configuración del Help Desk.</string>
+  <string id="err.role_locked">Este ordenador lo gestiona la empresa: el modo no se puede cambiar.</string>
+  <string id="err.role_already_set">El rol de este ordenador ya se ha elegido. Para cambiarlo un administrador debe ejecutar «kripta setup --reset».</string>
+  <string id="err.role_is_server">Este ordenador está configurado como Kripta Server.</string>
+  <string id="err.role_missing">Kripta aún no está configurado: elige el rol de este ordenador.</string>
+  <string id="err.role_server_setup">El rol Servidor se activa al completar la configuración del servidor.</string>
+  <string id="err.server_service">Servidor configurado, pero la instalación del servicio del sistema ha fallado</string>
+  <string id="err.server_unreachable">Servidor inaccesible: {1}</string>
+  <string id="err.server_info">No se encuentra la información del servidor ({1}). ¿Está configurado el servidor?</string>
+  <string id="err.srv_token_invalid">El token del archivo de configuración no es válido o ha sido revocado: pide un nuevo archivo al Help Desk.</string>
+  <string id="err.srv_token_expired">El token del archivo de configuración ha caducado: pide un nuevo archivo al Help Desk.</string>
+  <string id="err.srv_token_exhausted">El archivo de configuración ya se ha usado para el número máximo de equipos: pide un nuevo archivo al Help Desk.</string>
+  <string id="err.srv_device_revoked">El administrador ha revocado este equipo.</string>
+  <string id="err.srv_device_conflict">La identidad de este equipo entra en conflicto con otro ya registrado: contacta con el Help Desk.</string>
+  <string id="err.srv_device_unknown">Equipo no registrado en el servidor.</string>
+  <string id="err.srv_pin_mismatch">El certificado del servidor no coincide con el de la configuración de empresa: conexión rechazada (posible interceptación o servidor sustituido). Contacta con el Help Desk.</string>
+  <string id="err.no_device_identity">Falta la identidad del equipo: vuelve a importar el archivo de configuración.</string>
+  <string id="err.need_service">El servicio Kripta Helper no está activo. Reinstala Kripta o pide al administrador que inicie el servicio «Kripta Helper».</string>
+
+  <!-- 2.0 fase 2 -->
+  <string id="su.db_title">Almacén de claves</string>
+  <string id="su.db_sqlite">Base de datos integrada (recomendado): nada que instalar, copias diarias automáticas</string>
+  <string id="su.db_pg">PostgreSQL de la empresa</string>
+  <string id="su.db_ms">Microsoft SQL Server de la empresa</string>
+  <string id="su.db_host">Servidor de base de datos</string>
+  <string id="su.db_name">Nombre de la base de datos</string>
+  <string id="su.db_user">Usuario</string>
+  <string id="su.db_tls">Cifrado de la conexión</string>
+  <string id="su.db_tls_require">Cifrada (recomendado)</string>
+  <string id="su.db_tls_verify">Cifrada con verificación del certificado</string>
+  <string id="su.db_tls_disable">Sin cifrar (solo redes de confianza)</string>
+  <string id="su.db_hint">El usuario debe poder crear tablas en la base de datos: Kripta las crea en el primer arranque. La copia de seguridad de la base de datos corresponde a la empresa; las copias de Kripta siguen disponibles como copia adicional.</string>
+  <string id="su.db_test">Probar conexión</string>
+  <string id="su.db_test_ok">Conexión correcta: {1}</string>
+  <string id="srv.storage_title">Almacén y copias de seguridad</string>
+  <string id="srv.storage_hint">El destino, la hora, la rotación y los avisos por correo de las copias se configuran en la consola (pestaña Copias). Desde la misma consola, abierta en este ordenador, se imprimen las hojas de custodia de la clave privada (pestaña Clave del servidor).</string>
+  <string id="srv.storage">Almacén</string>
+  <string id="srv.bk_dest">Copia de seguridad</string>
+  <string id="srv.bk_off">desactivada</string>
+  <string id="srv.bk_last">Última copia correcta</string>
+  <string id="srv.bk_never">nunca</string>
+  <string id="srv.bk_next">Próxima copia</string>
+  <string id="srv.bk_failed">La última copia ha FALLADO: {1}</string>
+  <string id="srv.bk_same_disk">Las copias están en el mismo disco que el servidor: configura una carpeta de red, un almacén S3 o un servidor SFTP en la consola.</string>
+  <string id="srv.bk_external">El almacén es una base de datos de la empresa: su copia de seguridad corresponde a la empresa. También puedes activar las copias de Kripta desde la consola.</string>
+
+  <!-- 2.0 fase 3 -->
+  <string id="prot.title">Protección USB</string>
+  <string id="prot.hint">Protege el ordenador de memorias infectadas o manipuladas: bloquea el inicio automático de programas, los dispositivos que se hacen pasar por teclados (BadUSB) y comprueba las unidades al insertarlas.</string>
+  <string id="prot.locked">Directivas definidas por la empresa: no se pueden cambiar en este ordenador.</string>
+  <string id="prot.autorun">Bloquear la ejecución automática de programas desde las unidades</string>
+  <string id="prot.hid">Bloquear los dispositivos nuevos que se presentan como teclado (BadUSB)</string>
+  <string id="prot.hid_hint">Los teclados y ratones ya usados siguen funcionando; para conectar otros nuevos hace falta un administrador.</string>
+  <string id="prot.av">Comprobar las unidades extraíbles al insertarlas y tras desbloquearlas</string>
+  <string id="prot.action">Si se encuentra una amenaza</string>
+  <string id="prot.action_warn">Avisarme</string>
+  <string id="prot.action_eject">Avisarme y expulsar la unidad</string>
+  <string id="prot.save">Aplicar</string>
+  <string id="prot.saved">Ajustes aplicados.</string>
+  <string id="prot.engine">Motor antivirus: {1}</string>
+  <string id="prot.no_engine">No se ha encontrado ningún motor antivirus: solo se comprueban los archivos sospechosos. Para una comprobación completa instala ClamAV (macOS: brew install clamav; Linux: apt/dnf install clamav).</string>
+  <string id="prot.no_engine_win">Microsoft Defender no está disponible: solo se comprueban los archivos sospechosos.</string>
+  <string id="prot.st_active">Activo</string>
+  <string id="prot.st_inactive">No activo</string>
+  <string id="prot.st_not_needed">No necesario en este sistema</string>
+  <string id="prot.st_managed_by_os">Gestionado por el sistema operativo</string>
+  <string id="prot.st_unavailable">No disponible: {1}</string>
+  <string id="prot.st_error">Error: {1}</string>
+  <string id="scan.running">Comprobación antivirus de «{1}» en curso…</string>
+  <string id="scan.meta">{1} archivos de riesgo comprobados de {2} elementos · {3}.</string>
+  <string id="scan.heuristics_only">solo comprobación de archivos sospechosos</string>
+  <string id="scan.truncated">Comprobación parcial: unidad muy grande.</string>
+  <string id="scan.threats">Amenazas encontradas en «{1}»: {2}.</string>
+  <string id="scan.threats_ejected">Amenazas encontradas en «{1}»: {2}. La unidad se ha expulsado.</string>
+  <string id="scan.warnings">Elementos sospechosos en «{1}»: {2}.</string>
+  <string id="scan.clean">Ninguna amenaza en «{1}».</string>
+  <string id="scan.engine_error">El motor antivirus ha indicado un problema: {1}</string>
+  <string id="scan.details">Detalles</string>
+  <string id="scan.eject">Expulsar la unidad</string>
+  <string id="scan.dlg_threats">Amenaza encontrada</string>
+  <string id="scan.dlg_warnings">Elementos sospechosos</string>
+  <string id="scan.dlg_threats_text">La unidad «{1}» contiene archivos infectados. No los abras y entrega la unidad al Help Desk.</string>
+  <string id="scan.dlg_threats_ejected">La unidad «{1}» contiene archivos infectados y se ha expulsado. Entrégala al Help Desk.</string>
+  <string id="scan.dlg_warnings_text">La unidad «{1}» contiene elementos típicos de las memorias infectadas. No los abras si no sabes de dónde vienen.</string>
+  <string id="scan.w_autorun">autorun.inf: archivo de inicio automático, usado casi solo por virus</string>
+  <string id="scan.w_double_ext">doble extensión: un programa que se hace pasar por documento</string>
+  <string id="scan.w_rtlo">nombre con caracteres que invierten el texto: un programa que se hace pasar por documento</string>
+  <string id="scan.w_lnk_worm">acceso directo junto a una carpeta oculta: patrón típico de gusanos USB</string>
+  <string id="scan.e_no_db">faltan las firmas antivirus: ejecuta freshclam</string>
+  <string id="err.policy_format">Directivas de protección no válidas</string>
+  <string id="err.policy_signature">Firma de las directivas de protección no válida</string>
+  <string id="err.policy_not_enterprise">Las directivas de empresa solo se aplican a los equipos de la empresa</string>
+  <string id="err.policy_untrusted">Directivas firmadas con una clave no reconocida</string>
+  <string id="err.policy_older">Directivas más antiguas que las instaladas</string>
+
+  <!-- Fase 4: profili di cifratura, sblocco automatico, keyfile -->
+  <string id="enc.title">Cifrado de las nuevas unidades</string>
+  <string id="enc.hint">Las unidades son siempre volúmenes VeraCrypt estándar que se abren en Windows, macOS y Linux. Los perfiles más robustos frenan a quien intenta adivinar la contraseña, a cambio de unos segundos más al desbloquear.</string>
+  <string id="enc.locked">Perfil decidido por la empresa: no se puede cambiar en este equipo.</string>
+  <string id="enc.profile">Perfil</string>
+  <string id="enc.standard">Estándar — AES (el más rápido)</string>
+  <string id="enc.elevato">Elevado — cascada AES-Twofish-Serpent, PIM alto</string>
+  <string id="enc.massimo">Máximo — cascada, PIM más alto y archivo de claves</string>
+  <string id="enc.saved">Perfil guardado: se aplica a las unidades que cifres a partir de ahora.</string>
+  <string id="enc.f_aes">Algoritmo AES-256 con aceleración por hardware</string>
+  <string id="enc.f_pim0">Iteraciones predeterminadas de VeraCrypt (500 000)</string>
+  <string id="enc.f_fast">Desbloqueo y transferencias más rápidos</string>
+  <string id="enc.f_cascade">Tres algoritmos en cascada: Serpent, Twofish y AES</string>
+  <string id="enc.f_pim1000">PIM 1000: aproximadamente el doble de iteraciones (1 015 000)</string>
+  <string id="enc.f_pim2000">PIM 2000: aproximadamente cuatro veces las iteraciones (2 015 000)</string>
+  <string id="enc.f_keyfile">Archivo de claves: además de la contraseña se necesita un archivo secreto custodiado por Kripta</string>
+  <string id="enc.f_slower">Transferencias 2–3 veces más lentas y desbloqueo unos segundos más largo</string>
+  <string id="enc.f_keyfile_personal">Guarda una copia del archivo de claves cuando Kripta te lo proponga: sin ella, la unidad solo se abre en este equipo (o con la clave de recuperación).</string>
+  <string id="enc.auto_on">Desbloqueo automático activo en los equipos de la empresa (caché sin conexión: {1} días).</string>
+  <string id="enc.auto_off">Desbloqueo automático no activo: las unidades se abren con la contraseña.</string>
+  <string id="enc.store_keychain">Secretos del equipo en el llavero del Sistema.</string>
+  <string id="enc.store_dpapi">Secretos del equipo protegidos con DPAPI, accesibles solo para el servicio Kripta.</string>
+  <string id="enc.store_systemd-creds">Secretos del equipo cifrados con systemd-creds (TPM2 si existe).</string>
+  <string id="enc.store_file">Secretos del equipo en un archivo que solo leen los administradores.</string>
+  <string id="sum.enc_standard">Estándar: AES-256 (VeraCrypt) · exFAT</string>
+  <string id="sum.enc_elevato">Elevado: AES-Twofish-Serpent, PIM 1000 (VeraCrypt) · exFAT</string>
+  <string id="sum.enc_massimo">Máximo: AES-Twofish-Serpent, PIM 2000 + archivo de claves (VeraCrypt) · exFAT</string>
+  <string id="sum.unlock">Desbloqueo</string>
+  <string id="sum.unlock_auto">Automático en los equipos de la empresa (contraseña aleatoria)</string>
+  <string id="wiz.pw_auto">Desbloqueo automático activo: Kripta asigna a la unidad una contraseña aleatoria que nadie conoce. La unidad se abrirá sola en los equipos de la empresa y será ilegible en cualquier otro.</string>
+  <string id="wiz.auto_done">La unidad se abrirá automáticamente en los equipos de la empresa, sin contraseña.</string>
+  <string id="kf.save_hint">Perfil Máximo: guarda una copia del archivo de claves en un lugar seguro (no en la propia unidad). La necesitas para abrirla en otro equipo.</string>
+  <string id="kf.save">Guardar el archivo de claves…</string>
+  <string id="kf.saved">Archivo de claves guardado</string>
+  <string id="unlock.kf_hint">Esta unidad usa el perfil Máximo y necesita también su archivo de claves, que no está en este equipo. Elige la copia que guardaste.</string>
+  <string id="unlock.kf_pick">Elegir el archivo de claves…</string>
+  <string id="unlock.readonly">La unidad se abrió en solo lectura: en este equipo la empresa solo permite escribir en sus propias unidades cifradas.</string>
+  <string id="home.readonly">Solo lectura</string>
+  <string id="rec.auto">Unidad con desbloqueo automático: tras la recuperación Kripta le asigna una nueva contraseña aleatoria y seguirá abriéndose sola en los equipos de la empresa.</string>
+  <string id="rec.ok_auto">Unidad recuperada: se ha establecido una nueva contraseña aleatoria.</string>
+  <string id="prot.company">Escritura permitida solo en las unidades cifradas de la empresa</string>
+  <string id="err.keyfile_needed">Esta unidad requiere también su archivo de claves (perfil Máximo): elígelo abajo.</string>
+  <string id="err.keyfile_invalid">El archivo de claves elegido está vacío o no se puede leer.</string>
+  <string id="err.keyfile_missing">Este equipo no guarda el archivo de claves de la unidad.</string>
+  <string id="err.auto_unlock_unavailable">Esta unidad no usa el desbloqueo automático: introduce la contraseña.</string>
+  <string id="err.auto_unlock_unknown">El servidor no reconoce esta unidad como de la empresa: contacta con el Help Desk.</string>
+  <string id="err.auto_unlock_mismatch">La contraseña proporcionada por el servidor no abre la unidad: contacta con el Help Desk.</string>
+  <string id="err.auto_unlock_no_password">Esta unidad se desbloquea automáticamente y no tiene contraseña que cambiar.</string>
+  <string id="err.unlock_offline">Servidor inaccesible y ninguna autorización válida en caché para esta unidad ({1}).</string>
+</kripta-language>

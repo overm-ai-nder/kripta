@@ -1,0 +1,32 @@
+{
+  "bundle": {
+    "resources": {
+      "resources/veracrypt/linux/": "veracrypt/"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "exfatprogs",
+          "policykit-1",
+          "libayatana-appindicator3-1"
+        ],
+        "files": {
+          "/etc/xdg/autostart/kripta.desktop": "installer/kripta-autostart.desktop"
+        },
+        "postInstallScript": "installer/linux-postinst.sh",
+        "preRemoveScript": "installer/linux-prerm.sh"
+      },
+      "rpm": {
+        "depends": [
+          "exfatprogs",
+          "libayatana-appindicator-gtk3"
+        ],
+        "files": {
+          "/etc/xdg/autostart/kripta.desktop": "installer/kripta-autostart.desktop"
+        },
+        "postInstallScript": "installer/linux-postinst.sh",
+        "preRemoveScript": "installer/linux-prerm.sh"
+      }
+    }
+  }
+}

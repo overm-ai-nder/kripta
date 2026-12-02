@@ -1,0 +1,449 @@
+<!-- title: Kripta — Manuel utilisateur -->
+<div class="cover">
+  <div class="cover-top"><img class="em" src="img/emblem-1024.png" alt=""><img class="wm" src="img/wordmark-white.png" alt="Kripta"></div>
+  <h1>Manuel utilisateur</h1>
+  <p class="sub">Chiffrement guidé des clés USB et des partitions, avec récupération du mot de passe via le Help Desk de l'entreprise.</p>
+  <div class="shot"><img src="img/banner.png" alt=""></div>
+  <div class="foot"><span>Version 2.0 · Windows · macOS · Linux</span><span>Décembre 2026</span></div>
+  <div class="bar"></div>
+</div>
+
+<section class="chapter">
+  <h2>Sommaire</h2>
+  <ol class="toc">
+    <li><span class="n">1</span>Qu'est-ce que Kripta<span class="d">à quoi il sert, ce qu'il vous faut</span></li>
+    <li><span class="n">2</span>Premier démarrage<span class="d">configuration de l'entreprise et composants</span></li>
+    <li><span class="n">3</span>La fenêtre principale<span class="d">indicateurs, alertes, icône</span></li>
+    <li><span class="n">4</span>Chiffrer un lecteur<span class="d">l'assistant en 4 étapes</span></li>
+    <li><span class="n">5</span>Diviser un disque en partitions<span class="d">zone chiffrée et zone libre</span></li>
+    <li><span class="n">6</span>Utiliser un lecteur chiffré<span class="d">déverrouiller, ouvrir, verrouiller</span></li>
+    <li><span class="n">7</span>Changer le mot de passe</li>
+    <li><span class="n">8</span>J'ai oublié le mot de passe<span class="d">récupération avec le Help Desk</span></li>
+    <li><span class="n">9</span>Paramètres<span class="d">langue, configuration, mises à jour</span></li>
+    <li><span class="n">10</span>Utiliser le lecteur sur d'autres ordinateurs</li>
+    <li><span class="n">11</span>Messages et résolution des problèmes</li>
+    <li><span class="n">12</span>Questions fréquentes</li>
+    <li><span class="n">13</span>Nouveautés de la version 2.0<span class="d">rôles, profils, déverrouillage automatique, protection USB</span></li>
+    <li><span class="n">A</span>Annexe pour l'informatique<span class="d">paquets, configuration signée, langues</span></li>
+  </ol>
+  <div class="note" style="margin-top:22pt">
+    <b>Conventions</b>
+    Les textes affichés à l'écran (boutons, titres, éléments) sont écrits ainsi : <span class="ui">Chiffrer un lecteur</span>.
+    Les captures proviennent de la version macOS : sous Windows et Linux la fenêtre est identique,
+    seuls les noms des périphériques changent (par exemple <code>E:</code> ou <code>/dev/sdb1</code> au lieu de <code>/dev/disk4s1</code>).
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>Qu'est-ce que Kripta</h2>
+  <p>Kripta protège les données de vos <b>clés USB</b> et des <b>partitions</b> de disques externes par un chiffrement AES-256.
+  Après le chiffrement, le contenu du lecteur n'est lisible que par qui connaît le mot de passe : si vous perdez la clé, personne d'autre ne peut l'ouvrir.</p>
+  <div class="grid2">
+    <div class="card"><h4>Chiffrement guidé</h4><p>Quatre étapes : choisir le lecteur, choisir le mot de passe, confirmer, patienter.</p></div>
+    <div class="card"><h4>Déverrouillage automatique</h4><p>Lorsque vous branchez un lecteur chiffré, Kripta demande aussitôt le mot de passe et l'ouvre.</p></div>
+    <div class="card"><h4>Fonctionne partout</h4><p>La même clé s'ouvre sous Windows, macOS et Linux (format standard VeraCrypt).</p></div>
+    <div class="card"><h4>Installation autonome</h4><p>Kripta installe et met à jour VeraCrypt tout seul ; la configuration de l'entreprise s'importe depuis un fichier.</p></div>
+    <div class="card"><h4>Neuf langues</h4><p>Italien, anglais, français, espagnol, allemand, russe, arabe, chinois et japonais, plus celles que vous ajoutez.</p></div>
+    <div class="card"><h4>Récupération avec le Help Desk</h4><p>Si vous oubliez le mot de passe, le Help Desk vous aide à en définir un nouveau sans perdre de données.</p></div>
+  </div>
+  <h3>Ce qu'il vous faut</h3>
+  <ul>
+    <li><b>Kripta</b> installé sur l'ordinateur. Au premier démarrage, Kripta installe lui-même <b>VeraCrypt</b>, le moteur de chiffrement
+        (sous macOS aussi <b>FUSE-T</b>), s'il manque : chapitre 2.</li>
+    <li>Le <b>fichier de configuration signé</b> (<code>.kripta-config</code>) reçu du Help Desk, si l'informatique n'a pas déjà configuré l'ordinateur.</li>
+    <li>Une <b>connexion au réseau de l'entreprise</b> (ou VPN) lorsque vous chiffrez un nouveau lecteur : la clé de récupération est envoyée
+        immédiatement au Help Desk. Pour déverrouiller un lecteur déjà chiffré, le réseau n'est pas nécessaire.</li>
+    <li>Les <b>identifiants administrateur</b> de l'ordinateur, lorsque le système les demande (voir encadré).</li>
+  </ul>
+  <div class="note">
+    <b>Demandes d'autorisation</b>
+    Pour lire et écrire directement sur le lecteur, installer des composants et enregistrer la configuration, Kripta a besoin des droits
+    d'administrateur. Sous <b>Windows</b>, la fenêtre du Contrôle de compte d'utilisateur apparaît au démarrage. Sous <b>macOS</b> et <b>Linux</b>
+    apparaît le message « Kripta a besoin de l'autorisation d'un administrateur pour terminer l'opération ».
+    Si l'informatique a installé le service système de Kripta, ces demandes n'apparaissent pas.
+  </div>
+  <h3>La récupération en bref</h3>
+  <p>Pendant le chiffrement, Kripta génère une <b>clé de récupération</b> de 48 chiffres, la protège et l'envoie à l'archive du Help Desk.
+  Vous n'avez ni à la voir ni à la conserver. Seuls les opérateurs du Help Desk peuvent la consulter, après avoir vérifié votre identité,
+  et chaque consultation est journalisée.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>Premier démarrage</h2>
+  <p>Au premier démarrage, Kripta vérifie deux choses : s'il est relié au Help Desk de votre entreprise et si VeraCrypt est présent sur l'ordinateur.
+  S'il manque quelque chose, une alerte avec un bouton pour y remédier apparaît en haut de la fenêtre. Vous pouvez tout faire vous-même.</p>
+  <figure><img src="img/{L}/noconfig.png" alt=""><figcaption>Premier démarrage : configuration à importer et VeraCrypt à installer.</figcaption></figure>
+
+  <h3>Importer la configuration de l'entreprise</h3>
+  <p>La configuration indique à Kripta à quelle archive du Help Desk envoyer les clés de récupération. Le Help Desk vous la fournit sous forme
+  de fichier avec l'extension <code>.kripta-config</code>, signé numériquement : personne ne peut le modifier sans que Kripta s'en aperçoive.</p>
+  <ol class="steps">
+    <li>Enregistrez sur l'ordinateur le fichier reçu (par e-mail, depuis le portail de l'entreprise ou sur une clé).</li>
+    <li>Appuyez sur <span class="ui">Importer la configuration</span> dans l'alerte, ou ouvrez les <span class="ui">Paramètres</span> (l'engrenage en haut à droite)
+        et appuyez sur <span class="ui">Importer une configuration signée…</span>.</li>
+    <li>Choisissez le fichier. Kripta vérifie sa signature et affiche l'organisation, le serveur du Help Desk, la date d'émission et l'<b>empreinte de la signature</b>.</li>
+    <li>Lors de la première importation, <b>comparez l'empreinte</b> avec celle communiquée par le Help Desk (par téléphone, sur l'intranet…). Si elle correspond, appuyez sur <span class="ui">Importer</span>.</li>
+    <li>Confirmez la demande d'autorisation du système. <b>Configuration importée</b> apparaît et l'indicateur <span class="ui">Help Desk</span> devient vert.</li>
+  </ol>
+  <figure><img src="img/{L}/cfgimport.png" alt=""><figcaption>Confirmation de l'importation avec l'empreinte de la signature.</figcaption></figure>
+  <div class="warn"><b>Si l'empreinte ne correspond pas, n'importez pas</b>Le fichier pourrait ne pas provenir de votre entreprise. Annulez et contactez le Help Desk.
+    Après la première importation, Kripta n'accepte que les mises à jour signées avec la même clé : un faux fichier est refusé automatiquement.</div>
+
+  <h3>Installer VeraCrypt</h3>
+  <p>Kripta contient déjà le programme d'installation officiel de VeraCrypt (et de FUSE-T pour macOS). Appuyez sur <span class="ui">Installer maintenant</span>
+  dans l'alerte et confirmez la demande d'autorisation : Kripta vérifie la signature officielle des programmes d'installation et les installe sans autre question.</p>
+  <figure><img src="img/{L}/setup.png" alt=""><figcaption>Installation des composants avec vérification de la signature officielle.</figcaption></figure>
+  <p>À la fin apparaît <b>Installation terminée</b>. Sous Windows, un redémarrage peut être demandé.</p>
+
+  <h3>Mises à jour de VeraCrypt</h3>
+  <p>À chaque démarrage (puis une fois par jour), Kripta vérifie si une version plus récente de VeraCrypt est sortie. Si oui, une alerte bleue
+  apparaît avec le bouton <span class="ui">Mettre à jour</span>. La nouvelle version est téléchargée depuis le site officiel et installée uniquement
+  si la signature des développeurs de VeraCrypt est valide.</p>
+  <figure><img src="img/{L}/update.png" alt=""><figcaption>Mise à jour de VeraCrypt disponible.</figcaption></figure>
+  <div class="note"><b>Avant de mettre à jour</b>Verrouillez tous les lecteurs chiffrés ouverts : Kripta ne met pas VeraCrypt à jour tant qu'un lecteur est déverrouillé.
+    Vous pouvez désactiver la vérification automatique dans les Paramètres (chapitre 9).</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>La fenêtre principale</h2>
+  <p>À l'ouverture, Kripta affiche l'écran d'accueil. Vous pouvez y chiffrer un nouveau lecteur et gérer les lecteurs chiffrés connectés à l'ordinateur.</p>
+  <figure><img src="img/{L}/home.png" alt=""><figcaption>Écran d'accueil avec un lecteur chiffré connecté et déverrouillé.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:32%">Élément</th><th>À quoi il sert</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">VeraCrypt</span></td><td>Point <b style="color:var(--ok)">vert</b> : le moteur de chiffrement est installé. <b style="color:var(--err)">Rouge</b> : il ne l'est pas (chapitre 2). Au survol, la version s'affiche.</td></tr>
+      <tr><td><span class="ui">Help Desk</span></td><td>Vert : l'archive des clés est joignable. Rouge : elle ne l'est pas (pas de réseau, VPN éteint, configuration manquante).</td></tr>
+      <tr><td>Engrenage</td><td>Ouvre les <span class="ui">Paramètres</span> : langue, configuration de l'entreprise, composants (chapitre 9).</td></tr>
+      <tr><td><span class="ui">Chiffrer un lecteur</span></td><td>Lance l'assistant (chapitre 4). Désactivé si Kripta n'est pas configuré ou si VeraCrypt manque.</td></tr>
+      <tr><td><span class="ui">Diviser en partitions</span></td><td>Divise une clé USB ou un disque externe en plusieurs partitions (chapitre 5).</td></tr>
+      <tr><td><b>Lecteurs chiffrés connectés</b></td><td>Les lecteurs Kripta connectés, avec l'état <span class="ui">Verrouillé</span> ou <span class="ui">Déverrouillé</span> et leurs boutons.</td></tr>
+    </tbody>
+  </table>
+  <h3>Alertes</h3>
+  <p>Des encadrés colorés avec un bouton pour résoudre le problème peuvent apparaître en haut de la fenêtre :</p>
+  <figure><img src="img/{L}/offline.png" alt=""><figcaption>Serveur du Help Desk injoignable et une clé de récupération en attente d'envoi.</figcaption></figure>
+  <ul>
+    <li><b>Serveur du Help Desk injoignable :</b> vous pouvez toujours déverrouiller les lecteurs, mais pas en chiffrer de nouveaux.</li>
+    <li><b>Clés de récupération en attente d'envoi :</b> Kripta réessaie tout seul ; appuyez sur <span class="ui">Réessayer maintenant</span> une fois de retour en ligne.
+        <b>Laissez Kripta ouvert jusqu'à la disparition de l'alerte.</b></li>
+    <li><b>Kripta n'est pas encore relié au Help Desk / VeraCrypt n'est pas installé / VeraCrypt … est disponible :</b> voir chapitre 2.</li>
+  </ul>
+  <h3>L'icône de Kripta : barre des menus et zone de notification</h3>
+  <p>Kripta fonctionne en arrière-plan pour détecter le branchement d'un lecteur chiffré ; il se pilote depuis une icône avec l'emblème :</p>
+  <table>
+    <thead><tr><th style="width:18%">Système</th><th style="width:36%">Emplacement de l'icône</th><th>À savoir</th></tr></thead>
+    <tbody>
+      <tr><td><b>macOS</b></td><td>Dans la <b>barre des menus</b> en haut à droite. Kripta <b>n'apparaît pas dans le Dock</b>.</td>
+        <td>Sur les MacBook à encoche, les icônes en trop sont masquées si la barre est pleine : retirez celles que vous n'utilisez pas ou déplacez-les en maintenant ⌘.</td></tr>
+      <tr><td><b>Windows</b></td><td>Dans la <b>zone de notification</b> en bas à droite, près de l'horloge.</td>
+        <td>Si elle est parmi les icônes masquées, cliquez sur la flèche <b>^</b> et faites glisser l'emblème sur la barre.</td></tr>
+      <tr><td><b>Linux</b></td><td>Dans la <b>zone de notification</b> du panneau.</td>
+        <td>Sous GNOME « pur » (Fedora, Debian), l'extension <b>AppIndicator and KStatusNotifierItem Support</b> est nécessaire.</td></tr>
+    </tbody>
+  </table>
+  <p>Le menu de l'icône contient <span class="ui">Ouvrir Kripta</span>, <span class="ui">Chiffrer un lecteur…</span>, <span class="ui">Diviser en partitions…</span>,
+  <span class="ui">Verrouiller tous les lecteurs</span>, <span class="ui">Paramètres…</span> et <span class="ui">Quitter Kripta</span>. Les éléments suivent la langue choisie.</p>
+  <div class="note"><b>Fermer la fenêtre ne quitte pas Kripta</b>Kripta reste actif dans la barre des menus ou la zone de notification.
+    Pour rouvrir la fenêtre, utilisez <span class="ui">Ouvrir Kripta</span> ou relancez Kripta : la fenêtre déjà active s'affiche.</div>
+  <h3>Démarrage automatique</h3>
+  <p>Après l'installation, Kripta <b>démarre tout seul à chaque ouverture de session</b>, sans ouvrir la fenêtre, et reste toujours à l'écoute : dès que vous branchez un lecteur chiffré, il vous demande le mot de passe. Vous pouvez le désactiver dans <span class="ui">Réglages › Démarrage automatique</span> (chapitre 9). <span class="ui">Quitter Kripta</span> le ferme jusqu'à la prochaine ouverture de session.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>Chiffrer un lecteur</h2>
+  <div class="danger"><b>Le chiffrement efface tout le contenu du lecteur.</b>
+    Avant de commencer, copiez ailleurs les fichiers à conserver. Après le chiffrement, vous pourrez les recopier sur le lecteur protégé.</div>
+  <p>Branchez la clé, vérifiez que l'indicateur <span class="ui">Help Desk</span> est vert et appuyez sur <span class="ui">Chiffrer un lecteur</span>.</p>
+  <h3>Étape 1 — Lecteur</h3>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Choix du lecteur à chiffrer.</figcaption></figure>
+  <ol class="steps">
+    <li>Kripta liste les périphériques connectés, les amovibles en premier. Les <b>disques système ne sont jamais affichés</b>.</li>
+    <li>Vérifiez attentivement la <b>capacité et le nom</b> pour être sûr de choisir le bon lecteur.</li>
+    <li>Si la clé n'apparaît pas, rebranchez-la et appuyez sur <span class="ui">Actualiser la liste</span>.</li>
+    <li>Sélectionnez le lecteur et appuyez sur <span class="ui">Suivant</span>.</li>
+  </ol>
+  <div class="note"><b>Étiquette « Chiffré ? »</b>Elle signale un lecteur sans système de fichiers reconnaissable : il est probablement déjà chiffré.
+    Si vous le chiffrez à nouveau, son contenu actuel sera perdu.</div>
+  <h3>Étape 2 — Mot de passe</h3>
+  <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>Les règles deviennent vertes au fur et à mesure qu'elles sont respectées.</figcaption></figure>
+  <p>Le mot de passe doit comporter <b>au moins 12 caractères</b>, <b>au moins trois types</b> parmi minuscules, majuscules, chiffres et symboles, et
+  <b>aucune lettre accentuée</b> (à, è, ü…), que d'autres systèmes pourraient saisir différemment. La barre colorée indique la robustesse ;
+  le bouton 👁 affiche le mot de passe. Répétez-le dans le second champ et appuyez sur <span class="ui">Suivant</span>.</p>
+  <div class="note"><b>Conseil</b>Une phrase de plusieurs mots reliés par des symboles et des chiffres (par exemple <code>Train-Lac-Vert-47</code>) est sûre et facile à retenir. N'utilisez pas le mot de passe de votre compte professionnel.</div>
+  <h3>Étape 3 — Confirmation</h3>
+  <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Récapitulatif et confirmation de l'effacement.</figcaption></figure>
+  <p>Vérifiez le récapitulatif, cochez <span class="ui">J'ai sauvegardé mes fichiers et je veux effacer et chiffrer ce lecteur</span> et appuyez sur
+  <span class="ui">Effacer et chiffrer</span>. Le système peut demander l'autorisation d'un administrateur.</p>
+  <h3>Étape 4 — Chiffrement</h3>
+  <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Progression avec vitesse et temps restant.</figcaption></figure>
+  <p>Kripta prépare le lecteur, le réécrit entièrement avec des données aléatoires (la phase la plus longue), crée le volume chiffré exFAT, génère la
+  clé de récupération et l'envoie au Help Desk.</p>
+  <div class="warn"><b>Pendant le chiffrement</b>Ne débranchez pas le lecteur et n'éteignez pas ni ne mettez en veille l'ordinateur.
+    Une clé de 64 Go demande environ 15 minutes à une heure.</div>
+  <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>Chiffrement terminé.</figcaption></figure>
+  <p>Si <b>la clé de récupération n'a pas encore été envoyée</b> apparaît, le lecteur est quand même chiffré et utilisable : laissez Kripta ouvert et connecté,
+  il enverra la clé dès que possible. Si le chiffrement échoue, le message en explique la raison (chapitre 11).</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>Diviser un disque en partitions</h2>
+  <p>Avec <span class="ui">Diviser en partitions</span>, vous divisez une clé USB ou un disque externe en plusieurs parties indépendantes, chacune avec son
+  nom et son système de fichiers. L'usage typique : une <b>zone chiffrée</b> pour les données confidentielles et une <b>zone libre</b> pour échanger des fichiers avec des ordinateurs sans Kripta.</p>
+  <div class="danger"><b>La division efface tout le disque</b>, y compris les partitions existantes et les lecteurs déjà chiffrés. Sauvegardez ailleurs les fichiers à conserver.</div>
+  <h3>Étape 1 — Disque</h3>
+  <figure><img src="img/{L}/part1.png" alt=""><figcaption>Choix du disque, avec ses partitions actuelles.</figcaption></figure>
+  <h3>Étape 2 — Découpage</h3>
+  <figure><img src="img/{L}/part2.png" alt=""><figcaption>La barre colorée montre le découpage en proportion.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34%">Modèle</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Zone chiffrée + zone libre</span></td><td>Trois quarts du disque à chiffrer et le reste libre en exFAT. C'est le modèle proposé au départ.</td></tr>
+      <tr><td><span class="ui">Une seule partition</span></td><td>Tout le disque en une seule partition.</td></tr>
+      <tr><td><span class="ui">Deux / Trois parties égales</span></td><td>Le disque divisé en parties de même taille.</td></tr>
+    </tbody>
+  </table>
+  <p>Pour chaque partition, vous définissez le <b>nom</b> (jusqu'à 11 caractères : lettres, chiffres, <code>_</code> et <code>-</code>), la <b>taille</b> (la dernière
+  occupe l'espace restant), le <b>système de fichiers</b> et <b>À chiffrer</b>. <span class="ui">+ Ajouter une partition</span> en ajoute une autre (jusqu'à 8).</p>
+  <table>
+    <thead><tr><th style="width:24%">Système de fichiers</th><th style="width:34%">S'ouvre sous</th><th>Remarques</th></tr></thead>
+    <tbody>
+      <tr><td><b>exFAT</b> (recommandé)</td><td>Windows, macOS, Linux</td><td>Pas de limite pratique sur la taille des fichiers.</td></tr>
+      <tr><td><b>FAT32</b></td><td>Presque tous les appareils</td><td>Fichiers jusqu'à 4 Go ; sous Windows, partition jusqu'à 32 Go.</td></tr>
+      <tr><td><b>NTFS</b></td><td>Windows ; macOS en lecture seule</td><td>Sous Linux, nécessite <code>ntfs-3g</code>.</td></tr>
+      <tr><td><b>APFS</b>, <b>Mac OS étendu</b></td><td>Mac uniquement</td><td>Disponibles uniquement depuis un Mac.</td></tr>
+      <tr><td><b>ext4</b></td><td>Linux uniquement</td><td>Disponible uniquement depuis Linux.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Schéma MBR</b>Activez-le uniquement si la clé doit fonctionner avec des téléviseurs, autoradios ou ordinateurs très anciens : 4 partitions et 2 To au maximum.</div>
+  <h3>Étape 3 — Confirmation et étape 4 — Exécution</h3>
+  <figure><img src="img/{L}/part3.png" alt=""><figcaption>Récapitulatif avant l'effacement.</figcaption></figure>
+  <p>Cochez la case de confirmation et appuyez sur <span class="ui">Effacer et diviser</span>. En général, moins d'une minute suffit.</p>
+  <figure><img src="img/{L}/pdone.png" alt=""><figcaption>Partitions créées : la zone à chiffrer a le bouton « Chiffrer maintenant ».</figcaption></figure>
+  <p>À côté des partitions à chiffrer, appuyez sur <span class="ui">Chiffrer maintenant</span> : le chiffrement (chapitre 4) démarre avec la partition déjà sélectionnée.</p>
+  <div class="warn"><b>Tant que vous ne la chiffrez pas, la zone « à chiffrer » n'est pas protégée</b>N'y copiez pas de fichiers confidentiels avant la fin du chiffrement.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>Utiliser un lecteur chiffré</h2>
+  <h3>Déverrouiller</h3>
+  <p>Lorsque vous branchez un lecteur chiffré alors que Kripta est en cours d'exécution, la demande de mot de passe apparaît automatiquement.</p>
+  <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Demande de mot de passe au branchement.</figcaption></figure>
+  <ol class="steps">
+    <li>Saisissez le mot de passe et appuyez sur <span class="ui">Déverrouiller</span> (ou Entrée).</li>
+    <li>Le lecteur s'ouvre comme un disque normal dans l'Explorateur de fichiers, le Finder ou le gestionnaire de fichiers Linux.</li>
+    <li>Avec <span class="ui">Ignorer</span>, vous le déverrouillerez plus tard depuis la fenêtre principale.</li>
+  </ol>
+  <h3>Travailler avec les fichiers et verrouiller</h3>
+  <p>Lecteur déverrouillé, vous utilisez les fichiers normalement : tout ce que vous écrivez est chiffré de manière transparente. Une fois terminé, fermez
+  les fichiers ouverts, appuyez sur <span class="ui">Verrouiller</span> et débranchez le lecteur.</p>
+  <div class="warn"><b>Ne débranchez pas un lecteur déverrouillé sans le verrouiller</b>Vous pourriez perdre les fichiers en cours de copie.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>Changer le mot de passe</h2>
+  <p>Vous pouvez changer le mot de passe quand vous voulez, si vous connaissez l'actuel. Les données du lecteur ne sont pas modifiées.</p>
+  <figure class="half"><img src="img/{L}/change.png" alt=""><figcaption>Fenêtre Changer le mot de passe.</figcaption></figure>
+  <ol class="steps">
+    <li>Si le lecteur est déverrouillé, appuyez d'abord sur <span class="ui">Verrouiller</span>.</li>
+    <li>Appuyez sur <span class="ui">Changer le mot de passe</span> à côté du lecteur.</li>
+    <li>Saisissez le mot de passe actuel puis deux fois le nouveau (mêmes règles qu'au chapitre 4), et confirmez.</li>
+  </ol>
+  <div class="note"><b>Et la clé de récupération ?</b>Elle reste valide : le Help Desk pourra vous aider même après un changement de mot de passe.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>J'ai oublié le mot de passe</h2>
+  <p>Le Help Desk peut vous fournir la clé de récupération du lecteur : grâce à elle, vous définissez un nouveau mot de passe et retrouvez tous vos fichiers.</p>
+  <figure class="half"><img src="img/{L}/recover.png" alt=""><figcaption>Récupération avec le Help Desk.</figcaption></figure>
+  <ol class="steps">
+    <li>Dans la demande de mot de passe, choisissez <span class="ui">J'ai oublié le mot de passe</span>.</li>
+    <li>La fenêtre affiche le nom de l'ordinateur et du lecteur ; <span class="ui">afficher</span> montre aussi l'identifiant du lecteur.</li>
+    <li><b>Contactez le Help Desk</b> et communiquez ces informations. Après vérification de votre identité, on vous dictera la <b>clé de 48 chiffres</b>.</li>
+    <li>Saisissez-la dans le champ <span class="ui">Clé de récupération</span>, choisissez un nouveau mot de passe et appuyez sur <span class="ui">Réinitialiser le mot de passe</span>.</li>
+  </ol>
+  <div class="note"><b>Une clé, un seul usage</b>Après chaque récupération, Kripta génère une nouvelle clé et l'envoie au Help Desk.</div>
+  <div class="warn"><b>Attention aux escroqueries</b>Le Help Desk ne vous demandera jamais votre mot de passe. C'est vous qui contactez le Help Desk, pas l'inverse.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>Paramètres</h2>
+  <p>Ils s'ouvrent avec l'engrenage en haut à droite ou avec <span class="ui">Paramètres…</span> dans le menu de l'icône.</p>
+  <figure><img src="img/{L}/settings.png" alt=""><figcaption>Les Paramètres : langue, configuration de l'entreprise, composants, à propos.</figcaption></figure>
+  <h3>Langue</h3>
+  <p>Choisissez la langue dans la liste : l'interface, le menu de l'icône et les demandes d'autorisation changent immédiatement.
+  Avec <span class="ui">Automatique</span>, Kripta utilise la langue du système. Langues incluses :</p>
+  <p class="langs"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>Deutsch</span><span>Русский</span><span>العربية</span><span>中文</span><span>日本語</span></p>
+  <h3>Ajouter une langue</h3>
+  <p>Les traductions sont de simples fichiers <b>XML</b>, un par langue. Pour en ajouter une :</p>
+  <ol class="steps">
+    <li>Appuyez sur <span class="ui">Exporter le modèle XML</span> : le fichier de la langue actuelle est enregistré dans le dossier Téléchargements.</li>
+    <li>Traduisez le texte de chaque élément <code>&lt;string&gt;</code> en laissant inchangés les attributs <code>id</code> et les marqueurs <code>{1}</code>, <code>{2}</code>.</li>
+    <li>En haut du fichier, définissez <code>code</code> (par exemple <code>pt</code> ou <code>pt-BR</code>), <code>name</code>, <code>english-name</code> et <code>dir</code> (<code>rtl</code> pour les langues écrites de droite à gauche).</li>
+    <li>Appuyez sur <span class="ui">Charger un fichier de langue (XML)…</span> et choisissez le fichier : la langue apparaît dans la liste avec le pourcentage de textes traduits.
+        Les textes manquants s'affichent en anglais.</li>
+  </ol>
+  <pre>&lt;kripta-language format="1" code="pt" name="Português" english-name="Portuguese" dir="ltr"&gt;
+  &lt;string id="home.title"&gt;Proteja os seus dados&lt;/string&gt;
+  …
+&lt;/kripta-language&gt;</pre>
+  <figure><img src="img/{L}/settings-lang.png" alt=""><figcaption>Une langue chargée depuis un fichier XML, avec le bouton Supprimer.</figcaption></figure>
+  <p>Charger un fichier avec le même code qu'une langue incluse la remplace (pratique pour corriger un terme) ; <span class="ui">Supprimer</span>
+  rétablit l'original. Les fichiers des neuf langues incluses se trouvent à côté de ce manuel, dans le dossier <code>lang</code>.</p>
+  <h3>Configuration de l'entreprise</h3>
+  <p>Affiche l'organisation, le serveur du Help Desk, la date et l'empreinte de la configuration installée. <span class="ui">Mettre à jour la configuration…</span>
+  importe un nouveau fichier reçu du Help Desk (chapitre 2).</p>
+  <h3>Composants</h3>
+  <p>Affiche la version de VeraCrypt installée, celle incluse dans Kripta et la dernière disponible. <span class="ui">Vérifier maintenant</span> vérifie aussitôt,
+  <span class="ui">Installer</span> / <span class="ui">Mettre à jour VeraCrypt</span> lance l'installation. La case
+  <span class="ui">Vérifier à chaque démarrage…</span> active ou désactive la vérification automatique.</p>
+  <h3>Démarrage automatique</h3>
+  <p>La case <span class="ui">Démarrer Kripta automatiquement à l'ouverture de session</span> est cochée par défaut. En dessous, Kripta indique si le démarrage automatique est enregistré dans le système. Si vous la décochez, Kripta ne détecte pas les lecteurs chiffrés tant que vous ne l'ouvrez pas.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>Utiliser le lecteur sur d'autres ordinateurs</h2>
+  <p>Les lecteurs chiffrés par Kripta utilisent le format standard <b>VeraCrypt</b> avec le système de fichiers <b>exFAT</b> : ils s'ouvrent sous Windows, macOS et Linux.</p>
+  <table>
+    <thead><tr><th style="width:32%">Ordinateur</th><th>Ce qui se passe quand vous branchez le lecteur</th></tr></thead>
+    <tbody>
+      <tr><td>Avec Kripta configuré</td><td>La demande de mot de passe apparaît : tout est automatique.</td></tr>
+      <tr><td>Avec Kripta installé mais <b>sans configuration de l'entreprise</b> (par exemple à la maison)</td><td>La demande de mot de passe apparaît quand même
+        et le lecteur se déverrouille. Si VeraCrypt manque, Kripta propose <span class="ui">Installer maintenant</span>. Sans configuration, impossible de chiffrer de nouveaux lecteurs ou de récupérer un mot de passe.</td></tr>
+      <tr><td>Avec VeraCrypt seul</td><td>Ouvrez VeraCrypt, choisissez un emplacement libre, <b>Sélectionner un périphérique</b>, choisissez la partition de la clé, puis <b>Monter</b> et saisissez le mot de passe.</td></tr>
+      <tr><td>Sans Kripta ni VeraCrypt</td><td>Aucune demande n'apparaît : les systèmes d'exploitation ne lancent pas de programmes depuis les clés USB.
+        Le système peut proposer de <b>formater</b> le lecteur : <b>refusez toujours</b>. Installez Kripta (depuis le site de l'entreprise) et rebranchez le lecteur.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Droits d'administrateur</b>Ouvrir un lecteur chiffré sur n'importe quel ordinateur nécessite des droits d'administrateur,
+    car VeraCrypt utilise un pilote système. Sur un ordinateur dont vous n'avez pas les identifiants, le lecteur ne peut pas être ouvert.</div>
+  <div class="note"><b>Zone libre pour l'échange</b>Si vous utilisez souvent des ordinateurs sans Kripta, divisez la clé avec le modèle
+    <span class="ui">Zone chiffrée + zone libre</span> (chapitre 5) : vous pouvez aussi copier le programme d'installation de Kripta dans la zone libre.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>Messages et résolution des problèmes</h2>
+  <table>
+    <thead><tr><th style="width:42%">Message ou situation</th><th>Que faire</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta n'est pas encore relié au Help Desk de votre entreprise</td><td>Importez le fichier <code>.kripta-config</code> reçu du Help Desk (chapitre 2).</td></tr>
+      <tr><td>La signature du paquet n'est pas valide</td><td>Le fichier a été modifié ou endommagé : redemandez-le au Help Desk.</td></tr>
+      <tr><td>Le paquet est signé avec une clé différente / non approuvée</td><td>Le fichier ne provient pas de votre entreprise. Ne l'utilisez pas et contactez le Help Desk.</td></tr>
+      <tr><td>La configuration est gérée par l'informatique et ne peut pas être remplacée</td><td>L'ordinateur est configuré de manière centralisée : rien à importer.</td></tr>
+      <tr><td>Le moteur de chiffrement VeraCrypt n'est pas installé</td><td>Appuyez sur <span class="ui">Installer maintenant</span>. S'il n'y a pas de bouton, contactez le Help Desk.</td></tr>
+      <tr><td>La signature officielle de VeraCrypt n'est pas valide / le fichier ne correspond pas à la version signée</td><td>Le téléchargement a été altéré ou est incomplet : l'installation a été annulée. Réessayez plus tard.</td></tr>
+      <tr><td>Verrouillez tous les lecteurs chiffrés avant de mettre à jour VeraCrypt</td><td>Appuyez sur <span class="ui">Verrouiller</span> sur les lecteurs ouverts, puis recommencez la mise à jour.</td></tr>
+      <tr><td>Redémarrez l'ordinateur pour terminer la mise à jour (Windows)</td><td>Enregistrez votre travail et redémarrez.</td></tr>
+      <tr><td>Le serveur du Help Desk est injoignable. Le chiffrement n'a pas démarré.</td><td>Connectez-vous au réseau de l'entreprise ou au VPN et réessayez. Les données du lecteur n'ont pas été modifiées.</td></tr>
+      <tr><td>Clés de récupération en attente d'envoi</td><td>Connectez-vous au réseau et appuyez sur <span class="ui">Réessayer maintenant</span>. Laissez Kripta ouvert jusqu'à la disparition de l'alerte.</td></tr>
+      <tr><td>Aucun lecteur disponible</td><td>Rebranchez la clé (essayez un autre port USB) et appuyez sur <span class="ui">Actualiser la liste</span>.</td></tr>
+      <tr><td>Autorisation administrateur annulée / Délai dépassé</td><td>Recommencez l'opération et confirmez la demande du système.</td></tr>
+      <tr><td>Impossible de démonter / verrouiller le volume</td><td>Fermez les documents et fenêtres ouverts depuis le lecteur, puis réessayez.</td></tr>
+      <tr><td>Mot de passe incorrect</td><td>Vérifiez le verrouillage des majuscules et la disposition du clavier. Si vous l'avez oublié, voir le chapitre 8.</td></tr>
+      <tr><td>Clé de récupération incorrecte</td><td>Revérifiez les chiffres avec l'opérateur : il faut la clé <b>la plus récente</b>.</td></tr>
+      <tr><td>Le disque contient un lecteur Kripta déverrouillé</td><td>Verrouillez-le dans l'écran d'accueil, puis recommencez la division.</td></tr>
+      <tr><td>Le système n'a pas détecté les nouvelles partitions</td><td>Débranchez puis rebranchez le lecteur.</td></tr>
+      <tr><td>Le fichier de langue n'est pas un XML valide / élément non autorisé</td><td>Corrigez le fichier indiqué dans le message : seuls les éléments <code>&lt;string&gt;</code> avec du texte brut sont autorisés.</td></tr>
+      <tr><td>La fenêtre de déverrouillage n'apparaît pas au branchement</td><td>Vérifiez que Kripta est en cours d'exécution (icône dans la barre) et utilisez <span class="ui">Déverrouiller</span> depuis la fenêtre principale.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>Questions fréquentes</h2>
+  <h3>Puis-je chiffrer une clé qui contient déjà des fichiers sans les perdre ?</h3>
+  <p>Non. Le chiffrement efface le lecteur. Copiez les fichiers ailleurs, chiffrez le lecteur puis recopiez-les.</p>
+  <h3>Puis-je chiffrer le disque interne de mon ordinateur ?</h3>
+  <p>Non. Kripta est conçu pour les clés et disques externes ; les disques système ne sont pas affichés.</p>
+  <h3>Le Help Desk peut-il lire mes fichiers ?</h3>
+  <p>Le Help Desk ne conserve que la clé de récupération et ne peut la consulter qu'à votre demande, chaque accès étant journalisé.</p>
+  <h3>Dois-je noter la clé de récupération ?</h3>
+  <p>Non. Vous ne la voyez jamais et n'avez pas à la conserver : elle est archivée auprès du Help Desk.</p>
+  <h3>Kripta installe-t-il des programmes sur mon ordinateur ?</h3>
+  <p>Uniquement VeraCrypt (et FUSE-T sous macOS), après votre confirmation et seulement si la signature officielle des développeurs est valide.</p>
+  <h3>Puis-je utiliser la clé sur un ordinateur personnel ?</h3>
+  <p>Oui, en installant Kripta ou VeraCrypt (chapitre 10). Respectez toujours les règles de l'entreprise sur l'utilisation des données à l'extérieur.</p>
+  <h3>La langue dont j'ai besoin n'existe pas. Que faire ?</h3>
+  <p>Vous pouvez traduire le modèle XML et le charger depuis les Paramètres (chapitre 9), ou demander à l'informatique d'en distribuer un.</p>
+  <h3>Pourquoi ne puis-je pas utiliser de lettres accentuées dans le mot de passe ?</h3>
+  <p>Windows, macOS et Linux peuvent les coder différemment : le même mot de passe saisi sur un autre système pourrait ne pas être reconnu.</p>
+  <h3>Combien d'espace le chiffrement occupe-t-il ?</h3>
+  <p>Très peu : quelques centaines de kilo-octets pour les en-têtes du volume.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>Nouveautés de la version 2.0</h2>
+  <p>La version 2.0 est une application unique : le même paquet fonctionne comme <b>Serveur</b> du Help Desk, comme <b>Client personnel</b> (sans serveur) ou comme <b>Client entreprise</b>. Ce chapitre décrit les nouvelles fonctions.</p>
+  <h3>Premier lancement : choisir le rôle</h3>
+  <p>Au premier lancement, Kripta demande comment l'ordinateur sera utilisé. En entreprise, vous n'avez généralement rien à faire : le Help Desk installe Kripta et importe le fichier de configuration pendant l'installation (le fichier est ensuite supprimé). Le passage de personnel à entreprise est possible, pas l'inverse.</p>
+  <figure><img src="img/{L}/firstrun.png" alt=""><figcaption>Choix du rôle au premier lancement.</figcaption></figure>
+  <figure><img src="img/{L}/mode.png" alt=""><figcaption>Client : usage personnel ou entreprise.</figcaption></figure>
+  <h3>Usage personnel : la clé de récupération</h3>
+  <p>Sans serveur, à la fin du chiffrement Kripta affiche la <b>clé de récupération</b> de 48 chiffres : enregistrez-la (fichier ou impression) et confirmez. Vous seul la conservez : si vous perdez mot de passe et clé, les données sont irrécupérables.</p>
+  <figure><img src="img/{L}/keydone.png" alt=""><figcaption>Clé de récupération à enregistrer (usage personnel).</figcaption></figure>
+  <h3>Profils de chiffrement</h3>
+  <p>Dans <span class="ui">Paramètres › Chiffrement des nouveaux supports</span>, choisissez le profil (sur les ordinateurs de l'entreprise, c'est elle qui décide). Les supports restent des volumes VeraCrypt standard.</p>
+  <ul>
+    <li><b>Standard</b> : AES, le plus rapide.</li>
+    <li><b>Élevé</b> : trois algorithmes en cascade (AES-Twofish-Serpent) et PIM 1000 : deviner le mot de passe devient beaucoup plus lent.</li>
+    <li><b>Maximum</b> : comme Élevé avec PIM 2000 et un <b>fichier clé</b>, un fichier secret conservé par Kripta. En usage personnel, enregistrez-en une copie quand Kripta le propose : elle sert à ouvrir le support sur un autre ordinateur.</li>
+  </ul>
+  <p>Avec Élevé et Maximum, la copie de fichiers est 2 à 3 fois plus lente et le déverrouillage prend quelques secondes de plus.</p>
+  <figure><img src="img/{L}/protect.png" alt=""><figcaption>Paramètres en usage personnel : protection USB et profil de chiffrement.</figcaption></figure>
+  <h3>Ordinateurs de l'entreprise : déverrouillage automatique</h3>
+  <p>Si l'entreprise l'a activé, les nouveaux supports reçoivent un mot de passe aléatoire que personne ne connaît : à l'étape 2 vous n'en choisissez pas. Sur les ordinateurs de l'entreprise, le support s'ouvre tout seul dès qu'il est branché (Kripta demande le mot de passe au serveur ; sans réseau, une autorisation enregistrée reste valable quelques jours). Ailleurs il est illisible ; si nécessaire, le Help Desk vous aide avec la procédure de récupération (chapitre 8).</p>
+  <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Étape 2 avec le déverrouillage automatique actif.</figcaption></figure>
+  <p>Si l'entreprise n'autorise l'écriture <b>que sur ses supports</b>, les autres clés USB (même chiffrées à la maison) s'ouvrent en <b>lecture seule</b> : vous pouvez lire les fichiers mais pas en copier de nouveaux.</p>
+  <h3>Support avec fichier clé sur un autre ordinateur</h3>
+  <p>Si vous branchez un support Maximum sur un ordinateur qui n'a pas son fichier clé, après le mot de passe Kripta vous demande de choisir la copie enregistrée.</p>
+  <figure class="half"><img src="img/{L}/unlockkf.png" alt=""><figcaption>Demande du fichier clé.</figcaption></figure>
+  <h3>Protection USB</h3>
+  <p>Kripta protège l'ordinateur des clés USB dangereuses : il bloque l'exécution automatique des programmes et les périphériques qui se font passer pour des claviers (BadUSB), et contrôle les supports à l'insertion et après le déverrouillage (Microsoft Defender sous Windows, ClamAV sous macOS et Linux). En cas de menace, il vous avertit et, si prévu, éjecte le support. Sur les ordinateurs de l'entreprise, ces réglages sont décidés par l'entreprise.</p>
+  <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>Paramètres sur un ordinateur d'entreprise : règles décidées par l'entreprise.</figcaption></figure>
+  <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>Menace trouvée sur une clé USB.</figcaption></figure>
+  <h3>Pour le Help Desk : le rôle Serveur</h3>
+  <p>En choisissant <span class="ui">Serveur</span> au premier lancement, Kripta configure le serveur du Help Desk (port TLS unique, stockage SQLite, PostgreSQL ou SQL Server, service système) et ouvre la console web, où l'on gère clés de récupération, postes, jetons, règles, sauvegardes et garde de la clé du serveur. Détails dans le guide Help Desk.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">A</span>Annexe pour l'informatique</h2>
+  <h3>Paquets</h3>
+  <table>
+    <thead><tr><th style="width:22%">Système</th><th style="width:38%">Paquet</th><th>Remarques</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
+      <tr><td>Autres distributions</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
+    </tbody>
+  </table>
+  <h3>Configuration signée</h3>
+  <p>Sur le serveur escrow, une seule fois, générer la clé de signature ; puis signer la configuration client (modèle dans <code>deploy/client/kripta.toml.example</code>) :</p>
+  <pre>kripta-escrow keygen-sign            # clé privée (à conserver hors ligne) + publique + empreinte
+kripta-escrow sign-config client.toml signature.key "ACME SA" acme.kripta-config</pre>
+  <p>Distribuer <code>acme.kripta-config</code> aux utilisateurs et publier l'<b>empreinte</b> sur un canal fiable (intranet, téléphone du Help Desk).
+  Kripta enregistre la configuration à l'emplacement système (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
+  <code>/etc/kripta</code>) via le processus privilégié, avec la clé du signataire : les mises à jour suivantes doivent porter la même signature.
+  Pour ne pas dépendre de la vérification de l'empreinte par l'utilisateur, compiler Kripta avec
+  <code>KRIPTA_PROVISIONING_KEYS=&lt;clé publique&gt;</code> : seules ces clés seront acceptées.
+  Une configuration copiée à la main par l'informatique (non signée) ne peut pas être remplacée par un paquet.</p>
+  <h3>Installation et mise à jour de VeraCrypt</h3>
+  <ul>
+    <li>Les programmes d'installation inclus sont préparés avec <code>scripts/fetch-veracrypt.py</code> lors de la compilation.</li>
+    <li>Avant l'installation, le processus privilégié vérifie la signature OpenPGP de la liste SHA-256 officielle avec la clé IDRIX intégrée
+        (empreinte <code>5069 A233 D55A 0EEB 174A 5FC3 821A CD02 680D 16DE</code>) ainsi que le hachage du fichier.</li>
+    <li>Options dans <code>kripta.toml</code> : <code>veracrypt_update_check = false</code> désactive la vérification des mises à jour ;
+        <code>veracrypt_release_api = "https://miroir.interne/…"</code> utilise un miroir interne au même format que l'API GitHub.</li>
+  </ul>
+  <h3>Langues</h3>
+  <p>Les fichiers XML des langues se trouvent dans <code>app/ui/lang/</code> (inclus dans l'application) et dans <code>docs/manuale/lang/</code>. Les langues chargées
+  par les utilisateurs sont enregistrées dans le dossier de données de l'utilisateur (<code>languages/</code>). Pour distribuer une nouvelle langue à tous,
+  ajouter le fichier dans <code>app/ui/lang/</code> et son code dans la liste de <code>app/ui/i18n.js</code>.</p>
+  <h3>Composants facultatifs</h3>
+  <ul>
+    <li><b>Démarrage à l'ouverture de session</b> dans la barre des menus / zone de notification (<code>kripta --background</code>) : <b>automatique</b>. Kripta l'enregistre à chaque démarrage (macOS : <code>~/Library/LaunchAgents/com.kripta.agent.plist</code>, relancé en cas d'arrêt anormal ; Windows : tâche planifiée « Kripta » à l'ouverture de session avec les privilèges les plus élevés, créée aussi par l'installeur et supprimée à la désinstallation ; Linux : <code>/etc/xdg/autostart/kripta.desktop</code> des paquets .deb/.rpm, <code>~/.config/autostart/kripta.desktop</code> pour l'AppImage). Désactivable dans les Réglages.</li>
+    <li><b>Assistant privilégié</b> en tant que service (aucune demande de mot de passe) : <code>deploy/macos/com.kripta.helper.plist</code>, <code>deploy/linux/kripta-helper.service</code>.</li>
+  </ul>
+  <h3 id="licenza">Licence du logiciel</h3>
+  <p>L'application Kripta téléchargée depuis kripta.bytenooks.com est gratuite et peut être utilisée par quiconque, à toute fin, y compris professionnelle ou commerciale. Elle peut être redistribuée gratuitement uniquement sans modification et en indiquant kripta.bytenooks.com comme source ; elle ne peut pas être vendue. Le <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">code source</a> est publié à des fins de vérification sous la licence <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> : vous pouvez le lire, le compiler et l'utiliser à des fins non commerciales, mais pas le modifier ni le redistribuer. Le logiciel est fourni « en l'état », sans garantie d'aucune sorte, expresse ou implicite, y compris les garanties de qualité marchande, d'adéquation à un usage particulier et d'absence de contrefaçon. En aucun cas les auteurs ne pourront être tenus responsables des dommages découlant de l'utilisation du logiciel. Les paquets incluent, sans modification, les installateurs officiels de VeraCrypt (IDRIX, licence Apache 2.0 et TrueCrypt License 3.0) et de FUSE-T, chacun soumis à sa propre licence.</p>
+</section>

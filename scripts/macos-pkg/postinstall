@@ -1,0 +1,16 @@
+#!/bin/sh
+# Kripta — script post-installazione del pacchetto macOS (eseguito come root).
+#  1. servizio privilegiato (LaunchDaemon com.kripta.helper);
+#  2. se nella stessa cartella del .pkg c'è un file *.kripta-config, lo importa (configurazione
+#     aziendale) e lo cancella. Registro: /Library/Logs/Kripta/install.log
+APP="/Applications/Kripta.app/Contents/MacOS/kripta"
+LOG="/Library/Logs/Kripta/install.log"
+mkdir -p /Library/Logs/Kripta
+"$APP" service install-helper >>"$LOG" 2>&1 || true
+DIR="$(dirname "$PACKAGE_PATH")"
+for CFG in "$DIR"/*.kripta-config; do
+  [ -f "$CFG" ] || continue
+  "$APP" setup --role client --mode enterprise --config "$CFG" --yes >>"$LOG" 2>&1 || true
+  break
+done
+exit 0

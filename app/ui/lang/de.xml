@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kripta — file di lingua / language file.
+     Per aggiungere una lingua: copia questo file, traduci il testo di ogni <string> lasciando invariati
+     gli attributi id e i segnaposto {1}, {2}… ({1:size} dimensione, {1:dur} durata, {1:date} data;
+     **testo** = grassetto), cambia code / name / english-name / dir e caricalo da
+     Kripta › Impostazioni › Lingua › Carica file di lingua.
+     To add a language: copy this file, translate each <string>, keep ids and placeholders, change
+     code / name / english-name / dir (ltr or rtl) and load it from Kripta › Settings › Language. -->
+<kripta-language format="1" code="de" name="Deutsch" english-name="German" dir="ltr" app-version="2.0.0">
+  <string id="pill.vc_title">Verschlüsselungs-Engine</string>
+  <string id="pill.srv_title">Archiv der Wiederherstellungsschlüssel</string>
+
+  <string id="set.title">Einstellungen</string>
+
+  <string id="home.title">Schützen Sie Ihre Daten</string>
+  <string id="home.subtitle">Verschlüsseln Sie einen USB-Stick oder eine Partition in wenigen Schritten. Zum Öffnen brauchen Sie Ihr Passwort – unter Windows, macOS und Linux.</string>
+  <string id="home.encrypt">Laufwerk verschlüsseln</string>
+  <string id="home.partition">In Partitionen aufteilen</string>
+  <string id="home.list_title">Angeschlossene verschlüsselte Laufwerke</string>
+
+  <string id="common.refresh">Aktualisieren</string>
+
+  <string id="home.list_empty">Kein verschlüsseltes Laufwerk angeschlossen. Stecken Sie einen mit Kripta verschlüsselten USB-Stick ein, um ihn zu entsperren.</string>
+  <string id="home.f1_title">AES-256-Verschlüsselung</string>
+  <string id="home.f1_text">VeraCrypt-Standard</string>
+  <string id="home.f2_title">Dateien bleiben vertraulich</string>
+  <string id="home.f2_text">Ohne Passwort unlesbar</string>
+  <string id="home.f3_title">Überall</string>
+  <string id="home.f3_text">Windows, macOS und Linux</string>
+  <string id="home.f4_title">Wiederherstellung</string>
+  <string id="home.f4_text">Über den Help Desk</string>
+
+  <string id="wiz.s1">Laufwerk</string>
+  <string id="wiz.s2">Passwort</string>
+  <string id="wiz.s3">Bestätigung</string>
+  <string id="wiz.s4">Verschlüsselung</string>
+  <string id="wiz.pick_title">Welches Laufwerk möchten Sie verschlüsseln?</string>
+
+  <string id="common.refresh_list">Liste aktualisieren</string>
+
+  <string id="wiz.pick_hint">Schließen Sie den USB-Stick an oder wählen Sie die Partition. Systemlaufwerke werden nicht angezeigt.</string>
+  <string id="wiz.pick_empty">Kein Laufwerk verfügbar. Schließen Sie einen USB-Stick an und klicken Sie auf „Liste aktualisieren“.</string>
+
+  <string id="common.cancel">Abbrechen</string>
+  <string id="common.next">Weiter</string>
+
+  <string id="wiz.pw_title">Passwort wählen</string>
+  <string id="wiz.pw_hint">Sie brauchen es jedes Mal, wenn Sie das Laufwerk anschließen. Wenn Sie es vergessen, hilft Ihnen der Help Desk beim Zurücksetzen.</string>
+
+  <string id="common.password">Passwort</string>
+  <string id="common.show_password">Passwort anzeigen</string>
+
+  <string id="wiz.rule_len">Mindestens 12 Zeichen</string>
+  <string id="wiz.rule_mix">Mindestens drei Arten aus Kleinbuchstaben, Großbuchstaben, Ziffern und Sonderzeichen</string>
+  <string id="wiz.rule_ascii">Keine Umlaute oder Akzente (damit es auf allen Systemen funktioniert)</string>
+
+  <string id="common.repeat_password">Passwort wiederholen</string>
+  <string id="common.back">Zurück</string>
+
+  <string id="wiz.danger_title">Achtung: Alle Daten auf dem Laufwerk werden endgültig gelöscht.</string>
+  <string id="wiz.danger_text">Kopieren Sie die Dateien, die Sie behalten möchten, vorher an einen anderen Ort. Nach der Verschlüsselung können Sie sie wieder auf das geschützte Laufwerk kopieren.</string>
+  <string id="wiz.confirm_check">Ich habe meine Dateien gesichert und möchte dieses Laufwerk löschen und verschlüsseln</string>
+  <string id="wiz.go">Löschen und verschlüsseln</string>
+  <string id="wiz.run_title">Verschlüsselung läuft…</string>
+  <string id="wiz.run_hint">Trennen Sie das Laufwerk nicht und schalten Sie den Computer nicht aus. Sie können den Computer währenddessen weiter benutzen.</string>
+  <string id="wiz.ph_prepare">Laufwerk wird vorbereitet</string>
+  <string id="wiz.ph_wipe">Sicheres Löschen und Zufallsfüllung</string>
+  <string id="wiz.ph_create">Verschlüsseltes Volume wird erstellt</string>
+  <string id="wiz.ph_recovery">Wiederherstellungsschlüssel wird erzeugt</string>
+  <string id="wiz.ph_escrow">Schlüssel wird an den Help Desk gesendet</string>
+  <string id="wiz.done_title">Laufwerk verschlüsselt</string>
+
+  <string id="common.finish">Fertig</string>
+
+  <string id="wiz.fail_title">Verschlüsselung fehlgeschlagen</string>
+
+  <string id="common.home">Zur Startseite</string>
+  <string id="common.retry">Erneut versuchen</string>
+
+  <string id="part.s1">Datenträger</string>
+  <string id="part.s2">Aufteilung</string>
+  <string id="part.s3">Bestätigung</string>
+  <string id="part.s4">Ausführung</string>
+  <string id="part.pick_title">Welchen Datenträger möchten Sie aufteilen?</string>
+  <string id="part.pick_hint">Sie können einen USB-Stick oder eine externe Festplatte in mehrere Partitionen aufteilen, zum Beispiel einen mit Kripta verschlüsselten Bereich und einen freien Bereich zum Austausch von Dateien. Systemlaufwerke werden nicht angezeigt.</string>
+  <string id="part.pick_empty">Kein Datenträger verfügbar. Schließen Sie einen USB-Stick oder eine externe Festplatte an und klicken Sie auf „Liste aktualisieren“.</string>
+  <string id="part.layout_title">Wie möchten Sie ihn aufteilen?</string>
+  <string id="part.presets">Schnellvorlagen:</string>
+  <string id="part.preset_secure">Verschlüsselter + freier Bereich</string>
+  <string id="part.preset_one">Eine einzige Partition</string>
+  <string id="part.preset_two">Zwei gleiche Teile</string>
+  <string id="part.preset_three">Drei gleiche Teile</string>
+  <string id="part.add">+ Partition hinzufügen</string>
+  <string id="part.mbr">MBR-Schema (nur für Fernseher, Autoradios und ältere Geräte)</string>
+  <string id="part.danger_title">Achtung: Der gesamte Inhalt des Datenträgers wird endgültig gelöscht, einschließlich vorhandener Partitionen.</string>
+  <string id="part.danger_text">Kopieren Sie die Dateien, die Sie behalten möchten, vorher an einen anderen Ort.</string>
+  <string id="part.confirm_check">Ich habe meine Dateien gesichert und möchte diesen Datenträger löschen und aufteilen</string>
+  <string id="part.go">Löschen und aufteilen</string>
+  <string id="part.run_title">Aufteilung läuft…</string>
+  <string id="part.run_hint">Trennen Sie den Datenträger nicht. Der Vorgang dauert meist weniger als eine Minute.</string>
+  <string id="part.ph_prepare">Datenträger wird geprüft und vorbereitet</string>
+  <string id="part.ph_partition">Partitionen werden erstellt</string>
+  <string id="part.ph_format">Formatierung</string>
+  <string id="part.ph_finish">Ergebnis wird geprüft</string>
+  <string id="part.done_title">Datenträger aufgeteilt</string>
+  <string id="part.done_text">Das sind die neuen Partitionen.</string>
+  <string id="part.fail_title">Aufteilung fehlgeschlagen</string>
+
+  <string id="set.lang_title">Sprache</string>
+  <string id="set.lang_hint">Wählen Sie die Sprache der Oberfläche. Weitere Sprachen fügen Sie hinzu, indem Sie eine übersetzte XML-Datei laden.</string>
+  <string id="set.lang_load">Sprachdatei laden (XML)…</string>
+  <string id="set.lang_export">XML-Vorlage exportieren</string>
+  <string id="set.cfg_title">Unternehmenskonfiguration</string>
+  <string id="set.cfg_hint">Verbinden Sie Kripta mit dem Help Desk Ihres Unternehmens, indem Sie die erhaltene signierte Konfigurationsdatei importieren (Endung .kripta-config).</string>
+  <string id="set.cfg_import">Signierte Konfiguration importieren…</string>
+  <string id="set.setup_title">Komponenten</string>
+  <string id="set.setup_hint">Kripta verwendet VeraCrypt, um verschlüsselte Laufwerke einzubinden. Fehlt es oder gibt es eine neuere Version, kann Kripta es für Sie installieren.</string>
+  <string id="set.setup_auto">Bei jedem Start prüfen, ob eine neuere Version von VeraCrypt verfügbar ist</string>
+  <string id="set.setup_check">Jetzt prüfen</string>
+  <string id="set.setup_install">Installieren</string>
+  <string id="set.about_title">Info</string>
+
+  <string id="unlock.title">Verschlüsseltes Laufwerk</string>
+  <string id="unlock.forgot">Ich habe das Passwort vergessen</string>
+  <string id="unlock.ignore">Ignorieren</string>
+  <string id="unlock.go">Entsperren</string>
+
+  <string id="rec.title">Wiederherstellung mit dem Help Desk</string>
+  <string id="rec.step2">Nach Prüfung Ihrer Identität wird Ihnen ein 48-stelliger **Wiederherstellungsschlüssel** diktiert.</string>
+  <string id="rec.step3">Geben Sie ihn unten ein und wählen Sie ein neues Passwort.</string>
+  <string id="rec.volume_id">Laufwerkskennung:</string>
+  <string id="rec.show">anzeigen</string>
+  <string id="rec.key">Wiederherstellungsschlüssel</string>
+
+  <string id="common.new_password">Neues Passwort</string>
+  <string id="common.repeat_new_password">Neues Passwort wiederholen</string>
+  <string id="common.close">Schließen</string>
+
+  <string id="rec.go">Passwort zurücksetzen</string>
+
+  <string id="chg.title">Passwort ändern</string>
+  <string id="chg.old">Aktuelles Passwort</string>
+
+  <string id="cfgdlg.title">Diese Konfiguration importieren?</string>
+  <string id="cfgdlg.go">Importieren</string>
+
+  <string id="setupdlg.title">Komponenten werden installiert</string>
+
+  <string id="pill.vc_missing">VeraCrypt nicht installiert</string>
+  <string id="pill.srv_ok">Schlüsselarchiv erreichbar</string>
+  <string id="pill.srv_bad">Nicht erreichbar</string>
+
+  <string id="alert.no_config">Kripta ist noch nicht mit dem Help Desk Ihres Unternehmens verbunden: {1}</string>
+  <string id="alert.import_config">Konfiguration importieren</string>
+  <string id="alert.vc_missing">Die Verschlüsselungs-Engine VeraCrypt ist nicht installiert.</string>
+  <string id="alert.fuse_missing">FUSE-T fehlt: Diese Komponente ermöglicht VeraCrypt, Laufwerke unter macOS zu öffnen.</string>
+  <string id="alert.can_install">Kripta kann es jetzt installieren.</string>
+  <string id="alert.contact_helpdesk">Wenden Sie sich zur Installation an den Help Desk.</string>
+  <string id="alert.install_now">Jetzt installieren</string>
+  <string id="alert.vc_update">VeraCrypt {2} ist verfügbar (installiert: {1}).</string>
+  <string id="alert.update_now">Aktualisieren</string>
+  <string id="alert.server_down">Der Help-Desk-Server ist nicht erreichbar: Sie können Laufwerke entsperren, aber keine neuen verschlüsseln, bis die Verbindung wieder besteht.</string>
+  <string id="alert.pending">Wiederherstellungsschlüssel, die noch an den Help Desk gesendet werden müssen: {1}.</string>
+  <string id="alert.retry_now">Jetzt erneut versuchen</string>
+
+  <string id="home.opened_in">geöffnet unter {1}</string>
+  <string id="home.unlocked">Entsperrt</string>
+  <string id="home.locked">Gesperrt</string>
+  <string id="home.lock">Sperren</string>
+  <string id="home.lock_failed">Einige Laufwerke wurden nicht gesperrt:</string>
+
+  <string id="common.open">Öffnen</string>
+
+  <string id="dev.removable">Wechseldatenträger</string>
+  <string id="dev.internal">Interne Festplatte</string>
+  <string id="dev.no_fs_maybe_encrypted">Laufwerk ohne Dateisystem (vielleicht schon verschlüsselt)</string>
+  <string id="dev.unnamed">Unbenannte Partition</string>
+  <string id="dev.no_fs">kein Dateisystem</string>
+  <string id="dev.mounted_at">eingebunden unter {1}</string>
+  <string id="dev.encrypted_q">Verschlüsselt?</string>
+  <string id="dev.drive">Laufwerk</string>
+
+  <string id="wiz.searching">Laufwerke werden gesucht…</string>
+  <string id="wiz.waiting_auth">Warten auf Autorisierung…</string>
+  <string id="wiz.done_text">„{1}“ ist jetzt geschützt. Wenn Sie es anschließen, fragt Kripta nach dem Passwort.</string>
+  <string id="wiz.escrow_ok">Der Wiederherstellungsschlüssel wurde sicher beim Help Desk hinterlegt. Sie müssen ihn nicht aufbewahren.</string>
+  <string id="wiz.escrow_pending">Der Wiederherstellungsschlüssel wurde noch nicht gesendet ({1}). Kripta sendet ihn automatisch, sobald der Server erreichbar ist: Lassen Sie Kripta geöffnet.</string>
+
+  <string id="sum.drive">Laufwerk</string>
+  <string id="sum.path">Pfad</string>
+  <string id="sum.capacity">Kapazität</string>
+  <string id="sum.content">Aktueller Inhalt</string>
+  <string id="sum.no_fs">kein erkanntes Dateisystem</string>
+  <string id="sum.encryption">Verschlüsselung</string>
+  <string id="sum.encryption_value">AES-256 (VeraCrypt) · Dateisystem exFAT</string>
+  <string id="sum.recovery">Wiederherstellungsschlüssel</string>
+  <string id="sum.recovery_value">automatisch beim Help Desk hinterlegt</string>
+
+  <string id="rec.step1">Wenden Sie sich an den Help Desk und nennen Sie Ihren Benutzernamen, den Computernamen (**{1}**) und das Laufwerk (**{2}**).</string>
+  <string id="rec.not_kripta">kein Kripta-Laufwerk</string>
+  <string id="rec.ok">Passwort zurückgesetzt. Sie können das Laufwerk jetzt mit dem neuen Passwort entsperren.</string>
+  <string id="rec.ok_escrowed">Ein neuer Wiederherstellungsschlüssel wurde erzeugt und hinterlegt.</string>
+  <string id="rec.ok_pending">Der neue Wiederherstellungsschlüssel wird so bald wie möglich an den Help Desk gesendet.</string>
+
+  <string id="chg.ok">Passwort geändert.</string>
+
+  <string id="part.searching">Datenträger werden gesucht…</string>
+  <string id="part.current">Aktuelle Partitionen: {1}</string>
+  <string id="part.encrypted_q">verschlüsselt?</string>
+  <string id="part.unnamed">unbenannt</string>
+  <string id="part.no_usable">Keine nutzbare Partition</string>
+  <string id="part.label_private">PRIVAT</string>
+  <string id="part.label_exchange">AUSTAUSCH</string>
+  <string id="part.label_data">DATEN</string>
+  <string id="part.err_none">Fügen Sie mindestens eine Partition hinzu.</string>
+  <string id="part.err_no_space_last">Für die letzte Partition ist kein Platz mehr: Verkleinern Sie die vorherigen.</string>
+  <string id="part.err_fs">Das Dateisystem von Partition {1} ist auf diesem Computer nicht verfügbar.</string>
+  <string id="part.err_fs_limit">Partition {1} überschreitet die Grenze von {2} auf diesem System ({3}).</string>
+  <string id="part.encrypted">verschlüsselt</string>
+  <string id="part.reserved">Für das System reservierter Platz</string>
+  <string id="part.name">Name</string>
+  <string id="part.remaining">verbleibender Platz</string>
+  <string id="part.encrypted_with_kripta">Mit Kripta verschlüsselt</string>
+  <string id="part.encrypt_after">Direkt danach mit Ihrem Passwort verschlüsselt</string>
+  <string id="part.to_encrypt">Zu verschlüsseln</string>
+  <string id="part.remove">Entfernen</string>
+  <string id="part.scheme">Schema</string>
+  <string id="part.scheme_mbr">MBR (Kompatibilität mit älteren Geräten)</string>
+  <string id="part.scheme_gpt">GPT (empfohlen)</string>
+  <string id="part.partition_n">Partition {1}</string>
+  <string id="part.to_encrypt_kripta">mit Kripta zu verschlüsseln</string>
+  <string id="part.detecting">wird erkannt…</string>
+  <string id="part.encrypt_now">Jetzt verschlüsseln</string>
+  <string id="part.encrypt_unavailable">Verschlüsselung nicht verfügbar: Prüfen Sie VeraCrypt und die Verbindung zum Help Desk.</string>
+
+  <string id="fs.note.exfat">Empfohlen: Windows, macOS und Linux, Dateien jeder Größe</string>
+  <string id="fs.note.fat32">Maximale Kompatibilität (Fernseher, Autoradios, Drucker); Dateien bis 4 GB</string>
+  <string id="fs.note.ntfs_win">Nur Windows (unter macOS schreibgeschützt)</string>
+  <string id="fs.note.ntfs_linux">Windows; unter macOS schreibgeschützt</string>
+  <string id="fs.note.apfs">Nur Mac</string>
+  <string id="fs.note.hfs">Nur Mac, auch ältere Versionen</string>
+  <string id="fs.note.ext4">Nur Linux</string>
+  <string id="fs.name.hfs">Mac OS Extended (Journaled)</string>
+
+  <string id="set.lang_auto">Automatisch (Systemsprache)</string>
+  <string id="set.lang_custom_meta">Geladene Datei · {1} Texte · zu {2} % übersetzt</string>
+  <string id="set.lang_replaces">ersetzt die enthaltene Sprache</string>
+  <string id="set.lang_remove">Entfernen</string>
+  <string id="set.lang_loaded">Sprache „{1}“ geladen (zu {2} % übersetzt). Fehlende Texte werden auf Englisch angezeigt.</string>
+  <string id="set.lang_exported">Vorlage gespeichert unter {1}</string>
+  <string id="set.cfg_state">Status</string>
+  <string id="set.cfg_none">Nicht konfiguriert</string>
+  <string id="set.cfg_signed">Signierte Konfiguration</string>
+  <string id="set.cfg_manual">Von der IT installiert</string>
+  <string id="set.cfg_org">Organisation</string>
+  <string id="set.cfg_server">Help-Desk-Server</string>
+  <string id="set.cfg_issued">Ausgestellt am</string>
+  <string id="set.cfg_fingerprint">Fingerabdruck der Signatur</string>
+  <string id="set.cfg_update">Konfiguration aktualisieren…</string>
+  <string id="set.cfg_done">Konfiguration importiert. Kripta ist mit dem Help Desk verbunden.</string>
+
+  <string id="cfgdlg.trust_new">Erster Import: Vergleichen Sie den Fingerabdruck der Signatur oben mit dem, den Ihnen der Help Desk mitgeteilt hat. Importieren Sie nur, wenn beide übereinstimmen. Danach akzeptiert Kripta nur Konfigurationen, die mit demselben Schlüssel signiert sind.</string>
+  <string id="cfgdlg.trust_pinned">Mit demselben Schlüssel signiert wie die bereits installierte Konfiguration.</string>
+  <string id="cfgdlg.trust_embedded">Mit einem von Ihrem Unternehmen genehmigten Schlüssel signiert.</string>
+
+  <string id="set.setup_installed">installiert, Version {1}</string>
+  <string id="set.setup_not_installed">nicht installiert</string>
+  <string id="set.setup_present">vorhanden</string>
+  <string id="set.setup_bundled">In Kripta enthaltene Version</string>
+  <string id="set.setup_none">keine</string>
+  <string id="set.setup_latest">Neueste verfügbare Version</string>
+  <string id="set.setup_checked">geprüft am {1}</string>
+  <string id="set.setup_check_failed">Prüfung fehlgeschlagen ({1})</string>
+  <string id="set.setup_auto_install">Automatische Installation</string>
+  <string id="set.setup_unsupported">für dieses System nicht verfügbar: Installieren Sie VeraCrypt manuell</string>
+  <string id="set.setup_update">VeraCrypt aktualisieren</string>
+  <string id="set.setup_uptodate">VeraCrypt ist auf dem neuesten Stand.</string>
+  <string id="set.about_os">System</string>
+  <string id="set.about_host">Computername</string>
+  <string id="set.about_lang">Sprache</string>
+
+  <string id="setupdlg.title_update">VeraCrypt wird aktualisiert</string>
+  <string id="setupdlg.from_bundle">aus dem Kripta-Paket</string>
+  <string id="setupdlg.from_download">von der offiziellen Website heruntergeladen und geprüft</string>
+  <string id="setupdlg.done">Installation abgeschlossen: {1}.</string>
+  <string id="setupdlg.reboot">Starten Sie den Computer neu, um die Aktualisierung abzuschließen.</string>
+
+  <string id="time.hm">{1} Std. {2} Min.</string>
+  <string id="time.ms">{1} Min. {2} Sek.</string>
+
+  <string id="tray.open">Kripta öffnen</string>
+  <string id="tray.encrypt">Laufwerk verschlüsseln…</string>
+  <string id="tray.partition">In Partitionen aufteilen…</string>
+  <string id="tray.lock_all">Alle Laufwerke sperren</string>
+  <string id="tray.settings">Einstellungen…</string>
+  <string id="tray.quit">Kripta beenden</string>
+
+  <string id="auth.prompt">Kripta benötigt die Autorisierung eines Administrators, um den Vorgang abzuschließen.</string>
+
+  <string id="prog.prepare">Laufwerk wird vorbereitet…</string>
+  <string id="prog.create">Verschlüsseltes Volume wird erstellt…</string>
+  <string id="prog.format">Formatierung mit exFAT…</string>
+  <string id="prog.recovery">Wiederherstellungsschlüssel wird erzeugt…</string>
+  <string id="prog.recovery_done">Wiederherstellungsschlüssel geschützt.</string>
+  <string id="prog.speed">{1} MB/s · noch etwa {2:dur}</string>
+  <string id="prog.recovery_check">Wiederherstellungsschlüssel wird geprüft…</string>
+  <string id="prog.new_password">Neues Passwort wird gesetzt…</string>
+  <string id="prog.new_recovery">Neuer Wiederherstellungsschlüssel wird erzeugt…</string>
+  <string id="prog.disk_check">Datenträger wird geprüft…</string>
+  <string id="prog.part_and_format">Partitionen werden erstellt und formatiert…</string>
+  <string id="prog.unmount">Laufwerk wird ausgehängt…</string>
+  <string id="prog.wipe_table">Partitionstabelle wird gelöscht…</string>
+  <string id="prog.part_create">Partitionen werden erstellt…</string>
+  <string id="prog.formatting">{1} ({2}) wird formatiert…</string>
+  <string id="prog.verify_result">Ergebnis wird geprüft…</string>
+  <string id="prog.download">Download: {1:size} von {2:size}</string>
+  <string id="prog.verify_installer">Offizielle VeraCrypt-Signatur wird geprüft…</string>
+  <string id="prog.install_vc">VeraCrypt wird installiert…</string>
+  <string id="prog.install_fuse">FUSE-T wird installiert…</string>
+
+  <string id="err.pw_mismatch">Die Passwörter stimmen nicht überein.</string>
+  <string id="err.pw_short">Das Passwort muss mindestens 12 Zeichen enthalten.</string>
+  <string id="err.pw_long">Das Passwort darf höchstens 128 Zeichen lang sein.</string>
+  <string id="err.pw_ascii">Verwenden Sie nur Buchstaben ohne Akzente, Ziffern, Leerzeichen und Standardsymbole.</string>
+  <string id="err.pw_classes">Verwenden Sie mindestens drei Arten aus: Kleinbuchstaben, Großbuchstaben, Ziffern, Symbole.</string>
+  <string id="err.config_missing">Unternehmenskonfiguration nicht gefunden ({1}). Importieren Sie die vom Help Desk erhaltene Konfigurationsdatei.</string>
+  <string id="err.config_invalid">Ungültige Unternehmenskonfiguration.</string>
+  <string id="err.config_pubkey">Der öffentliche Schlüssel des Servers in der Konfiguration ist ungültig.</string>
+  <string id="err.config_token">In der Konfiguration fehlt das Registrierungstoken.</string>
+  <string id="err.config_https">Die Serveradresse muss mit https:// beginnen.</string>
+  <string id="err.cfg_format">Die Datei ist kein Kripta-Konfigurationspaket.</string>
+  <string id="err.cfg_too_big">Die Datei ist zu groß für ein Konfigurationspaket.</string>
+  <string id="err.cfg_bad_key">Der Signaturschlüssel des Pakets ist ungültig.</string>
+  <string id="err.cfg_bad_signature">Die Signatur des Pakets ist ungültig: Die Datei wurde verändert oder ist beschädigt.</string>
+  <string id="err.cfg_untrusted">Das Paket ist nicht mit einem von Ihrem Unternehmen genehmigten Schlüssel signiert.</string>
+  <string id="err.cfg_other_signer">Das Paket ist mit einem anderen Schlüssel signiert als die installierte Konfiguration (erwarteter Fingerabdruck: {1}). Wenden Sie sich an den Help Desk.</string>
+  <string id="err.cfg_managed">Auf diesem Computer wird die Konfiguration von der IT verwaltet und kann nicht durch ein Paket ersetzt werden.</string>
+  <string id="err.cfg_older">Das Paket ist älter als die installierte Konfiguration.</string>
+  <string id="err.busy">Es läuft bereits ein anderer Vorgang.</string>
+  <string id="err.server_unreachable_encrypt">Der Help-Desk-Server ist nicht erreichbar ({1}). Die Verschlüsselung wurde nicht gestartet.</string>
+  <string id="err.not_unlocked">Laufwerk nicht von Kripta entsperrt.</string>
+  <string id="err.disk_has_unlocked">Auf dem Datenträger befindet sich ein entsperrtes Kripta-Laufwerk: Sperren Sie es, bevor Sie fortfahren.</string>
+  <string id="err.ca_read">Das CA-Zertifikat des Unternehmens kann nicht gelesen werden.</string>
+  <string id="err.server_rejected">Der Server hat den Schlüssel abgelehnt: {1}</string>
+  <string id="err.vc_missing">VeraCrypt ist auf diesem Computer nicht installiert.</string>
+  <string id="err.not_kripta">Das ausgewählte Laufwerk ist kein mit Kripta verschlüsseltes Laufwerk.</string>
+  <string id="err.wrong_password">Falsches Passwort.</string>
+  <string id="err.slot_verify">Prüfung des Wiederherstellungsbereichs fehlgeschlagen.</string>
+  <string id="err.recovery_verify">Prüfung des Wiederherstellungsschlüssels fehlgeschlagen.</string>
+  <string id="err.dismount_busy">Das Laufwerk kann nicht ausgehängt werden: Schließen Sie geöffnete Dateien und versuchen Sie es erneut.</string>
+  <string id="err.dismount_busy_at">{1} kann nicht ausgehängt werden: Schließen Sie geöffnete Dateien und versuchen Sie es erneut.</string>
+  <string id="err.too_small">Das Laufwerk ist zu klein (mindestens 16 MB).</string>
+  <string id="err.volume_verify">Prüfung des erstellten Volumes fehlgeschlagen.</string>
+  <string id="err.volume_params">Unerwartete Volume-Parameter.</string>
+  <string id="err.recovery_format">Der Wiederherstellungsschlüssel besteht aus 48 Ziffern.</string>
+  <string id="err.recovery_wrong">Falscher Wiederherstellungsschlüssel.</string>
+  <string id="err.new_password_verify">Prüfung des neuen Passworts fehlgeschlagen.</string>
+  <string id="err.old_password_wrong">Das aktuelle Passwort ist falsch.</string>
+  <string id="err.need_admin">Kripta muss als Administrator ausgeführt werden.</string>
+  <string id="err.helper_died">Der privilegierte Prozess wurde unerwartet beendet.</string>
+  <string id="err.auth_cancelled">Administrator-Autorisierung abgebrochen oder nicht erteilt.</string>
+  <string id="err.auth_timeout">Zeitüberschreitung beim Warten auf die Autorisierung.</string>
+  <string id="err.helper_auth">Der privilegierte Prozess konnte nicht authentifiziert werden.</string>
+  <string id="err.tool_missing">Systemprogramm nicht verfügbar: {1}</string>
+  <string id="err.tool_failed">{1} fehlgeschlagen: {2}</string>
+  <string id="err.device_not_found">Gerät {1} nicht gefunden oder nicht zulässig (Systemlaufwerk?).</string>
+  <string id="err.open_device">{1} kann nicht geöffnet werden.</string>
+  <string id="err.lock_volume_busy">Das Volume kann nicht gesperrt werden: Schließen Sie die Fenster und Programme, die das Laufwerk verwenden, und versuchen Sie es erneut.</string>
+  <string id="err.vc_start">VeraCrypt kann nicht gestartet werden.</string>
+  <string id="err.no_drive_letter">Kein freier Laufwerksbuchstabe.</string>
+  <string id="err.vc_mount_failed">VeraCrypt hat das Volume nicht eingebunden (falsches Passwort oder VeraCrypt-Treiber nicht aktiv).</string>
+  <string id="err.format_failed">Formatierung fehlgeschlagen: {1}</string>
+  <string id="err.part_scheme">Ungültiges Partitionsschema.</string>
+  <string id="err.part_none">Geben Sie mindestens eine Partition an.</string>
+  <string id="err.part_max">Mit dem Schema {1} können höchstens {2} Partitionen erstellt werden.</string>
+  <string id="err.part_mbr_2tb">Das MBR-Schema unterstützt keine Datenträger über 2 TB: Verwenden Sie GPT.</string>
+  <string id="err.part_fs_unavailable">Das Dateisystem „{1}“ ist auf diesem Computer nicht verfügbar.</string>
+  <string id="err.part_too_small">Partition {1} ist zu klein (mindestens {2} MB).</string>
+  <string id="err.part_too_small_last">Partition {1} ist zu klein (mindestens {2} MB): Verkleinern Sie die vorherigen Partitionen.</string>
+  <string id="err.part_too_big">Partition {1} überschreitet die Maximalgröße für {2} ({3} GB auf diesem System).</string>
+  <string id="err.part_over_capacity">Die Partitionen überschreiten die Kapazität des Datenträgers.</string>
+  <string id="err.disk_mismatch">Der angeschlossene Datenträger entspricht nicht dem ausgewählten. Aktualisieren Sie die Liste und versuchen Sie es erneut.</string>
+  <string id="err.parts_not_detected">Das System hat die neuen Partitionen nicht erkannt. Trennen Sie das Laufwerk und schließen Sie es wieder an.</string>
+  <string id="err.fuse_missing">FUSE-T ist nicht installiert und im Kripta-Paket nicht enthalten. Wenden Sie sich an den Help Desk.</string>
+  <string id="err.vc_no_installer">Für diesen Computer ist kein passendes VeraCrypt-Installationsprogramm verfügbar.</string>
+  <string id="err.vc_signature">Die offizielle VeraCrypt-Signatur ist ungültig: Installation abgebrochen.</string>
+  <string id="err.vc_hash">Die Datei {1} entspricht nicht der von VeraCrypt signierten Version: Installation abgebrochen.</string>
+  <string id="err.vc_release">Die neueste veröffentlichte Version von VeraCrypt kann nicht gelesen werden.</string>
+  <string id="err.vc_update_mounted">Sperren Sie alle verschlüsselten Laufwerke, bevor Sie VeraCrypt aktualisieren.</string>
+  <string id="err.lang_too_big">Die Sprachdatei ist zu groß (maximal 512 KB).</string>
+  <string id="err.lang_xml">Die Sprachdatei ist kein gültiges XML. {1}</string>
+  <string id="err.lang_root">Die Datei ist keine Kripta-Sprachdatei (Wurzelelement &lt;kripta-language&gt; fehlt).</string>
+  <string id="err.lang_format">Nicht unterstützte Formatversion der Sprachdatei.</string>
+  <string id="err.lang_code">Ungültiger Sprachcode: „{1}“ (gültige Beispiele: pt, pt-BR, zh-Hant).</string>
+  <string id="err.lang_name">Der Name der Sprache fehlt (Attribut name).</string>
+  <string id="err.lang_dir">Das Attribut dir muss „ltr“ oder „rtl“ sein.</string>
+  <string id="err.lang_element">In der Sprachdatei nicht erlaubtes Element: &lt;{1}&gt;.</string>
+  <string id="err.lang_id">Ungültige Textkennung: „{1}“.</string>
+  <string id="err.lang_markup">Der Text „{1}“ enthält Auszeichnungen: Nur reiner Text ist erlaubt.</string>
+  <string id="err.lang_empty">Die Sprachdatei enthält keine Texte.</string>
+
+  <!-- 1.2: avvio automatico -->
+  <string id="set.startup_title">Automatischer Start</string>
+  <string id="set.startup_hint">Kripta startet bei der Anmeldung und bleibt in der Menüleiste (macOS) bzw. im Infobereich (Windows, Linux) aktiv, um nach dem Passwort zu fragen, sobald Sie ein verschlüsseltes Laufwerk anschließen.</string>
+  <string id="set.startup_auto">Kripta bei der Anmeldung automatisch starten</string>
+  <string id="set.startup_on">Ein: Kripta startet bei der nächsten Anmeldung.</string>
+  <string id="set.startup_off">Aus: Kripta startet nicht bei der Anmeldung und erkennt Laufwerke erst, wenn Sie es öffnen.</string>
+  <string id="err.autostart">Automatischer Start konnte nicht geändert werden: {1}</string>
+
+  <!-- 2.0 -->
+  <string id="su.title">Willkommen bei Kripta</string>
+  <string id="su.hint">Wählen Sie, wie Kripta auf diesem Computer verwendet wird. Die Wahl erfolgt nur einmal.</string>
+  <string id="su.client">Client</string>
+  <string id="su.client_text">USB-Sticks und Partitionen auf diesem Computer verschlüsseln.</string>
+  <string id="su.server">Server</string>
+  <string id="su.server_text">Speichert die Wiederherstellungsschlüssel der Firmenarbeitsplätze und verwaltet Tokens und Arbeitsplätze. Auf einem ständig eingeschalteten Computer installieren.</string>
+  <string id="su.mode_title">Private oder geschäftliche Nutzung?</string>
+  <string id="su.personal">Privat</string>
+  <string id="su.personal_text">Kein Server. Der Wiederherstellungsschlüssel wird Ihnen nach jeder Verschlüsselung angezeigt und Sie bewahren ihn auf.</string>
+  <string id="su.enterprise">Unternehmen</string>
+  <string id="su.enterprise_text">Erfordert die vom Help Desk signierte Konfigurationsdatei (.kripta-config). Die Wiederherstellungsschlüssel werden auf dem Firmenserver gespeichert.</string>
+  <string id="su.personal_title">Private Nutzung</string>
+  <string id="su.personal_warn_title">Der Wiederherstellungsschlüssel gehört allein Ihnen.</string>
+  <string id="su.personal_warn">Nach jeder Verschlüsselung zeigt Kripta einen 48-stelligen Wiederherstellungsschlüssel an, mit dem das Passwort zurückgesetzt werden kann. Kripta speichert ihn nicht und sendet ihn an niemanden. Wenn Sie Passwort und Schlüssel verlieren, sind die Daten auf dem Laufwerk nicht wiederherstellbar.</string>
+  <string id="su.personal_ack">Verstanden: Ich bewahre den Wiederherstellungsschlüssel auf eigenes Risiko auf</string>
+  <string id="su.confirm">Bestätigen</string>
+  <string id="su.enterprise_title">Unternehmenskonfiguration</string>
+  <string id="su.enterprise_hint">Importieren Sie die vom Help Desk erhaltene .kripta-config-Datei. Nach dem Import wird die Datei von diesem Computer gelöscht.</string>
+  <string id="su.pick_file">Konfigurationsdatei auswählen…</string>
+  <string id="su.server_title">Servereinrichtung</string>
+  <string id="su.server_hint">Kripta erzeugt die Serverschlüssel, ein Zertifikat für den verschlüsselten Kanal und das Administratorkonto und installiert sich dann als Systemdienst. Arbeitsplätze kommunizieren mit dem Server nur über diesen Port, über einen geprüften TLS-Kanal.</string>
+  <string id="su.srv_host">Servername oder -adresse (wie die Arbeitsplätze ihn erreichen)</string>
+  <string id="su.srv_host_hint">Sie können mehrere Namen oder Adressen durch Kommas getrennt angeben: Der erste wird in die Konfigurationsdateien geschrieben.</string>
+  <string id="su.srv_port">Port</string>
+  <string id="su.srv_org">Organisation</string>
+  <string id="su.srv_admin">Administratorbenutzer der Konsole</string>
+  <string id="su.srv_go">Server einrichten</string>
+  <string id="su.srv_working">Einrichtung läuft…</string>
+  <string id="su.srv_pw_short">Das Administratorpasswort muss mindestens 12 Zeichen lang sein.</string>
+  <string id="su.srv_host_missing">Geben Sie den Servernamen oder die Serveradresse an.</string>
+  <string id="su.srv_done">Server eingerichtet und gestartet</string>
+  <string id="su.srv_backup_title">Sichern Sie jetzt den privaten Schlüssel des Servers.</string>
+  <string id="su.srv_backup">Die Datei {1} entschlüsselt die gespeicherten Wiederherstellungsschlüssel. Kopieren Sie sie an einen sicheren, vom Server getrennten Ort (zum Beispiel ein verschlüsseltes Laufwerk im Tresor): Ohne sie sind Schlüssel und Sicherungen nicht wiederherstellbar.</string>
+  <string id="srv.title">Kripta Server</string>
+  <string id="srv.state">Status</string>
+  <string id="srv.console">Verwaltungskonsole öffnen</string>
+  <string id="srv.console_hint">Die Konsole öffnet sich im Browser. Beim ersten Zugriff meldet der Browser ein unbekanntes Zertifikat: Prüfen Sie, dass der Fingerabdruck mit dem obigen übereinstimmt, und fahren Sie fort.</string>
+  <string id="srv.howto">Arbeitsplätze verbinden</string>
+  <string id="srv.howto1">Melden Sie sich mit dem Administratorkonto an der Konsole an.</string>
+  <string id="srv.howto2">Öffnen Sie „Tokens und Konfigurationen“ und erstellen Sie ein Token (mit Ablauf und maximaler Anzahl von Arbeitsplätzen).</string>
+  <string id="srv.howto3">Geben Sie die heruntergeladene .kripta-config-Datei an die Person weiter, die Kripta auf den Arbeitsplätzen installiert: Das Installationsprogramm importiert und löscht sie.</string>
+  <string id="srv.howto4">Registrierte Arbeitsplätze erscheinen unter „Arbeitsplätze“, wo Sie sie widerrufen können.</string>
+  <string id="srv.up">Der Server läuft auf Port {1}.</string>
+  <string id="srv.down">Der Server antwortet nicht: {1}</string>
+  <string id="srv.no_service">Der Systemdienst ist nicht installiert: Der Server startet nicht automatisch.</string>
+  <string id="srv.org">Organisation</string>
+  <string id="srv.address">Adresse</string>
+  <string id="srv.legacy">Port in Ablösung</string>
+  <string id="srv.legacy_until">{1}, aktiv bis {2}</string>
+  <string id="srv.fingerprint">Zertifikats-Fingerabdruck</string>
+  <string id="srv.signing">Signatur-Fingerabdruck</string>
+  <string id="srv.config">Konfiguration</string>
+  <string id="key.title">Ihr Wiederherstellungsschlüssel</string>
+  <string id="key.text">Speichern Sie ihn jetzt an einem sicheren Ort, getrennt vom Laufwerk (ausgedruckt, in einem Passwortmanager). Damit setzen Sie das Passwort zurück, wenn Sie es vergessen. Kripta speichert ihn nicht: Dies ist das einzige Mal, dass Sie ihn sehen.</string>
+  <string id="key.volume">Laufwerks-ID: {1}</string>
+  <string id="key.copy">Kopieren</string>
+  <string id="key.copied">Kopiert</string>
+  <string id="key.save">In Datei speichern…</string>
+  <string id="key.saved">Gespeichert</string>
+  <string id="key.ack">Ich habe den Wiederherstellungsschlüssel an einem sicheren Ort gespeichert</string>
+  <string id="key.file">Kripta — Wiederherstellungsschlüssel\n\nLaufwerk: {1}\nLaufwerks-ID: {2}\nWiederherstellungsschlüssel: {3}\nErstellt: {4}\n\nVerwendung: Kripta › Entsperren › Passwort vergessen. Nach der Verwendung erzeugt Kripta einen neuen Schlüssel.\nBewahren Sie diese Datei getrennt vom Laufwerk auf und löschen Sie sie, wenn Sie sie ausdrucken.\n</string>
+  <string id="rec.title_personal">Wiederherstellung mit dem Wiederherstellungsschlüssel</string>
+  <string id="rec.personal_hint">Geben Sie den 48-stelligen Wiederherstellungsschlüssel ein, den Sie beim Verschlüsseln gespeichert haben, und wählen Sie ein neues Passwort.</string>
+  <string id="rec.ok_personal">Der verwendete Schlüssel ist nicht mehr gültig: Speichern Sie unten den neuen Schlüssel.</string>
+  <string id="wiz.pw_hint_personal">Sie benötigen es bei jedem Anschließen des Laufwerks. Wenn Sie es vergessen, können Sie es mit dem Wiederherstellungsschlüssel zurücksetzen, den Kripta Ihnen am Ende anzeigt.</string>
+  <string id="home.f4_text_personal">Mit Ihrem Wiederherstellungsschlüssel</string>
+  <string id="set.cfg_cert">Fingerabdruck des Serverzertifikats</string>
+  <string id="set.cfg_device">Arbeitsplatz</string>
+  <string id="set.cfg_dev_registered">registriert</string>
+  <string id="set.cfg_dev_revoked">vom Administrator widerrufen</string>
+  <string id="set.cfg_dev_pending">Registrierung beim nächsten Kontakt mit dem Server</string>
+  <string id="set.cfg_personal">Private Nutzung (kein Server). Sie können durch Import einer .kripta-config-Datei zu einer Unternehmenskonfiguration wechseln.</string>
+  <string id="set.cfg_deleted">Die Konfigurationsdatei wurde gelöscht.</string>
+  <string id="set.cfg_not_deleted">Die Konfigurationsdatei konnte nicht gelöscht werden ({1}): Löschen Sie sie manuell.</string>
+  <string id="set.cfg_enrolled">Arbeitsplatz beim Server registriert.</string>
+  <string id="set.cfg_enroll_later">Die Registrierung beim Server ist fehlgeschlagen und wird erneut versucht: {1}</string>
+  <string id="alert.device_revoked">Dieser Arbeitsplatz wurde vom Administrator widerrufen: Er kann keine Wiederherstellungsschlüssel hinterlegen. Wenden Sie sich für eine neue Konfigurationsdatei an den Help Desk.</string>
+  <string id="err.config_host">Ungültige Unternehmenskonfiguration: Serveradresse oder Port</string>
+  <string id="err.config_pin">Ungültige Unternehmenskonfiguration: Fingerabdruck des Serverzertifikats fehlt oder ist falsch</string>
+  <string id="err.role_mode">Wählen Sie private oder geschäftliche Nutzung.</string>
+  <string id="err.role_needs_config">Für die geschäftliche Nutzung importieren Sie die Konfigurationsdatei des Help Desk.</string>
+  <string id="err.role_locked">Dieser Computer wird vom Unternehmen verwaltet: Der Modus kann nicht geändert werden.</string>
+  <string id="err.role_already_set">Die Rolle dieses Computers wurde bereits gewählt. Zum Ändern muss ein Administrator „kripta setup --reset“ ausführen.</string>
+  <string id="err.role_is_server">Dieser Computer ist als Kripta Server eingerichtet.</string>
+  <string id="err.role_missing">Kripta ist noch nicht eingerichtet: Wählen Sie die Rolle dieses Computers.</string>
+  <string id="err.role_server_setup">Die Serverrolle wird durch Abschluss der Servereinrichtung aktiviert.</string>
+  <string id="err.server_service">Server eingerichtet, aber die Installation des Systemdienstes ist fehlgeschlagen</string>
+  <string id="err.server_unreachable">Server nicht erreichbar: {1}</string>
+  <string id="err.server_info">Serverinformationen nicht gefunden ({1}). Ist der Server eingerichtet?</string>
+  <string id="err.srv_token_invalid">Das Token der Konfigurationsdatei ist ungültig oder wurde widerrufen: Fordern Sie beim Help Desk eine neue Datei an.</string>
+  <string id="err.srv_token_expired">Das Token der Konfigurationsdatei ist abgelaufen: Fordern Sie beim Help Desk eine neue Datei an.</string>
+  <string id="err.srv_token_exhausted">Die Konfigurationsdatei wurde bereits für die maximale Anzahl von Arbeitsplätzen verwendet: Fordern Sie beim Help Desk eine neue Datei an.</string>
+  <string id="err.srv_device_revoked">Dieser Arbeitsplatz wurde vom Administrator widerrufen.</string>
+  <string id="err.srv_device_conflict">Die Identität dieses Arbeitsplatzes steht im Konflikt mit einem bereits registrierten: Wenden Sie sich an den Help Desk.</string>
+  <string id="err.srv_device_unknown">Arbeitsplatz nicht beim Server registriert.</string>
+  <string id="err.srv_pin_mismatch">Das Serverzertifikat stimmt nicht mit dem der Unternehmenskonfiguration überein: Verbindung abgelehnt (mögliches Abfangen oder ausgetauschter Server). Wenden Sie sich an den Help Desk.</string>
+  <string id="err.no_device_identity">Identität des Arbeitsplatzes fehlt: Importieren Sie die Konfigurationsdatei erneut.</string>
+  <string id="err.need_service">Der Dienst Kripta Helper läuft nicht. Installieren Sie Kripta neu oder bitten Sie den Administrator, den Dienst „Kripta Helper“ zu starten.</string>
+
+  <!-- 2.0 fase 2 -->
+  <string id="su.db_title">Schlüsselspeicher</string>
+  <string id="su.db_sqlite">Integrierte Datenbank (empfohlen): keine Installation, automatische tägliche Sicherungen</string>
+  <string id="su.db_pg">PostgreSQL des Unternehmens</string>
+  <string id="su.db_ms">Microsoft SQL Server des Unternehmens</string>
+  <string id="su.db_host">Datenbankserver</string>
+  <string id="su.db_name">Datenbankname</string>
+  <string id="su.db_user">Benutzer</string>
+  <string id="su.db_tls">Verschlüsselung der Verbindung</string>
+  <string id="su.db_tls_require">Verschlüsselt (empfohlen)</string>
+  <string id="su.db_tls_verify">Verschlüsselt mit Zertifikatsprüfung</string>
+  <string id="su.db_tls_disable">Unverschlüsselt (nur vertrauenswürdige Netze)</string>
+  <string id="su.db_hint">Der Benutzer muss Tabellen in der Datenbank anlegen dürfen: Kripta legt sie beim ersten Start an. Die Sicherung der Datenbank obliegt dem Unternehmen; Kripta-Sicherungen bleiben als zusätzliche Kopie verfügbar.</string>
+  <string id="su.db_test">Verbindung testen</string>
+  <string id="su.db_test_ok">Verbindung erfolgreich: {1}</string>
+  <string id="srv.storage_title">Speicher und Sicherungen</string>
+  <string id="srv.storage_hint">Ziel, Uhrzeit, Aufbewahrung und E-Mail-Warnungen der Sicherungen werden in der Konsole eingerichtet (Registerkarte Sicherung). In derselben Konsole, auf diesem Computer geöffnet, drucken Sie die Verwahrungsblätter des privaten Schlüssels (Registerkarte Serverschlüssel).</string>
+  <string id="srv.storage">Speicher</string>
+  <string id="srv.bk_dest">Sicherung</string>
+  <string id="srv.bk_off">deaktiviert</string>
+  <string id="srv.bk_last">Letzte erfolgreiche Sicherung</string>
+  <string id="srv.bk_never">nie</string>
+  <string id="srv.bk_next">Nächste Sicherung</string>
+  <string id="srv.bk_failed">Letzte Sicherung FEHLGESCHLAGEN: {1}</string>
+  <string id="srv.bk_same_disk">Die Sicherungen liegen auf demselben Datenträger wie der Server: Richten Sie in der Konsole einen Netzwerkordner, S3-Speicher oder einen SFTP-Server ein.</string>
+  <string id="srv.bk_external">Der Speicher ist eine Unternehmensdatenbank: Ihre Sicherung obliegt dem Unternehmen. Sie können in der Konsole zusätzlich Kripta-Sicherungen aktivieren.</string>
+
+  <!-- 2.0 fase 3 -->
+  <string id="prot.title">USB-Schutz</string>
+  <string id="prot.hint">Schützt den Computer vor infizierten oder manipulierten Laufwerken: blockiert den automatischen Start von Programmen, Geräte, die sich als Tastatur ausgeben (BadUSB), und prüft Laufwerke beim Einstecken.</string>
+  <string id="prot.locked">Vom Unternehmen festgelegte Richtlinien: Sie können auf diesem Computer nicht geändert werden.</string>
+  <string id="prot.autorun">Automatische Ausführung von Programmen von Laufwerken blockieren</string>
+  <string id="prot.hid">Neue Geräte blockieren, die sich als Tastatur ausgeben (BadUSB)</string>
+  <string id="prot.hid_hint">Bereits verwendete Tastaturen und Mäuse funktionieren weiter; für neue ist ein Administrator nötig.</string>
+  <string id="prot.av">Wechseldatenträger beim Einstecken und nach dem Entsperren prüfen</string>
+  <string id="prot.action">Wenn eine Bedrohung gefunden wird</string>
+  <string id="prot.action_warn">Warnen</string>
+  <string id="prot.action_eject">Warnen und Laufwerk auswerfen</string>
+  <string id="prot.save">Übernehmen</string>
+  <string id="prot.saved">Einstellungen übernommen.</string>
+  <string id="prot.engine">Antiviren-Engine: {1}</string>
+  <string id="prot.no_engine">Keine Antiviren-Engine gefunden: Es werden nur verdächtige Dateien geprüft. Für eine vollständige Prüfung ClamAV installieren (macOS: brew install clamav; Linux: apt/dnf install clamav).</string>
+  <string id="prot.no_engine_win">Microsoft Defender ist nicht verfügbar: Es werden nur verdächtige Dateien geprüft.</string>
+  <string id="prot.st_active">Aktiv</string>
+  <string id="prot.st_inactive">Nicht aktiv</string>
+  <string id="prot.st_not_needed">Auf diesem System nicht nötig</string>
+  <string id="prot.st_managed_by_os">Vom Betriebssystem verwaltet</string>
+  <string id="prot.st_unavailable">Nicht verfügbar: {1}</string>
+  <string id="prot.st_error">Fehler: {1}</string>
+  <string id="scan.running">Virenprüfung von „{1}“ läuft…</string>
+  <string id="scan.meta">{1} riskante Dateien von {2} Elementen geprüft · {3}.</string>
+  <string id="scan.heuristics_only">nur Prüfung verdächtiger Dateien</string>
+  <string id="scan.truncated">Teilprüfung: sehr großes Laufwerk.</string>
+  <string id="scan.threats">Bedrohungen auf „{1}“: {2}.</string>
+  <string id="scan.threats_ejected">Bedrohungen auf „{1}“: {2}. Das Laufwerk wurde ausgeworfen.</string>
+  <string id="scan.warnings">Verdächtige Elemente auf „{1}“: {2}.</string>
+  <string id="scan.clean">Keine Bedrohungen auf „{1}“.</string>
+  <string id="scan.engine_error">Die Antiviren-Engine hat ein Problem gemeldet: {1}</string>
+  <string id="scan.details">Details</string>
+  <string id="scan.eject">Laufwerk auswerfen</string>
+  <string id="scan.dlg_threats">Bedrohung gefunden</string>
+  <string id="scan.dlg_warnings">Verdächtige Elemente</string>
+  <string id="scan.dlg_threats_text">Das Laufwerk „{1}“ enthält infizierte Dateien. Öffnen Sie sie nicht und geben Sie das Laufwerk beim Help Desk ab.</string>
+  <string id="scan.dlg_threats_ejected">Das Laufwerk „{1}“ enthält infizierte Dateien und wurde ausgeworfen. Geben Sie es beim Help Desk ab.</string>
+  <string id="scan.dlg_warnings_text">Das Laufwerk „{1}“ enthält Elemente, die für infizierte Laufwerke typisch sind. Öffnen Sie sie nicht, wenn Sie ihre Herkunft nicht kennen.</string>
+  <string id="scan.w_autorun">autorun.inf: Autostart-Datei, fast nur von Schadsoftware verwendet</string>
+  <string id="scan.w_double_ext">doppelte Endung: ein Programm, das sich als Dokument ausgibt</string>
+  <string id="scan.w_rtlo">Name mit textumkehrenden Zeichen: ein Programm, das sich als Dokument ausgibt</string>
+  <string id="scan.w_lnk_worm">Verknüpfung neben einem versteckten Ordner: typisches Muster von USB-Würmern</string>
+  <string id="scan.e_no_db">Virensignaturen fehlen: freshclam ausführen</string>
+  <string id="err.policy_format">Ungültige Schutzrichtlinien</string>
+  <string id="err.policy_signature">Ungültige Signatur der Schutzrichtlinien</string>
+  <string id="err.policy_not_enterprise">Unternehmensrichtlinien gelten nur für Firmenarbeitsplätze</string>
+  <string id="err.policy_untrusted">Richtlinien mit einem unbekannten Schlüssel signiert</string>
+  <string id="err.policy_older">Richtlinien älter als die installierten</string>
+
+  <!-- Fase 4: profili di cifratura, sblocco automatico, keyfile -->
+  <string id="enc.title">Verschlüsselung neuer Laufwerke</string>
+  <string id="enc.hint">Laufwerke sind immer Standard-VeraCrypt-Volumes, die unter Windows, macOS und Linux geöffnet werden können. Stärkere Profile bremsen jeden, der das Passwort erraten will – das Entsperren dauert dafür einige Sekunden länger.</string>
+  <string id="enc.locked">Profil vom Unternehmen festgelegt: Es kann auf diesem Computer nicht geändert werden.</string>
+  <string id="enc.profile">Profil</string>
+  <string id="enc.standard">Standard — AES (am schnellsten)</string>
+  <string id="enc.elevato">Hoch — Kaskade AES-Twofish-Serpent, hoher PIM</string>
+  <string id="enc.massimo">Maximal — Kaskade, höherer PIM und Schlüsseldatei</string>
+  <string id="enc.saved">Profil gespeichert: Es gilt für Laufwerke, die Sie ab jetzt verschlüsseln.</string>
+  <string id="enc.f_aes">AES-256 mit Hardwarebeschleunigung</string>
+  <string id="enc.f_pim0">Standard-Iterationen von VeraCrypt (500 000)</string>
+  <string id="enc.f_fast">Schnellstes Entsperren und Kopieren</string>
+  <string id="enc.f_cascade">Drei Algorithmen in Kaskade: Serpent, Twofish und AES</string>
+  <string id="enc.f_pim1000">PIM 1000: etwa doppelt so viele Iterationen (1 015 000)</string>
+  <string id="enc.f_pim2000">PIM 2000: etwa viermal so viele Iterationen (2 015 000)</string>
+  <string id="enc.f_keyfile">Schlüsseldatei: Zusätzlich zum Passwort ist eine von Kripta verwahrte geheime Datei nötig</string>
+  <string id="enc.f_slower">Kopieren 2–3-mal langsamer, Entsperren einige Sekunden länger</string>
+  <string id="enc.f_keyfile_personal">Speichern Sie eine Kopie der Schlüsseldatei, wenn Kripta es anbietet: Ohne sie öffnet sich das Laufwerk nur auf diesem Computer (oder mit dem Wiederherstellungsschlüssel).</string>
+  <string id="enc.auto_on">Automatisches Entsperren auf Firmencomputern aktiv (Offline-Cache: {1} Tage).</string>
+  <string id="enc.auto_off">Automatisches Entsperren nicht aktiv: Laufwerke öffnen sich mit dem Passwort.</string>
+  <string id="enc.store_keychain">Geheimnisse des Arbeitsplatzes im System-Schlüsselbund.</string>
+  <string id="enc.store_dpapi">Geheimnisse des Arbeitsplatzes mit DPAPI geschützt, nur für den Kripta-Dienst zugänglich.</string>
+  <string id="enc.store_systemd-creds">Geheimnisse des Arbeitsplatzes mit systemd-creds verschlüsselt (TPM2, falls vorhanden).</string>
+  <string id="enc.store_file">Geheimnisse des Arbeitsplatzes in einer Datei, die nur Administratoren lesen können.</string>
+  <string id="sum.enc_standard">Standard: AES-256 (VeraCrypt) · exFAT</string>
+  <string id="sum.enc_elevato">Hoch: AES-Twofish-Serpent, PIM 1000 (VeraCrypt) · exFAT</string>
+  <string id="sum.enc_massimo">Maximal: AES-Twofish-Serpent, PIM 2000 + Schlüsseldatei (VeraCrypt) · exFAT</string>
+  <string id="sum.unlock">Entsperren</string>
+  <string id="sum.unlock_auto">Automatisch auf Firmencomputern (zufälliges Passwort)</string>
+  <string id="wiz.pw_auto">Automatisches Entsperren aktiv: Kripta vergibt ein zufälliges Passwort, das niemand kennt. Das Laufwerk öffnet sich auf Firmencomputern von selbst und bleibt anderswo unlesbar.</string>
+  <string id="wiz.auto_done">Das Laufwerk öffnet sich auf Firmencomputern automatisch, ohne Passwort.</string>
+  <string id="kf.save_hint">Profil Maximal: Speichern Sie eine Kopie der Schlüsseldatei an einem sicheren Ort (nicht auf dem Laufwerk selbst). Sie wird zum Öffnen auf einem anderen Computer benötigt.</string>
+  <string id="kf.save">Schlüsseldatei speichern…</string>
+  <string id="kf.saved">Schlüsseldatei gespeichert</string>
+  <string id="unlock.kf_hint">Dieses Laufwerk verwendet das Profil Maximal und benötigt zusätzlich seine Schlüsseldatei, die auf diesem Computer fehlt. Wählen Sie Ihre gespeicherte Kopie.</string>
+  <string id="unlock.kf_pick">Schlüsseldatei wählen…</string>
+  <string id="unlock.readonly">Das Laufwerk wurde schreibgeschützt geöffnet: Auf diesem Computer erlaubt das Unternehmen Schreiben nur auf eigenen verschlüsselten Laufwerken.</string>
+  <string id="home.readonly">Schreibgeschützt</string>
+  <string id="rec.auto">Laufwerk mit automatischem Entsperren: Nach der Wiederherstellung vergibt Kripta ein neues zufälliges Passwort, und es öffnet sich weiterhin von selbst auf Firmencomputern.</string>
+  <string id="rec.ok_auto">Laufwerk wiederhergestellt: neues zufälliges Passwort gesetzt.</string>
+  <string id="prot.company">Schreiben nur auf verschlüsselten Laufwerken des Unternehmens erlaubt</string>
+  <string id="err.keyfile_needed">Dieses Laufwerk benötigt zusätzlich seine Schlüsseldatei (Profil Maximal): Wählen Sie sie unten aus.</string>
+  <string id="err.keyfile_invalid">Die gewählte Schlüsseldatei ist leer oder nicht lesbar.</string>
+  <string id="err.keyfile_missing">Dieser Computer verwahrt die Schlüsseldatei des Laufwerks nicht.</string>
+  <string id="err.auto_unlock_unavailable">Dieses Laufwerk nutzt kein automatisches Entsperren: Geben Sie das Passwort ein.</string>
+  <string id="err.auto_unlock_unknown">Der Server erkennt dieses Laufwerk nicht als Firmenlaufwerk: Wenden Sie sich an den Helpdesk.</string>
+  <string id="err.auto_unlock_mismatch">Das vom Server gelieferte Passwort öffnet das Laufwerk nicht: Wenden Sie sich an den Helpdesk.</string>
+  <string id="err.auto_unlock_no_password">Dieses Laufwerk wird automatisch entsperrt und hat kein Passwort, das man ändern könnte.</string>
+  <string id="err.unlock_offline">Server nicht erreichbar und keine gültige zwischengespeicherte Freigabe für dieses Laufwerk ({1}).</string>
+</kripta-language>

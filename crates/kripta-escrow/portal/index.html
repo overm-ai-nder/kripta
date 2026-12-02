@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kripta Help Desk</title>
+<link rel="icon" href="/emblem.png">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top">
+  <img src="/emblem.png" alt="" class="emblem">
+  <div class="brand">Kripta <span>Help Desk</span></div>
+  <div class="spacer"></div>
+  <div id="who" class="who hidden"></div>
+  <button id="logout" class="ghost hidden">Esci</button>
+</header>
+
+<main>
+  <section id="login-view" class="card narrow hidden">
+    <h1>Accesso operatori</h1>
+    <p class="muted">Area riservata al personale autorizzato. Ogni accesso e consultazione viene registrato.</p>
+    <form id="login-form">
+      <label>Utente<input id="lu" autocomplete="username" required></label>
+      <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Accedi</button>
+      <p id="login-err" class="error"></p>
+    </form>
+  </section>
+
+  <section id="app-view" class="hidden">
+    <nav class="tabs">
+      <button data-tab="keys" class="tab active">Chiavi di ripristino</button>
+      <button data-tab="devices" class="tab">Postazioni</button>
+      <button data-tab="tokens" class="tab admin-only">Token e configurazioni</button>
+      <button data-tab="server" class="tab admin-only">Server</button>
+      <button data-tab="policy" class="tab admin-only">Criteri</button>
+      <button data-tab="backup" class="tab admin-only">Backup</button>
+      <button data-tab="custody" class="tab admin-only">Chiave del server</button>
+      <button data-tab="audit" class="tab admin-only">Registro di audit</button>
+    </nav>
+
+    <div id="tab-keys" class="card">
+      <form id="search-form" class="search">
+        <input id="q" placeholder="Cerca per ID volume, utente, computer, numero di serie, etichetta…">
+        <button class="primary" type="submit">Cerca</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Utente</th><th>Computer</th><th>Dispositivo</th><th>ID volume</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted hidden">Nessun risultato.</p>
+    </div>
+
+    <div id="tab-devices" class="card hidden">
+      <form id="dev-search" class="search">
+        <input id="dq" placeholder="Cerca per computer, utente o ID postazione…">
+        <button class="primary" type="submit">Cerca</button>
+      </form>
+      <p class="muted">Postazioni registrate con un file di configurazione. Una postazione revocata non può più depositare chiavi
+        (PC smarrito o rubato, dipendente uscito): per riattivarla serve un nuovo file di configurazione.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Computer</th><th>Utente</th><th>Registrata</th><th>Ultimo contatto</th><th>Token</th><th>Stato</th><th></th></tr></thead>
+          <tbody id="dev-rows"></tbody>
+        </table>
+      </div>
+      <p id="dev-empty" class="muted hidden">Nessuna postazione registrata.</p>
+    </div>
+
+    <div id="tab-tokens" class="card hidden">
+      <div class="head-row">
+        <div>
+          <h2>Token di registrazione</h2>
+          <p class="muted">Ogni token genera un file <b>.kripta-config</b> firmato da consegnare a chi installa Kripta. Il file contiene
+            l'indirizzo del server, la porta, l'impronta del certificato e il token: dopo l'importazione Kripta lo cancella.</p>
+        </div>
+        <button class="primary" id="tok-new">Nuovo token…</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nome</th><th>Creato</th><th>Scadenza</th><th>Utilizzi</th><th>Stato</th><th></th></tr></thead>
+          <tbody id="tok-rows"></tbody>
+        </table>
+      </div>
+      <p id="tok-empty" class="muted hidden">Nessun token creato.</p>
+    </div>
+
+    <div id="tab-server" class="card hidden">
+      <h2>Server</h2>
+      <dl class="kv" id="srv-info"></dl>
+      <h2 class="mt">Porta di rete</h2>
+      <p class="muted">Se la porta è occupata da un altro servizio, scegline un'altra. La nuova porta si apre subito; la precedente resta
+        attiva per il periodo di transizione, così le postazioni scoprono da sole la nuova porta al primo contatto. Le postazioni rimaste
+        spente per tutto il periodo dovranno ricevere un nuovo file di configurazione.</p>
+      <form id="port-form" class="inline">
+        <label>Nuova porta<input id="pp" type="number" min="1" max="65535" required></label>
+        <label>Transizione (giorni)<input id="pd" type="number" min="0" max="365" value="30" required></label>
+        <button class="primary" type="submit">Cambia porta</button>
+      </form>
+      <p id="port-err" class="error"></p>
+      <p id="port-ok" class="ok"></p>
+    </div>
+
+    <div id="tab-policy" class="card hidden">
+      <h2>Criteri delle postazioni</h2>
+      <p class="muted">Valgono per tutte le postazioni aziendali. Sono inclusi nei nuovi file di configurazione e le postazioni già
+        registrate li ricevono dal server, firmati, entro pochi minuti. Gli utenti non possono modificarli.</p>
+      <form id="po-form">
+        <h3>Cifratura delle unità</h3>
+        <label>Profilo di cifratura delle nuove unità
+          <select id="po-profile">
+            <option value="standard">Standard — AES, SHA-512 (predefinito VeraCrypt, il più veloce)</option>
+            <option value="elevato">Elevato — cascata AES-Twofish-Serpent, PIM 1000 (circa 2× iterazioni)</option>
+            <option value="massimo">Massimo — cascata AES-Twofish-Serpent, PIM 2000 e keyfile</option>
+          </select>
+        </label>
+        <p class="muted small">Il profilo vale per le unità cifrate da quel momento; quelle esistenti restano come sono. Sono sempre volumi VeraCrypt
+          standard. Le cascate sono 2–3 volte più lente in lettura/scrittura (senza accelerazione hardware) e con un PIM alto lo sblocco
+          richiede qualche secondo in più. Nel profilo Massimo il keyfile è custodito dalla postazione e dal server (nel blocco sigillato
+          dell'unità): l'utente non deve gestirlo.</p>
+        <label class="check"><input type="checkbox" id="po-auto"> <span><b>Sblocco automatico sui PC aziendali</b>: le nuove unità ricevono una
+          password casuale che nessuno conosce. Su una postazione registrata si aprono da sole chiedendo la password al server
+          (la postazione deve essere registrata e non revocata); su un PC estraneo restano illeggibili. Senza server la chiave di
+          ripristino dell'Help Desk resta l'unica via.</span></label>
+        <label>Cache offline dello sblocco automatico (giorni, 0 = solo con il server raggiungibile)
+          <input type="number" id="po-cache" min="0" max="90" step="1">
+        </label>
+        <label class="check"><input type="checkbox" id="po-company"> <span><b>Scrittura solo sulle unità aziendali</b>: sulle postazioni le
+          chiavette e i dischi USB non cifrati dall'organizzazione (comprese le unità Kripta personali o di altre aziende) sono in
+          sola lettura. Protegge dalla fuga di dati.</span></label>
+        <h3>Protezione USB</h3>
+        <label class="check"><input type="checkbox" id="po-autorun"> <span><b>Blocca l'esecuzione automatica</b> (AutoRun/AutoPlay su Windows,
+          apertura automatica dei supporti su Linux; su macOS non esiste)</span></label>
+        <label class="check"><input type="checkbox" id="po-hid"> <span><b>Blocca i nuovi dispositivi di input</b> (protezione «BadUSB»: chiavette che
+          si presentano come tastiera e digitano comandi). Le tastiere e i mouse già usati continuano a funzionare; quelli nuovi richiedono
+          l'intervento dell'IT (Windows: criteri di installazione dei dispositivi; Linux: USBGuard).</span></label>
+        <label class="check"><input type="checkbox" id="po-av"> <span><b>Controllo antivirus rapido</b> delle unità rimovibili all'inserimento e dopo lo
+          sblocco (Microsoft Defender su Windows, ClamAV su macOS e Linux, più controlli sui file sospetti)</span></label>
+        <label>Se viene trovata una minaccia
+          <select id="po-action"><option value="warn">Avvisa l'utente e l'amministrazione</option><option value="eject">Avvisa ed espelli l'unità</option></select>
+        </label>
+        <div class="actions left"><button class="primary" type="submit">Salva e distribuisci</button></div>
+        <p id="po-err" class="error"></p>
+        <p id="po-ok" class="ok"></p>
+      </form>
+      <p class="muted small">Le minacce trovate sulle postazioni compaiono nel registro di audit (azione <code>av-detection</code>) e, se gli avvisi
+        email sono configurati nella scheda Backup, arrivano anche per email.</p>
+    </div>
+
+    <div id="tab-backup" class="card hidden">
+      <h2>Backup dell'archivio</h2>
+      <div id="bk-status"></div>
+      <form id="bk-form">
+        <div class="grid3">
+          <label class="check"><input type="checkbox" id="bk-enabled"> Backup giornaliero attivo</label>
+          <label>Ora (locale del server)<input id="bk-time" type="time" required></label>
+          <label>Destinazione
+            <select id="bk-dest">
+              <option value="folder">Cartella (disco, disco esterno, cartella di rete)</option>
+              <option value="s3">Archivio S3 compatibile</option>
+              <option value="sftp">Server SFTP</option>
+            </select>
+          </label>
+        </div>
+        <fieldset data-dest="folder"><legend>Cartella</legend>
+          <label>Percorso (es. <code>\\nas\backup\kripta</code> o <code>/mnt/backup/kripta</code>)<input id="bk-folder" spellcheck="false"></label>
+          <p class="muted small">Una cartella sullo stesso disco del server protegge dagli errori, non dai guasti del disco o dai ransomware: preferire un disco o un server diverso.</p>
+        </fieldset>
+        <fieldset data-dest="s3" class="hidden"><legend>S3</legend>
+          <div class="grid2">
+            <label>Endpoint<input id="s3-endpoint" placeholder="https://s3.eu-south-1.amazonaws.com" spellcheck="false"></label>
+            <label>Regione<input id="s3-region" placeholder="eu-south-1" spellcheck="false"></label>
+            <label>Bucket<input id="s3-bucket" spellcheck="false"></label>
+            <label>Prefisso (cartella)<input id="s3-prefix" placeholder="kripta/" spellcheck="false"></label>
+            <label>Access key<input id="s3-access" spellcheck="false" autocomplete="off"></label>
+            <label>Secret key<input id="s3-secret" type="password" autocomplete="new-password" placeholder=""></label>
+          </div>
+          <label class="check"><input type="checkbox" id="s3-path"> Indirizzi in stile percorso (MinIO, NAS)</label>
+          <p class="muted small">Consigliato: bucket con <b>blocco degli oggetti</b> (Object Lock / versioning) per proteggere i backup anche da cancellazioni.</p>
+        </fieldset>
+        <fieldset data-dest="sftp" class="hidden"><legend>SFTP</legend>
+          <div class="grid2">
+            <label>Server<input id="sf-host" spellcheck="false"></label>
+            <label>Porta<input id="sf-port" type="number" min="1" max="65535"></label>
+            <label>Utente<input id="sf-user" spellcheck="false"></label>
+            <label>Cartella remota<input id="sf-path" placeholder="/backup/kripta" spellcheck="false"></label>
+          </div>
+          <p class="muted small">L'accesso usa una chiave SSH dedicata (nessuna password). Generala e aggiungi la chiave pubblica a
+            <code>~/.ssh/authorized_keys</code> dell'utente sul server SFTP. L'impronta del server SFTP viene memorizzata al primo collegamento.</p>
+          <button type="button" class="ghost small" id="sf-keygen">Genera chiave SSH</button>
+          <code id="sf-pub" class="key hidden"></code>
+        </fieldset>
+        <fieldset><legend>Rotazione</legend>
+          <div class="grid3">
+            <label>Giornalieri<input id="bk-kd" type="number" min="1" max="365"></label>
+            <label>Settimanali<input id="bk-kw" type="number" min="0" max="520"></label>
+            <label>Mensili<input id="bk-km" type="number" min="0" max="240"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Avvisi email</legend>
+          <label class="check"><input type="checkbox" id="al-enabled"> Invia un'email se un backup non riesce</label>
+          <div class="grid2">
+            <label>Server SMTP<input id="al-host" spellcheck="false"></label>
+            <label>Porta<input id="al-port" type="number" min="1" max="65535"></label>
+            <label>Sicurezza
+              <select id="al-sec"><option value="starttls">STARTTLS (587)</option><option value="tls">TLS (465)</option><option value="none">Nessuna (relay interno)</option></select>
+            </label>
+            <label>Mittente<input id="al-from" placeholder="kripta@azienda.it" spellcheck="false"></label>
+            <label>Utente SMTP<input id="al-user" spellcheck="false" autocomplete="off"></label>
+            <label>Password SMTP<input id="al-pass" type="password" autocomplete="new-password"></label>
+          </div>
+          <label>Destinatari (separati da virgola)<input id="al-to" spellcheck="false"></label>
+          <label class="check"><input type="checkbox" id="al-ok"> Invia un'email anche quando il backup riesce</label>
+        </fieldset>
+        <div class="actions left">
+          <button type="submit" class="primary">Salva</button>
+          <button type="button" class="ghost" id="bk-test">Prova destinazione</button>
+          <button type="button" class="ghost" id="bk-mail">Email di prova</button>
+          <button type="button" class="ghost" id="bk-now">Esegui backup ora</button>
+        </div>
+        <p id="bk-err" class="error"></p>
+        <p id="bk-ok" class="ok"></p>
+      </form>
+      <h2 class="mt">Storico</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Inizio</th><th>Esito</th><th>Avvio</th><th>File</th><th>Record</th><th>Dimensione</th><th>Destinazione / errore</th></tr></thead>
+          <tbody id="bk-rows"></tbody>
+        </table>
+      </div>
+      <p class="muted small mt">Ripristino: <code>kripta server backup restore &lt;file.kbk&gt;</code> su un archivio vuoto (serve la chiave privata
+        del server). Lo stesso comando permette di passare a PostgreSQL o SQL Server: vedi anche <code>kripta server storage migrate</code>.</p>
+    </div>
+
+    <div id="tab-custody" class="card hidden">
+      <h2>Custodia della chiave privata del server</h2>
+      <p>La chiave privata del server (<code>private.key</code>) decifra le chiavi di ripristino archiviate e i backup. Se il server si guasta
+        e la chiave va persa, <b>nessuna chiave di ripristino è più recuperabile</b>. Conservane una copia fuori dal server.</p>
+      <ul class="muted">
+        <li><b>Divisa in quote</b> (consigliato): ogni foglio da solo non rivela nulla; ne servono alcuni qualsiasi per ricostruire la chiave.
+          Es. 2 su 3: titolare, responsabile IT, busta sigillata presso un terzo.</li>
+        <li><b>Copia unica</b>: un solo foglio, da conservare in cassaforte.</li>
+      </ul>
+      <form id="cu-form" class="inline">
+        <label>Modalità
+          <select id="cu-mode"><option value="2-3">2 su 3 quote</option><option value="3-5">3 su 5 quote</option><option value="1-1">Copia unica</option></select>
+        </label>
+        <label>La tua password<input id="cu-pw" type="password" required autocomplete="current-password"></label>
+        <button class="primary" type="submit">Genera i fogli</button>
+      </form>
+      <p class="muted small">Per sicurezza i fogli si generano solo dalla console aperta sul server stesso (<code>https://localhost</code>) e
+        l'operazione viene registrata. Ricostruzione: <code>kripta server key restore --share "…" --share "…"</code>.</p>
+      <p id="cu-err" class="error"></p>
+      <div id="cu-actions" class="actions left hidden">
+        <button type="button" class="primary" id="cu-print">Stampa</button>
+        <button type="button" class="ghost" id="cu-clear">Ho stampato: rimuovi dalla pagina</button>
+      </div>
+      <div id="cu-sheets"></div>
+    </div>
+
+    <div id="tab-audit" class="card hidden">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Operatore</th><th>Azione</th><th>Oggetto</th><th>Dettagli</th><th>IP</th></tr></thead>
+          <tbody id="audit-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="reveal-dlg">
+  <form id="reveal-form" method="dialog">
+    <h2>Visualizza chiave di ripristino</h2>
+    <p class="muted" id="reveal-target"></p>
+    <label>Numero ticket<input id="rt" placeholder="es. INC0012345"></label>
+    <label>Motivazione (obbligatoria)<textarea id="rr" rows="3" required minlength="5"></textarea></label>
+    <div id="reveal-result" class="hidden">
+      <p>Comunicare la chiave all'utente solo dopo averne verificato l'identità:</p>
+      <code id="reveal-key" class="key"></code>
+      <p class="muted">L'utente la inserisce in Kripta → “Ho dimenticato la password”. Dopo l'uso Kripta genera automaticamente una nuova chiave.</p>
+    </div>
+    <p id="reveal-err" class="error"></p>
+    <div class="actions">
+      <button type="button" id="reveal-close" class="ghost">Chiudi</button>
+      <button type="submit" id="reveal-go" class="primary">Mostra chiave</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="tok-dlg">
+  <form id="tok-form" method="dialog">
+    <h2>Nuovo token di registrazione</h2>
+    <div id="tok-fields">
+      <label>Nome (reparto, sede o tecnico)<input id="tn" required minlength="2" maxlength="80" placeholder="es. Amministrazione — Milano"></label>
+      <label>Scadenza (giorni, 0 = nessuna)<input id="te" type="number" min="0" max="3650" value="30"></label>
+      <label>Numero massimo di postazioni (0 = illimitato)<input id="tm" type="number" min="0" max="100000" value="25"></label>
+      <label class="check"><input type="checkbox" id="tw" checked> Cancellazione sicura completa dell'unità prima della cifratura</label>
+    </div>
+    <div id="tok-result" class="hidden">
+      <p><b>File di configurazione creato e scaricato.</b> Per sicurezza il server non conserva il token in chiaro: se il file va perso,
+        revoca questo token e creane uno nuovo.</p>
+      <p class="muted">Impronta del firmatario da confermare durante l'installazione:</p>
+      <code id="tok-fp" class="key"></code>
+      <button type="button" id="tok-again" class="ghost small">Scarica di nuovo</button>
+    </div>
+    <p id="tok-err" class="error"></p>
+    <div class="actions">
+      <button type="button" id="tok-close" class="ghost">Chiudi</button>
+      <button type="submit" id="tok-go" class="primary">Crea e scarica</button>
+    </div>
+  </form>
+</dialog>
+<script src="/portal.js"></script>
+</body>
+</html>

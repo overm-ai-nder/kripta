@@ -1,0 +1,29 @@
+# Configurazione aziendale di Kripta. Normalmente NON si scrive a mano: la console del server genera il file firmato
+# .kripta-config (Token e configurazioni › Nuovo token), che l'installer o `kripta setup` importano e poi cancellano.
+#   Windows: %ProgramData%\Kripta\kripta.toml
+#   macOS:   /Library/Application Support/Kripta/kripta.toml
+#   Linux:   /etc/kripta/kripta.toml
+
+format_version = 2
+organization = "ACME S.p.A."
+server_host = "kripta.azienda.local"     # nome DNS o IP del Server Kripta
+server_port = 443                        # porta unica del server
+# Impronta SHA-256 del certificato TLS del server: un certificato diverso viene rifiutato
+server_cert_sha256 = "78:88:73:AC:D1:5C:67:76:82:B3:19:7F:3B:45:C8:E4:BB:2F:CE:A1:52:74:00:63:7E:32:91:CD:50:9D:76:B9"
+# Token di registrazione della postazione (scadenza e utilizzi definiti nella console)
+enrollment_token = "INCOLLARE_QUI_IL_TOKEN"
+# Chiave PUBBLICA del server per sigillare le chiavi di ripristino
+server_public_key = "INCOLLARE_QUI_LA_CHIAVE_PUBBLICA"
+
+# Riempimento casuale completo dell'unità prima della cifratura (consigliato: true)
+full_wipe = true
+
+# Percorso alternativo di VeraCrypt (opzionale)
+# veracrypt_path = ""
+# Verifica all'avvio se esiste una versione più recente di VeraCrypt (predefinito: true)
+# veracrypt_update_check = true
+# Mirror interno dell'API "ultima release" di VeraCrypt (predefinito: GitHub)
+# veracrypt_release_api = "https://mirror.azienda.local/veracrypt/releases/latest"
+
+# Formato 1.x (ancora supportato): server_url = "https://…" al posto di server_host/server_port/server_cert_sha256,
+# con eventuale ca_certificate = "/percorso/ca.pem".

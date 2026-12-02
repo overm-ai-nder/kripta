@@ -1,0 +1,33 @@
+/target
+/app/src-tauri/gen
+*.db
+*.db-wal
+*.db-shm
+private.key
+.DS_Store
+/dist
+/app/src-tauri/resources/veracrypt/
+/tools/screenshots/shot.html
+site/data/
+site/cloudflare/_deploy/
+site/cloudflare/.wrangler/
+/tools/screenshots/portal-shot.html
+core
+
+# file locali e generati che non vanno nel repository pubblico
+__pycache__/
+.claude/
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+site/out/
+docs/*.pdf
+docs/*.html
+docs/manuale/pdf/
+docs/manuale/manuale-utente-*.html
+Grafica/*.jpeg
+Grafica/*.psd
+Grafica New/
+site/cloudflare/.r2-uploaded.json

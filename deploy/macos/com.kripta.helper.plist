@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- /Library/LaunchDaemons/com.kripta.helper.plist : helper privilegiato opzionale -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.kripta.helper</string>
+  <key>ProgramArguments</key><array>
+    <string>/Applications/Kripta.app/Contents/MacOS/kripta</string><string>--service</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict></plist>

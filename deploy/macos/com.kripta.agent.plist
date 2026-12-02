@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Dalla versione 1.2 Kripta crea da solo ~/Library/LaunchAgents/com.kripta.agent.plist al primo avvio.
+     Questo file serve solo all'IT per installarlo per tutti gli utenti in /Library/LaunchAgents/. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.kripta.agent</string>
+  <key>ProgramArguments</key><array>
+    <string>/Applications/Kripta.app/Contents/MacOS/kripta</string><string>--background</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>LimitLoadToSessionType</key><string>Aqua</string>
+  <key>ProcessType</key><string>Interactive</string>
+</dict></plist>

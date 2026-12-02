@@ -1,0 +1,60 @@
+:root{--ink:#0d3b4f;--teal:#15898a;--orange:#f0703a;--blue:#1f5fbf;--bg:#eef5f8;--card:#fff;--muted:#5f7884;--line:#d6e4ea;--err:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.emblem{width:36px;height:36px;object-fit:contain}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}
+.brand span{font-weight:500;color:var(--teal);font-size:16px;margin-left:4px}
+.spacer{flex:1}.who{color:var(--muted)}
+main{max-width:1200px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.narrow{max-width:420px;margin:60px auto}
+h1{margin:0 0 8px;font-size:22px}h2{margin:0 0 8px;font-size:19px}
+label{display:block;margin:12px 0;font-weight:600;font-size:13px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit}
+input:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+button{font:inherit;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid transparent}
+.primary{background:var(--ink);color:#fff}.primary:hover{background:var(--teal)}
+.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.small{padding:5px 10px;font-size:13px}
+.muted{color:var(--muted)}.error{color:var(--err);min-height:1em}
+.hidden{display:none!important}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{background:transparent;color:var(--muted)}.tab.active{background:#fff;color:var(--ink);border-color:var(--line)}
+.search{display:flex;gap:8px;margin-bottom:16px}.search input{margin:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+dialog{border:none;border-radius:14px;padding:24px;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(13,59,79,.45)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.key{display:block;font:600 17px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);padding:12px;border-radius:8px;word-break:break-all;user-select:all}
+.ok{color:var(--teal);min-height:1em}
+.mt{margin-top:24px}
+.head-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:8px 0}
+.kv dt{color:var(--muted);font-weight:600;font-size:13px}.kv dd{margin:0;word-break:break-all}
+.inline{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.inline label{margin:0}.inline input{width:160px}
+label.check{display:flex;gap:8px;align-items:center;font-weight:500}label.check input{width:auto;margin:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:#e3f3f1;color:var(--teal)}
+.badge.off{background:#fbe9e7;color:var(--err)}
+select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;background:#fff}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 16px;margin:14px 0}
+legend{font-weight:700;padding:0 6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px;align-items:end}
+.actions.left{justify-content:flex-start;flex-wrap:wrap}
+.small{font-size:13px}
+.status{border-radius:10px;padding:10px 14px;margin:8px 0}.status.okb{background:#e3f3f1}.status.warnb{background:#fff4e5}.status.errb{background:#fbe9e7}
+.sheet{border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;background:#fff}
+.sheet h3{margin:0 0 4px}.sheet .row{display:flex;gap:20px;align-items:flex-start}
+.sheet pre{font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;border:1px solid #999;padding:10px;margin:6px 0}
+.sheet pre.code{font-size:11px}
+@media print{
+  body *{visibility:hidden}
+  #cu-sheets,#cu-sheets *{visibility:visible}
+  #cu-sheets{position:absolute;left:0;top:0;width:100%}
+  .sheet{border:none;page-break-after:always;margin:0}
+}
+#po-form label.check{align-items:flex-start;margin:12px 0}#po-form label.check input{margin-top:4px}

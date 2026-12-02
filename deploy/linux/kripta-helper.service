@@ -1,0 +1,12 @@
+# Servizio privilegiato opzionale: evita la richiesta di password amministratore (pkexec)
+[Unit]
+Description=Kripta helper privilegiato
+After=local-fs.target
+
+[Service]
+ExecStart=/usr/bin/kripta --service
+RuntimeDirectory=kripta
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

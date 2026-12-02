@@ -1,0 +1,17 @@
+[Unit]
+Description=Kripta Escrow - archivio chiavi di ripristino
+After=network-online.target
+
+[Service]
+User=kripta-escrow
+Group=kripta-escrow
+ExecStart=/usr/local/bin/kripta-escrow --config /etc/kripta-escrow/kripta-escrow.toml serve
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/kripta-escrow
+
+[Install]
+WantedBy=multi-user.target

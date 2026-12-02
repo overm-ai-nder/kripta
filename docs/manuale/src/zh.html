@@ -1,0 +1,429 @@
+<!-- title: Kripta — 用户手册 -->
+<div class="cover">
+  <div class="cover-top"><img class="em" src="img/emblem-1024.png" alt=""><img class="wm" src="img/wordmark-white.png" alt="Kripta"></div>
+  <h1>用户手册</h1>
+  <p class="sub">引导式加密 U 盘和分区，并可通过公司技术支持中心恢复密码。</p>
+  <div class="shot"><img src="img/banner.png" alt=""></div>
+  <div class="foot"><span>版本 2.0 · Windows · macOS · Linux</span><span>2026 年 12 月</span></div>
+  <div class="bar"></div>
+</div>
+
+<section class="chapter">
+  <h2>目录</h2>
+  <ol class="toc">
+    <li><span class="n">1</span>Kripta 简介<span class="d">用途与准备工作</span></li>
+    <li><span class="n">2</span>首次启动<span class="d">企业配置与组件</span></li>
+    <li><span class="n">3</span>主窗口<span class="d">指示灯、提示、托盘图标</span></li>
+    <li><span class="n">4</span>加密驱动器<span class="d">4 步向导</span></li>
+    <li><span class="n">5</span>划分磁盘分区<span class="d">加密区域与普通区域</span></li>
+    <li><span class="n">6</span>使用加密驱动器<span class="d">解锁、打开、锁定</span></li>
+    <li><span class="n">7</span>更改密码</li>
+    <li><span class="n">8</span>忘记密码<span class="d">通过技术支持中心恢复</span></li>
+    <li><span class="n">9</span>设置<span class="d">语言、配置、更新</span></li>
+    <li><span class="n">10</span>在其他计算机上使用驱动器</li>
+    <li><span class="n">11</span>提示信息与故障排除</li>
+    <li><span class="n">12</span>常见问题</li>
+    <li><span class="n">13</span>2.0 版新功能<span class="d">角色、配置、自动解锁、USB 防护</span></li>
+    <li><span class="n">A</span>IT 附录<span class="d">安装包、签名配置、语言</span></li>
+  </ol>
+  <div class="note" style="margin-top:22pt">
+    <b>约定</b>
+    屏幕上显示的文字（按钮、标题、菜单项）写作：<span class="ui">加密驱动器</span>。
+    截图来自 macOS 版本：Windows 和 Linux 上的窗口完全相同，只是设备名称不同（例如 <code>E:</code> 或 <code>/dev/sdb1</code>，而不是 <code>/dev/disk4s1</code>）。
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>Kripta 简介</h2>
+  <p>Kripta 使用 AES-256 加密保护您的 <b>U 盘</b>和外置磁盘<b>分区</b>中的数据。
+  加密后，只有知道密码的人才能读取驱动器内容：即使 U 盘丢失，别人也无法打开。</p>
+  <div class="grid2">
+    <div class="card"><h4>引导式加密</h4><p>四个步骤：选择驱动器、设置密码、确认、等待完成。</p></div>
+    <div class="card"><h4>自动解锁</h4><p>连接加密驱动器时，Kripta 会立即要求输入密码并打开它。</p></div>
+    <div class="card"><h4>随处可用</h4><p>同一个 U 盘可在 Windows、macOS 和 Linux 上打开（标准 VeraCrypt 格式）。</p></div>
+    <div class="card"><h4>自助安装</h4><p>Kripta 会自行安装和更新 VeraCrypt；企业配置通过文件导入。</p></div>
+    <div class="card"><h4>九种语言</h4><p>意大利语、英语、法语、西班牙语、德语、俄语、阿拉伯语、中文和日语，还可以自行添加。</p></div>
+    <div class="card"><h4>通过技术支持中心恢复</h4><p>忘记密码时，技术支持中心可以帮您设置新密码，数据不会丢失。</p></div>
+  </div>
+  <h3>准备工作</h3>
+  <ul>
+    <li>计算机上已安装 <b>Kripta</b>。首次启动时，如果缺少加密引擎 <b>VeraCrypt</b>（macOS 上还需要 <b>FUSE-T</b>），Kripta 会自行安装：见第 2 章。</li>
+    <li>技术支持中心发送的<b>已签名配置文件</b>（<code>.kripta-config</code>），除非 IT 部门已经配置好计算机。</li>
+    <li>加密新驱动器时需要<b>连接公司网络</b>（或 VPN）：恢复密钥会立即发送到技术支持中心。解锁已加密的驱动器则不需要网络。</li>
+    <li>系统要求时，需要计算机的<b>管理员凭据</b>（见方框）。</li>
+  </ul>
+  <div class="note">
+    <b>授权请求</b>
+    为了直接读写驱动器、安装组件和保存配置，Kripta 需要管理员权限。
+    在 <b>Windows</b> 上，启动时会出现“用户帐户控制”窗口。在 <b>macOS</b> 和 <b>Linux</b> 上会出现提示
+    “Kripta 需要管理员授权才能完成此操作”。
+    如果 IT 部门安装了 Kripta 系统服务，则不会出现这些请求。
+  </div>
+  <h3>恢复机制简介</h3>
+  <p>加密时，Kripta 会生成一个 48 位的<b>恢复密钥</b>，对其进行保护并发送到技术支持中心的存档。
+  您无需查看或保存它。只有技术支持中心的工作人员在验证您的身份后才能查询，每次查询都会被记录。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>首次启动</h2>
+  <p>首次启动时，Kripta 会检查两件事：是否已连接到公司的技术支持中心，以及计算机上是否安装了 VeraCrypt。
+  如果缺少某项，窗口顶部会出现带有修复按钮的提示。您可以自己完成所有操作。</p>
+  <figure><img src="img/{L}/noconfig.png" alt=""><figcaption>首次启动：需要导入配置并安装 VeraCrypt。</figcaption></figure>
+
+  <h3>导入企业配置</h3>
+  <p>配置告诉 Kripta 将恢复密钥发送到哪个技术支持中心存档。技术支持中心会以扩展名为 <code>.kripta-config</code> 的文件提供配置，
+  该文件带有数字签名：任何人修改它都会被 Kripta 发现。</p>
+  <ol class="steps">
+    <li>将收到的文件保存到计算机（通过电子邮件、公司门户或 U 盘）。</li>
+    <li>点击提示中的<span class="ui">导入配置</span>，或打开<span class="ui">设置</span>（右上角的齿轮），点击<span class="ui">导入已签名配置…</span>。</li>
+    <li>选择文件。Kripta 会验证签名，并显示组织、技术支持中心服务器、签发日期和<b>签名指纹</b>。</li>
+    <li>首次导入时，请将<b>指纹</b>与技术支持中心告知您的指纹（通过电话、内网等）<b>进行比对</b>。一致时点击<span class="ui">导入</span>。</li>
+    <li>确认系统的授权请求。界面显示<b>配置已导入</b>，<span class="ui">Help Desk</span> 指示灯变为绿色。</li>
+  </ol>
+  <figure><img src="img/{L}/cfgimport.png" alt=""><figcaption>确认导入并核对签名指纹。</figcaption></figure>
+  <div class="warn"><b>指纹不一致时请勿导入</b>该文件可能并非来自您的公司。请取消并联系技术支持中心。
+    首次导入后，Kripta 只接受使用同一密钥签名的更新：伪造的文件会被自动拒绝。</div>
+
+  <h3>安装 VeraCrypt</h3>
+  <p>Kripta 已内置 VeraCrypt 的官方安装程序（macOS 版还包含 FUSE-T）。点击提示中的<span class="ui">立即安装</span>并确认授权请求：
+  Kripta 会验证安装程序的官方签名，然后自动完成安装，无需其他操作。</p>
+  <figure><img src="img/{L}/setup.png" alt=""><figcaption>安装组件并验证官方签名。</figcaption></figure>
+  <p>完成后显示<b>安装完成</b>。在 Windows 上可能需要重新启动计算机。</p>
+
+  <h3>VeraCrypt 更新</h3>
+  <p>每次启动时（之后每天一次），Kripta 都会检查是否发布了更新版本的 VeraCrypt。如果有，会出现蓝色提示和<span class="ui">更新</span>按钮。
+  新版本从官方网站下载，只有在 VeraCrypt 开发者的签名有效时才会安装。</p>
+  <figure><img src="img/{L}/update.png" alt=""><figcaption>VeraCrypt 有可用更新。</figcaption></figure>
+  <div class="note"><b>更新之前</b>请锁定所有已打开的加密驱动器：有驱动器处于解锁状态时，Kripta 不会更新 VeraCrypt。
+    您可以在设置中关闭自动检查（第 9 章）。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>主窗口</h2>
+  <p>打开 Kripta 后会显示主页。您可以在这里加密新驱动器，并管理连接到计算机的加密驱动器。</p>
+  <figure><img src="img/{L}/home.png" alt=""><figcaption>主页：已连接并解锁的加密驱动器。</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:32%">元素</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">VeraCrypt</span></td><td><b style="color:var(--ok)">绿</b>点：加密引擎已安装。<b style="color:var(--err)">红</b>点：未安装（第 2 章）。鼠标悬停可查看版本。</td></tr>
+      <tr><td><span class="ui">Help Desk</span></td><td>绿色：可以访问密钥存档。红色：无法访问（无网络、VPN 未开启、缺少配置）。</td></tr>
+      <tr><td>齿轮</td><td>打开<span class="ui">设置</span>：语言、企业配置、组件（第 9 章）。</td></tr>
+      <tr><td><span class="ui">加密驱动器</span></td><td>启动向导（第 4 章）。如果 Kripta 未配置或缺少 VeraCrypt，则不可用。</td></tr>
+      <tr><td><span class="ui">划分分区</span></td><td>将 U 盘或外置磁盘划分为多个分区（第 5 章）。</td></tr>
+      <tr><td><b>已连接的加密驱动器</b></td><td>已连接的 Kripta 驱动器，显示<span class="ui">已锁定</span>或<span class="ui">已解锁</span>状态及相应按钮。</td></tr>
+    </tbody>
+  </table>
+  <h3>提示</h3>
+  <p>窗口顶部可能会出现带有解决按钮的彩色提示框：</p>
+  <figure><img src="img/{L}/offline.png" alt=""><figcaption>无法连接技术支持中心服务器，且有一个恢复密钥等待发送。</figcaption></figure>
+  <ul>
+    <li><b>无法连接技术支持中心服务器：</b>仍可解锁驱动器，但不能加密新驱动器。</li>
+    <li><b>恢复密钥等待发送：</b>Kripta 会自动重试；恢复联网后可点击<span class="ui">立即重试</span>。<b>在提示消失前请保持 Kripta 运行。</b></li>
+    <li><b>Kripta 尚未连接到技术支持中心 / 未安装 VeraCrypt / VeraCrypt … 已可用：</b>见第 2 章。</li>
+  </ul>
+  <h3>Kripta 图标：菜单栏和通知区域</h3>
+  <p>Kripta 在后台运行，以便在您连接加密驱动器时及时响应；可通过带有徽标的图标进行控制：</p>
+  <table>
+    <thead><tr><th style="width:18%">系统</th><th style="width:36%">图标位置</th><th>须知</th></tr></thead>
+    <tbody>
+      <tr><td><b>macOS</b></td><td>右上角的<b>菜单栏</b>中。Kripta <b>不会出现在程序坞中</b>。</td>
+        <td>在带刘海的 MacBook 上，菜单栏放满时多余的图标会被隐藏：请移除不用的图标，或按住 ⌘ 拖动它们。</td></tr>
+      <tr><td><b>Windows</b></td><td>右下角时钟旁的<b>通知区域</b>中。</td>
+        <td>如果图标被隐藏，点击 <b>^</b> 箭头，将徽标拖到任务栏上。</td></tr>
+      <tr><td><b>Linux</b></td><td>面板的<b>通知区域</b>中。</td>
+        <td>在“原生”GNOME（Fedora、Debian）上需要安装 <b>AppIndicator and KStatusNotifierItem Support</b> 扩展。</td></tr>
+    </tbody>
+  </table>
+  <p>图标菜单包含<span class="ui">打开 Kripta</span>、<span class="ui">加密驱动器…</span>、<span class="ui">划分分区…</span>、
+  <span class="ui">锁定所有驱动器</span>、<span class="ui">设置…</span>和<span class="ui">退出 Kripta</span>。菜单项随所选语言显示。</p>
+  <div class="note"><b>关闭窗口不会退出 Kripta</b>Kripta 仍在菜单栏或通知区域中运行。
+    要重新打开窗口，请使用<span class="ui">打开 Kripta</span>，或再次启动 Kripta：将显示已在运行的窗口。</div>
+  <h3>自动启动</h3>
+  <p>安装后，Kripta <b>会在每次登录时自动启动</b>，不打开窗口，并始终在后台监听：一旦连接加密驱动器，就会请求密码。您可以在<span class="ui">设置 › 自动启动</span>中关闭此功能（第 9 章）。<span class="ui">退出 Kripta</span>会将其关闭，直到下次登录。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>加密驱动器</h2>
+  <div class="danger"><b>加密会清除驱动器上的全部内容。</b>
+    开始前，请将要保留的文件复制到其他位置。加密完成后，可以将它们复制回受保护的驱动器。</div>
+  <p>连接 U 盘，确认 <span class="ui">Help Desk</span> 指示灯为绿色，然后点击<span class="ui">加密驱动器</span>。</p>
+  <h3>第 1 步 — 驱动器</h3>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>选择要加密的驱动器。</figcaption></figure>
+  <ol class="steps">
+    <li>Kripta 会列出已连接的设备，可移动设备排在前面。<b>系统磁盘永远不会显示</b>。</li>
+    <li>请仔细核对<b>容量和名称</b>，确保选择正确的驱动器。</li>
+    <li>如果 U 盘没有出现，请重新插入并点击<span class="ui">刷新列表</span>。</li>
+    <li>选择驱动器并点击<span class="ui">下一步</span>。</li>
+  </ol>
+  <div class="note"><b>“已加密？”标签</b>表示驱动器没有可识别的文件系统：它很可能已经加密。如果再次加密，其当前内容将会丢失。</div>
+  <h3>第 2 步 — 密码</h3>
+  <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>满足规则后，对应项会变成绿色。</figcaption></figure>
+  <p>密码必须<b>至少 12 个字符</b>，包含小写字母、大写字母、数字和符号中的<b>至少三种</b>，并且<b>只能使用不带重音的拉丁字母</b>：
+  中文等字符在其他系统上的输入方式可能不同。彩色条显示密码强度；👁 按钮可显示密码。在第二个输入框中再次输入，然后点击<span class="ui">下一步</span>。</p>
+  <div class="note"><b>提示</b>用符号和数字连接几个单词组成的短语（例如 <code>Huoche-Hupo-Lvse-47</code>）既安全又好记。请勿使用公司帐户的密码。</div>
+  <h3>第 3 步 — 确认</h3>
+  <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>摘要和清除确认。</figcaption></figure>
+  <p>检查摘要，勾选<span class="ui">我已保存文件，确认要清除并加密此驱动器</span>，然后点击<span class="ui">清除并加密</span>。系统可能会要求管理员授权。</p>
+  <h3>第 4 步 — 加密</h3>
+  <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>显示速度和剩余时间的进度。</figcaption></figure>
+  <p>Kripta 会准备驱动器，用随机数据完整覆盖（耗时最长的阶段），创建 exFAT 加密卷，生成恢复密钥并将其发送到技术支持中心。</p>
+  <div class="warn"><b>加密期间</b>请勿断开驱动器，也不要关闭计算机或使其进入睡眠状态。64 GB 的 U 盘大约需要 15 分钟到 1 小时。</div>
+  <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>加密完成。</figcaption></figure>
+  <p>如果显示<b>恢复密钥尚未发送</b>，驱动器仍已加密并可以使用：请保持 Kripta 运行并联网，它会尽快发送密钥。如果加密失败，提示信息会说明原因（第 11 章）。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>划分磁盘分区</h2>
+  <p>使用<span class="ui">划分分区</span>，可以将 U 盘或外置磁盘划分为多个独立部分，每部分都有自己的名称和文件系统。
+  典型用法是：一个<b>加密区域</b>存放机密数据，一个<b>普通区域</b>用于与没有 Kripta 的计算机交换文件。</p>
+  <div class="danger"><b>划分会清除整个磁盘</b>，包括现有分区和已加密的驱动器。请将要保留的文件保存到其他位置。</div>
+  <h3>第 1 步 — 磁盘</h3>
+  <figure><img src="img/{L}/part1.png" alt=""><figcaption>选择磁盘，并查看其当前分区。</figcaption></figure>
+  <h3>第 2 步 — 划分</h3>
+  <figure><img src="img/{L}/part2.png" alt=""><figcaption>彩色条按比例显示划分结果。</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34%">模板</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">加密区域 + 普通区域</span></td><td>磁盘的四分之三用于加密，其余为 exFAT 普通区域。这是默认推荐的模板。</td></tr>
+      <tr><td><span class="ui">单个分区</span></td><td>整个磁盘作为一个分区。</td></tr>
+      <tr><td><span class="ui">两个 / 三个相等部分</span></td><td>将磁盘分为大小相同的几部分。</td></tr>
+    </tbody>
+  </table>
+  <p>可为每个分区设置<b>名称</b>（最多 11 个字符：拉丁字母、数字、<code>_</code> 和 <code>-</code>）、<b>大小</b>（最后一个分区占用剩余空间）、
+  <b>文件系统</b>以及<b>待加密</b>。<span class="ui">+ 添加分区</span>可再添加一个分区（最多 8 个）。</p>
+  <table>
+    <thead><tr><th style="width:24%">文件系统</th><th style="width:34%">可在以下系统打开</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>exFAT</b>（推荐）</td><td>Windows、macOS、Linux</td><td>文件大小几乎没有限制。</td></tr>
+      <tr><td><b>FAT32</b></td><td>几乎所有设备</td><td>单个文件最大 4 GB；在 Windows 上分区最大 32 GB。</td></tr>
+      <tr><td><b>NTFS</b></td><td>Windows；macOS 只读</td><td>在 Linux 上需要 <code>ntfs-3g</code>。</td></tr>
+      <tr><td><b>APFS</b>、<b>Mac OS 扩展</b></td><td>仅限 Mac</td><td>仅在 Mac 上可用。</td></tr>
+      <tr><td><b>ext4</b></td><td>仅限 Linux</td><td>仅在 Linux 上可用。</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>MBR 方案</b>仅当 U 盘需要在电视、车载音响或非常旧的计算机上使用时才启用：最多 4 个分区，磁盘最大 2 TB。</div>
+  <h3>第 3 步 — 确认和第 4 步 — 执行</h3>
+  <figure><img src="img/{L}/part3.png" alt=""><figcaption>清除前的摘要。</figcaption></figure>
+  <p>勾选确认框并点击<span class="ui">清除并划分</span>。通常不到一分钟即可完成。</p>
+  <figure><img src="img/{L}/pdone.png" alt=""><figcaption>分区已创建：待加密区域旁有“立即加密”按钮。</figcaption></figure>
+  <p>在待加密分区旁点击<span class="ui">立即加密</span>：加密向导（第 4 章）会以已选好的分区开始。</p>
+  <div class="warn"><b>加密前，“待加密”区域不受保护</b>完成加密前，请勿在其中存放机密文件。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>使用加密驱动器</h2>
+  <h3>解锁</h3>
+  <p>在 Kripta 运行时连接加密驱动器，会自动出现密码输入框。</p>
+  <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>插入驱动器时要求输入密码。</figcaption></figure>
+  <ol class="steps">
+    <li>输入密码并点击<span class="ui">解锁</span>（或按回车键）。</li>
+    <li>驱动器会像普通磁盘一样在文件资源管理器、访达或 Linux 文件管理器中打开。</li>
+    <li>点击<span class="ui">忽略</span>，可以稍后在主窗口中解锁。</li>
+  </ol>
+  <h3>使用文件和锁定</h3>
+  <p>驱动器解锁后可正常使用文件：写入的所有内容都会被透明加密。使用完毕后，关闭打开的文件，点击<span class="ui">锁定</span>，然后断开驱动器。</p>
+  <div class="warn"><b>请勿在未锁定的情况下断开已解锁的驱动器</b>否则可能丢失正在复制的文件。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>更改密码</h2>
+  <p>只要知道当前密码，就可以随时更改密码。驱动器上的数据不受影响。</p>
+  <figure class="half"><img src="img/{L}/change.png" alt=""><figcaption>“更改密码”窗口。</figcaption></figure>
+  <ol class="steps">
+    <li>如果驱动器已解锁，请先点击<span class="ui">锁定</span>。</li>
+    <li>点击驱动器旁的<span class="ui">更改密码</span>。</li>
+    <li>输入当前密码，再输入两次新密码（规则与第 4 章相同），然后确认。</li>
+  </ol>
+  <div class="note"><b>恢复密钥怎么办？</b>它仍然有效：更改密码后，技术支持中心依然可以帮助您。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>忘记密码</h2>
+  <p>技术支持中心可以向您提供驱动器的恢复密钥：用它可以设置新密码并找回所有文件。</p>
+  <figure class="half"><img src="img/{L}/recover.png" alt=""><figcaption>通过技术支持中心恢复。</figcaption></figure>
+  <ol class="steps">
+    <li>在密码输入框中选择<span class="ui">我忘记了密码</span>。</li>
+    <li>窗口显示计算机名称和驱动器名称；点击<span class="ui">显示</span>还会显示驱动器标识符。</li>
+    <li><b>联系技术支持中心</b>并提供这些信息。验证身份后，工作人员会向您口述 <b>48 位密钥</b>。</li>
+    <li>在<span class="ui">恢复密钥</span>框中输入该密钥，设置新密码，然后点击<span class="ui">重置密码</span>。</li>
+  </ol>
+  <div class="note"><b>一个密钥只能使用一次</b>每次恢复后，Kripta 都会生成新密钥并发送到技术支持中心。</div>
+  <div class="warn"><b>谨防诈骗</b>技术支持中心绝不会索要您的密码。应由您主动联系技术支持中心，而不是相反。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>设置</h2>
+  <p>点击右上角的齿轮，或在图标菜单中选择<span class="ui">设置…</span>即可打开。</p>
+  <figure><img src="img/{L}/settings.png" alt=""><figcaption>设置：语言、企业配置、组件、关于。</figcaption></figure>
+  <h3>语言</h3>
+  <p>从列表中选择语言：界面、图标菜单和授权请求会立即切换。选择<span class="ui">自动</span>时，Kripta 使用系统语言。内置语言：</p>
+  <p class="langs"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>Deutsch</span><span>Русский</span><span>العربية</span><span>中文</span><span>日本語</span></p>
+  <h3>添加语言</h3>
+  <p>翻译是简单的 <b>XML</b> 文件，每种语言一个。添加方法：</p>
+  <ol class="steps">
+    <li>点击<span class="ui">导出 XML 模板</span>：当前语言的文件会保存到“下载”文件夹。</li>
+    <li>翻译每个 <code>&lt;string&gt;</code> 元素的文本，保持 <code>id</code> 属性和占位符 <code>{1}</code>、<code>{2}</code> 不变。</li>
+    <li>在文件开头设置 <code>code</code>（例如 <code>pt</code> 或 <code>pt-BR</code>）、<code>name</code>、<code>english-name</code> 和 <code>dir</code>（从右到左书写的语言用 <code>rtl</code>）。</li>
+    <li>点击<span class="ui">加载语言文件 (XML)…</span>并选择该文件：语言会出现在列表中，并显示已翻译文本的百分比。缺少的文本以英文显示。</li>
+  </ol>
+  <pre>&lt;kripta-language format="1" code="pt" name="Português" english-name="Portuguese" dir="ltr"&gt;
+  &lt;string id="home.title"&gt;Proteja os seus dados&lt;/string&gt;
+  …
+&lt;/kripta-language&gt;</pre>
+  <figure><img src="img/{L}/settings-lang.png" alt=""><figcaption>从 XML 文件加载的语言，带有“删除”按钮。</figcaption></figure>
+  <p>加载与内置语言代码相同的文件会替换该语言（便于修正某个术语）；<span class="ui">删除</span>可恢复原始语言。
+  九种内置语言的文件位于本手册旁边的 <code>lang</code> 文件夹中。</p>
+  <h3>企业配置</h3>
+  <p>显示已安装配置的组织、技术支持中心服务器、日期和指纹。<span class="ui">更新配置…</span>可导入技术支持中心提供的新文件（第 2 章）。</p>
+  <h3>组件</h3>
+  <p>显示已安装的 VeraCrypt 版本、Kripta 内置版本和最新可用版本。<span class="ui">立即检查</span>会立刻检查，
+  <span class="ui">安装</span> / <span class="ui">更新 VeraCrypt</span>开始安装。<span class="ui">每次启动时检查…</span>复选框用于开启或关闭自动检查。</p>
+  <h3>自动启动</h3>
+  <p><span class="ui">登录时自动启动 Kripta</span>复选框默认开启。其下方显示自动启动是否已在系统中注册。如果关闭，在您打开 Kripta 之前它不会检测加密驱动器。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>在其他计算机上使用驱动器</h2>
+  <p>Kripta 加密的驱动器使用标准 <b>VeraCrypt</b> 格式和 <b>exFAT</b> 文件系统：可在 Windows、macOS 和 Linux 上打开。</p>
+  <table>
+    <thead><tr><th style="width:32%">计算机</th><th>插入驱动器时会发生什么</th></tr></thead>
+    <tbody>
+      <tr><td>已配置 Kripta</td><td>出现密码输入框：一切自动完成。</td></tr>
+      <tr><td>已安装 Kripta 但<b>没有企业配置</b>（例如在家中）</td><td>仍会出现密码输入框，驱动器可以解锁。
+        如果缺少 VeraCrypt，Kripta 会提供<span class="ui">立即安装</span>。没有配置时无法加密新驱动器，也无法恢复密码。</td></tr>
+      <tr><td>仅安装了 VeraCrypt</td><td>打开 VeraCrypt，选择一个空闲槽位，点击<b>选择设备</b>，选择 U 盘的分区，然后点击<b>加载</b>并输入密码。</td></tr>
+      <tr><td>既没有 Kripta 也没有 VeraCrypt</td><td>不会出现任何提示：操作系统不会从 U 盘自动启动程序。
+        系统可能会提示<b>格式化</b>驱动器：<b>请始终拒绝</b>。请安装 Kripta（从公司网站获取），然后重新连接驱动器。</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>管理员权限</b>在任何计算机上打开加密驱动器都需要管理员权限，因为 VeraCrypt 使用系统驱动程序。
+    在您没有管理员凭据的计算机上无法打开驱动器。</div>
+  <div class="note"><b>用于交换的普通区域</b>如果经常使用没有 Kripta 的计算机，可以用<span class="ui">加密区域 + 普通区域</span>模板划分 U 盘（第 5 章）：
+    还可以将 Kripta 安装程序复制到普通区域中。</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>提示信息与故障排除</h2>
+  <table>
+    <thead><tr><th style="width:42%">提示信息或情况</th><th>处理方法</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta 尚未连接到公司的技术支持中心</td><td>导入从技术支持中心收到的 <code>.kripta-config</code> 文件（第 2 章）。</td></tr>
+      <tr><td>配置包签名无效</td><td>文件已被修改或损坏：请向技术支持中心重新索取。</td></tr>
+      <tr><td>配置包的签名密钥不同 / 未经批准</td><td>该文件并非来自您的公司。请勿使用，并联系技术支持中心。</td></tr>
+      <tr><td>配置由 IT 部门管理，不能替换</td><td>计算机已集中配置：无需导入。</td></tr>
+      <tr><td>未安装 VeraCrypt 加密引擎</td><td>点击<span class="ui">立即安装</span>。如果没有该按钮，请联系技术支持中心。</td></tr>
+      <tr><td>VeraCrypt 官方签名无效 / 文件与签名版本不一致</td><td>下载内容被篡改或不完整：已取消安装。请稍后重试。</td></tr>
+      <tr><td>更新 VeraCrypt 前请锁定所有加密驱动器</td><td>在已打开的驱动器上点击<span class="ui">锁定</span>，然后重新更新。</td></tr>
+      <tr><td>请重新启动计算机以完成更新（Windows）</td><td>保存工作并重新启动。</td></tr>
+      <tr><td>无法连接技术支持中心服务器。加密未开始。</td><td>连接公司网络或 VPN 后重试。驱动器上的数据未受影响。</td></tr>
+      <tr><td>恢复密钥等待发送</td><td>联网后点击<span class="ui">立即重试</span>。在提示消失前请保持 Kripta 运行。</td></tr>
+      <tr><td>没有可用的驱动器</td><td>重新插入 U 盘（尝试其他 USB 端口），然后点击<span class="ui">刷新列表</span>。</td></tr>
+      <tr><td>管理员授权已取消 / 超时</td><td>重复操作并确认系统请求。</td></tr>
+      <tr><td>无法卸载 / 锁定卷</td><td>关闭从驱动器打开的文档和窗口，然后重试。</td></tr>
+      <tr><td>密码不正确</td><td>检查大写锁定键和键盘布局。如果忘记了密码，请参阅第 8 章。</td></tr>
+      <tr><td>恢复密钥不正确</td><td>与工作人员再次核对数字：需要使用<b>最新</b>的密钥。</td></tr>
+      <tr><td>该磁盘上有已解锁的 Kripta 驱动器</td><td>在主页上锁定它，然后重新划分。</td></tr>
+      <tr><td>系统未检测到新分区</td><td>断开并重新连接驱动器。</td></tr>
+      <tr><td>语言文件不是有效的 XML / 包含不允许的元素</td><td>修正提示中指出的文件：只允许包含纯文本的 <code>&lt;string&gt;</code> 元素。</td></tr>
+      <tr><td>插入驱动器时没有出现解锁窗口</td><td>确认 Kripta 正在运行（任务栏中有图标），然后在主窗口中使用<span class="ui">解锁</span>。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>常见问题</h2>
+  <h3>能否在不丢失文件的情况下加密已有文件的 U 盘？</h3>
+  <p>不能。加密会清除驱动器。请先将文件复制到其他位置，加密驱动器后再复制回来。</p>
+  <h3>能否加密计算机的内置磁盘？</h3>
+  <p>不能。Kripta 专为 U 盘和外置磁盘设计；系统磁盘不会显示。</p>
+  <h3>技术支持中心能读取我的文件吗？</h3>
+  <p>技术支持中心只保存恢复密钥，并且只能应您的请求查询，每次访问都会被记录。</p>
+  <h3>需要记下恢复密钥吗？</h3>
+  <p>不需要。您永远看不到它，也无需保存：它存档在技术支持中心。</p>
+  <h3>Kripta 会在我的计算机上安装程序吗？</h3>
+  <p>只会安装 VeraCrypt（macOS 上还有 FUSE-T），且需经您确认，并且只在开发者官方签名有效时安装。</p>
+  <h3>可以在家用计算机上使用 U 盘吗？</h3>
+  <p>可以，安装 Kripta 或 VeraCrypt 即可（第 10 章）。请始终遵守公司关于在办公场所外使用数据的规定。</p>
+  <h3>没有我需要的语言，怎么办？</h3>
+  <p>您可以翻译 XML 模板并在设置中加载（第 9 章），或请 IT 部门统一分发。</p>
+  <h3>为什么密码中不能使用中文或带重音的字母？</h3>
+  <p>Windows、macOS 和 Linux 对这些字符的编码可能不同：在另一个系统上输入同一密码可能无法识别。</p>
+  <h3>加密会占用多少空间？</h3>
+  <p>非常少：卷头仅占几百 KB。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>2.0 版新功能</h2>
+  <p>2.0 版是单一应用:同一个安装包可作为服务台<b>服务器</b>、<b>个人客户端</b>(无服务器)或<b>企业客户端</b>运行。本章介绍新功能。</p>
+  <h3>首次启动:选择角色</h3>
+  <p>首次启动时,Kripta 会询问这台电脑的用途。在企业中通常无需操作:服务台安装 Kripta 时会导入配置文件(之后该文件会被删除)。可以从个人用途切换到企业用途,反之则不行。</p>
+  <figure><img src="img/{L}/firstrun.png" alt=""><figcaption>首次启动时选择角色。</figcaption></figure>
+  <figure><img src="img/{L}/mode.png" alt=""><figcaption>客户端:个人或企业用途。</figcaption></figure>
+  <h3>个人用途:恢复密钥</h3>
+  <p>没有服务器时,加密结束后 Kripta 会显示 48 位<b>恢复密钥</b>:请保存(文件或打印)并确认。只有你保管它:密码和密钥都丢失时,数据无法恢复。</p>
+  <figure><img src="img/{L}/keydone.png" alt=""><figcaption>需要保存的恢复密钥(个人用途)。</figcaption></figure>
+  <h3>加密配置</h3>
+  <p>在<span class="ui">设置 › 新驱动器的加密</span>中选择配置(公司电脑上由公司决定)。驱动器始终是标准的 VeraCrypt 卷。</p>
+  <ul>
+    <li><b>标准</b>:AES,最快。</li>
+    <li><b>增强</b>:三种算法级联(AES-Twofish-Serpent)加 PIM 1000:猜测密码会慢得多。</li>
+    <li><b>最高</b>:同增强,PIM 为 2000,并额外使用由 Kripta 保管的<b>密钥文件</b>。个人用途时,请在 Kripta 提示时保存一份副本:在其他电脑上打开驱动器需要它。</li>
+  </ul>
+  <p>使用增强和最高配置时,复制文件慢 2–3 倍,解锁多几秒钟。</p>
+  <figure><img src="img/{L}/protect.png" alt=""><figcaption>个人用途的设置:USB 防护和加密配置。</figcaption></figure>
+  <h3>公司电脑:自动解锁</h3>
+  <p>如果公司启用了此功能,新驱动器会获得一个无人知晓的随机密码:第 2 步无需选择密码。在公司电脑上,驱动器插入后会自动打开(Kripta 向服务器索取密码;无网络时,已保存的授权在几天内有效)。在其他电脑上无法读取;如有需要,服务台会协助你完成恢复流程(第 8 章)。</p>
+  <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>启用自动解锁时的第 2 步。</figcaption></figure>
+  <p>如果公司只允许<b>写入公司驱动器</b>,其他 USB 驱动器(包括在家加密的)将以<b>只读</b>方式打开:可以读取文件,但不能复制新文件。</p>
+  <h3>在其他电脑上使用带密钥文件的驱动器</h3>
+  <p>将最高配置的驱动器插入没有其密钥文件的电脑时,Kripta 会在输入密码后要求你选择已保存的副本。</p>
+  <figure class="half"><img src="img/{L}/unlockkf.png" alt=""><figcaption>请求密钥文件。</figcaption></figure>
+  <h3>USB 防护</h3>
+  <p>Kripta 保护电脑免受危险 U 盘的侵害:阻止程序自动运行和冒充键盘的设备(BadUSB),并在插入和解锁后检查驱动器(Windows 上使用 Microsoft Defender,macOS 和 Linux 上使用 ClamAV)。发现威胁时会提醒你,并按设置弹出驱动器。在公司电脑上,这些设置由公司决定。</p>
+  <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>公司电脑上的设置:由公司决定的策略。</figcaption></figure>
+  <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>在 U 盘上发现威胁。</figcaption></figure>
+  <h3>服务台:服务器角色</h3>
+  <p>首次启动时选择<span class="ui">服务器</span>,Kripta 会配置服务台服务器(单一 TLS 端口,SQLite、PostgreSQL 或 SQL Server 存储,系统服务)并打开网页控制台,用于管理恢复密钥、工作站、令牌、策略、备份以及服务器密钥的保管。详见服务台指南。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">A</span>IT 附录</h2>
+  <h3>安装包</h3>
+  <table>
+    <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+    </tbody>
+  </table>
+  <h3>签名配置</h3>
+  <p>在 escrow 服务器上一次性生成签名密钥，然后对客户端配置进行签名（模板见 <code>deploy/client/kripta.toml.example</code>）：</p>
+  <pre>kripta-escrow keygen-sign            # 私钥（离线保存）+ 公钥 + 指纹
+kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+  <p>将 <code>acme.kripta-config</code> 分发给用户，并通过可信渠道（内网、技术支持中心电话）公布<b>指纹</b>。
+  Kripta 通过特权进程将配置保存到系统位置（<code>%ProgramData%\Kripta</code>、<code>/Library/Application Support/Kripta</code>、
+  <code>/etc/kripta</code>），同时保存签名者的密钥：之后的更新必须使用相同的签名。
+  如不希望依赖用户核对指纹，可在构建 Kripta 时设置 <code>KRIPTA_PROVISIONING_KEYS=&lt;公钥&gt;</code>：只接受这些密钥。
+  IT 部门手动复制的（未签名）配置不能被配置包替换。</p>
+  <h3>VeraCrypt 的安装与更新</h3>
+  <ul>
+    <li>内置安装程序在构建时通过 <code>scripts/fetch-veracrypt.py</code> 准备。</li>
+    <li>安装前，特权进程会使用内置的 IDRIX 密钥（指纹 <code>5069 A233 D55A 0EEB 174A 5FC3 821A CD02 680D 16DE</code>）
+        验证官方 SHA-256 列表的 OpenPGP 签名以及文件哈希。</li>
+    <li><code>kripta.toml</code> 中的选项：<code>veracrypt_update_check = false</code> 关闭更新检查；
+        <code>veracrypt_release_api = "https://mirror.internal/…"</code> 使用与 GitHub API 格式相同的内部镜像。</li>
+  </ul>
+  <h3>语言</h3>
+  <p>语言 XML 文件位于 <code>app/ui/lang/</code>（随应用提供）和 <code>docs/manuale/lang/</code>。用户加载的语言保存在用户数据文件夹
+  （<code>languages/</code>）中。要向所有人分发新语言，请将文件添加到 <code>app/ui/lang/</code>，并将其代码加入 <code>app/ui/i18n.js</code> 的列表。</p>
+  <h3>可选组件</h3>
+  <ul>
+    <li><b>登录时启动</b>到菜单栏 / 通知区域（<code>kripta --background</code>）：<b>自动</b>。Kripta 每次启动时都会注册（macOS：<code>~/Library/LaunchAgents/com.kripta.agent.plist</code>，异常终止时自动重启；Windows：登录时以最高权限运行的计划任务“Kripta”，安装程序也会创建，卸载时删除；Linux：.deb/.rpm 包提供 <code>/etc/xdg/autostart/kripta.desktop</code>，AppImage 使用 <code>~/.config/autostart/kripta.desktop</code>）。可在设置中关闭。</li>
+    <li><b>特权助手</b>作为服务运行（不再请求密码）：<code>deploy/macos/com.kripta.helper.plist</code>、<code>deploy/linux/kripta-helper.service</code>。</li>
+  </ul>
+  <h3 id="licenza">软件许可</h3>
+  <p>从网站 kripta.bytenooks.com下载的 Kripta 应用免费提供，任何人均可将其用于任何用途，包括专业或商业用途。只能在不作修改并注明网站 kripta.bytenooks.com为来源的前提下免费再分发，不得出售。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">源代码</a>以 <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> 许可证公开，供查验之用：可以阅读、编译并用于非商业目的，但不得修改或再分发。本软件按“原样”提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性和不侵权的保证。在任何情况下，作者均不对因使用本软件而产生的损害承担责任。 安装包未经修改地包含 VeraCrypt（IDRIX，Apache 2.0 许可证和 TrueCrypt License 3.0）和 FUSE-T 的官方安装程序，它们各自受其许可证约束。</p>
+</section>

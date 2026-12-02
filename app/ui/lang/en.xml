@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kripta — file di lingua / language file.
+     Per aggiungere una lingua: copia questo file, traduci il testo di ogni <string> lasciando invariati
+     gli attributi id e i segnaposto {1}, {2}… ({1:size} dimensione, {1:dur} durata, {1:date} data;
+     **testo** = grassetto), cambia code / name / english-name / dir e caricalo da
+     Kripta › Impostazioni › Lingua › Carica file di lingua.
+     To add a language: copy this file, translate each <string>, keep ids and placeholders, change
+     code / name / english-name / dir (ltr or rtl) and load it from Kripta › Settings › Language. -->
+<kripta-language format="1" code="en" name="English" english-name="English" dir="ltr" app-version="2.0.0">
+  <string id="pill.vc_title">Encryption engine</string>
+  <string id="pill.srv_title">Recovery key archive</string>
+
+  <string id="set.title">Settings</string>
+
+  <string id="home.title">Protect your data</string>
+  <string id="home.subtitle">Encrypt a USB stick or a partition in a few steps. You will need your password to open it, on Windows, macOS and Linux.</string>
+  <string id="home.encrypt">Encrypt a drive</string>
+  <string id="home.partition">Split into partitions</string>
+  <string id="home.list_title">Connected encrypted drives</string>
+
+  <string id="common.refresh">Refresh</string>
+
+  <string id="home.list_empty">No encrypted drive connected. Insert a USB stick encrypted with Kripta to unlock it.</string>
+  <string id="home.f1_title">AES-256 encryption</string>
+  <string id="home.f1_text">VeraCrypt standard</string>
+  <string id="home.f2_title">Files always private</string>
+  <string id="home.f2_text">Unreadable without the password</string>
+  <string id="home.f3_title">Everywhere</string>
+  <string id="home.f3_text">Windows, macOS and Linux</string>
+  <string id="home.f4_title">Recovery</string>
+  <string id="home.f4_text">Through the Help Desk</string>
+
+  <string id="wiz.s1">Drive</string>
+  <string id="wiz.s2">Password</string>
+  <string id="wiz.s3">Confirm</string>
+  <string id="wiz.s4">Encryption</string>
+  <string id="wiz.pick_title">Which drive do you want to encrypt?</string>
+
+  <string id="common.refresh_list">Refresh list</string>
+
+  <string id="wiz.pick_hint">Connect the USB stick or choose the partition. System disks are not shown.</string>
+  <string id="wiz.pick_empty">No drive available. Connect a USB stick and press “Refresh list”.</string>
+
+  <string id="common.cancel">Cancel</string>
+  <string id="common.next">Next</string>
+
+  <string id="wiz.pw_title">Choose the password</string>
+  <string id="wiz.pw_hint">You will need it every time you connect the drive. If you forget it, the Help Desk can help you reset it.</string>
+
+  <string id="common.password">Password</string>
+  <string id="common.show_password">Show password</string>
+
+  <string id="wiz.rule_len">At least 12 characters</string>
+  <string id="wiz.rule_mix">At least three kinds among lowercase, uppercase, digits and symbols</string>
+  <string id="wiz.rule_ascii">No accented letters (so it works on every system)</string>
+
+  <string id="common.repeat_password">Repeat the password</string>
+  <string id="common.back">Back</string>
+
+  <string id="wiz.danger_title">Warning: all data on the drive will be permanently erased.</string>
+  <string id="wiz.danger_text">Copy the files you want to keep somewhere else before continuing. After encryption you can copy them back onto the protected drive.</string>
+  <string id="wiz.confirm_check">I have saved my files and I want to erase and encrypt this drive</string>
+  <string id="wiz.go">Erase and encrypt</string>
+  <string id="wiz.run_title">Encrypting…</string>
+  <string id="wiz.run_hint">Do not disconnect the drive or turn off the computer. You can keep using the computer in the meantime.</string>
+  <string id="wiz.ph_prepare">Preparing the drive</string>
+  <string id="wiz.ph_wipe">Secure erase and random fill</string>
+  <string id="wiz.ph_create">Creating the encrypted volume</string>
+  <string id="wiz.ph_recovery">Generating the recovery key</string>
+  <string id="wiz.ph_escrow">Sending the key to the Help Desk</string>
+  <string id="wiz.done_title">Drive encrypted</string>
+
+  <string id="common.finish">Done</string>
+
+  <string id="wiz.fail_title">Encryption failed</string>
+
+  <string id="common.home">Back to home</string>
+  <string id="common.retry">Try again</string>
+
+  <string id="part.s1">Disk</string>
+  <string id="part.s2">Layout</string>
+  <string id="part.s3">Confirm</string>
+  <string id="part.s4">Run</string>
+  <string id="part.pick_title">Which disk do you want to split?</string>
+  <string id="part.pick_hint">You can split a USB stick or an external disk into several partitions, for example an area encrypted with Kripta and a free area to exchange files. System disks are not shown.</string>
+  <string id="part.pick_empty">No disk available. Connect a USB stick or an external disk and press “Refresh list”.</string>
+  <string id="part.layout_title">How do you want to split it?</string>
+  <string id="part.presets">Quick templates:</string>
+  <string id="part.preset_secure">Encrypted area + free area</string>
+  <string id="part.preset_one">A single partition</string>
+  <string id="part.preset_two">Two equal parts</string>
+  <string id="part.preset_three">Three equal parts</string>
+  <string id="part.add">+ Add partition</string>
+  <string id="part.mbr">MBR scheme (only for TVs, car radios and older devices)</string>
+  <string id="part.danger_title">Warning: the whole content of the disk will be permanently erased, including existing partitions.</string>
+  <string id="part.danger_text">Copy the files you want to keep somewhere else before continuing.</string>
+  <string id="part.confirm_check">I have saved my files and I want to erase and split this disk</string>
+  <string id="part.go">Erase and split</string>
+  <string id="part.run_title">Splitting…</string>
+  <string id="part.run_hint">Do not disconnect the disk. This usually takes less than a minute.</string>
+  <string id="part.ph_prepare">Checking and preparing the disk</string>
+  <string id="part.ph_partition">Creating the partitions</string>
+  <string id="part.ph_format">Formatting</string>
+  <string id="part.ph_finish">Checking the result</string>
+  <string id="part.done_title">Disk split</string>
+  <string id="part.done_text">These are the new partitions.</string>
+  <string id="part.fail_title">Splitting failed</string>
+
+  <string id="set.lang_title">Language</string>
+  <string id="set.lang_hint">Choose the interface language. You can add more languages by loading a translated XML file.</string>
+  <string id="set.lang_load">Load language file (XML)…</string>
+  <string id="set.lang_export">Export XML template</string>
+  <string id="set.cfg_title">Company configuration</string>
+  <string id="set.cfg_hint">Connect Kripta to your company Help Desk by importing the signed configuration file you received (.kripta-config extension).</string>
+  <string id="set.cfg_import">Import signed configuration…</string>
+  <string id="set.setup_title">Components</string>
+  <string id="set.setup_hint">Kripta uses VeraCrypt to mount encrypted drives. If it is missing or a newer version is available, Kripta can install it for you.</string>
+  <string id="set.setup_auto">Check at every start whether a newer version of VeraCrypt is available</string>
+  <string id="set.setup_check">Check now</string>
+  <string id="set.setup_install">Install</string>
+  <string id="set.about_title">About</string>
+
+  <string id="unlock.title">Encrypted drive</string>
+  <string id="unlock.forgot">I forgot the password</string>
+  <string id="unlock.ignore">Ignore</string>
+  <string id="unlock.go">Unlock</string>
+
+  <string id="rec.title">Recovery with the Help Desk</string>
+  <string id="rec.step2">Once your identity is verified, you will be read a 48-digit **recovery key**.</string>
+  <string id="rec.step3">Enter it below and choose a new password.</string>
+  <string id="rec.volume_id">Drive identifier:</string>
+  <string id="rec.show">show</string>
+  <string id="rec.key">Recovery key</string>
+
+  <string id="common.new_password">New password</string>
+  <string id="common.repeat_new_password">Repeat the new password</string>
+  <string id="common.close">Close</string>
+
+  <string id="rec.go">Reset password</string>
+
+  <string id="chg.title">Change password</string>
+  <string id="chg.old">Current password</string>
+
+  <string id="cfgdlg.title">Import this configuration?</string>
+  <string id="cfgdlg.go">Import</string>
+
+  <string id="setupdlg.title">Installing components</string>
+
+  <string id="pill.vc_missing">VeraCrypt not installed</string>
+  <string id="pill.srv_ok">Key archive reachable</string>
+  <string id="pill.srv_bad">Not reachable</string>
+
+  <string id="alert.no_config">Kripta is not yet connected to your company Help Desk: {1}</string>
+  <string id="alert.import_config">Import configuration</string>
+  <string id="alert.vc_missing">The VeraCrypt encryption engine is not installed.</string>
+  <string id="alert.fuse_missing">FUSE-T is missing: it is the component that lets VeraCrypt open drives on macOS.</string>
+  <string id="alert.can_install">Kripta can install it now.</string>
+  <string id="alert.contact_helpdesk">Contact the Help Desk to install it.</string>
+  <string id="alert.install_now">Install now</string>
+  <string id="alert.vc_update">VeraCrypt {2} is available (installed: {1}).</string>
+  <string id="alert.update_now">Update</string>
+  <string id="alert.server_down">The Help Desk server cannot be reached: you can unlock drives, but you cannot encrypt new ones until the connection is back.</string>
+  <string id="alert.pending">Recovery keys waiting to be sent to the Help Desk: {1}.</string>
+  <string id="alert.retry_now">Retry now</string>
+
+  <string id="home.opened_in">open at {1}</string>
+  <string id="home.unlocked">Unlocked</string>
+  <string id="home.locked">Locked</string>
+  <string id="home.lock">Lock</string>
+  <string id="home.lock_failed">Some drives were not locked:</string>
+
+  <string id="common.open">Open</string>
+
+  <string id="dev.removable">Removable</string>
+  <string id="dev.internal">Internal disk</string>
+  <string id="dev.no_fs_maybe_encrypted">Drive without a file system (maybe already encrypted)</string>
+  <string id="dev.unnamed">Unnamed partition</string>
+  <string id="dev.no_fs">no file system</string>
+  <string id="dev.mounted_at">mounted at {1}</string>
+  <string id="dev.encrypted_q">Encrypted?</string>
+  <string id="dev.drive">Drive</string>
+
+  <string id="wiz.searching">Looking for drives…</string>
+  <string id="wiz.waiting_auth">Waiting for authorization…</string>
+  <string id="wiz.done_text">“{1}” is now protected. When you connect it, Kripta will ask for the password.</string>
+  <string id="wiz.escrow_ok">The recovery key has been stored securely at the Help Desk. You do not need to keep it.</string>
+  <string id="wiz.escrow_pending">The recovery key has not been sent yet ({1}). Kripta will send it automatically as soon as the server can be reached: keep Kripta running.</string>
+
+  <string id="sum.drive">Drive</string>
+  <string id="sum.path">Path</string>
+  <string id="sum.capacity">Capacity</string>
+  <string id="sum.content">Current content</string>
+  <string id="sum.no_fs">no recognized file system</string>
+  <string id="sum.encryption">Encryption</string>
+  <string id="sum.encryption_value">AES-256 (VeraCrypt) · exFAT file system</string>
+  <string id="sum.recovery">Recovery key</string>
+  <string id="sum.recovery_value">stored automatically at the Help Desk</string>
+
+  <string id="rec.step1">Contact the Help Desk and give your user name, the computer name (**{1}**) and the drive (**{2}**).</string>
+  <string id="rec.not_kripta">not a Kripta drive</string>
+  <string id="rec.ok">Password reset. You can now unlock the drive with the new password.</string>
+  <string id="rec.ok_escrowed">A new recovery key has been generated and stored.</string>
+  <string id="rec.ok_pending">The new recovery key will be sent to the Help Desk as soon as possible.</string>
+
+  <string id="chg.ok">Password changed.</string>
+
+  <string id="part.searching">Looking for disks…</string>
+  <string id="part.current">Current partitions: {1}</string>
+  <string id="part.encrypted_q">encrypted?</string>
+  <string id="part.unnamed">unnamed</string>
+  <string id="part.no_usable">No usable partition</string>
+  <string id="part.label_private">PRIVATE</string>
+  <string id="part.label_exchange">EXCHANGE</string>
+  <string id="part.label_data">DATA</string>
+  <string id="part.err_none">Add at least one partition.</string>
+  <string id="part.err_no_space_last">No space left for the last partition: make the previous ones smaller.</string>
+  <string id="part.err_fs">The file system of partition {1} is not available on this computer.</string>
+  <string id="part.err_fs_limit">Partition {1} exceeds the {2} limit on this system ({3}).</string>
+  <string id="part.encrypted">encrypted</string>
+  <string id="part.reserved">Space reserved for the system</string>
+  <string id="part.name">Name</string>
+  <string id="part.remaining">remaining space</string>
+  <string id="part.encrypted_with_kripta">Encrypted with Kripta</string>
+  <string id="part.encrypt_after">Encrypted right afterwards, with your password</string>
+  <string id="part.to_encrypt">To encrypt</string>
+  <string id="part.remove">Remove</string>
+  <string id="part.scheme">Scheme</string>
+  <string id="part.scheme_mbr">MBR (compatibility with old devices)</string>
+  <string id="part.scheme_gpt">GPT (recommended)</string>
+  <string id="part.partition_n">Partition {1}</string>
+  <string id="part.to_encrypt_kripta">to be encrypted with Kripta</string>
+  <string id="part.detecting">being detected…</string>
+  <string id="part.encrypt_now">Encrypt now</string>
+  <string id="part.encrypt_unavailable">Encryption not available: check VeraCrypt and the connection to the Help Desk.</string>
+
+  <string id="fs.note.exfat">Recommended: Windows, macOS and Linux, files of any size</string>
+  <string id="fs.note.fat32">Maximum compatibility (TVs, car radios, printers); files up to 4 GB</string>
+  <string id="fs.note.ntfs_win">Windows only (read-only on macOS)</string>
+  <string id="fs.note.ntfs_linux">Windows; read-only on macOS</string>
+  <string id="fs.note.apfs">Mac only</string>
+  <string id="fs.note.hfs">Mac only, including older versions</string>
+  <string id="fs.note.ext4">Linux only</string>
+  <string id="fs.name.hfs">Mac OS Extended (Journaled)</string>
+
+  <string id="set.lang_auto">Automatic (system language)</string>
+  <string id="set.lang_custom_meta">Loaded file · {1} texts · {2}% translated</string>
+  <string id="set.lang_replaces">replaces the included language</string>
+  <string id="set.lang_remove">Remove</string>
+  <string id="set.lang_loaded">Language “{1}” loaded ({2}% translated). Missing texts are shown in English.</string>
+  <string id="set.lang_exported">Template saved to {1}</string>
+  <string id="set.cfg_state">Status</string>
+  <string id="set.cfg_none">Not configured</string>
+  <string id="set.cfg_signed">Signed configuration</string>
+  <string id="set.cfg_manual">Installed by IT</string>
+  <string id="set.cfg_org">Organization</string>
+  <string id="set.cfg_server">Help Desk server</string>
+  <string id="set.cfg_issued">Issued on</string>
+  <string id="set.cfg_fingerprint">Signature fingerprint</string>
+  <string id="set.cfg_update">Update configuration…</string>
+  <string id="set.cfg_done">Configuration imported. Kripta is connected to the Help Desk.</string>
+
+  <string id="cfgdlg.trust_new">First import: compare the signature fingerprint above with the one the Help Desk gave you. Import only if they match. From then on Kripta will only accept configurations signed with the same key.</string>
+  <string id="cfgdlg.trust_pinned">Signed with the same key as the configuration already installed.</string>
+  <string id="cfgdlg.trust_embedded">Signed with a key approved by your company.</string>
+
+  <string id="set.setup_installed">installed, version {1}</string>
+  <string id="set.setup_not_installed">not installed</string>
+  <string id="set.setup_present">present</string>
+  <string id="set.setup_bundled">Version included in Kripta</string>
+  <string id="set.setup_none">none</string>
+  <string id="set.setup_latest">Latest available version</string>
+  <string id="set.setup_checked">checked on {1}</string>
+  <string id="set.setup_check_failed">check failed ({1})</string>
+  <string id="set.setup_auto_install">Automatic installation</string>
+  <string id="set.setup_unsupported">not available for this system: install VeraCrypt manually</string>
+  <string id="set.setup_update">Update VeraCrypt</string>
+  <string id="set.setup_uptodate">VeraCrypt is up to date.</string>
+  <string id="set.about_os">System</string>
+  <string id="set.about_host">Computer name</string>
+  <string id="set.about_lang">Language</string>
+
+  <string id="setupdlg.title_update">Updating VeraCrypt</string>
+  <string id="setupdlg.from_bundle">from the Kripta package</string>
+  <string id="setupdlg.from_download">downloaded from the official site and verified</string>
+  <string id="setupdlg.done">Installation completed: {1}.</string>
+  <string id="setupdlg.reboot">Restart the computer to complete the update.</string>
+
+  <string id="time.hm">{1} h {2} min</string>
+  <string id="time.ms">{1} min {2} s</string>
+
+  <string id="tray.open">Open Kripta</string>
+  <string id="tray.encrypt">Encrypt a drive…</string>
+  <string id="tray.partition">Split into partitions…</string>
+  <string id="tray.lock_all">Lock all drives</string>
+  <string id="tray.settings">Settings…</string>
+  <string id="tray.quit">Quit Kripta</string>
+
+  <string id="auth.prompt">Kripta needs administrator authorization to complete the operation.</string>
+
+  <string id="prog.prepare">Preparing the drive…</string>
+  <string id="prog.create">Creating the encrypted volume…</string>
+  <string id="prog.format">Formatting exFAT…</string>
+  <string id="prog.recovery">Generating the recovery key…</string>
+  <string id="prog.recovery_done">Recovery key protected.</string>
+  <string id="prog.speed">{1} MB/s · about {2:dur} left</string>
+  <string id="prog.recovery_check">Checking the recovery key…</string>
+  <string id="prog.new_password">Setting the new password…</string>
+  <string id="prog.new_recovery">Generating a new recovery key…</string>
+  <string id="prog.disk_check">Checking the disk…</string>
+  <string id="prog.part_and_format">Creating partitions and formatting…</string>
+  <string id="prog.unmount">Unmounting the drive…</string>
+  <string id="prog.wipe_table">Erasing the partition table…</string>
+  <string id="prog.part_create">Creating the partitions…</string>
+  <string id="prog.formatting">Formatting {1} ({2})…</string>
+  <string id="prog.verify_result">Checking the result…</string>
+  <string id="prog.download">Download: {1:size} of {2:size}</string>
+  <string id="prog.verify_installer">Checking the official VeraCrypt signature…</string>
+  <string id="prog.install_vc">Installing VeraCrypt…</string>
+  <string id="prog.install_fuse">Installing FUSE-T…</string>
+
+  <string id="err.pw_mismatch">The passwords do not match.</string>
+  <string id="err.pw_short">The password must contain at least 12 characters.</string>
+  <string id="err.pw_long">The password cannot exceed 128 characters.</string>
+  <string id="err.pw_ascii">Use only unaccented letters, digits, spaces and standard symbols.</string>
+  <string id="err.pw_classes">Use at least three kinds among: lowercase, uppercase, digits, symbols.</string>
+  <string id="err.config_missing">company configuration not found ({1}). Import the configuration file you received from the Help Desk.</string>
+  <string id="err.config_invalid">Invalid company configuration.</string>
+  <string id="err.config_pubkey">The server public key in the configuration is not valid.</string>
+  <string id="err.config_token">The enrollment token is missing from the configuration.</string>
+  <string id="err.config_https">The server address must start with https://.</string>
+  <string id="err.cfg_format">The file is not a Kripta configuration package.</string>
+  <string id="err.cfg_too_big">The file is too large to be a configuration package.</string>
+  <string id="err.cfg_bad_key">The signing key of the package is not valid.</string>
+  <string id="err.cfg_bad_signature">The package signature is not valid: the file has been modified or is damaged.</string>
+  <string id="err.cfg_untrusted">The package is not signed with a key approved by your company.</string>
+  <string id="err.cfg_other_signer">The package is signed with a different key from the installed configuration (expected fingerprint: {1}). Contact the Help Desk.</string>
+  <string id="err.cfg_managed">On this computer the configuration is managed by IT and cannot be replaced by a package.</string>
+  <string id="err.cfg_older">The package is older than the installed configuration.</string>
+  <string id="err.busy">Another operation is already in progress.</string>
+  <string id="err.server_unreachable_encrypt">The Help Desk server cannot be reached ({1}). Encryption has not started.</string>
+  <string id="err.not_unlocked">Drive not unlocked by Kripta.</string>
+  <string id="err.disk_has_unlocked">The disk contains an unlocked Kripta drive: lock it before continuing.</string>
+  <string id="err.ca_read">Cannot read the company CA certificate.</string>
+  <string id="err.server_rejected">The server rejected the key: {1}</string>
+  <string id="err.vc_missing">VeraCrypt is not installed on this computer.</string>
+  <string id="err.not_kripta">The selected drive is not a drive encrypted with Kripta.</string>
+  <string id="err.wrong_password">Wrong password.</string>
+  <string id="err.slot_verify">Recovery slot verification failed.</string>
+  <string id="err.recovery_verify">Recovery key verification failed.</string>
+  <string id="err.dismount_busy">Cannot unmount the drive: close the open files and try again.</string>
+  <string id="err.dismount_busy_at">Cannot unmount {1}: close the open files and try again.</string>
+  <string id="err.too_small">The drive is too small (minimum 16 MB).</string>
+  <string id="err.volume_verify">Verification of the created volume failed.</string>
+  <string id="err.volume_params">Unexpected volume parameters.</string>
+  <string id="err.recovery_format">The recovery key is made of 48 digits.</string>
+  <string id="err.recovery_wrong">Wrong recovery key.</string>
+  <string id="err.new_password_verify">Verification of the new password failed.</string>
+  <string id="err.old_password_wrong">The current password is not correct.</string>
+  <string id="err.need_admin">Kripta must be run as administrator.</string>
+  <string id="err.helper_died">The privileged process ended unexpectedly.</string>
+  <string id="err.auth_cancelled">Administrator authorization cancelled or not granted.</string>
+  <string id="err.auth_timeout">Timed out waiting for authorization.</string>
+  <string id="err.helper_auth">The privileged process could not be authenticated.</string>
+  <string id="err.tool_missing">System program not available: {1}</string>
+  <string id="err.tool_failed">{1} failed: {2}</string>
+  <string id="err.device_not_found">Device {1} not found or not allowed (system disk?).</string>
+  <string id="err.open_device">Cannot open {1}.</string>
+  <string id="err.lock_volume_busy">Cannot lock the volume: close the windows and programs using the drive and try again.</string>
+  <string id="err.vc_start">Cannot start VeraCrypt.</string>
+  <string id="err.no_drive_letter">No free drive letter.</string>
+  <string id="err.vc_mount_failed">VeraCrypt did not mount the volume (wrong password or VeraCrypt driver not running).</string>
+  <string id="err.format_failed">Formatting failed: {1}</string>
+  <string id="err.part_scheme">Invalid partitioning scheme.</string>
+  <string id="err.part_none">Specify at least one partition.</string>
+  <string id="err.part_max">With the {1} scheme you can create at most {2} partitions.</string>
+  <string id="err.part_mbr_2tb">The MBR scheme does not support disks larger than 2 TB: use GPT.</string>
+  <string id="err.part_fs_unavailable">The “{1}” file system is not available on this computer.</string>
+  <string id="err.part_too_small">Partition {1} is too small (minimum {2} MB).</string>
+  <string id="err.part_too_small_last">Partition {1} is too small (minimum {2} MB): make the previous partitions smaller.</string>
+  <string id="err.part_too_big">Partition {1} exceeds the maximum size for {2} ({3} GB on this system).</string>
+  <string id="err.part_over_capacity">The partitions exceed the disk capacity.</string>
+  <string id="err.disk_mismatch">The connected disk does not match the selected one. Refresh the list and try again.</string>
+  <string id="err.parts_not_detected">The system did not detect the new partitions. Disconnect and reconnect the drive.</string>
+  <string id="err.fuse_missing">FUSE-T is not installed and the Kripta package does not contain it. Contact the Help Desk.</string>
+  <string id="err.vc_no_installer">No VeraCrypt installer suitable for this computer is available.</string>
+  <string id="err.vc_signature">The official VeraCrypt signature is not valid: installation cancelled.</string>
+  <string id="err.vc_hash">The file {1} does not match the version signed by VeraCrypt: installation cancelled.</string>
+  <string id="err.vc_release">Cannot read the latest published version of VeraCrypt.</string>
+  <string id="err.vc_update_mounted">Lock all encrypted drives before updating VeraCrypt.</string>
+  <string id="err.lang_too_big">The language file is too large (maximum 512 KB).</string>
+  <string id="err.lang_xml">The language file is not valid XML. {1}</string>
+  <string id="err.lang_root">The file is not a Kripta language file (missing &lt;kripta-language&gt; root element).</string>
+  <string id="err.lang_format">Unsupported language file format version.</string>
+  <string id="err.lang_code">Invalid language code: “{1}” (valid examples: pt, pt-BR, zh-Hant).</string>
+  <string id="err.lang_name">The language name is missing (name attribute).</string>
+  <string id="err.lang_dir">The dir attribute must be “ltr” or “rtl”.</string>
+  <string id="err.lang_element">Element not allowed in the language file: &lt;{1}&gt;.</string>
+  <string id="err.lang_id">Invalid text identifier: “{1}”.</string>
+  <string id="err.lang_markup">The text “{1}” contains markup: only plain text is allowed.</string>
+  <string id="err.lang_empty">The language file contains no texts.</string>
+
+  <!-- 1.2: avvio automatico -->
+  <string id="set.startup_title">Start automatically</string>
+  <string id="set.startup_hint">Kripta starts when you sign in and keeps listening in the menu bar (macOS) or notification area (Windows, Linux), so it can ask for your password as soon as you connect an encrypted drive.</string>
+  <string id="set.startup_auto">Start Kripta automatically when I sign in</string>
+  <string id="set.startup_on">On: Kripta will start at your next sign-in.</string>
+  <string id="set.startup_off">Off: Kripta will not start at sign-in and will not detect drives until you open it.</string>
+  <string id="err.autostart">Could not change automatic start: {1}</string>
+
+  <!-- 2.0: ruoli, server, uso personale -->
+  <string id="su.title">Welcome to Kripta</string>
+  <string id="su.hint">Choose how Kripta is used on this computer. You only choose once.</string>
+  <string id="su.client">Client</string>
+  <string id="su.client_text">Encrypt USB drives and partitions on this computer.</string>
+  <string id="su.server">Server</string>
+  <string id="su.server_text">Stores the recovery keys of company workstations and manages tokens and workstations. Install it on an always-on computer.</string>
+  <string id="su.mode_title">Personal or company use?</string>
+  <string id="su.personal">Personal</string>
+  <string id="su.personal_text">No server. The recovery key is shown to you after each encryption and you keep it.</string>
+  <string id="su.enterprise">Company</string>
+  <string id="su.enterprise_text">Requires the configuration file signed by your Help Desk (.kripta-config). Recovery keys are stored on the company server.</string>
+  <string id="su.personal_title">Personal use</string>
+  <string id="su.personal_warn_title">The recovery key will be yours alone.</string>
+  <string id="su.personal_warn">After each encryption Kripta shows you a 48-digit recovery key that lets you reset the password. Kripta does not keep it or send it anywhere. If you lose both the password and the key, the data on the drive cannot be recovered.</string>
+  <string id="su.personal_ack">I understand: I will keep the recovery key at my own risk</string>
+  <string id="su.confirm">Confirm</string>
+  <string id="su.enterprise_title">Company configuration</string>
+  <string id="su.enterprise_hint">Import the .kripta-config file you received from the Help Desk. After the import the file is deleted from this computer.</string>
+  <string id="su.pick_file">Choose the configuration file…</string>
+  <string id="su.server_title">Server setup</string>
+  <string id="su.server_hint">Kripta creates the server keys, a certificate for the encrypted channel and the administrator account, then installs itself as a system service. Workstations talk to the server only on this port, over a verified TLS channel.</string>
+  <string id="su.srv_host">Server name or address (as workstations reach it)</string>
+  <string id="su.srv_host_hint">You can enter several names or addresses separated by commas: the first one is written into the configuration files.</string>
+  <string id="su.srv_port">Port</string>
+  <string id="su.srv_org">Organization</string>
+  <string id="su.srv_admin">Console administrator user</string>
+  <string id="su.srv_go">Set up the server</string>
+  <string id="su.srv_working">Setting up…</string>
+  <string id="su.srv_pw_short">The administrator password must be at least 12 characters long.</string>
+  <string id="su.srv_host_missing">Enter the server name or address.</string>
+  <string id="su.srv_done">Server set up and running</string>
+  <string id="su.srv_backup_title">Back up the server private key now.</string>
+  <string id="su.srv_backup">The file {1} decrypts the stored recovery keys. Copy it to a safe place separate from the server (for example an encrypted drive in a safe): without it the keys and backups cannot be recovered.</string>
+  <string id="srv.title">Kripta Server</string>
+  <string id="srv.state">Status</string>
+  <string id="srv.console">Open the administration console</string>
+  <string id="srv.console_hint">The console opens in your browser. On first access the browser warns about an unrecognised certificate: check that the fingerprint matches the one above and continue.</string>
+  <string id="srv.howto">How to connect workstations</string>
+  <string id="srv.howto1">Sign in to the console with the administrator account.</string>
+  <string id="srv.howto2">Open “Tokens and configurations” and create a token (with expiry and maximum number of workstations).</string>
+  <string id="srv.howto3">Give the downloaded .kripta-config file to whoever installs Kripta on the workstations: the installer imports it and then deletes it.</string>
+  <string id="srv.howto4">Registered workstations appear under “Workstations”, where you can revoke them.</string>
+  <string id="srv.up">The server is running on port {1}.</string>
+  <string id="srv.down">The server is not responding: {1}</string>
+  <string id="srv.no_service">The system service is not installed: the server will not start automatically.</string>
+  <string id="srv.org">Organization</string>
+  <string id="srv.address">Address</string>
+  <string id="srv.legacy">Port being retired</string>
+  <string id="srv.legacy_until">{1}, active until {2}</string>
+  <string id="srv.fingerprint">Certificate fingerprint</string>
+  <string id="srv.signing">Signing fingerprint</string>
+  <string id="srv.config">Configuration</string>
+  <string id="key.title">Your recovery key</string>
+  <string id="key.text">Save it now in a safe place, away from the drive (printed, in a password manager). You need it to reset the password if you forget it. Kripta does not keep it: this is the only time you see it.</string>
+  <string id="key.volume">Drive ID: {1}</string>
+  <string id="key.copy">Copy</string>
+  <string id="key.copied">Copied</string>
+  <string id="key.save">Save to file…</string>
+  <string id="key.saved">Saved</string>
+  <string id="key.ack">I have saved the recovery key in a safe place</string>
+  <string id="key.file">Kripta — recovery key\n\nDrive: {1}\nDrive ID: {2}\nRecovery key: {3}\nCreated: {4}\n\nUse: Kripta › Unlock › I forgot the password. After use Kripta generates a new key.\nKeep this file away from the drive and delete it if you print it.\n</string>
+  <string id="rec.title_personal">Recovery with the recovery key</string>
+  <string id="rec.personal_hint">Enter the 48-digit recovery key you saved when you encrypted the drive, then choose a new password.</string>
+  <string id="rec.ok_personal">The key you used is no longer valid: save the new key below.</string>
+  <string id="wiz.pw_hint_personal">You will need it every time you connect the drive. If you forget it, you can reset it with the recovery key Kripta shows you at the end.</string>
+  <string id="home.f4_text_personal">With your recovery key</string>
+  <string id="set.cfg_cert">Server certificate fingerprint</string>
+  <string id="set.cfg_device">Workstation</string>
+  <string id="set.cfg_dev_registered">registered</string>
+  <string id="set.cfg_dev_revoked">revoked by the administrator</string>
+  <string id="set.cfg_dev_pending">registration at next contact with the server</string>
+  <string id="set.cfg_personal">Personal use (no server). You can switch to a company configuration by importing a .kripta-config file.</string>
+  <string id="set.cfg_deleted">The configuration file has been deleted.</string>
+  <string id="set.cfg_not_deleted">Could not delete the configuration file ({1}): delete it manually.</string>
+  <string id="set.cfg_enrolled">Workstation registered with the server.</string>
+  <string id="set.cfg_enroll_later">Registration with the server failed and will be retried: {1}</string>
+  <string id="alert.device_revoked">This workstation has been revoked by the administrator: it cannot deposit recovery keys. Contact the Help Desk for a new configuration file.</string>
+  <string id="err.config_host">Invalid company configuration: server address or port</string>
+  <string id="err.config_pin">Invalid company configuration: server certificate fingerprint missing or wrong</string>
+  <string id="err.role_mode">Choose personal or company use.</string>
+  <string id="err.role_needs_config">For company use, import the Help Desk configuration file.</string>
+  <string id="err.role_locked">This computer is managed by your company: the mode cannot be changed.</string>
+  <string id="err.role_already_set">This computer's role has already been chosen. To change it an administrator must run “kripta setup --reset”.</string>
+  <string id="err.role_is_server">This computer is set up as a Kripta Server.</string>
+  <string id="err.role_missing">Kripta is not set up yet: choose this computer's role.</string>
+  <string id="err.role_server_setup">The Server role is enabled by completing the server setup.</string>
+  <string id="err.server_service">Server set up, but installing the system service failed</string>
+  <string id="err.server_unreachable">Server unreachable: {1}</string>
+  <string id="err.server_info">Server information not found ({1}). Is the server set up?</string>
+  <string id="err.srv_token_invalid">The configuration file token is invalid or has been revoked: ask the Help Desk for a new file.</string>
+  <string id="err.srv_token_expired">The configuration file token has expired: ask the Help Desk for a new file.</string>
+  <string id="err.srv_token_exhausted">The configuration file has already been used for the maximum number of workstations: ask the Help Desk for a new file.</string>
+  <string id="err.srv_device_revoked">This workstation has been revoked by the administrator.</string>
+  <string id="err.srv_device_conflict">This workstation's identity conflicts with another registered one: contact the Help Desk.</string>
+  <string id="err.srv_device_unknown">Workstation not registered with the server.</string>
+  <string id="err.srv_pin_mismatch">The server certificate does not match the company configuration: connection refused (possible interception or replaced server). Contact the Help Desk.</string>
+  <string id="err.no_device_identity">Workstation identity missing: import the configuration file again.</string>
+  <string id="err.need_service">The Kripta Helper service is not running. Reinstall Kripta or ask your administrator to start the “Kripta Helper” service.</string>
+
+  <!-- 2.0 fase 2 -->
+  <string id="su.db_title">Key storage</string>
+  <string id="su.db_sqlite">Built-in database (recommended): nothing to install, automatic daily backups</string>
+  <string id="su.db_pg">Company PostgreSQL</string>
+  <string id="su.db_ms">Company Microsoft SQL Server</string>
+  <string id="su.db_host">Database server</string>
+  <string id="su.db_name">Database name</string>
+  <string id="su.db_user">User</string>
+  <string id="su.db_tls">Connection encryption</string>
+  <string id="su.db_tls_require">Encrypted (recommended)</string>
+  <string id="su.db_tls_verify">Encrypted with certificate verification</string>
+  <string id="su.db_tls_disable">Not encrypted (trusted networks only)</string>
+  <string id="su.db_hint">The user must be allowed to create tables in the database: Kripta creates them on first start. Backing up the database is the company's responsibility; Kripta backups remain available as an extra copy.</string>
+  <string id="su.db_test">Test connection</string>
+  <string id="su.db_test_ok">Connection successful: {1}</string>
+  <string id="srv.storage_title">Storage and backups</string>
+  <string id="srv.storage_hint">Backup destination, time, retention and email alerts are configured in the console (Backup tab). From the same console, opened on this computer, you print the custody sheets of the private key (Server key tab).</string>
+  <string id="srv.storage">Storage</string>
+  <string id="srv.bk_dest">Backup</string>
+  <string id="srv.bk_off">disabled</string>
+  <string id="srv.bk_last">Last successful backup</string>
+  <string id="srv.bk_never">never</string>
+  <string id="srv.bk_next">Next backup</string>
+  <string id="srv.bk_failed">Last backup FAILED: {1}</string>
+  <string id="srv.bk_same_disk">Backups are on the same disk as the server: configure a network folder, S3 storage or an SFTP server in the console.</string>
+  <string id="srv.bk_external">Storage is a company database: its backup is the company's responsibility. You can also enable Kripta backups from the console.</string>
+
+  <!-- 2.0 fase 3 -->
+  <string id="prot.title">USB protection</string>
+  <string id="prot.hint">Protects the computer from infected or tampered drives: blocks programs from starting automatically, devices that pretend to be keyboards (BadUSB), and checks drives when inserted.</string>
+  <string id="prot.locked">Policies set by your company: they cannot be changed on this computer.</string>
+  <string id="prot.autorun">Block automatic execution of programs from drives</string>
+  <string id="prot.hid">Block new devices that present themselves as a keyboard (BadUSB)</string>
+  <string id="prot.hid_hint">Keyboards and mice already used keep working; connecting new ones requires an administrator.</string>
+  <string id="prot.av">Check removable drives when inserted and after unlocking</string>
+  <string id="prot.action">If a threat is found</string>
+  <string id="prot.action_warn">Warn me</string>
+  <string id="prot.action_eject">Warn me and eject the drive</string>
+  <string id="prot.save">Apply</string>
+  <string id="prot.saved">Settings applied.</string>
+  <string id="prot.engine">Antivirus engine: {1}</string>
+  <string id="prot.no_engine">No antivirus engine found: only checks on suspicious files are performed. For a full check install ClamAV (macOS: brew install clamav; Linux: apt/dnf install clamav).</string>
+  <string id="prot.no_engine_win">Microsoft Defender is not available: only checks on suspicious files are performed.</string>
+  <string id="prot.st_active">Active</string>
+  <string id="prot.st_inactive">Not active</string>
+  <string id="prot.st_not_needed">Not needed on this system</string>
+  <string id="prot.st_managed_by_os">Managed by the operating system</string>
+  <string id="prot.st_unavailable">Not available: {1}</string>
+  <string id="prot.st_error">Error: {1}</string>
+  <string id="scan.running">Antivirus check of “{1}” in progress…</string>
+  <string id="scan.meta">{1} risky files checked out of {2} items · {3}.</string>
+  <string id="scan.heuristics_only">suspicious-file checks only</string>
+  <string id="scan.truncated">Partial check: very large drive.</string>
+  <string id="scan.threats">Threats found on “{1}”: {2}.</string>
+  <string id="scan.threats_ejected">Threats found on “{1}”: {2}. The drive has been ejected.</string>
+  <string id="scan.warnings">Suspicious items on “{1}”: {2}.</string>
+  <string id="scan.clean">No threats on “{1}”.</string>
+  <string id="scan.engine_error">The antivirus engine reported a problem: {1}</string>
+  <string id="scan.details">Details</string>
+  <string id="scan.eject">Eject the drive</string>
+  <string id="scan.dlg_threats">Threat found</string>
+  <string id="scan.dlg_warnings">Suspicious items</string>
+  <string id="scan.dlg_threats_text">The drive “{1}” contains infected files. Do not open them and hand the drive to the Help Desk.</string>
+  <string id="scan.dlg_threats_ejected">The drive “{1}” contains infected files and has been ejected. Hand it to the Help Desk.</string>
+  <string id="scan.dlg_warnings_text">The drive “{1}” contains items typical of infected drives. Do not open them unless you know where they come from.</string>
+  <string id="scan.w_autorun">autorun.inf: auto-start file, used almost only by malware</string>
+  <string id="scan.w_double_ext">double extension: a program pretending to be a document</string>
+  <string id="scan.w_rtlo">name with text-reversing characters: a program pretending to be a document</string>
+  <string id="scan.w_lnk_worm">shortcut next to a hidden folder: typical USB worm pattern</string>
+  <string id="scan.e_no_db">antivirus signatures missing: run freshclam</string>
+  <string id="err.policy_format">Invalid protection policy</string>
+  <string id="err.policy_signature">Invalid protection policy signature</string>
+  <string id="err.policy_not_enterprise">Company policies apply only to company workstations</string>
+  <string id="err.policy_untrusted">Policy signed by an unrecognised key</string>
+  <string id="err.policy_older">Policy older than the installed one</string>
+
+  <!-- Fase 4: profili di cifratura, sblocco automatico, keyfile -->
+  <string id="enc.title">Encryption of new drives</string>
+  <string id="enc.hint">Drives are always standard VeraCrypt volumes that open on Windows, macOS and Linux. Stronger profiles slow down anyone trying to guess the password, at the cost of a few extra seconds when unlocking.</string>
+  <string id="enc.locked">Profile set by your organization: it cannot be changed on this computer.</string>
+  <string id="enc.profile">Profile</string>
+  <string id="enc.standard">Standard — AES (fastest)</string>
+  <string id="enc.elevato">High — AES-Twofish-Serpent cascade, high PIM</string>
+  <string id="enc.massimo">Maximum — cascade, higher PIM and keyfile</string>
+  <string id="enc.saved">Profile saved: it applies to the drives you encrypt from now on.</string>
+  <string id="enc.f_aes">AES-256 algorithm with hardware acceleration</string>
+  <string id="enc.f_pim0">Default VeraCrypt iterations (500,000)</string>
+  <string id="enc.f_fast">Fastest unlocking and transfers</string>
+  <string id="enc.f_cascade">Three cascaded algorithms: Serpent, Twofish and AES</string>
+  <string id="enc.f_pim1000">PIM 1000: about twice the iterations (1,015,000)</string>
+  <string id="enc.f_pim2000">PIM 2000: about four times the iterations (2,015,000)</string>
+  <string id="enc.f_keyfile">Keyfile: besides the password, a secret file kept by Kripta is required</string>
+  <string id="enc.f_slower">Transfers 2–3 times slower and unlocking takes a few seconds longer</string>
+  <string id="enc.f_keyfile_personal">Save a copy of the keyfile when Kripta offers it: without it, the drive opens only on this computer (or with the recovery key).</string>
+  <string id="enc.auto_on">Automatic unlock active on company computers (offline cache: {1} days).</string>
+  <string id="enc.auto_off">Automatic unlock not active: drives open with their password.</string>
+  <string id="enc.store_keychain">Workstation secrets in the System Keychain.</string>
+  <string id="enc.store_dpapi">Workstation secrets protected with DPAPI, accessible only to the Kripta service.</string>
+  <string id="enc.store_systemd-creds">Workstation secrets encrypted with systemd-creds (TPM2 if present).</string>
+  <string id="enc.store_file">Workstation secrets in a file readable only by administrators.</string>
+  <string id="sum.enc_standard">Standard: AES-256 (VeraCrypt) · exFAT</string>
+  <string id="sum.enc_elevato">High: AES-Twofish-Serpent, PIM 1000 (VeraCrypt) · exFAT</string>
+  <string id="sum.enc_massimo">Maximum: AES-Twofish-Serpent, PIM 2000 + keyfile (VeraCrypt) · exFAT</string>
+  <string id="sum.unlock">Unlock</string>
+  <string id="sum.unlock_auto">Automatic on company computers (random password)</string>
+  <string id="wiz.pw_auto">Automatic unlock is active: Kripta gives the drive a random password that nobody knows. The drive will open by itself on company computers and stay unreadable elsewhere.</string>
+  <string id="wiz.auto_done">The drive will open automatically on company computers, without a password.</string>
+  <string id="kf.save_hint">Maximum profile: save a copy of the keyfile somewhere safe (not on the drive itself). You need it to open the drive on another computer.</string>
+  <string id="kf.save">Save the keyfile…</string>
+  <string id="kf.saved">Keyfile saved</string>
+  <string id="unlock.kf_hint">This drive uses the Maximum profile and also needs its keyfile, which is not on this computer. Choose the copy you saved.</string>
+  <string id="unlock.kf_pick">Choose the keyfile…</string>
+  <string id="unlock.readonly">The drive was opened read-only: on this computer your organization allows writing only to its own encrypted drives.</string>
+  <string id="home.readonly">Read-only</string>
+  <string id="rec.auto">Drive with automatic unlock: after recovery Kripta gives it a new random password and it will keep opening by itself on company computers.</string>
+  <string id="rec.ok_auto">Drive recovered: a new random password has been set.</string>
+  <string id="prot.company">Writing allowed only on the organization's encrypted drives</string>
+  <string id="err.keyfile_needed">This drive also requires its keyfile (Maximum profile): choose it below.</string>
+  <string id="err.keyfile_invalid">The chosen keyfile is empty or unreadable.</string>
+  <string id="err.keyfile_missing">This computer does not hold the drive's keyfile.</string>
+  <string id="err.auto_unlock_unavailable">This drive does not use automatic unlock: enter the password.</string>
+  <string id="err.auto_unlock_unknown">The server does not recognize this drive as a company drive: contact the Help Desk.</string>
+  <string id="err.auto_unlock_mismatch">The password provided by the server does not open the drive: contact the Help Desk.</string>
+  <string id="err.auto_unlock_no_password">This drive unlocks automatically and has no password to change.</string>
+  <string id="err.unlock_offline">Server unreachable and no valid cached authorization for this drive ({1}).</string>
+</kripta-language>

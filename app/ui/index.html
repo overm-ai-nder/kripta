@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kripta</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="assets/emblem-256.png" alt="" class="emblem">
+  <img src="assets/wordmark-white.png" alt="Kripta" class="wordmark">
+  <div class="spacer"></div>
+  <div class="pills">
+    <span class="pill" id="pill-vc" data-i18n-title="pill.vc_title" title="Motore di cifratura">VeraCrypt</span>
+    <span class="pill" id="pill-srv" data-i18n-title="pill.srv_title" title="Archivio chiavi di ripristino">Help Desk</span>
+    <button class="gear" id="btn-settings" type="button" data-i18n-title="set.title" data-i18n-aria="set.title" title="Impostazioni" aria-label="Impostazioni">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h4c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="view-home" class="view">
+  <div id="scan-alerts"></div>
+  <div id="alerts"></div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 data-i18n="home.title">Proteggi i tuoi dati</h1>
+      <p data-i18n="home.subtitle">Cifra una chiavetta USB o una partizione in pochi passaggi. Servirà la tua password per aprirla, su Windows, macOS e Linux.</p>
+      <div class="hero-actions">
+        <button class="btn primary big" id="btn-start" data-i18n="home.encrypt">Cifra un'unità</button>
+        <button class="btn outline-light big" id="btn-part" data-i18n="home.partition">Suddividi in partizioni</button>
+      </div>
+    </div>
+    <img src="assets/banner.png" alt="" class="hero-img">
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 data-i18n="home.list_title">Unità cifrate collegate</h2>
+      <button class="btn ghost small" id="btn-refresh-home" data-i18n="common.refresh">Aggiorna</button>
+    </div>
+    <div id="kripta-list" class="list"></div>
+    <p id="kripta-empty" class="muted" data-i18n="home.list_empty">Nessuna unità cifrata collegata. Inserisci una chiavetta cifrata con Kripta per sbloccarla.</p>
+  </section>
+
+  <section class="features">
+    <div class="f-teal"><b data-i18n="home.f1_title">Cifratura AES-256</b><span data-i18n="home.f1_text">Standard VeraCrypt</span></div>
+    <div class="f-orange"><b data-i18n="home.f2_title">File sempre riservati</b><span data-i18n="home.f2_text">Illeggibili senza password</span></div>
+    <div class="f-blue"><b data-i18n="home.f3_title">Ovunque</b><span data-i18n="home.f3_text">Windows, macOS e Linux</span></div>
+    <div class="f-ink"><b data-i18n="home.f4_title">Recupero</b><span class="ent-only" data-i18n="home.f4_text">Tramite l'Help Desk</span><span class="personal-only" data-i18n="home.f4_text_personal">Con la tua chiave di ripristino</span></div>
+  </section>
+</main>
+
+<main id="view-wizard" class="view hidden">
+  <ol class="stepper">
+    <li data-step="1" data-i18n="wiz.s1">Unità</li>
+    <li data-step="2" data-i18n="wiz.s2">Password</li>
+    <li data-step="3" data-i18n="wiz.s3">Conferma</li>
+    <li data-step="4" data-i18n="wiz.s4">Cifratura</li>
+  </ol>
+
+  <!-- Passo 1 -->
+  <section class="card step" data-step="1">
+    <div class="card-head">
+      <h2 data-i18n="wiz.pick_title">Quale unità vuoi cifrare?</h2>
+      <button class="btn ghost small" id="btn-refresh" data-i18n="common.refresh_list">Aggiorna elenco</button>
+    </div>
+    <p class="muted" data-i18n="wiz.pick_hint">Collega la chiavetta USB o scegli la partizione. I dischi di sistema non vengono mostrati.</p>
+    <div id="device-list" class="list"></div>
+    <p id="device-empty" class="muted hidden" data-i18n="wiz.pick_empty">Nessuna unità disponibile. Collega una chiavetta USB e premi “Aggiorna elenco”.</p>
+    <div class="actions">
+      <button class="btn ghost" data-action="cancel" data-i18n="common.cancel">Annulla</button>
+      <button class="btn primary" id="next-1" disabled data-i18n="common.next">Avanti</button>
+    </div>
+  </section>
+
+  <!-- Passo 2 -->
+  <section class="card step hidden" data-step="2">
+    <h2 data-i18n="wiz.pw_title">Scegli la password</h2>
+    <p class="muted ent-only" data-i18n="wiz.pw_hint">Ti servirà ogni volta che colleghi l'unità. Se la dimentichi, l'Help Desk potrà aiutarti a reimpostarla.</p>
+    <p class="muted personal-only" data-i18n="wiz.pw_hint_personal">Ti servirà ogni volta che colleghi l'unità. Se la dimentichi, potrai reimpostarla con la chiave di ripristino che Kripta ti mostrerà alla fine.</p>
+    <div id="pw-auto" class="alert info hidden" data-i18n="wiz.pw_auto">Sblocco automatico attivo: Kripta assegna all'unità una password casuale che nessuno conosce. L'unità si aprirà da sola sui computer dell'azienda e resterà illeggibile altrove.</div>
+    <div id="pw-block">
+    <label class="field"><span data-i18n="common.password">Password</span>
+      <div class="pw-wrap">
+        <input type="password" id="pw1" autocomplete="new-password" spellcheck="false">
+        <button class="eye" type="button" data-eye="pw1" data-i18n-aria="common.show_password" aria-label="Mostra password">👁</button>
+      </div>
+    </label>
+    <div class="meter"><div id="meter-bar"></div></div>
+    <ul class="rules" id="rules">
+      <li data-rule="len" data-i18n="wiz.rule_len">Almeno 12 caratteri</li>
+      <li data-rule="mix" data-i18n="wiz.rule_mix">Almeno tre tipi tra minuscole, maiuscole, numeri e simboli</li>
+      <li data-rule="ascii" data-i18n="wiz.rule_ascii">Niente lettere accentate (per l'uso su tutti i sistemi)</li>
+    </ul>
+    <label class="field"><span data-i18n="common.repeat_password">Ripeti la password</span>
+      <input type="password" id="pw2" autocomplete="new-password" spellcheck="false">
+    </label>
+    </div>
+    <p class="error" id="pw-err"></p>
+    <div class="actions">
+      <button class="btn ghost" data-action="back" data-i18n="common.back">Indietro</button>
+      <button class="btn primary" id="next-2" disabled data-i18n="common.next">Avanti</button>
+    </div>
+  </section>
+
+  <!-- Passo 3 -->
+  <section class="card step hidden" data-step="3">
+    <h2 data-i18n="wiz.s3">Conferma</h2>
+    <div class="summary" id="summary"></div>
+    <div class="danger">
+      <strong data-i18n="wiz.danger_title">Attenzione: tutti i dati presenti sull'unità verranno cancellati definitivamente.</strong>
+      <p data-i18n="wiz.danger_text">Copia altrove i file che vuoi conservare prima di continuare. Dopo la cifratura potrai copiarli di nuovo sull'unità protetta.</p>
+      <label class="check"><input type="checkbox" id="confirm-chk"> <span data-i18n="wiz.confirm_check">Ho salvato i miei file e voglio cancellare e cifrare questa unità</span></label>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" data-action="back" data-i18n="common.back">Indietro</button>
+      <button class="btn danger-btn" id="btn-go" disabled data-i18n="wiz.go">Cancella e cifra</button>
+    </div>
+  </section>
+
+  <!-- Passo 4 -->
+  <section class="card step hidden" data-step="4">
+    <div id="run-box">
+      <h2 data-i18n="wiz.run_title">Cifratura in corso…</h2>
+      <p class="muted" data-i18n="wiz.run_hint">Non scollegare l'unità e non spegnere il computer. Puoi continuare a usare il computer nel frattempo.</p>
+      <ul class="phases" id="phases">
+        <li data-phase="prepare" data-i18n="wiz.ph_prepare">Preparazione dell'unità</li>
+        <li data-phase="wipe" data-i18n="wiz.ph_wipe">Cancellazione sicura e riempimento casuale</li>
+        <li data-phase="create" data-i18n="wiz.ph_create">Creazione del volume cifrato</li>
+        <li data-phase="recovery" data-i18n="wiz.ph_recovery">Generazione della chiave di ripristino</li>
+        <li data-phase="escrow" class="ent-only" data-i18n="wiz.ph_escrow">Invio della chiave all'Help Desk</li>
+      </ul>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div class="progress-info"><span id="progress-pct">0%</span><span id="progress-detail"></span></div>
+    </div>
+    <div id="done-box" class="hidden">
+      <div class="done-icon">✓</div>
+      <h2 data-i18n="wiz.done_title">Unità cifrata</h2>
+      <p id="done-text"></p>
+      <div id="done-escrow"></div>
+      <div class="actions"><button class="btn primary" data-action="home" data-i18n="common.finish">Fine</button></div>
+    </div>
+    <div id="fail-box" class="hidden">
+      <div class="done-icon fail">!</div>
+      <h2 data-i18n="wiz.fail_title">Cifratura non riuscita</h2>
+      <p class="error" id="fail-text"></p>
+      <div class="actions">
+        <button class="btn ghost" data-action="home" data-i18n="common.home">Torna alla home</button>
+        <button class="btn primary" id="btn-retry" data-i18n="common.retry">Riprova</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Partizioni -->
+<main id="view-part" class="view hidden">
+  <ol class="stepper">
+    <li data-pstep="1" data-i18n="part.s1">Disco</li>
+    <li data-pstep="2" data-i18n="part.s2">Suddivisione</li>
+    <li data-pstep="3" data-i18n="part.s3">Conferma</li>
+    <li data-pstep="4" data-i18n="part.s4">Esecuzione</li>
+  </ol>
+
+  <section class="card pstep" data-pstep="1">
+    <div class="card-head">
+      <h2 data-i18n="part.pick_title">Quale disco vuoi suddividere?</h2>
+      <button class="btn ghost small" id="p-refresh" data-i18n="common.refresh_list">Aggiorna elenco</button>
+    </div>
+    <p class="muted" data-i18n="part.pick_hint">Puoi dividere una chiavetta o un disco esterno in più partizioni, per esempio un'area cifrata con Kripta e un'area libera per scambiare file. I dischi di sistema non vengono mostrati.</p>
+    <div id="p-disks" class="list"></div>
+    <p id="p-disks-empty" class="muted hidden" data-i18n="part.pick_empty">Nessun disco disponibile. Collega una chiavetta USB o un disco esterno e premi “Aggiorna elenco”.</p>
+    <div class="actions">
+      <button class="btn ghost" data-paction="cancel" data-i18n="common.cancel">Annulla</button>
+      <button class="btn primary" id="p-next-1" disabled data-i18n="common.next">Avanti</button>
+    </div>
+  </section>
+
+  <section class="card pstep hidden" data-pstep="2">
+    <div class="card-head">
+      <h2 data-i18n="part.layout_title">Come vuoi suddividerlo?</h2>
+      <span class="muted small" id="p-disk-name"></span>
+    </div>
+    <div class="presets">
+      <span class="muted small" data-i18n="part.presets">Modelli rapidi:</span>
+      <button class="chip" data-preset="secure" data-i18n="part.preset_secure">Area cifrata + area libera</button>
+      <button class="chip" data-preset="one" data-i18n="part.preset_one">Un'unica partizione</button>
+      <button class="chip" data-preset="two" data-i18n="part.preset_two">Due parti uguali</button>
+      <button class="chip" data-preset="three" data-i18n="part.preset_three">Tre parti uguali</button>
+    </div>
+    <div class="pbar" id="p-bar"></div>
+    <div class="plist" id="p-list"></div>
+    <div class="padd">
+      <button class="btn ghost small" id="p-add" data-i18n="part.add">+ Aggiungi partizione</button>
+      <label class="check small-check"><input type="checkbox" id="p-mbr"> <span data-i18n="part.mbr">Schema MBR (solo per TV, autoradio e dispositivi più vecchi)</span></label>
+    </div>
+    <p class="error" id="p-err"></p>
+    <div class="actions">
+      <button class="btn ghost" data-paction="back" data-i18n="common.back">Indietro</button>
+      <button class="btn primary" id="p-next-2" data-i18n="common.next">Avanti</button>
+    </div>
+  </section>
+
+  <section class="card pstep hidden" data-pstep="3">
+    <h2 data-i18n="part.s3">Conferma</h2>
+    <div class="summary" id="p-summary"></div>
+    <div class="pbar" id="p-bar-2"></div>
+    <div class="danger">
+      <strong data-i18n="part.danger_title">Attenzione: tutto il contenuto del disco verrà cancellato definitivamente, comprese le partizioni esistenti.</strong>
+      <p data-i18n="part.danger_text">Copia altrove i file che vuoi conservare prima di continuare.</p>
+      <label class="check"><input type="checkbox" id="p-confirm"> <span data-i18n="part.confirm_check">Ho salvato i miei file e voglio cancellare e suddividere questo disco</span></label>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" data-paction="back" data-i18n="common.back">Indietro</button>
+      <button class="btn danger-btn" id="p-go" disabled data-i18n="part.go">Cancella e suddividi</button>
+    </div>
+  </section>
+
+  <section class="card pstep hidden" data-pstep="4">
+    <div id="p-run">
+      <h2 data-i18n="part.run_title">Suddivisione in corso…</h2>
+      <p class="muted" data-i18n="part.run_hint">Non scollegare il disco. L'operazione richiede di solito meno di un minuto.</p>
+      <ul class="phases" id="p-phases">
+        <li data-phase="prepare" data-i18n="part.ph_prepare">Verifica e preparazione del disco</li>
+        <li data-phase="partition" data-i18n="part.ph_partition">Creazione delle partizioni</li>
+        <li data-phase="format" data-i18n="part.ph_format">Formattazione</li>
+        <li data-phase="finish" data-i18n="part.ph_finish">Verifica del risultato</li>
+      </ul>
+      <div class="progress"><div id="p-progress-bar"></div></div>
+      <div class="progress-info"><span id="p-progress-pct">0%</span><span id="p-progress-detail"></span></div>
+    </div>
+    <div id="p-done" class="hidden">
+      <div class="done-icon">✓</div>
+      <h2 data-i18n="part.done_title">Disco suddiviso</h2>
+      <p class="muted" data-i18n="part.done_text">Queste sono le nuove partizioni.</p>
+      <div id="p-result" class="list"></div>
+      <div class="actions"><button class="btn primary" data-paction="home" data-i18n="common.finish">Fine</button></div>
+    </div>
+    <div id="p-fail" class="hidden">
+      <div class="done-icon fail">!</div>
+      <h2 data-i18n="part.fail_title">Suddivisione non riuscita</h2>
+      <p class="error" id="p-fail-text"></p>
+      <div class="actions">
+        <button class="btn ghost" data-paction="home" data-i18n="common.home">Torna alla home</button>
+        <button class="btn primary" id="p-retry" data-i18n="common.retry">Riprova</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Impostazioni -->
+<main id="view-setup" class="view hidden">
+  <section class="card su-step" id="su-role">
+    <h1 class="page-title" data-i18n="su.title">Benvenuto in Kripta</h1>
+    <p class="muted" data-i18n="su.hint">Scegli come usare Kripta su questo computer. La scelta si fa una sola volta.</p>
+    <div class="choice-grid">
+      <button class="choice" type="button" data-pick="client"><b data-i18n="su.client">Client</b><span data-i18n="su.client_text">Cifra chiavette USB e partizioni su questo computer.</span></button>
+      <button class="choice" type="button" data-pick="server"><b data-i18n="su.server">Server</b><span data-i18n="su.server_text">Archivia le chiavi di ripristino delle postazioni aziendali e gestisce token e postazioni. Da installare su un computer sempre acceso.</span></button>
+    </div>
+  </section>
+
+  <section class="card su-step hidden" id="su-mode">
+    <h2 data-i18n="su.mode_title">Uso personale o aziendale?</h2>
+    <div class="choice-grid">
+      <button class="choice" type="button" data-pick="personal"><b data-i18n="su.personal">Personale</b><span data-i18n="su.personal_text">Nessun server. La chiave di ripristino ti viene mostrata dopo ogni cifratura e la custodisci tu.</span></button>
+      <button class="choice" type="button" data-pick="enterprise"><b data-i18n="su.enterprise">Aziendale</b><span data-i18n="su.enterprise_text">Serve il file di configurazione firmato dall'Help Desk (.kripta-config). Le chiavi di ripristino vengono archiviate sul server aziendale.</span></button>
+    </div>
+    <div class="actions"><button class="btn ghost" type="button" data-su-back="su-role" data-i18n="common.back">Indietro</button></div>
+  </section>
+
+  <section class="card su-step hidden" id="su-personal">
+    <h2 data-i18n="su.personal_title">Uso personale</h2>
+    <div class="danger">
+      <strong data-i18n="su.personal_warn_title">La chiave di ripristino sarà solo tua.</strong>
+      <p data-i18n="su.personal_warn">Dopo ogni cifratura Kripta ti mostra una chiave di ripristino di 48 cifre, che permette di reimpostare la password. Kripta non la conserva e non la invia a nessuno. Se perdi sia la password sia la chiave, i dati sull'unità sono irrecuperabili.</p>
+      <label class="check"><input type="checkbox" id="su-personal-ok"> <span data-i18n="su.personal_ack">Ho capito: custodirò la chiave di ripristino a mio rischio e pericolo</span></label>
+    </div>
+    <p class="error" id="su-personal-err"></p>
+    <div class="actions">
+      <button class="btn ghost" type="button" data-su-back="su-mode" data-i18n="common.back">Indietro</button>
+      <button class="btn primary" type="button" id="su-personal-go" disabled data-i18n="su.confirm">Conferma</button>
+    </div>
+  </section>
+
+  <section class="card su-step hidden" id="su-enterprise">
+    <h2 data-i18n="su.enterprise_title">Configurazione aziendale</h2>
+    <p class="muted" data-i18n="su.enterprise_hint">Importa il file .kripta-config ricevuto dall'Help Desk. Dopo l'importazione il file viene cancellato da questo computer.</p>
+    <div class="set-row"><button class="btn primary" type="button" id="su-ent-pick" data-i18n="su.pick_file">Scegli il file di configurazione…</button></div>
+    <p class="error" id="su-ent-err"></p>
+    <div class="actions"><button class="btn ghost" type="button" data-su-back="su-mode" data-i18n="common.back">Indietro</button></div>
+  </section>
+
+  <section class="card su-step hidden" id="su-server">
+    <h2 data-i18n="su.server_title">Configurazione del server</h2>
+    <p class="muted" data-i18n="su.server_hint">Kripta crea le chiavi del server, un certificato per il canale cifrato e l'account amministratore, poi si installa come servizio di sistema. Le postazioni comunicano con il server solo su questa porta, su un canale TLS verificato.</p>
+    <form id="su-srv-form">
+      <label class="field"><span data-i18n="su.srv_host">Nome o indirizzo del server (come lo raggiungono le postazioni)</span>
+        <input id="ss-host" required spellcheck="false" placeholder="kripta.azienda.local"></label>
+      <p class="muted small" data-i18n="su.srv_host_hint">Puoi indicare più nomi o indirizzi separati da virgola: il primo viene scritto nei file di configurazione.</p>
+      <div class="two-col">
+        <label class="field"><span data-i18n="su.srv_port">Porta</span><input id="ss-port" type="number" min="1" max="65535" value="443" required></label>
+        <label class="field"><span data-i18n="su.srv_org">Organizzazione</span><input id="ss-org" spellcheck="false" placeholder="ACME S.p.A."></label>
+      </div>
+      <label class="field"><span data-i18n="su.srv_admin">Utente amministratore della console</span><input id="ss-admin" value="admin" required spellcheck="false" autocomplete="username"></label>
+      <div class="two-col">
+        <label class="field"><span data-i18n="common.password">Password</span><input id="ss-pw1" type="password" required minlength="12" autocomplete="new-password"></label>
+        <label class="field"><span data-i18n="common.repeat_password">Ripeti la password</span><input id="ss-pw2" type="password" required minlength="12" autocomplete="new-password"></label>
+      </div>
+      <fieldset class="su-fs">
+        <legend data-i18n="su.db_title">Archivio delle chiavi</legend>
+        <label class="check"><input type="radio" name="ss-db" value="sqlite" checked> <span data-i18n="su.db_sqlite">Database integrato (consigliato): nessuna installazione, backup giornalieri automatici</span></label>
+        <label class="check"><input type="radio" name="ss-db" value="postgres"> <span data-i18n="su.db_pg">PostgreSQL dell'azienda</span></label>
+        <label class="check"><input type="radio" name="ss-db" value="sqlserver"> <span data-i18n="su.db_ms">Microsoft SQL Server dell'azienda</span></label>
+        <div id="ss-db-fields" class="hidden">
+          <div class="two-col">
+            <label class="field"><span data-i18n="su.db_host">Server del database</span><input id="ss-db-host" spellcheck="false" placeholder="db.azienda.local"></label>
+            <label class="field"><span data-i18n="su.srv_port">Porta</span><input id="ss-db-port" type="number" min="1" max="65535"></label>
+            <label class="field"><span data-i18n="su.db_name">Nome del database</span><input id="ss-db-name" spellcheck="false" value="kripta"></label>
+            <label class="field"><span data-i18n="su.db_user">Utente</span><input id="ss-db-user" spellcheck="false" autocomplete="off"></label>
+            <label class="field"><span data-i18n="common.password">Password</span><input id="ss-db-pw" type="password" autocomplete="new-password"></label>
+            <label class="field"><span data-i18n="su.db_tls">Cifratura della connessione</span>
+              <select id="ss-db-tls" class="select">
+                <option value="require" data-i18n="su.db_tls_require">Cifrata (consigliato)</option>
+                <option value="verify" data-i18n="su.db_tls_verify">Cifrata con verifica del certificato</option>
+                <option value="disable" data-i18n="su.db_tls_disable">Non cifrata (solo reti fidate)</option>
+              </select></label>
+          </div>
+          <p class="muted small" data-i18n="su.db_hint">L'utente deve poter creare tabelle nel database: Kripta le crea al primo avvio. Il backup del database è a cura dell'azienda; i backup di Kripta restano disponibili come copia aggiuntiva.</p>
+          <div class="set-row"><button class="btn ghost small" type="button" id="ss-db-test" data-i18n="su.db_test">Prova connessione</button></div>
+          <p class="ok" id="ss-db-ok"></p>
+        </div>
+      </fieldset>
+      <p class="error" id="su-srv-err"></p>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-su-back="su-role" data-i18n="common.back">Indietro</button>
+        <button class="btn primary" type="submit" id="su-srv-go" data-i18n="su.srv_go">Configura il server</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card su-step hidden" id="su-server-done">
+    <div class="done-icon">✓</div>
+    <h2 data-i18n="su.srv_done">Server configurato e avviato</h2>
+    <dl class="summary" id="su-srv-summary"></dl>
+    <div class="danger">
+      <strong data-i18n="su.srv_backup_title">Fai subito una copia della chiave privata del server.</strong>
+      <p id="su-srv-backup"></p>
+    </div>
+    <div class="actions"><button class="btn primary" type="button" id="su-srv-continue" data-i18n="common.next">Avanti</button></div>
+  </section>
+</main>
+
+<main id="view-server" class="view hidden">
+  <div class="card-head page-head">
+    <h1 class="page-title" data-i18n="srv.title">Kripta Server</h1>
+    <button class="btn ghost" type="button" id="srv-refresh" data-i18n="common.refresh">Aggiorna</button>
+  </div>
+  <div id="srv-alerts"></div>
+  <section class="card">
+    <h2 data-i18n="srv.state">Stato</h2>
+    <dl class="summary" id="srv-info"></dl>
+    <div class="set-row"><button class="btn primary" type="button" id="srv-console" data-i18n="srv.console">Apri la console di amministrazione</button></div>
+    <p class="muted small" data-i18n="srv.console_hint">La console si apre nel browser. Al primo accesso il browser segnala un certificato non riconosciuto: verifica che l'impronta coincida con quella qui sopra e prosegui.</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="srv.storage_title">Archivio e backup</h2>
+    <div id="srv-bk-alerts"></div>
+    <dl class="summary" id="srv-bk-info"></dl>
+    <p class="muted small" data-i18n="srv.storage_hint">Destinazione, orario, rotazione e avvisi email dei backup si configurano nella console (scheda Backup). Dalla stessa console, aperta su questo computer, si stampano i fogli di custodia della chiave privata (scheda Chiave del server).</p>
+  </section>
+  <section class="card">
+    <h2 data-i18n="srv.howto">Come collegare le postazioni</h2>
+    <ol class="howto">
+      <li data-i18n="srv.howto1">Accedi alla console con l'account amministratore.</li>
+      <li data-i18n="srv.howto2">Apri «Token e configurazioni» e crea un token (con scadenza e numero massimo di postazioni).</li>
+      <li data-i18n="srv.howto3">Consegna il file .kripta-config scaricato a chi installa Kripta sulle postazioni: l'installer lo importa e poi lo cancella.</li>
+      <li data-i18n="srv.howto4">Le postazioni registrate compaiono in «Postazioni», dove puoi revocarle.</li>
+    </ol>
+  </section>
+</main>
+
+<main id="view-settings" class="view hidden">
+  <div class="card-head page-head">
+    <h1 class="page-title" data-i18n="set.title">Impostazioni</h1>
+    <button class="btn ghost" data-action="home" data-i18n="common.home">Torna alla home</button>
+  </div>
+
+  <section class="card" id="set-lang-card">
+    <h2 data-i18n="set.lang_title">Lingua</h2>
+    <p class="muted" data-i18n="set.lang_hint">Scegli la lingua dell'interfaccia. Puoi aggiungere altre lingue caricando un file XML tradotto.</p>
+    <div class="set-row">
+      <select id="set-lang" class="select"></select>
+      <button class="btn ghost small" id="set-lang-load" data-i18n="set.lang_load">Carica file di lingua (XML)…</button>
+      <button class="btn ghost small" id="set-lang-export" data-i18n="set.lang_export">Esporta modello XML</button>
+      <input type="file" id="set-lang-file" accept=".xml,application/xml,text/xml" class="hidden">
+    </div>
+    <p class="error" id="set-lang-err"></p>
+    <p class="ok" id="set-lang-ok"></p>
+    <div id="set-lang-list" class="list"></div>
+  </section>
+
+  <section class="card" id="set-cfg-card">
+    <h2 data-i18n="set.cfg_title">Configurazione aziendale</h2>
+    <p class="muted" data-i18n="set.cfg_hint">Collega Kripta all'Help Desk della tua azienda importando il file di configurazione firmato che hai ricevuto (estensione .kripta-config).</p>
+    <dl class="summary" id="cfg-info"></dl>
+    <div class="set-row">
+      <button class="btn primary small" id="cfg-import" data-i18n="set.cfg_import">Importa configurazione firmata…</button>
+      <input type="file" id="cfg-file" accept=".kripta-config,.json" class="hidden">
+    </div>
+    <p class="error" id="cfg-err"></p>
+    <p class="ok" id="cfg-ok"></p>
+  </section>
+
+  <section class="card" id="set-prot-card">
+    <h2 data-i18n="prot.title">Protezione USB</h2>
+    <p class="muted" data-i18n="prot.hint">Protegge il computer dalle chiavette infette o manomesse: blocca l'avvio automatico di programmi, i dispositivi che si fingono tastiere (BadUSB) e controlla le unità all'inserimento.</p>
+    <div id="prot-locked" class="alert info hidden" data-i18n="prot.locked">Criteri decisi dall'azienda: non possono essere modificati su questo computer.</div>
+    <div class="prot-row"><label class="check"><input type="checkbox" id="prot-autorun"> <span data-i18n="prot.autorun">Blocca l'esecuzione automatica dei programmi dalle unità</span></label><span class="prot-st" id="prot-autorun-st"></span></div>
+    <div class="prot-row"><label class="check"><input type="checkbox" id="prot-hid"> <span data-i18n="prot.hid">Blocca i nuovi dispositivi che si presentano come tastiera (BadUSB)</span></label><span class="prot-st" id="prot-hid-st"></span></div>
+    <p class="muted small" data-i18n="prot.hid_hint">Tastiere e mouse già usati continuano a funzionare; per collegarne di nuovi serve un amministratore.</p>
+    <div class="prot-row hidden" id="prot-company-row"><label class="check"><input type="checkbox" id="prot-company" disabled> <span data-i18n="prot.company">Scrittura consentita solo sulle unità cifrate dell'azienda</span></label><span class="prot-st" id="prot-company_usb-st"></span></div>
+    <div class="prot-row"><label class="check"><input type="checkbox" id="prot-av"> <span data-i18n="prot.av">Controlla le unità rimovibili all'inserimento e dopo lo sblocco</span></label></div>
+    <label class="field"><span data-i18n="prot.action">Se viene trovata una minaccia</span>
+      <select id="prot-action" class="select">
+        <option value="warn" data-i18n="prot.action_warn">Avvisami</option>
+        <option value="eject" data-i18n="prot.action_eject">Avvisami ed espelli l'unità</option>
+      </select></label>
+    <p class="muted small" id="prot-engine"></p>
+    <div class="set-row"><button class="btn primary small" id="prot-save" data-i18n="prot.save">Applica</button></div>
+    <p class="error" id="prot-err"></p>
+    <p class="ok" id="prot-ok"></p>
+  </section>
+
+  <section class="card" id="set-enc-card">
+    <h2 data-i18n="enc.title">Cifratura delle nuove unità</h2>
+    <p class="muted" data-i18n="enc.hint">Le unità sono sempre volumi VeraCrypt standard, apribili su Windows, macOS e Linux. I profili più robusti rallentano chi tenta di indovinare la password, a costo di qualche secondo in più allo sblocco.</p>
+    <div id="enc-locked" class="alert info hidden" data-i18n="enc.locked">Profilo deciso dall'azienda: non può essere modificato su questo computer.</div>
+    <label class="field"><span data-i18n="enc.profile">Profilo</span>
+      <select id="enc-profile" class="select">
+        <option value="standard" data-i18n="enc.standard">Standard — AES (il più veloce)</option>
+        <option value="elevato" data-i18n="enc.elevato">Elevato — cascata AES-Twofish-Serpent, PIM alto</option>
+        <option value="massimo" data-i18n="enc.massimo">Massimo — cascata, PIM più alto e keyfile</option>
+      </select></label>
+    <p class="muted small" id="enc-desc"></p>
+    <ul class="enc-facts" id="enc-facts"></ul>
+    <div class="set-row"><button class="btn primary small" id="enc-save" data-i18n="prot.save">Applica</button></div>
+    <p class="error" id="enc-err"></p>
+    <p class="ok" id="enc-ok"></p>
+  </section>
+
+  <section class="card" id="set-startup-card">
+    <h2 data-i18n="set.startup_title">Avvio automatico</h2>
+    <p class="muted" data-i18n="set.startup_hint">Kripta si avvia all'accesso e resta in ascolto nella barra dei menu (macOS) o nell'area di notifica (Windows, Linux), per chiederti la password appena colleghi un'unità cifrata.</p>
+    <label class="check"><input type="checkbox" id="startup-auto"> <span data-i18n="set.startup_auto">Avvia Kripta automaticamente all'accesso</span></label>
+    <p class="muted small" id="startup-state"></p>
+    <p class="error" id="startup-err"></p>
+  </section>
+
+  <section class="card" id="set-setup-card">
+    <h2 data-i18n="set.setup_title">Componenti</h2>
+    <p class="muted" data-i18n="set.setup_hint">Kripta usa VeraCrypt per montare le unità cifrate. Se manca o è disponibile una versione più recente, Kripta può installarla per te.</p>
+    <dl class="summary" id="setup-info"></dl>
+    <label class="check"><input type="checkbox" id="setup-auto"> <span data-i18n="set.setup_auto">Verifica a ogni avvio se è disponibile una versione più recente di VeraCrypt</span></label>
+    <div class="set-row">
+      <button class="btn ghost small" id="setup-check" data-i18n="set.setup_check">Verifica ora</button>
+      <button class="btn primary small" id="setup-go" data-i18n="set.setup_install">Installa</button>
+    </div>
+    <p class="error" id="setup-err"></p>
+    <p class="ok" id="setup-ok"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="set.about_title">Informazioni</h2>
+    <dl class="summary" id="about-info"></dl>
+  </section>
+</main>
+
+<!-- Sblocco -->
+<dialog id="dlg-unlock">
+  <form method="dialog" id="form-unlock">
+    <div class="dlg-head"><img src="assets/emblem-256.png" alt=""><div><h2 data-i18n="unlock.title">Unità cifrata</h2><p class="muted" id="unlock-name"></p></div></div>
+    <label class="field"><span data-i18n="common.password">Password</span>
+      <div class="pw-wrap">
+        <input type="password" id="unlock-pw" autocomplete="current-password" spellcheck="false">
+        <button class="eye" type="button" data-eye="unlock-pw" data-i18n-aria="common.show_password" aria-label="Mostra password">👁</button>
+      </div>
+    </label>
+    <div id="unlock-kf-row" class="hidden">
+      <p class="muted small" data-i18n="unlock.kf_hint">Questa unità usa il profilo Massimo e richiede anche il suo keyfile, che non si trova su questo computer. Scegli la copia che hai salvato.</p>
+      <div class="kf-pick"><input id="unlock-kf" readonly class="mono" dir="ltr"><button type="button" class="btn ghost small" id="unlock-kf-pick" data-i18n="unlock.kf_pick">Scegli il keyfile…</button></div>
+    </div>
+    <p class="error" id="unlock-err"></p>
+    <div class="actions spread">
+      <button type="button" class="link" id="unlock-forgot" data-i18n="unlock.forgot">Ho dimenticato la password</button>
+      <div>
+        <button type="button" class="btn ghost" data-close data-i18n="unlock.ignore">Ignora</button>
+        <button type="submit" class="btn primary" id="unlock-go" data-i18n="unlock.go">Sblocca</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Recupero -->
+<dialog id="dlg-recover">
+  <form method="dialog" id="form-recover">
+    <h2 class="ent-only" data-i18n="rec.title">Recupero con l'Help Desk</h2>
+    <h2 class="personal-only" data-i18n="rec.title_personal">Recupero con la chiave di ripristino</h2>
+    <p class="muted personal-only" id="rec-personal" data-i18n="rec.personal_hint">Inserisci la chiave di ripristino di 48 cifre che hai salvato quando hai cifrato l'unità, poi scegli una nuova password.</p>
+    <ol class="howto ent-only" id="rec-helpdesk">
+      <li id="rec-step1"></li>
+      <li data-i18n="rec.step2" data-rich>Dopo la verifica della tua identità ti verrà dettata una **chiave di ripristino** di 48 cifre.</li>
+      <li data-i18n="rec.step3">Inseriscila qui sotto e scegli una nuova password.</li>
+    </ol>
+    <p class="muted small"><span data-i18n="rec.volume_id">Identificativo unità:</span> <code id="rec-id">—</code> <button type="button" class="link" id="rec-probe" data-i18n="rec.show">mostra</button></p>
+    <label class="field"><span data-i18n="rec.key">Chiave di ripristino</span>
+      <input id="rec-key" placeholder="000000-000000-000000-000000-000000-000000-000000-000000" spellcheck="false" autocomplete="off" class="mono" dir="ltr">
+    </label>
+    <p class="alert info hidden" id="rec-auto" data-i18n="rec.auto">Unità con sblocco automatico: dopo il recupero Kripta le assegna una nuova password casuale e continuerà ad aprirsi da sola sui computer dell'azienda.</p>
+    <div id="rec-pw-block">
+    <label class="field"><span data-i18n="common.new_password">Nuova password</span><input type="password" id="rec-pw1" autocomplete="new-password"></label>
+    <label class="field"><span data-i18n="common.repeat_new_password">Ripeti la nuova password</span><input type="password" id="rec-pw2" autocomplete="new-password"></label>
+    </div>
+    <p class="error" id="rec-err"></p>
+    <p class="ok" id="rec-ok"></p>
+    <div id="rec-newkey"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close data-i18n="common.close">Chiudi</button>
+      <button type="submit" class="btn primary" id="rec-go" data-i18n="rec.go">Reimposta password</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Esito del controllo antivirus -->
+<dialog id="dlg-scan">
+  <form method="dialog">
+    <h2 id="scan-title"></h2>
+    <p id="scan-text"></p>
+    <ul class="scan-list" id="scan-list"></ul>
+    <p class="muted small" id="scan-meta"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="scan-close" data-i18n="common.close">Chiudi</button>
+      <button type="button" class="btn danger-btn" id="scan-eject" data-i18n="scan.eject">Espelli l'unità</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Cambio password -->
+<dialog id="dlg-change">
+  <form method="dialog" id="form-change">
+    <h2 data-i18n="chg.title">Cambia password</h2>
+    <p class="muted" id="chg-name"></p>
+    <label class="field"><span data-i18n="chg.old">Password attuale</span><input type="password" id="chg-old" autocomplete="current-password"></label>
+    <label class="field"><span data-i18n="common.new_password">Nuova password</span><input type="password" id="chg-pw1" autocomplete="new-password"></label>
+    <label class="field"><span data-i18n="common.repeat_new_password">Ripeti la nuova password</span><input type="password" id="chg-pw2" autocomplete="new-password"></label>
+    <p class="error" id="chg-err"></p>
+    <p class="ok" id="chg-ok"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close data-i18n="common.close">Chiudi</button>
+      <button type="submit" class="btn primary" id="chg-go" data-i18n="chg.title">Cambia password</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Importazione della configurazione firmata -->
+<dialog id="dlg-config">
+  <form method="dialog" id="form-config">
+    <h2 data-i18n="cfgdlg.title">Importare questa configurazione?</h2>
+    <dl class="summary" id="cfgdlg-info"></dl>
+    <div id="cfgdlg-trust"></div>
+    <p class="error" id="cfgdlg-err"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close data-i18n="common.cancel">Annulla</button>
+      <button type="submit" class="btn primary" id="cfgdlg-go" data-i18n="cfgdlg.go">Importa</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Installazione / aggiornamento dei componenti -->
+<dialog id="dlg-setup">
+  <form method="dialog" id="form-setup">
+    <div class="dlg-head"><img src="assets/emblem-256.png" alt=""><div><h2 id="setupdlg-title" data-i18n="setupdlg.title">Installazione dei componenti</h2><p class="muted" id="setupdlg-sub"></p></div></div>
+    <div class="progress"><div id="setup-bar"></div></div>
+    <div class="progress-info"><span id="setup-pct">0%</span><span id="setup-detail"></span></div>
+    <p class="error" id="setupdlg-err"></p>
+    <p class="ok" id="setupdlg-ok"></p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="setupdlg-close" data-close disabled data-i18n="common.close">Chiudi</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="setup.js"></script>
+<script src="partition.js"></script>
+<script src="settings.js"></script>
+<script src="protect.js"></script>
+</body>
+</html>

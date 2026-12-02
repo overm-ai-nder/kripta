@@ -1,0 +1,448 @@
+<!-- title: Kripta — Benutzerhandbuch -->
+<div class="cover">
+  <div class="cover-top"><img class="em" src="img/emblem-1024.png" alt=""><img class="wm" src="img/wordmark-white.png" alt="Kripta"></div>
+  <h1>Benutzerhandbuch</h1>
+  <p class="sub">Geführte Verschlüsselung von USB-Sticks und Partitionen, mit Passwortwiederherstellung über den Help Desk Ihres Unternehmens.</p>
+  <div class="shot"><img src="img/banner.png" alt=""></div>
+  <div class="foot"><span>Version 2.0 · Windows · macOS · Linux</span><span>Dezember 2026</span></div>
+  <div class="bar"></div>
+</div>
+
+<section class="chapter">
+  <h2>Inhalt</h2>
+  <ol class="toc">
+    <li><span class="n">1</span>Was ist Kripta<span class="d">wozu es dient, was Sie brauchen</span></li>
+    <li><span class="n">2</span>Erster Start<span class="d">Unternehmenskonfiguration und Komponenten</span></li>
+    <li><span class="n">3</span>Das Hauptfenster<span class="d">Anzeigen, Hinweise, Symbol</span></li>
+    <li><span class="n">4</span>Ein Laufwerk verschlüsseln<span class="d">der Assistent in 4 Schritten</span></li>
+    <li><span class="n">5</span>Einen Datenträger partitionieren<span class="d">verschlüsselter und freier Bereich</span></li>
+    <li><span class="n">6</span>Ein verschlüsseltes Laufwerk verwenden<span class="d">entsperren, öffnen, sperren</span></li>
+    <li><span class="n">7</span>Passwort ändern</li>
+    <li><span class="n">8</span>Passwort vergessen<span class="d">Wiederherstellung mit dem Help Desk</span></li>
+    <li><span class="n">9</span>Einstellungen<span class="d">Sprache, Konfiguration, Aktualisierungen</span></li>
+    <li><span class="n">10</span>Das Laufwerk an anderen Computern verwenden</li>
+    <li><span class="n">11</span>Meldungen und Fehlerbehebung</li>
+    <li><span class="n">12</span>Häufige Fragen</li>
+    <li><span class="n">13</span>Neu in Version 2.0<span class="d">Rollen, Profile, automatisches Entsperren, USB-Schutz</span></li>
+    <li><span class="n">A</span>Anhang für die IT<span class="d">Pakete, signierte Konfiguration, Sprachen</span></li>
+  </ol>
+  <div class="note" style="margin-top:22pt">
+    <b>Konventionen</b>
+    Texte auf dem Bildschirm (Schaltflächen, Titel, Einträge) sind so geschrieben: <span class="ui">Laufwerk verschlüsseln</span>.
+    Die Bildschirmfotos stammen aus der macOS-Version: Unter Windows und Linux ist das Fenster identisch,
+    nur die Gerätenamen unterscheiden sich (zum Beispiel <code>E:</code> oder <code>/dev/sdb1</code> statt <code>/dev/disk4s1</code>).
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">1</span>Was ist Kripta</h2>
+  <p>Kripta schützt die Daten Ihrer <b>USB-Sticks</b> und der <b>Partitionen</b> externer Festplatten mit AES-256-Verschlüsselung.
+  Nach der Verschlüsselung kann nur lesen, wer das Passwort kennt: Verlieren Sie den Stick, kann ihn niemand sonst öffnen.</p>
+  <div class="grid2">
+    <div class="card"><h4>Geführte Verschlüsselung</h4><p>Vier Schritte: Laufwerk wählen, Passwort wählen, bestätigen, warten.</p></div>
+    <div class="card"><h4>Automatisches Entsperren</h4><p>Wenn Sie ein verschlüsseltes Laufwerk anschließen, fragt Kripta sofort nach dem Passwort und öffnet es.</p></div>
+    <div class="card"><h4>Funktioniert überall</h4><p>Derselbe Stick öffnet sich unter Windows, macOS und Linux (Standardformat VeraCrypt).</p></div>
+    <div class="card"><h4>Selbstständige Installation</h4><p>Kripta installiert und aktualisiert VeraCrypt selbst; die Unternehmenskonfiguration wird aus einer Datei importiert.</p></div>
+    <div class="card"><h4>Neun Sprachen</h4><p>Italienisch, Englisch, Französisch, Spanisch, Deutsch, Russisch, Arabisch, Chinesisch und Japanisch – plus eigene.</p></div>
+    <div class="card"><h4>Wiederherstellung mit dem Help Desk</h4><p>Wenn Sie das Passwort vergessen, hilft der Help Desk beim Setzen eines neuen, ohne Datenverlust.</p></div>
+  </div>
+  <h3>Was Sie brauchen</h3>
+  <ul>
+    <li><b>Kripta</b> auf dem Computer. Beim ersten Start installiert Kripta selbst <b>VeraCrypt</b>, die Verschlüsselungs-Engine
+        (unter macOS auch <b>FUSE-T</b>), falls es fehlt: Kapitel 2.</li>
+    <li>Die <b>signierte Konfigurationsdatei</b> (<code>.kripta-config</code>) vom Help Desk, sofern die IT den Computer nicht schon konfiguriert hat.</li>
+    <li>Eine <b>Verbindung zum Unternehmensnetz</b> (oder VPN), wenn Sie ein neues Laufwerk verschlüsseln: Der Wiederherstellungsschlüssel wird
+        sofort an den Help Desk gesendet. Zum Entsperren eines bereits verschlüsselten Laufwerks ist kein Netz nötig.</li>
+    <li>Die <b>Administrator-Zugangsdaten</b> des Computers, wenn das System danach fragt (siehe Kasten).</li>
+  </ul>
+  <div class="note">
+    <b>Autorisierungsanfragen</b>
+    Um direkt auf das Laufwerk zu lesen und zu schreiben, Komponenten zu installieren und die Konfiguration zu speichern, braucht Kripta
+    Administratorrechte. Unter <b>Windows</b> erscheint beim Start die Benutzerkontensteuerung. Unter <b>macOS</b> und <b>Linux</b> erscheint
+    die Meldung „Kripta benötigt die Autorisierung eines Administrators, um den Vorgang abzuschließen“.
+    Hat die IT den Kripta-Systemdienst installiert, erscheinen diese Anfragen nicht.
+  </div>
+  <h3>Die Wiederherstellung in Kürze</h3>
+  <p>Bei der Verschlüsselung erzeugt Kripta einen 48-stelligen <b>Wiederherstellungsschlüssel</b>, schützt ihn und sendet ihn an das Archiv des Help Desk.
+  Sie müssen ihn weder sehen noch aufbewahren. Nur Help-Desk-Mitarbeiter können ihn nach Prüfung Ihrer Identität abrufen, und jeder Abruf wird protokolliert.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">2</span>Erster Start</h2>
+  <p>Beim ersten Start prüft Kripta zwei Dinge: ob es mit dem Help Desk Ihres Unternehmens verbunden ist und ob VeraCrypt auf dem Computer vorhanden ist.
+  Fehlt etwas, erscheint oben im Fenster ein Hinweis mit einer Schaltfläche zur Behebung. Sie können alles selbst erledigen.</p>
+  <figure><img src="img/{L}/noconfig.png" alt=""><figcaption>Erster Start: Konfiguration importieren und VeraCrypt installieren.</figcaption></figure>
+
+  <h3>Die Unternehmenskonfiguration importieren</h3>
+  <p>Die Konfiguration teilt Kripta mit, an welches Help-Desk-Archiv die Wiederherstellungsschlüssel gesendet werden. Der Help Desk gibt sie Ihnen als
+  Datei mit der Endung <code>.kripta-config</code>, digital signiert: Niemand kann sie ändern, ohne dass Kripta es bemerkt.</p>
+  <ol class="steps">
+    <li>Speichern Sie die erhaltene Datei auf dem Computer (per E-Mail, aus dem Unternehmensportal oder von einem Stick).</li>
+    <li>Klicken Sie im Hinweis auf <span class="ui">Konfiguration importieren</span> oder öffnen Sie die <span class="ui">Einstellungen</span> (Zahnrad oben rechts)
+        und klicken Sie auf <span class="ui">Signierte Konfiguration importieren…</span>.</li>
+    <li>Wählen Sie die Datei. Kripta prüft die Signatur und zeigt Organisation, Help-Desk-Server, Ausstellungsdatum und den <b>Fingerabdruck der Signatur</b>.</li>
+    <li>Beim ersten Import <b>vergleichen Sie den Fingerabdruck</b> mit dem vom Help Desk mitgeteilten (telefonisch, im Intranet…). Stimmt er überein, klicken Sie auf <span class="ui">Importieren</span>.</li>
+    <li>Bestätigen Sie die Autorisierungsanfrage des Systems. <b>Konfiguration importiert</b> erscheint und die Anzeige <span class="ui">Help Desk</span> wird grün.</li>
+  </ol>
+  <figure><img src="img/{L}/cfgimport.png" alt=""><figcaption>Bestätigung des Imports mit dem Fingerabdruck der Signatur.</figcaption></figure>
+  <div class="warn"><b>Stimmt der Fingerabdruck nicht überein, nicht importieren</b>Die Datei stammt möglicherweise nicht von Ihrem Unternehmen. Brechen Sie ab und wenden Sie sich an den Help Desk.
+    Nach dem ersten Import akzeptiert Kripta nur Aktualisierungen mit demselben Schlüssel: Eine gefälschte Datei wird automatisch abgelehnt.</div>
+
+  <h3>VeraCrypt installieren</h3>
+  <p>Kripta enthält bereits das offizielle Installationsprogramm von VeraCrypt (und FUSE-T für macOS). Klicken Sie im Hinweis auf <span class="ui">Jetzt installieren</span>
+  und bestätigen Sie die Autorisierungsanfrage: Kripta prüft die offizielle Signatur der Installationsprogramme und installiert sie ohne weitere Fragen.</p>
+  <figure><img src="img/{L}/setup.png" alt=""><figcaption>Installation der Komponenten mit Prüfung der offiziellen Signatur.</figcaption></figure>
+  <p>Am Ende erscheint <b>Installation abgeschlossen</b>. Unter Windows kann ein Neustart erforderlich sein.</p>
+
+  <h3>VeraCrypt-Aktualisierungen</h3>
+  <p>Bei jedem Start (und danach einmal täglich) prüft Kripta, ob eine neuere Version von VeraCrypt erschienen ist. Wenn ja, erscheint ein blauer Hinweis
+  mit der Schaltfläche <span class="ui">Aktualisieren</span>. Die neue Version wird von der offiziellen Website geladen und nur installiert, wenn die Signatur
+  der VeraCrypt-Entwickler gültig ist.</p>
+  <figure><img src="img/{L}/update.png" alt=""><figcaption>VeraCrypt-Aktualisierung verfügbar.</figcaption></figure>
+  <div class="note"><b>Vor dem Aktualisieren</b>Sperren Sie alle geöffneten verschlüsselten Laufwerke: Kripta aktualisiert VeraCrypt nicht, solange ein Laufwerk entsperrt ist.
+    Die automatische Prüfung lässt sich in den Einstellungen abschalten (Kapitel 9).</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">3</span>Das Hauptfenster</h2>
+  <p>Beim Öffnen zeigt Kripta die Startseite. Hier verschlüsseln Sie ein neues Laufwerk und verwalten die angeschlossenen verschlüsselten Laufwerke.</p>
+  <figure><img src="img/{L}/home.png" alt=""><figcaption>Startseite mit einem angeschlossenen, entsperrten verschlüsselten Laufwerk.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:32%">Element</th><th>Wozu es dient</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">VeraCrypt</span></td><td><b style="color:var(--ok)">Grüner</b> Punkt: Die Verschlüsselungs-Engine ist installiert. <b style="color:var(--err)">Rot</b>: nicht installiert (Kapitel 2). Beim Darüberfahren sehen Sie die Version.</td></tr>
+      <tr><td><span class="ui">Help Desk</span></td><td>Grün: Das Schlüsselarchiv ist erreichbar. Rot: nicht erreichbar (kein Netz, VPN aus, Konfiguration fehlt).</td></tr>
+      <tr><td>Zahnrad</td><td>Öffnet die <span class="ui">Einstellungen</span>: Sprache, Unternehmenskonfiguration, Komponenten (Kapitel 9).</td></tr>
+      <tr><td><span class="ui">Laufwerk verschlüsseln</span></td><td>Startet den Assistenten (Kapitel 4). Deaktiviert, wenn Kripta nicht konfiguriert ist oder VeraCrypt fehlt.</td></tr>
+      <tr><td><span class="ui">In Partitionen aufteilen</span></td><td>Teilt einen USB-Stick oder eine externe Festplatte in mehrere Partitionen (Kapitel 5).</td></tr>
+      <tr><td><b>Angeschlossene verschlüsselte Laufwerke</b></td><td>Die angeschlossenen Kripta-Laufwerke mit Status <span class="ui">Gesperrt</span> oder <span class="ui">Entsperrt</span> und den zugehörigen Schaltflächen.</td></tr>
+    </tbody>
+  </table>
+  <h3>Hinweise</h3>
+  <p>Oben im Fenster können farbige Kästen mit einer Schaltfläche zur Behebung erscheinen:</p>
+  <figure><img src="img/{L}/offline.png" alt=""><figcaption>Help-Desk-Server nicht erreichbar und ein Wiederherstellungsschlüssel wartet auf Versand.</figcaption></figure>
+  <ul>
+    <li><b>Help-Desk-Server nicht erreichbar:</b> Sie können weiterhin Laufwerke entsperren, aber keine neuen verschlüsseln.</li>
+    <li><b>Wiederherstellungsschlüssel warten auf Versand:</b> Kripta versucht es selbst erneut; klicken Sie auf <span class="ui">Jetzt erneut versuchen</span>, sobald Sie wieder online sind.
+        <b>Lassen Sie Kripta geöffnet, bis der Hinweis verschwindet.</b></li>
+    <li><b>Kripta ist noch nicht mit dem Help Desk verbunden / VeraCrypt ist nicht installiert / VeraCrypt … ist verfügbar:</b> siehe Kapitel 2.</li>
+  </ul>
+  <h3>Das Kripta-Symbol: Menüleiste und Infobereich</h3>
+  <p>Kripta arbeitet im Hintergrund, um das Anschließen verschlüsselter Laufwerke zu erkennen, und wird über ein Symbol mit dem Emblem gesteuert:</p>
+  <table>
+    <thead><tr><th style="width:18%">System</th><th style="width:36%">Wo das Symbol ist</th><th>Gut zu wissen</th></tr></thead>
+    <tbody>
+      <tr><td><b>macOS</b></td><td>In der <b>Menüleiste</b> oben rechts. Kripta <b>erscheint nicht im Dock</b>.</td>
+        <td>Bei MacBooks mit Notch werden überzählige Symbole bei voller Leiste ausgeblendet: Entfernen Sie unbenutzte oder verschieben Sie sie mit gedrückter ⌘-Taste.</td></tr>
+      <tr><td><b>Windows</b></td><td>Im <b>Infobereich</b> unten rechts neben der Uhr.</td>
+        <td>Ist es bei den ausgeblendeten Symbolen, klicken Sie auf den Pfeil <b>^</b> und ziehen Sie das Emblem auf die Leiste.</td></tr>
+      <tr><td><b>Linux</b></td><td>Im <b>Infobereich</b> der Leiste.</td>
+        <td>Unter „reinem“ GNOME (Fedora, Debian) wird die Erweiterung <b>AppIndicator and KStatusNotifierItem Support</b> benötigt.</td></tr>
+    </tbody>
+  </table>
+  <p>Das Symbolmenü enthält <span class="ui">Kripta öffnen</span>, <span class="ui">Laufwerk verschlüsseln…</span>, <span class="ui">In Partitionen aufteilen…</span>,
+  <span class="ui">Alle Laufwerke sperren</span>, <span class="ui">Einstellungen…</span> und <span class="ui">Kripta beenden</span>. Die Einträge folgen der gewählten Sprache.</p>
+  <div class="note"><b>Das Schließen des Fensters beendet Kripta nicht</b>Kripta bleibt in der Menüleiste bzw. im Infobereich aktiv.
+    Zum erneuten Öffnen verwenden Sie <span class="ui">Kripta öffnen</span> oder starten Sie Kripta erneut: Das bereits laufende Fenster wird angezeigt.</div>
+  <h3>Automatischer Start</h3>
+  <p>Nach der Installation <b>startet Kripta bei jeder Anmeldung von selbst</b>, ohne das Fenster zu öffnen, und bleibt ständig aktiv: Sobald Sie ein verschlüsseltes Laufwerk anschließen, fragt es nach dem Passwort. Sie können dies unter <span class="ui">Einstellungen › Automatischer Start</span> abschalten (Kapitel 9). <span class="ui">Kripta beenden</span> schließt es bis zur nächsten Anmeldung.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">4</span>Ein Laufwerk verschlüsseln</h2>
+  <div class="danger"><b>Die Verschlüsselung löscht den gesamten Inhalt des Laufwerks.</b>
+    Kopieren Sie vorher die Dateien, die Sie behalten möchten, an einen anderen Ort. Danach können Sie sie wieder auf das geschützte Laufwerk kopieren.</div>
+  <p>Schließen Sie den Stick an, prüfen Sie, dass die Anzeige <span class="ui">Help Desk</span> grün ist, und klicken Sie auf <span class="ui">Laufwerk verschlüsseln</span>.</p>
+  <h3>Schritt 1 — Laufwerk</h3>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Auswahl des zu verschlüsselnden Laufwerks.</figcaption></figure>
+  <ol class="steps">
+    <li>Kripta listet die angeschlossenen Geräte auf, Wechseldatenträger zuerst. <b>Systemlaufwerke werden nie angezeigt</b>.</li>
+    <li>Prüfen Sie <b>Kapazität und Namen</b> sorgfältig, um sicher das richtige Laufwerk zu wählen.</li>
+    <li>Erscheint der Stick nicht, schließen Sie ihn erneut an und klicken Sie auf <span class="ui">Liste aktualisieren</span>.</li>
+    <li>Wählen Sie das Laufwerk und klicken Sie auf <span class="ui">Weiter</span>.</li>
+  </ol>
+  <div class="note"><b>Kennzeichnung „Verschlüsselt?“</b>Sie markiert ein Laufwerk ohne erkennbares Dateisystem: Es ist wahrscheinlich schon verschlüsselt.
+    Verschlüsseln Sie es erneut, geht der aktuelle Inhalt verloren.</div>
+  <h3>Schritt 2 — Passwort</h3>
+  <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>Die Regeln werden grün, sobald sie erfüllt sind.</figcaption></figure>
+  <p>Das Passwort muss <b>mindestens 12 Zeichen</b>, <b>mindestens drei Arten</b> aus Klein-, Großbuchstaben, Ziffern und Symbolen und
+  <b>keine Umlaute oder Akzente</b> (ä, é, ß…) enthalten, die andere Systeme anders eingeben könnten. Der farbige Balken zeigt die Stärke;
+  die Schaltfläche 👁 zeigt das Passwort an. Wiederholen Sie es im zweiten Feld und klicken Sie auf <span class="ui">Weiter</span>.</p>
+  <div class="note"><b>Tipp</b>Ein Satz aus mehreren Wörtern mit Symbolen und Ziffern (zum Beispiel <code>Zug-See-Gruen-47</code>) ist sicher und leicht zu merken. Verwenden Sie nicht das Passwort Ihres Firmenkontos.</div>
+  <h3>Schritt 3 — Bestätigung</h3>
+  <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Zusammenfassung und Bestätigung des Löschens.</figcaption></figure>
+  <p>Prüfen Sie die Zusammenfassung, aktivieren Sie <span class="ui">Ich habe meine Dateien gesichert und möchte dieses Laufwerk löschen und verschlüsseln</span> und klicken Sie auf
+  <span class="ui">Löschen und verschlüsseln</span>. Das System kann nach Administratorrechten fragen.</p>
+  <h3>Schritt 4 — Verschlüsselung</h3>
+  <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Fortschritt mit Geschwindigkeit und Restzeit.</figcaption></figure>
+  <p>Kripta bereitet das Laufwerk vor, überschreibt es vollständig mit Zufallsdaten (die längste Phase), erstellt das verschlüsselte exFAT-Volume, erzeugt den
+  Wiederherstellungsschlüssel und sendet ihn an den Help Desk.</p>
+  <div class="warn"><b>Während der Verschlüsselung</b>Trennen Sie das Laufwerk nicht und schalten Sie den Computer nicht aus oder in den Ruhezustand.
+    Ein 64-GB-Stick braucht etwa 15 Minuten bis eine Stunde.</div>
+  <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>Verschlüsselung abgeschlossen.</figcaption></figure>
+  <p>Erscheint <b>Der Wiederherstellungsschlüssel wurde noch nicht gesendet</b>, ist das Laufwerk trotzdem verschlüsselt und nutzbar: Lassen Sie Kripta geöffnet und verbunden,
+  es sendet den Schlüssel so bald wie möglich. Schlägt die Verschlüsselung fehl, erklärt die Meldung den Grund (Kapitel 11).</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">5</span>Einen Datenträger partitionieren</h2>
+  <p>Mit <span class="ui">In Partitionen aufteilen</span> teilen Sie einen USB-Stick oder eine externe Festplatte in mehrere unabhängige Teile, jeweils mit eigenem
+  Namen und Dateisystem. Typisch ist ein <b>verschlüsselter Bereich</b> für vertrauliche Daten und ein <b>freier Bereich</b> zum Austausch mit Computern ohne Kripta.</p>
+  <div class="danger"><b>Das Aufteilen löscht den gesamten Datenträger</b>, einschließlich vorhandener Partitionen und bereits verschlüsselter Laufwerke. Sichern Sie zu behaltende Dateien woanders.</div>
+  <h3>Schritt 1 — Datenträger</h3>
+  <figure><img src="img/{L}/part1.png" alt=""><figcaption>Auswahl des Datenträgers mit seinen aktuellen Partitionen.</figcaption></figure>
+  <h3>Schritt 2 — Aufteilung</h3>
+  <figure><img src="img/{L}/part2.png" alt=""><figcaption>Der farbige Balken zeigt die Aufteilung maßstabsgetreu.</figcaption></figure>
+  <table>
+    <thead><tr><th style="width:34%">Vorlage</th><th>Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Verschlüsselter + freier Bereich</span></td><td>Drei Viertel des Datenträgers zum Verschlüsseln, der Rest frei in exFAT. Diese Vorlage wird anfangs vorgeschlagen.</td></tr>
+      <tr><td><span class="ui">Eine einzige Partition</span></td><td>Der ganze Datenträger in einer Partition.</td></tr>
+      <tr><td><span class="ui">Zwei / Drei gleiche Teile</span></td><td>Der Datenträger in gleich große Teile aufgeteilt.</td></tr>
+    </tbody>
+  </table>
+  <p>Für jede Partition legen Sie <b>Name</b> (bis 11 Zeichen: Buchstaben, Ziffern, <code>_</code> und <code>-</code>), <b>Größe</b> (die letzte erhält
+  den restlichen Platz), <b>Dateisystem</b> und <b>Zu verschlüsseln</b> fest. <span class="ui">+ Partition hinzufügen</span> fügt eine weitere hinzu (bis 8).</p>
+  <table>
+    <thead><tr><th style="width:24%">Dateisystem</th><th style="width:34%">Lesbar unter</th><th>Hinweise</th></tr></thead>
+    <tbody>
+      <tr><td><b>exFAT</b> (empfohlen)</td><td>Windows, macOS, Linux</td><td>Keine praktische Grenze für die Dateigröße.</td></tr>
+      <tr><td><b>FAT32</b></td><td>Fast jedes Gerät</td><td>Dateien bis 4 GB; unter Windows Partitionen bis 32 GB.</td></tr>
+      <tr><td><b>NTFS</b></td><td>Windows; macOS nur lesend</td><td>Unter Linux ist <code>ntfs-3g</code> nötig.</td></tr>
+      <tr><td><b>APFS</b>, <b>Mac OS Extended</b></td><td>Nur Mac</td><td>Nur auf einem Mac verfügbar.</td></tr>
+      <tr><td><b>ext4</b></td><td>Nur Linux</td><td>Nur unter Linux verfügbar.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>MBR-Schema</b>Nur aktivieren, wenn der Stick mit Fernsehern, Autoradios oder sehr alten Computern funktionieren muss: höchstens 4 Partitionen und 2 TB.</div>
+  <h3>Schritt 3 — Bestätigung und Schritt 4 — Ausführung</h3>
+  <figure><img src="img/{L}/part3.png" alt=""><figcaption>Zusammenfassung vor dem Löschen.</figcaption></figure>
+  <p>Aktivieren Sie das Bestätigungskästchen und klicken Sie auf <span class="ui">Löschen und aufteilen</span>. Meist dauert es weniger als eine Minute.</p>
+  <figure><img src="img/{L}/pdone.png" alt=""><figcaption>Partitionen erstellt: Der zu verschlüsselnde Bereich hat die Schaltfläche „Jetzt verschlüsseln“.</figcaption></figure>
+  <p>Neben den zu verschlüsselnden Partitionen klicken Sie auf <span class="ui">Jetzt verschlüsseln</span>: Die Verschlüsselung (Kapitel 4) beginnt mit der bereits gewählten Partition.</p>
+  <div class="warn"><b>Bis zur Verschlüsselung ist der Bereich „zu verschlüsseln“ ungeschützt</b>Kopieren Sie vorher keine vertraulichen Dateien darauf.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">6</span>Ein verschlüsseltes Laufwerk verwenden</h2>
+  <h3>Entsperren</h3>
+  <p>Wenn Sie ein verschlüsseltes Laufwerk anschließen, während Kripta läuft, erscheint automatisch die Passwortabfrage.</p>
+  <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Passwortabfrage beim Anschließen.</figcaption></figure>
+  <ol class="steps">
+    <li>Geben Sie das Passwort ein und klicken Sie auf <span class="ui">Entsperren</span> (oder Eingabe).</li>
+    <li>Das Laufwerk öffnet sich wie ein normaler Datenträger im Explorer, im Finder oder im Linux-Dateimanager.</li>
+    <li>Mit <span class="ui">Ignorieren</span> entsperren Sie es später im Hauptfenster.</li>
+  </ol>
+  <h3>Mit Dateien arbeiten und sperren</h3>
+  <p>Bei entsperrtem Laufwerk arbeiten Sie normal mit Dateien: Alles, was Sie schreiben, wird transparent verschlüsselt. Schließen Sie danach die geöffneten
+  Dateien, klicken Sie auf <span class="ui">Sperren</span> und trennen Sie das Laufwerk.</p>
+  <div class="warn"><b>Trennen Sie kein entsperrtes Laufwerk, ohne es zu sperren</b>Sie könnten gerade kopierte Dateien verlieren.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">7</span>Passwort ändern</h2>
+  <p>Sie können das Passwort jederzeit ändern, wenn Sie das aktuelle kennen. Die Daten auf dem Laufwerk bleiben unberührt.</p>
+  <figure class="half"><img src="img/{L}/change.png" alt=""><figcaption>Fenster Passwort ändern.</figcaption></figure>
+  <ol class="steps">
+    <li>Ist das Laufwerk entsperrt, klicken Sie zuerst auf <span class="ui">Sperren</span>.</li>
+    <li>Klicken Sie neben dem Laufwerk auf <span class="ui">Passwort ändern</span>.</li>
+    <li>Geben Sie das aktuelle und zweimal das neue Passwort ein (gleiche Regeln wie in Kapitel 4) und bestätigen Sie.</li>
+  </ol>
+  <div class="note"><b>Und der Wiederherstellungsschlüssel?</b>Er bleibt gültig: Der Help Desk kann Ihnen auch nach einer Passwortänderung helfen.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">8</span>Passwort vergessen</h2>
+  <p>Der Help Desk kann Ihnen den Wiederherstellungsschlüssel des Laufwerks geben: Damit setzen Sie ein neues Passwort und erhalten alle Dateien zurück.</p>
+  <figure class="half"><img src="img/{L}/recover.png" alt=""><figcaption>Wiederherstellung mit dem Help Desk.</figcaption></figure>
+  <ol class="steps">
+    <li>Wählen Sie in der Passwortabfrage <span class="ui">Ich habe das Passwort vergessen</span>.</li>
+    <li>Das Fenster zeigt Computer- und Laufwerksnamen; mit <span class="ui">anzeigen</span> erscheint auch die Laufwerkskennung.</li>
+    <li><b>Wenden Sie sich an den Help Desk</b> und nennen Sie diese Angaben. Nach Prüfung Ihrer Identität wird Ihnen der <b>48-stellige Schlüssel</b> diktiert.</li>
+    <li>Geben Sie ihn im Feld <span class="ui">Wiederherstellungsschlüssel</span> ein, wählen Sie ein neues Passwort und klicken Sie auf <span class="ui">Passwort zurücksetzen</span>.</li>
+  </ol>
+  <div class="note"><b>Ein Schlüssel, eine Verwendung</b>Nach jeder Wiederherstellung erzeugt Kripta einen neuen Schlüssel und sendet ihn an den Help Desk.</div>
+  <div class="warn"><b>Vorsicht vor Betrug</b>Der Help Desk fragt Sie nie nach Ihrem Passwort. Sie kontaktieren den Help Desk, nicht umgekehrt.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">9</span>Einstellungen</h2>
+  <p>Sie öffnen sich über das Zahnrad oben rechts oder über <span class="ui">Einstellungen…</span> im Symbolmenü.</p>
+  <figure><img src="img/{L}/settings.png" alt=""><figcaption>Die Einstellungen: Sprache, Unternehmenskonfiguration, Komponenten, Info.</figcaption></figure>
+  <h3>Sprache</h3>
+  <p>Wählen Sie die Sprache aus der Liste: Oberfläche, Symbolmenü und Autorisierungsanfragen wechseln sofort.
+  Mit <span class="ui">Automatisch</span> verwendet Kripta die Systemsprache. Enthaltene Sprachen:</p>
+  <p class="langs"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>Deutsch</span><span>Русский</span><span>العربية</span><span>中文</span><span>日本語</span></p>
+  <h3>Eine Sprache hinzufügen</h3>
+  <p>Übersetzungen sind einfache <b>XML</b>-Dateien, eine pro Sprache. So fügen Sie eine hinzu:</p>
+  <ol class="steps">
+    <li>Klicken Sie auf <span class="ui">XML-Vorlage exportieren</span>: Die Datei der aktuellen Sprache wird im Ordner Downloads gespeichert.</li>
+    <li>Übersetzen Sie den Text jedes <code>&lt;string&gt;</code>-Elements; die Attribute <code>id</code> und die Platzhalter <code>{1}</code>, <code>{2}</code> bleiben unverändert.</li>
+    <li>Setzen Sie oben in der Datei <code>code</code> (zum Beispiel <code>pt</code> oder <code>pt-BR</code>), <code>name</code>, <code>english-name</code> und <code>dir</code> (<code>rtl</code> für Sprachen, die von rechts nach links geschrieben werden).</li>
+    <li>Klicken Sie auf <span class="ui">Sprachdatei laden (XML)…</span> und wählen Sie die Datei: Die Sprache erscheint in der Liste mit dem Anteil übersetzter Texte.
+        Fehlende Texte werden auf Englisch angezeigt.</li>
+  </ol>
+  <pre>&lt;kripta-language format="1" code="pt" name="Português" english-name="Portuguese" dir="ltr"&gt;
+  &lt;string id="home.title"&gt;Proteja os seus dados&lt;/string&gt;
+  …
+&lt;/kripta-language&gt;</pre>
+  <figure><img src="img/{L}/settings-lang.png" alt=""><figcaption>Eine aus einer XML-Datei geladene Sprache mit der Schaltfläche Entfernen.</figcaption></figure>
+  <p>Eine Datei mit demselben Code wie eine enthaltene Sprache ersetzt diese (nützlich, um einen Begriff zu korrigieren); <span class="ui">Entfernen</span>
+  stellt das Original wieder her. Die Dateien der neun enthaltenen Sprachen liegen neben diesem Handbuch im Ordner <code>lang</code>.</p>
+  <h3>Unternehmenskonfiguration</h3>
+  <p>Zeigt Organisation, Help-Desk-Server, Datum und Fingerabdruck der installierten Konfiguration. <span class="ui">Konfiguration aktualisieren…</span>
+  importiert eine neue Datei vom Help Desk (Kapitel 2).</p>
+  <h3>Komponenten</h3>
+  <p>Zeigt die installierte VeraCrypt-Version, die in Kripta enthaltene und die neueste verfügbare. <span class="ui">Jetzt prüfen</span> prüft sofort,
+  <span class="ui">Installieren</span> / <span class="ui">VeraCrypt aktualisieren</span> startet die Installation. Das Kästchen
+  <span class="ui">Bei jedem Start prüfen…</span> schaltet die automatische Prüfung ein oder aus.</p>
+  <h3>Automatischer Start</h3>
+  <p>Das Kästchen <span class="ui">Kripta bei der Anmeldung automatisch starten</span> ist standardmäßig aktiviert. Darunter wird angezeigt, ob der automatische Start im System registriert ist. Wenn Sie es deaktivieren, erkennt Kripta verschlüsselte Laufwerke erst, wenn Sie es öffnen.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">10</span>Das Laufwerk an anderen Computern verwenden</h2>
+  <p>Von Kripta verschlüsselte Laufwerke verwenden das Standardformat von <b>VeraCrypt</b> mit dem Dateisystem <b>exFAT</b>: Sie öffnen sich unter Windows, macOS und Linux.</p>
+  <table>
+    <thead><tr><th style="width:32%">Computer</th><th>Was beim Anschließen passiert</th></tr></thead>
+    <tbody>
+      <tr><td>Mit konfiguriertem Kripta</td><td>Die Passwortabfrage erscheint: alles automatisch.</td></tr>
+      <tr><td>Mit installiertem Kripta, aber <b>ohne Unternehmenskonfiguration</b> (z. B. zu Hause)</td><td>Die Passwortabfrage erscheint trotzdem
+        und das Laufwerk wird entsperrt. Fehlt VeraCrypt, bietet Kripta <span class="ui">Jetzt installieren</span> an. Ohne Konfiguration können Sie keine neuen Laufwerke verschlüsseln und keine Passwörter wiederherstellen.</td></tr>
+      <tr><td>Nur mit VeraCrypt</td><td>Öffnen Sie VeraCrypt, wählen Sie einen freien Slot, <b>Datenträger auswählen</b>, die Partition des Sticks, dann <b>Einbinden</b> und geben Sie das Passwort ein.</td></tr>
+      <tr><td>Ohne Kripta und VeraCrypt</td><td>Es erscheint keine Abfrage: Betriebssysteme starten keine Programme von USB-Sticks.
+        Das System schlägt eventuell vor, das Laufwerk zu <b>formatieren</b>: <b>immer ablehnen</b>. Installieren Sie Kripta (von der Unternehmenswebsite) und schließen Sie das Laufwerk erneut an.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Administratorrechte</b>Zum Öffnen eines verschlüsselten Laufwerks sind auf jedem Computer Administratorrechte nötig,
+    da VeraCrypt einen Systemtreiber verwendet. Auf einem Computer ohne Ihre Zugangsdaten lässt sich das Laufwerk nicht öffnen.</div>
+  <div class="note"><b>Freier Bereich zum Austausch</b>Nutzen Sie oft Computer ohne Kripta, teilen Sie den Stick mit der Vorlage
+    <span class="ui">Verschlüsselter + freier Bereich</span> auf (Kapitel 5): In den freien Bereich können Sie auch das Kripta-Installationsprogramm kopieren.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">11</span>Meldungen und Fehlerbehebung</h2>
+  <table>
+    <thead><tr><th style="width:42%">Meldung oder Situation</th><th>Was tun</th></tr></thead>
+    <tbody>
+      <tr><td>Kripta ist noch nicht mit dem Help Desk Ihres Unternehmens verbunden</td><td>Importieren Sie die vom Help Desk erhaltene Datei <code>.kripta-config</code> (Kapitel 2).</td></tr>
+      <tr><td>Die Signatur des Pakets ist ungültig</td><td>Die Datei wurde verändert oder ist beschädigt: Fordern Sie sie beim Help Desk erneut an.</td></tr>
+      <tr><td>Das Paket ist mit einem anderen / nicht genehmigten Schlüssel signiert</td><td>Die Datei stammt nicht von Ihrem Unternehmen. Nicht verwenden und den Help Desk kontaktieren.</td></tr>
+      <tr><td>Die Konfiguration wird von der IT verwaltet und kann nicht ersetzt werden</td><td>Der Computer ist zentral konfiguriert: Nichts zu importieren.</td></tr>
+      <tr><td>Die Verschlüsselungs-Engine VeraCrypt ist nicht installiert</td><td>Klicken Sie auf <span class="ui">Jetzt installieren</span>. Fehlt die Schaltfläche, wenden Sie sich an den Help Desk.</td></tr>
+      <tr><td>Die offizielle VeraCrypt-Signatur ist ungültig / die Datei entspricht nicht der signierten Version</td><td>Der Download wurde verändert oder ist unvollständig: Die Installation wurde abgebrochen. Später erneut versuchen.</td></tr>
+      <tr><td>Sperren Sie alle verschlüsselten Laufwerke, bevor Sie VeraCrypt aktualisieren</td><td>Klicken Sie bei den geöffneten Laufwerken auf <span class="ui">Sperren</span> und wiederholen Sie die Aktualisierung.</td></tr>
+      <tr><td>Starten Sie den Computer neu, um die Aktualisierung abzuschließen (Windows)</td><td>Speichern Sie Ihre Arbeit und starten Sie neu.</td></tr>
+      <tr><td>Der Help-Desk-Server ist nicht erreichbar. Die Verschlüsselung wurde nicht gestartet.</td><td>Verbinden Sie sich mit dem Unternehmensnetz oder VPN und versuchen Sie es erneut. Die Daten auf dem Laufwerk wurden nicht verändert.</td></tr>
+      <tr><td>Wiederherstellungsschlüssel warten auf Versand</td><td>Verbinden Sie sich mit dem Netz und klicken Sie auf <span class="ui">Jetzt erneut versuchen</span>. Lassen Sie Kripta geöffnet, bis der Hinweis verschwindet.</td></tr>
+      <tr><td>Kein Laufwerk verfügbar</td><td>Schließen Sie den Stick erneut an (anderen USB-Anschluss versuchen) und klicken Sie auf <span class="ui">Liste aktualisieren</span>.</td></tr>
+      <tr><td>Administrator-Autorisierung abgebrochen / Zeitüberschreitung</td><td>Wiederholen Sie den Vorgang und bestätigen Sie die Anfrage des Systems.</td></tr>
+      <tr><td>Volume kann nicht ausgehängt / gesperrt werden</td><td>Schließen Sie die vom Laufwerk geöffneten Dokumente und Fenster und versuchen Sie es erneut.</td></tr>
+      <tr><td>Falsches Passwort</td><td>Prüfen Sie die Feststelltaste und das Tastaturlayout. Haben Sie es vergessen, siehe Kapitel 8.</td></tr>
+      <tr><td>Falscher Wiederherstellungsschlüssel</td><td>Prüfen Sie die Ziffern mit dem Mitarbeiter erneut: Es wird der <b>neueste</b> Schlüssel benötigt.</td></tr>
+      <tr><td>Auf dem Datenträger befindet sich ein entsperrtes Kripta-Laufwerk</td><td>Sperren Sie es auf der Startseite und wiederholen Sie die Aufteilung.</td></tr>
+      <tr><td>Das System hat die neuen Partitionen nicht erkannt</td><td>Trennen Sie das Laufwerk und schließen Sie es wieder an.</td></tr>
+      <tr><td>Die Sprachdatei ist kein gültiges XML / Element nicht erlaubt</td><td>Korrigieren Sie die genannte Datei: Erlaubt sind nur <code>&lt;string&gt;</code>-Elemente mit reinem Text.</td></tr>
+      <tr><td>Das Entsperrfenster erscheint beim Anschließen nicht</td><td>Prüfen Sie, ob Kripta läuft (Symbol in der Leiste), und verwenden Sie <span class="ui">Entsperren</span> im Hauptfenster.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">12</span>Häufige Fragen</h2>
+  <h3>Kann ich einen Stick mit vorhandenen Dateien verschlüsseln, ohne sie zu verlieren?</h3>
+  <p>Nein. Die Verschlüsselung löscht das Laufwerk. Kopieren Sie die Dateien woandershin, verschlüsseln Sie das Laufwerk und kopieren Sie sie zurück.</p>
+  <h3>Kann ich die interne Festplatte meines Computers verschlüsseln?</h3>
+  <p>Nein. Kripta ist für Sticks und externe Festplatten gedacht; Systemlaufwerke werden nicht angezeigt.</p>
+  <h3>Kann der Help Desk meine Dateien lesen?</h3>
+  <p>Der Help Desk bewahrt nur den Wiederherstellungsschlüssel auf und kann ihn nur auf Ihre Anfrage abrufen; jeder Zugriff wird protokolliert.</p>
+  <h3>Muss ich mir den Wiederherstellungsschlüssel notieren?</h3>
+  <p>Nein. Sie sehen ihn nie und müssen ihn nicht aufbewahren: Er ist beim Help Desk hinterlegt.</p>
+  <h3>Installiert Kripta Programme auf meinem Computer?</h3>
+  <p>Nur VeraCrypt (und FUSE-T unter macOS), nach Ihrer Bestätigung und nur bei gültiger offizieller Signatur der Entwickler.</p>
+  <h3>Kann ich den Stick an einem privaten Computer verwenden?</h3>
+  <p>Ja, durch Installation von Kripta oder VeraCrypt (Kapitel 10). Beachten Sie stets die Unternehmensregeln zur Nutzung von Daten außer Haus.</p>
+  <h3>Meine Sprache fehlt. Was kann ich tun?</h3>
+  <p>Sie können die XML-Vorlage übersetzen und in den Einstellungen laden (Kapitel 9) oder die IT bitten, eine zu verteilen.</p>
+  <h3>Warum darf das Passwort keine Umlaute enthalten?</h3>
+  <p>Windows, macOS und Linux können sie unterschiedlich kodieren: Dasselbe Passwort auf einem anderen System wird eventuell nicht erkannt.</p>
+  <h3>Wie viel Platz kostet die Verschlüsselung?</h3>
+  <p>Sehr wenig: einige hundert Kilobyte für die Volume-Header.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">13</span>Neu in Version 2.0</h2>
+  <p>Version 2.0 ist eine einzige App: Dasselbe Paket arbeitet als Helpdesk-<b>Server</b>, als <b>privater Client</b> (ohne Server) oder als <b>Unternehmens-Client</b>. Dieses Kapitel beschreibt die neuen Funktionen.</p>
+  <h3>Erster Start: Rolle wählen</h3>
+  <p>Beim ersten Start fragt Kripta, wie der Computer genutzt wird. In Unternehmen müssen Sie meist nichts tun: Der Helpdesk installiert Kripta und importiert die Konfigurationsdatei bei der Installation (die Datei wird danach gelöscht). Ein Wechsel von privat zu Unternehmen ist möglich, umgekehrt nicht.</p>
+  <figure><img src="img/{L}/firstrun.png" alt=""><figcaption>Wahl der Rolle beim ersten Start.</figcaption></figure>
+  <figure><img src="img/{L}/mode.png" alt=""><figcaption>Client: private oder geschäftliche Nutzung.</figcaption></figure>
+  <h3>Private Nutzung: der Wiederherstellungsschlüssel</h3>
+  <p>Ohne Server zeigt Kripta am Ende der Verschlüsselung den 48-stelligen <b>Wiederherstellungsschlüssel</b>: Speichern oder drucken Sie ihn und bestätigen Sie dies. Nur Sie verwahren ihn: Gehen Passwort und Schlüssel verloren, sind die Daten nicht wiederherstellbar.</p>
+  <figure><img src="img/{L}/keydone.png" alt=""><figcaption>Zu speichernder Wiederherstellungsschlüssel (privat).</figcaption></figure>
+  <h3>Verschlüsselungsprofile</h3>
+  <p>Unter <span class="ui">Einstellungen › Verschlüsselung neuer Laufwerke</span> wählen Sie das Profil (auf Firmencomputern entscheidet das Unternehmen). Laufwerke bleiben Standard-VeraCrypt-Volumes.</p>
+  <ul>
+    <li><b>Standard</b>: AES, am schnellsten.</li>
+    <li><b>Hoch</b>: drei Algorithmen in Kaskade (AES-Twofish-Serpent) und PIM 1000: Passwortraten wird deutlich langsamer.</li>
+    <li><b>Maximal</b>: wie Hoch mit PIM 2000 und zusätzlich einer <b>Schlüsseldatei</b>, die Kripta verwahrt. Bei privater Nutzung speichern Sie eine Kopie, wenn Kripta es anbietet: Sie wird zum Öffnen auf einem anderen Computer benötigt.</li>
+  </ul>
+  <p>Mit Hoch und Maximal ist das Kopieren 2–3-mal langsamer und das Entsperren dauert einige Sekunden länger.</p>
+  <figure><img src="img/{L}/protect.png" alt=""><figcaption>Einstellungen bei privater Nutzung: USB-Schutz und Verschlüsselungsprofil.</figcaption></figure>
+  <h3>Firmencomputer: automatisches Entsperren</h3>
+  <p>Hat das Unternehmen es aktiviert, erhalten neue Laufwerke ein zufälliges Passwort, das niemand kennt: In Schritt 2 wählen Sie keines. Auf Firmencomputern öffnet sich das Laufwerk beim Anschließen von selbst (Kripta fragt den Server nach dem Passwort; ohne Netzwerk gilt eine gespeicherte Freigabe einige Tage). Anderswo ist es unlesbar; bei Bedarf hilft der Helpdesk mit der Wiederherstellung (Kapitel 8).</p>
+  <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Schritt 2 mit aktivem automatischem Entsperren.</figcaption></figure>
+  <p>Erlaubt das Unternehmen Schreiben <b>nur auf Firmenlaufwerken</b>, öffnen sich andere USB-Laufwerke (auch privat verschlüsselte) <b>schreibgeschützt</b>: Sie können Dateien lesen, aber keine neuen kopieren.</p>
+  <h3>Laufwerke mit Schlüsseldatei auf einem anderen Computer</h3>
+  <p>Schließen Sie ein Maximal-Laufwerk an einen Computer ohne dessen Schlüsseldatei an, fragt Kripta nach dem Passwort nach Ihrer gespeicherten Kopie.</p>
+  <figure class="half"><img src="img/{L}/unlockkf.png" alt=""><figcaption>Abfrage der Schlüsseldatei.</figcaption></figure>
+  <h3>USB-Schutz</h3>
+  <p>Kripta schützt den Computer vor gefährlichen USB-Sticks: Es blockiert das automatische Ausführen von Programmen und Geräte, die sich als Tastatur ausgeben (BadUSB), und prüft Laufwerke beim Anschließen und nach dem Entsperren (Microsoft Defender unter Windows, ClamAV unter macOS und Linux). Bei einer Bedrohung warnt es und wirft das Laufwerk, falls vorgesehen, aus. Auf Firmencomputern legt das Unternehmen diese Einstellungen fest.</p>
+  <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>Einstellungen auf einem Firmencomputer: vom Unternehmen festgelegte Richtlinien.</figcaption></figure>
+  <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>Bedrohung auf einem USB-Stick gefunden.</figcaption></figure>
+  <h3>Für den Helpdesk: die Rolle Server</h3>
+  <p>Wählen Sie beim ersten Start <span class="ui">Server</span>, richtet Kripta den Helpdesk-Server ein (ein TLS-Port, Speicher SQLite, PostgreSQL oder SQL Server, Systemdienst) und öffnet die Webkonsole für Wiederherstellungsschlüssel, Arbeitsplätze, Token, Richtlinien, Backups und die Verwahrung des Serverschlüssels. Details im Helpdesk-Leitfaden.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">A</span>Anhang für die IT</h2>
+  <h3>Pakete</h3>
+  <table>
+    <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
+    <tbody>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+    </tbody>
+  </table>
+  <h3>Signierte Konfiguration</h3>
+  <p>Auf dem Escrow-Server einmalig den Signaturschlüssel erzeugen; dann die Client-Konfiguration signieren (Vorlage in <code>deploy/client/kripta.toml.example</code>):</p>
+  <pre>kripta-escrow keygen-sign            # privater Schlüssel (offline aufbewahren) + öffentlicher + Fingerabdruck
+kripta-escrow sign-config client.toml signatur.key "ACME GmbH" acme.kripta-config</pre>
+  <p><code>acme.kripta-config</code> an die Benutzer verteilen und den <b>Fingerabdruck</b> über einen vertrauenswürdigen Kanal veröffentlichen (Intranet, Help-Desk-Telefon).
+  Kripta speichert die Konfiguration über den privilegierten Prozess am Systemort (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
+  <code>/etc/kripta</code>), zusammen mit dem Schlüssel des Unterzeichners: Spätere Aktualisierungen müssen dieselbe Signatur tragen.
+  Um nicht auf die Prüfung des Fingerabdrucks durch Benutzer angewiesen zu sein, Kripta mit
+  <code>KRIPTA_PROVISIONING_KEYS=&lt;öffentlicher Schlüssel&gt;</code> bauen: Dann werden nur diese Schlüssel akzeptiert.
+  Eine von der IT manuell kopierte (unsignierte) Konfiguration kann nicht durch ein Paket ersetzt werden.</p>
+  <h3>Installation und Aktualisierung von VeraCrypt</h3>
+  <ul>
+    <li>Die enthaltenen Installationsprogramme werden beim Build mit <code>scripts/fetch-veracrypt.py</code> bereitgestellt.</li>
+    <li>Vor der Installation prüft der privilegierte Prozess die OpenPGP-Signatur der offiziellen SHA-256-Liste mit dem eingebetteten IDRIX-Schlüssel
+        (Fingerabdruck <code>5069 A233 D55A 0EEB 174A 5FC3 821A CD02 680D 16DE</code>) und den Hash der Datei.</li>
+    <li>Optionen in <code>kripta.toml</code>: <code>veracrypt_update_check = false</code> schaltet die Aktualisierungsprüfung ab;
+        <code>veracrypt_release_api = "https://spiegel.intern/…"</code> verwendet einen internen Spiegel im Format der GitHub-API.</li>
+  </ul>
+  <h3>Sprachen</h3>
+  <p>Die XML-Sprachdateien liegen in <code>app/ui/lang/</code> (in der App enthalten) und in <code>docs/manuale/lang/</code>. Von Benutzern geladene Sprachen
+  werden im Datenordner des Benutzers gespeichert (<code>languages/</code>). Um eine neue Sprache allen bereitzustellen, die Datei in
+  <code>app/ui/lang/</code> ablegen und den Code in die Liste in <code>app/ui/i18n.js</code> eintragen.</p>
+  <h3>Optionale Komponenten</h3>
+  <ul>
+    <li><b>Start bei der Anmeldung</b> in Menüleiste / Infobereich (<code>kripta --background</code>): <b>automatisch</b>. Kripta registriert ihn bei jedem Start (macOS: <code>~/Library/LaunchAgents/com.kripta.agent.plist</code>, Neustart bei abnormalem Ende; Windows: geplante Aufgabe „Kripta“ bei Anmeldung mit höchsten Rechten, auch vom Installer angelegt und bei der Deinstallation entfernt; Linux: <code>/etc/xdg/autostart/kripta.desktop</code> aus den .deb/.rpm-Paketen, <code>~/.config/autostart/kripta.desktop</code> für das AppImage). Abschaltbar in den Einstellungen.</li>
+    <li><b>Privilegierter Helfer</b> als Dienst (keine Passwortabfragen): <code>deploy/macos/com.kripta.helper.plist</code>, <code>deploy/linux/kripta-helper.service</code>.</li>
+  </ul>
+  <h3 id="licenza">Softwarelizenz</h3>
+  <p>Die von kripta.bytenooks.com heruntergeladene Anwendung Kripta ist kostenlos und darf von allen für jeden Zweck genutzt werden, auch beruflich oder kommerziell. Sie darf nur unverändert und unter Angabe von kripta.bytenooks.com als Quelle kostenlos weitergegeben werden; ein Verkauf ist nicht erlaubt. Der <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">Quellcode</a> wird zur Überprüfung unter der Lizenz <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> veröffentlicht: Er darf gelesen, kompiliert und für nicht kommerzielle Zwecke genutzt, aber nicht geändert oder weitergegeben werden. Die Software wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung jeglicher Art, einschließlich der Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten. Die Autoren haften in keinem Fall für Schäden, die aus der Nutzung der Software entstehen. Die Pakete enthalten unverändert die offiziellen Installationsprogramme von VeraCrypt (IDRIX, Apache License 2.0 und TrueCrypt License 3.0) und FUSE-T, die jeweils ihrer eigenen Lizenz unterliegen.</p>
+</section>

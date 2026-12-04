@@ -178,6 +178,8 @@
   <string id="dev.no_fs">no file system</string>
   <string id="dev.mounted_at">mounted at {1}</string>
   <string id="dev.encrypted_q">Encrypted?</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Time Machine backup disk: Kripta does not modify it and does not interfere with backups.</string>
   <string id="dev.drive">Drive</string>
 
   <string id="wiz.searching">Looking for drives…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">Cannot unmount the drive: close the open files and try again.</string>
   <string id="err.dismount_busy_at">Cannot unmount {1}: close the open files and try again.</string>
   <string id="err.too_small">The drive is too small (minimum 16 MB).</string>
+  <string id="err.time_machine">This is a Time Machine backup disk: Kripta will not encrypt it. To reuse it, erase it first with Disk Utility.</string>
   <string id="err.volume_verify">Verification of the created volume failed.</string>
   <string id="err.volume_params">Unexpected volume parameters.</string>
   <string id="err.recovery_format">The recovery key is made of 48 digits.</string>

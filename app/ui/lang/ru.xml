@@ -178,6 +178,8 @@
   <string id="dev.no_fs">нет файловой системы</string>
   <string id="dev.mounted_at">подключён в {1}</string>
   <string id="dev.encrypted_q">Зашифрован?</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Диск резервного копирования Time Machine: Kripta не изменяет его и не мешает резервному копированию.</string>
   <string id="dev.drive">Диск</string>
 
   <string id="wiz.searching">Поиск дисков…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">Не удаётся отключить диск: закройте открытые файлы и повторите попытку.</string>
   <string id="err.dismount_busy_at">Не удаётся отключить {1}: закройте открытые файлы и повторите попытку.</string>
   <string id="err.too_small">Диск слишком мал (минимум 16 МБ).</string>
+  <string id="err.time_machine">Это диск резервного копирования Time Machine: Kripta не шифрует его. Чтобы использовать его снова, сначала сотрите его в Дисковой утилите.</string>
   <string id="err.volume_verify">Не удалось проверить созданный том.</string>
   <string id="err.volume_params">Неожиданные параметры тома.</string>
   <string id="err.recovery_format">Ключ восстановления состоит из 48 цифр.</string>

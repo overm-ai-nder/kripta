@@ -101,7 +101,7 @@ pub fn reapply_loop() {
     #[cfg(not(windows))]
     std::thread::spawn(|| loop {
         if company_only() {
-            for m in crate::protect::enforce_readonly() {
+            for m in crate::protect::enforce_readonly(&crate::config::effective_policy().policy) {
                 eprintln!("unità rimontata in sola lettura: {m}");
             }
         }
@@ -443,6 +443,9 @@ fn encrypt(path: &str, password: &str, emit: Emit) -> Result<KeyEscrowResult> {
     let full_wipe = cfg.as_ref().map(|c| c.full_wipe).unwrap_or(true);
     let vc = vc_path(cfg.as_ref())?;
     let t = devices::find_target(path)?;
+    if t.time_machine {
+        bail!(m!("err.time_machine"));
+    }
     if t.size < 16 * 1024 * 1024 {
         bail!(m!("err.too_small"));
     }

@@ -178,6 +178,8 @@
   <string id="dev.no_fs">sin sistema de archivos</string>
   <string id="dev.mounted_at">montada en {1}</string>
   <string id="dev.encrypted_q">¿Cifrada?</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Disco de copia de seguridad de Time Machine: Kripta no lo modifica ni interfiere con las copias.</string>
   <string id="dev.drive">Unidad</string>
 
   <string id="wiz.searching">Buscando unidades…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">No se puede desmontar la unidad: cierra los archivos abiertos y vuelve a intentarlo.</string>
   <string id="err.dismount_busy_at">No se puede desmontar {1}: cierra los archivos abiertos y vuelve a intentarlo.</string>
   <string id="err.too_small">La unidad es demasiado pequeña (mínimo 16 MB).</string>
+  <string id="err.time_machine">Es un disco de copia de seguridad de Time Machine: Kripta no lo cifra. Para reutilizarlo, bórralo antes con Utilidad de Discos.</string>
   <string id="err.volume_verify">Falló la verificación del volumen creado.</string>
   <string id="err.volume_params">Parámetros del volumen inesperados.</string>
   <string id="err.recovery_format">La clave de recuperación tiene 48 cifras.</string>

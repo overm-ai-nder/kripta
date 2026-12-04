@@ -178,6 +178,8 @@
   <string id="dev.no_fs">ファイルシステムなし</string>
   <string id="dev.mounted_at">{1} にマウント</string>
   <string id="dev.encrypted_q">暗号化済み？</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Time Machine のバックアップディスク：Kripta は変更せず、バックアップにも干渉しません。</string>
   <string id="dev.drive">ドライブ</string>
 
   <string id="wiz.searching">ドライブを検索中…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">ドライブをマウント解除できません。開いているファイルを閉じてから再試行してください。</string>
   <string id="err.dismount_busy_at">{1} をマウント解除できません。開いているファイルを閉じてから再試行してください。</string>
   <string id="err.too_small">ドライブが小さすぎます（16 MB 以上が必要）。</string>
+  <string id="err.time_machine">これは Time Machine のバックアップディスクです。Kripta は暗号化しません。再利用するには、先にディスクユーティリティで消去してください。</string>
   <string id="err.volume_verify">作成したボリュームの検証に失敗しました。</string>
   <string id="err.volume_params">予期しないボリュームパラメーターです。</string>
   <string id="err.recovery_format">回復キーは 48 桁の数字です。</string>

@@ -112,6 +112,9 @@ h2 { font-size: 19px; margin: 0 0 6px; }
   padding: 2px 8px; border-radius: 6px; background: var(--bg); color: var(--muted); }
 .tag.usb { background: #e3f4f3; color: var(--teal); }
 .tag.lock { background: #fde9df; color: #b4501f; }
+.tag.tm { background: #e7eef5; color: #3b5b7a; }
+.target.disabled { opacity: .6; cursor: not-allowed; }
+.target.disabled:hover { background: none; }
 .tag.open { background: #e2f3ea; color: var(--ok); }
 .target {
   display: flex; align-items: center; gap: 14px; padding: 12px 14px; cursor: pointer;

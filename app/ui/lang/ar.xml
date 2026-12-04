@@ -178,6 +178,8 @@
   <string id="dev.no_fs">بدون نظام ملفات</string>
   <string id="dev.mounted_at">موصول في {1}</string>
   <string id="dev.encrypted_q">مشفّر؟</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">قرص نسخ احتياطي لـ Time Machine: لا يعدّله Kripta ولا يتدخل في النسخ الاحتياطي.</string>
   <string id="dev.drive">محرك</string>
 
   <string id="wiz.searching">جارٍ البحث عن المحركات…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">تعذّر فصل المحرك: أغلق الملفات المفتوحة وأعد المحاولة.</string>
   <string id="err.dismount_busy_at">تعذّر فصل {1}: أغلق الملفات المفتوحة وأعد المحاولة.</string>
   <string id="err.too_small">المحرك صغير جدًا (16 ميغابايت على الأقل).</string>
+  <string id="err.time_machine">هذا قرص نسخ احتياطي لـ Time Machine: لن يشفّره Kripta. لإعادة استخدامه، امسحه أولاً باستخدام أداة القرص.</string>
   <string id="err.volume_verify">فشل التحقق من المجلد الذي تم إنشاؤه.</string>
   <string id="err.volume_params">معلمات مجلد غير متوقعة.</string>
   <string id="err.recovery_format">يتكوّن مفتاح الاسترداد من 48 رقمًا.</string>

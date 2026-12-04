@@ -93,6 +93,8 @@ pub fn list() -> anyhow::Result<Vec<Disk>> {
                     serial: serial.clone(),
                     disk_number: Some(d.number),
                     partition_number: Some(p.number),
+                    time_machine: false,
+                    fs_encrypted: false,
                 }
             })
             .collect();

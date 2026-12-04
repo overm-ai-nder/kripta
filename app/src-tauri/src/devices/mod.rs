@@ -48,9 +48,21 @@ pub struct Target {
     pub disk_number: Option<u32>,
     #[serde(default)]
     pub partition_number: Option<u32>,
+    /// macOS: disco di backup Time Machine (mai cifrabile con Kripta; i controlli USB lo ignorano
+    /// secondo il criterio `time_machine`).
+    #[serde(default)]
+    pub time_machine: bool,
+    /// Il file system è cifrato dal sistema operativo (APFS cifrato).
+    #[serde(default)]
+    pub fs_encrypted: bool,
 }
 
 impl Target {
+    /// Va escluso dai controlli USB (antivirus all'inserimento, sola lettura)? Solo dischi Time Machine.
+    pub fn usb_ignored(&self, p: &kripta_core::policy::Policy) -> bool {
+        self.time_machine && p.time_machine.ignores(self.fs_encrypted)
+    }
+
     /// Etichetta leggibile per l'interfaccia e per i metadati di escrow.
     pub fn display_name(&self) -> String {
         let mut s = if self.label.is_empty() { self.model.clone() } else { format!("{} ({})", self.label, self.model) };

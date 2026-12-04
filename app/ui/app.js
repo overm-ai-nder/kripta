@@ -202,6 +202,13 @@ function renderDeviceStep() {
       info.append(el('div', 'meta', meta.join(' · ')));
       row.append(radio, info);
       if (isKripta) row.append(el('span', 'tag lock', t('dev.encrypted_q')));
+      if (tg.time_machine) {
+        // Backup Time Machine: visibile ma mai selezionabile per la cifratura.
+        radio.disabled = true; row.classList.add('disabled');
+        info.append(el('div', 'meta', t('dev.time_machine_note')));
+        row.append(el('span', 'tag tm', t('dev.time_machine')));
+        if (selected && selected.path === tg.path) selected = null;
+      }
       radio.onchange = () => {
         selected = tg;
         document.querySelectorAll('.target').forEach((x) => x.classList.toggle('selected', x === row));

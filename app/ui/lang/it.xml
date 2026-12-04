@@ -178,6 +178,8 @@
   <string id="dev.no_fs">nessun file system</string>
   <string id="dev.mounted_at">montata in {1}</string>
   <string id="dev.encrypted_q">Cifrata?</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Disco di backup Time Machine: Kripta non lo modifica e non interferisce con i backup.</string>
   <string id="dev.drive">Unità</string>
 
   <string id="wiz.searching">Ricerca delle unità…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">Impossibile smontare l'unità: chiudi i file aperti e riprova.</string>
   <string id="err.dismount_busy_at">Impossibile smontare {1}: chiudi i file aperti e riprova.</string>
   <string id="err.too_small">L'unità è troppo piccola (minimo 16 MB).</string>
+  <string id="err.time_machine">È un disco di backup Time Machine: Kripta non lo cifra. Per riutilizzarlo, cancellalo prima con Utility Disco.</string>
   <string id="err.volume_verify">Verifica del volume creato non riuscita.</string>
   <string id="err.volume_params">Parametri del volume inattesi.</string>
   <string id="err.recovery_format">La chiave di ripristino è composta da 48 cifre.</string>

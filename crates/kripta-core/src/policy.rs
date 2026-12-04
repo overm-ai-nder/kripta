@@ -23,6 +23,34 @@ pub enum AvAction {
     Eject,
 }
 
+/// Dischi di backup Time Machine (solo macOS).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum TimeMachine {
+    /// Sempre ignorati: nessun controllo antivirus, nessuna sola lettura.
+    #[default]
+    Ignore,
+    /// Ignorati solo se il volume di backup è cifrato da macOS; quelli in chiaro sono trattati
+    /// come le altre unità USB.
+    IgnoreEncrypted,
+    /// Trattati come le altre unità USB.
+    Control,
+}
+
+impl TimeMachine {
+    pub fn is_default(&self) -> bool {
+        *self == TimeMachine::Ignore
+    }
+    /// Il disco va ignorato dai controlli USB? `encrypted`: volume di backup cifrato.
+    pub fn ignores(&self, encrypted: bool) -> bool {
+        match self {
+            TimeMachine::Ignore => true,
+            TimeMachine::IgnoreEncrypted => encrypted,
+            TimeMachine::Control => false,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Policy {
     /// Blocca AutoRun/AutoPlay e l'apertura automatica dei supporti.
@@ -51,6 +79,10 @@ pub struct Policy {
     /// unità USB (e le unità Kripta di altri) sono in sola lettura.
     #[serde(default)]
     pub company_usb_only: bool,
+    /// macOS: trattamento dei dischi Time Machine. Omesso dal JSON quando vale il predefinito, così
+    /// la firma dei criteri resta verificabile anche dai client precedenti (che non conoscono il campo).
+    #[serde(default, skip_serializing_if = "TimeMachine::is_default")]
+    pub time_machine: TimeMachine,
 }
 
 fn yes() -> bool {
@@ -71,6 +103,7 @@ impl Default for Policy {
             auto_unlock: false,
             unlock_cache_days: 7,
             company_usb_only: false,
+            time_machine: TimeMachine::Ignore,
         }
     }
 }
@@ -158,5 +191,24 @@ mod tests {
         let mut t = s.clone();
         t.policy.encryption_profile = crate::profile::Profile::Standard;
         assert!(t.verify().is_err());
+    }
+
+    #[test]
+    fn time_machine_compat() {
+        // Il valore predefinito non compare nel JSON firmato: i client 2.0.1 verificano ancora la firma.
+        let j = serde_json::to_string(&Policy::default()).unwrap();
+        assert!(!j.contains("time_machine"));
+        let (sk, _) = crate::provision::generate_signing_keypair();
+        let p = Policy { time_machine: TimeMachine::IgnoreEncrypted, ..Default::default() };
+        let s = sign(&p, "ACME", 1, &sk).unwrap();
+        s.verify().unwrap();
+        let back: SignedPolicy = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
+        back.verify().unwrap();
+        assert_eq!(back.policy.time_machine, TimeMachine::IgnoreEncrypted);
+        let mut t = s.clone();
+        t.policy.time_machine = TimeMachine::Ignore;
+        assert!(t.verify().is_err());
+        assert!(TimeMachine::Ignore.ignores(false) && TimeMachine::IgnoreEncrypted.ignores(true));
+        assert!(!TimeMachine::IgnoreEncrypted.ignores(false) && !TimeMachine::Control.ignores(true));
     }
 }

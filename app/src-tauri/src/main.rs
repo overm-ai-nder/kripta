@@ -97,10 +97,13 @@ fn watcher(app: AppHandle) {
         let mut mounted: Option<HashSet<String>> = None;
         loop {
             if let Ok(disks) = devices::list() {
+                // Dischi Time Machine: ignorati secondo il criterio (il backup parte senza interferenze).
+                let policy = disks.iter().flat_map(|d| d.targets.iter()).any(|t| t.time_machine).then(|| crate::config::effective_policy().policy);
                 let now_mounted: HashMap<String, String> = disks
                     .iter()
                     .flat_map(|d| d.targets.iter())
                     .filter(|t| t.removable)
+                    .filter(|t| !policy.as_ref().is_some_and(|p| t.usb_ignored(p)))
                     .flat_map(|t| t.mount_points.iter().map(move |m| (m.clone(), t.display_name())))
                     .collect();
                 let keys: HashSet<String> = now_mounted.keys().cloned().collect();

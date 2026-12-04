@@ -93,6 +93,8 @@ pub fn list() -> anyhow::Result<Vec<Disk>> {
                 serial: serial.clone(),
                 disk_number: None,
                 partition_number: None,
+                time_machine: false,
+                fs_encrypted: false,
             }
         };
         let targets: Vec<Target> = if d.children.is_empty() {

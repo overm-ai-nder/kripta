@@ -131,6 +131,13 @@
         <label class="check"><input type="checkbox" id="po-company"> <span><b>Scrittura solo sulle unità aziendali</b>: sulle postazioni le
           chiavette e i dischi USB non cifrati dall'organizzazione (comprese le unità Kripta personali o di altre aziende) sono in
           sola lettura. Protegge dalla fuga di dati.</span></label>
+        <label>Dischi Time Machine (solo Mac)
+          <select id="po-tm">
+            <option value="ignore">Ignorati sempre: nessun controllo, i backup partono normalmente</option>
+            <option value="ignore_encrypted">Ignorati solo se il backup è cifrato da macOS</option>
+            <option value="control">Trattati come le altre unità USB (sola lettura e controllo antivirus)</option>
+          </select>
+        </label>
         <h3>Protezione USB</h3>
         <label class="check"><input type="checkbox" id="po-autorun"> <span><b>Blocca l'esecuzione automatica</b> (AutoRun/AutoPlay su Windows,
           apertura automatica dei supporti su Linux; su macOS non esiste)</span></label>

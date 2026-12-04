@@ -29,7 +29,7 @@ fn item(id: &str, wanted: bool, state: &str, detail: impl Into<String>) -> Item 
 
 /// Applica i criteri (processo privilegiato). Restituisce lo stato risultante.
 pub fn apply(p: &Policy) -> Vec<Item> {
-    vec![apply_autorun(p.block_autorun), apply_hid(p.block_new_hid), apply_company(p.company_usb_only)]
+    vec![apply_autorun(p.block_autorun), apply_hid(p.block_new_hid), apply_company(p)]
 }
 
 /// Stato attuale rispetto ai criteri desiderati (lettura, senza privilegi).
@@ -80,7 +80,8 @@ impl Drop for WriteLift {
 }
 
 #[cfg(windows)]
-fn apply_company(on: bool) -> Item {
+fn apply_company(p: &Policy) -> Item {
+    let on = p.company_usb_only;
     // Durante un'operazione Kripta in corso il valore viene ripristinato alla fine.
     if *WRITE_LIFT.lock().unwrap_or_else(|x| x.into_inner()) == 0 {
         let r = if on { win::set_dword(win::REMOVABLE, "Deny_Write", 1) } else {
@@ -101,11 +102,11 @@ fn status_company(on: bool) -> Item {
 }
 
 #[cfg(not(windows))]
-fn apply_company(on: bool) -> Item {
-    if on {
-        enforce_readonly();
+fn apply_company(p: &Policy) -> Item {
+    if p.company_usb_only {
+        enforce_readonly(p);
     }
-    status_company(on)
+    status_company(p.company_usb_only)
 }
 
 #[cfg(not(windows))]
@@ -117,27 +118,27 @@ fn status_company(on: bool) -> Item {
 }
 
 /// macOS/Linux: rimonta in sola lettura le unità USB montate in scrittura (processo privilegiato).
-/// Le unità Kripta aziendali sbloccate sono volumi VeraCrypt (immagini/mapper), non toccati.
+/// Le unità Kripta aziendali sbloccate sono volumi VeraCrypt (immagini/mapper), non toccati; i dischi
+/// Time Machine sono esclusi secondo il criterio `time_machine`.
 #[cfg(not(windows))]
-pub fn enforce_readonly() -> Vec<String> {
+pub fn enforce_readonly(p: &Policy) -> Vec<String> {
     let mut done = vec![];
     let Ok(disks) = crate::devices::list() else { return done };
     for t in disks.iter().filter(|d| d.removable).flat_map(|d| d.targets.iter()) {
-        if t.mount_points.is_empty() {
+        if t.mount_points.is_empty() || t.usb_ignored(p) {
             continue;
         }
         #[cfg(target_os = "macos")]
-        {
-            let writable = crate::util::command("/usr/sbin/diskutil")
-                .args(["info", &t.path])
-                .output()
-                .map(|o| String::from_utf8_lossy(&o.stdout).lines().any(|l| l.contains("Volume Read-Only:") && l.contains("No")))
-                .unwrap_or(false);
-            if writable {
-                let _ = crate::util::command("/usr/sbin/diskutil").args(["unmount", &t.path]).output();
-                let ok = crate::util::command("/usr/sbin/diskutil").args(["mount", "readOnly", &t.path]).output().map(|o| o.status.success()).unwrap_or(false);
+        // Per punto di montaggio: una partizione APFS può contenere più volumi.
+        for mp in &t.mount_points {
+            let info = crate::util::command("/usr/sbin/diskutil").args(["info", mp]).output().map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
+            let writable = info.lines().any(|l| l.contains("Volume Read-Only:") && l.contains("No"));
+            let dev = info.lines().find_map(|l| l.trim().strip_prefix("Device Identifier:").map(|v| v.trim().to_string())).unwrap_or_default();
+            if writable && !dev.is_empty() {
+                let _ = crate::util::command("/usr/sbin/diskutil").args(["unmount", mp]).output();
+                let ok = crate::util::command("/usr/sbin/diskutil").args(["mount", "readOnly", &format!("/dev/{dev}")]).output().map(|o| o.status.success()).unwrap_or(false);
                 if ok {
-                    done.push(t.path.clone());
+                    done.push(mp.clone());
                 }
             }
         }

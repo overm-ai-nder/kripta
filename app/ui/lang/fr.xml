@@ -178,6 +178,8 @@
   <string id="dev.no_fs">aucun système de fichiers</string>
   <string id="dev.mounted_at">monté dans {1}</string>
   <string id="dev.encrypted_q">Chiffré ?</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Disque de sauvegarde Time Machine : Kripta ne le modifie pas et n'interfère pas avec les sauvegardes.</string>
   <string id="dev.drive">Lecteur</string>
 
   <string id="wiz.searching">Recherche des lecteurs…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">Impossible de démonter le lecteur : fermez les fichiers ouverts et réessayez.</string>
   <string id="err.dismount_busy_at">Impossible de démonter {1} : fermez les fichiers ouverts et réessayez.</string>
   <string id="err.too_small">Le lecteur est trop petit (16 Mo minimum).</string>
+  <string id="err.time_machine">C'est un disque de sauvegarde Time Machine : Kripta ne le chiffre pas. Pour le réutiliser, effacez-le d'abord avec Utilitaire de disque.</string>
   <string id="err.volume_verify">Échec de la vérification du volume créé.</string>
   <string id="err.volume_params">Paramètres du volume inattendus.</string>
   <string id="err.recovery_format">La clé de récupération comporte 48 chiffres.</string>

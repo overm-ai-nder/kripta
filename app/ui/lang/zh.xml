@@ -178,6 +178,8 @@
   <string id="dev.no_fs">无文件系统</string>
   <string id="dev.mounted_at">挂载于 {1}</string>
   <string id="dev.encrypted_q">已加密？</string>
+  <string id="dev.time_machine">时间机器</string>
+  <string id="dev.time_machine_note">时间机器备份磁盘：Kripta 不会修改它，也不会干扰备份。</string>
   <string id="dev.drive">驱动器</string>
 
   <string id="wiz.searching">正在查找驱动器…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">无法卸载驱动器：请关闭已打开的文件后重试。</string>
   <string id="err.dismount_busy_at">无法卸载 {1}：请关闭已打开的文件后重试。</string>
   <string id="err.too_small">驱动器太小（至少 16 MB）。</string>
+  <string id="err.time_machine">这是时间机器备份磁盘：Kripta 不会加密它。如需重新使用，请先用“磁盘工具”抹掉。</string>
   <string id="err.volume_verify">已创建卷的验证失败。</string>
   <string id="err.volume_params">卷参数异常。</string>
   <string id="err.recovery_format">恢复密钥由 48 位数字组成。</string>

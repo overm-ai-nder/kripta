@@ -178,6 +178,8 @@
   <string id="dev.no_fs">kein Dateisystem</string>
   <string id="dev.mounted_at">eingebunden unter {1}</string>
   <string id="dev.encrypted_q">Verschlüsselt?</string>
+  <string id="dev.time_machine">Time Machine</string>
+  <string id="dev.time_machine_note">Time-Machine-Backup-Volume: Kripta verändert es nicht und stört die Backups nicht.</string>
   <string id="dev.drive">Laufwerk</string>
 
   <string id="wiz.searching">Laufwerke werden gesucht…</string>
@@ -350,6 +352,7 @@
   <string id="err.dismount_busy">Das Laufwerk kann nicht ausgehängt werden: Schließen Sie geöffnete Dateien und versuchen Sie es erneut.</string>
   <string id="err.dismount_busy_at">{1} kann nicht ausgehängt werden: Schließen Sie geöffnete Dateien und versuchen Sie es erneut.</string>
   <string id="err.too_small">Das Laufwerk ist zu klein (mindestens 16 MB).</string>
+  <string id="err.time_machine">Dies ist ein Time-Machine-Backup-Volume: Kripta verschlüsselt es nicht. Um es weiterzuverwenden, zuerst mit dem Festplattendienstprogramm löschen.</string>
   <string id="err.volume_verify">Prüfung des erstellten Volumes fehlgeschlagen.</string>
   <string id="err.volume_params">Unerwartete Volume-Parameter.</string>
   <string id="err.recovery_format">Der Wiederherstellungsschlüssel besteht aus 48 Ziffern.</string>

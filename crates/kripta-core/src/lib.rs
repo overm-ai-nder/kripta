@@ -2,6 +2,7 @@
 
 pub mod cipher;
 pub mod escrow;
+pub mod fidoblock;
 pub mod orgblock;
 pub mod identity;
 pub mod policy;

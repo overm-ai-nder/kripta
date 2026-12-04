@@ -24,6 +24,7 @@
     <li><span class="n">11</span>Messages and troubleshooting</li>
     <li><span class="n">12</span>Frequently asked questions</li>
     <li><span class="n">13</span>What's new in version 2.0<span class="d">roles, profiles, automatic unlock, USB protection</span></li>
+    <li><span class="n">14</span>What's new in version 2.1<span class="d">security keys, QR code, Time Machine</span></li>
     <li><span class="n">A</span>Appendix for IT<span class="d">packages, signed configuration, languages</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -404,16 +405,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>What's new in version 2.1</h2>
+  <h3>Security keys (YubiKey and similar)</h3>
+  <p>You can open a drive with a <b>FIDO2 security key</b> instead of typing the password: YubiKey, Feitian, Token2, Nitrokey, SoloKeys, Google Titan and other models, including those with a fingerprint reader. The key must support the <code>hmac-secret</code> extension (almost all recent FIDO2 models) and have a <b>PIN</b> or an enrolled <b>fingerprint</b>: a touch alone is not enough. The key is optional and <b>the password always stays valid</b>.</p>
+  <ol>
+    <li>In the main window, next to the locked drive, press <span class="ui">Security keys</span>.</li>
+    <li>Plug in the key and press <span class="ui">Check</span>: Kripta shows the model and whether it has a PIN or a fingerprint.</li>
+    <li>Enter the drive's current password, the key's PIN (empty if you use a fingerprint) and, if you like, a name.</li>
+    <li>Press <span class="ui">Register the key</span> and touch the key twice when asked.</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>Keys registered on a drive and registration of a new key.</figcaption></figure>
+  <p>From then on, when you plug in the drive, the unlock window offers <span class="ui">Unlock with the key</span>: enter the PIN (or place your finger on the sensor) and touch the key. The drive also opens on other computers with Kripta, because the data needed is on the drive; the secret itself never leaves the key.</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>Unlocking with the security key.</figcaption></figure>
+  <ul>
+    <li>You can register up to <b>4 keys</b> per drive: keep a spare one in a safe place.</li>
+    <li>If you lose a key, open the drive with the password and press <span class="ui">Remove</span> next to the lost key.</li>
+    <li>After a <b>password change</b> or a <b>recovery</b> the registered keys are removed, because they held the old password: register them again.</li>
+    <li>On company computers keys can be used only if the company allows them; drives with automatic unlock do not need them.</li>
+  </ul>
+  <h3>Recovery key with QR code</h3>
+  <p>In personal use, Kripta shows a <b>QR code</b> next to the recovery key: scan it with your phone's camera to save the key in a password manager or a protected note. No dedicated app is needed. Access to your data then rests on three independent elements: the password, the registered keys and the recovery key.</p>
+  <h3>Mac: Time Machine disks</h3>
+  <p>On the Mac, Kripta recognizes Time Machine backup disks (encrypted ones too) and <b>ignores</b> them: no password prompt, no antivirus check and no read-only mode, so backups start right away. In the encryption list the disk is labelled <span class="ui">Time Machine</span> and cannot be selected. On company computers the Help Desk decides whether to always ignore them, only when encrypted, or to treat them like other USB drives.</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>The Time Machine disk is visible but cannot be selected.</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>Appendix for IT</h2>
   <h3>Packages</h3>
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Package</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
-      <tr><td>Other distributions</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Portable executable.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
+      <tr><td>Other distributions</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Portable executable.</td></tr>
     </tbody>
   </table>
   <h3>Signed configuration</h3>

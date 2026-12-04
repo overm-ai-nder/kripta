@@ -18,6 +18,7 @@ core
 __pycache__/
 .claude/
 .env*
+.dev.vars
 *.pem
 *.key
 *.p12

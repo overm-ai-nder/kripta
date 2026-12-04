@@ -7,6 +7,9 @@ partizioni, con archiviazione centralizzata delle chiavi di ripristino consultab
 * **Profili di cifratura (2.0):** Standard (AES), Elevato (cascata AES-Twofish-Serpent, PIM 1000), Massimo (cascata, PIM 2000,
   keyfile); scelti nell'app o imposti dal server. Sblocco automatico delle unità aziendali (online, con cache offline) e scrittura
   consentita solo sulle unità aziendali. Segreti della postazione nel Portachiavi di Sistema / DPAPI / systemd-creds.
+* **Chiavette di sicurezza (2.1):** chiavette FIDO2 di qualsiasi marca (YubiKey, Feitian, Token2, Nitrokey, SoloKeys, Google
+  Titan…) con `hmac-secret` e PIN o impronta aprono le unità in alternativa alla password (fino a 4 per unità); chiave di
+  ripristino anche come QR code. Sul Mac i dischi Time Machine sono riconosciuti e ignorati (criterio aziendale configurabile).
 * **Framework:** Tauri 2 (backend Rust, interfaccia HTML/CSS/JS con lo standard grafico di `Grafica/brand/`).
 * **Partizioni:** procedura guidata per suddividere chiavette e dischi esterni (diskpart / diskutil / sfdisk + mkfs).
 * **App unica (2.0):** lo stesso pacchetto è **Server**, **Client personale** o **Client aziendale**, scelto al primo avvio o con `kripta setup`.

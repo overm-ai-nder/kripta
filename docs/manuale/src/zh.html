@@ -24,6 +24,7 @@
     <li><span class="n">11</span>提示信息与故障排除</li>
     <li><span class="n">12</span>常见问题</li>
     <li><span class="n">13</span>2.0 版新功能<span class="d">角色、配置、自动解锁、USB 防护</span></li>
+    <li><span class="n">14</span>2.1 版新功能<span class="d">安全密钥、二维码、时间机器</span></li>
     <li><span class="n">A</span>IT 附录<span class="d">安装包、签名配置、语言</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -387,16 +388,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>2.1 版新功能</h2>
+  <h3>安全密钥（YubiKey 等）</h3>
+  <p>您可以用 <b>FIDO2 安全密钥</b>代替输入密码来打开驱动器：YubiKey、飞天 Feitian、Token2、Nitrokey、SoloKeys、Google Titan 等型号，包括带指纹识别的型号。密钥必须支持 <code>hmac-secret</code> 扩展（几乎所有较新的 FIDO2 型号都支持），并设置了 <b>PIN</b> 或录入了<b>指纹</b>：仅触摸是不够的。密钥是可选的，<b>密码始终有效</b>。</p>
+  <ol>
+    <li>在主窗口中，点击已锁定驱动器旁的 <span class="ui">安全密钥</span>。</li>
+    <li>插入密钥并点击 <span class="ui">检测</span>：Kripta 会显示型号以及是否设置了 PIN 或指纹。</li>
+    <li>输入驱动器当前密码、密钥 PIN（使用指纹时留空），并可选填一个名称。</li>
+    <li>点击 <span class="ui">注册密钥</span>，并在提示时触摸密钥两次。</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>驱动器上已注册的密钥以及注册新密钥。</figcaption></figure>
+  <p>此后插入驱动器时，解锁窗口会提供 <span class="ui">用密钥解锁</span>：输入 PIN（或将手指放在传感器上）并触摸密钥。驱动器在其他装有 Kripta 的计算机上也能打开，因为所需数据保存在驱动器上；而密钥中的秘密永远不会离开密钥。</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>使用安全密钥解锁。</figcaption></figure>
+  <ul>
+    <li>每个驱动器最多可注册 <b>4 个密钥</b>：请在安全处保留一个备用密钥。</li>
+    <li>如果丢失密钥，请用密码打开驱动器，然后点击丢失密钥旁的 <span class="ui">移除</span>。</li>
+    <li><b>更改密码</b>或<b>恢复</b>后，已注册的密钥会被移除（它们保存的是旧密码）：请重新注册。</li>
+    <li>在公司计算机上，只有公司允许时才能使用密钥；具有自动解锁功能的驱动器不需要密钥。</li>
+  </ul>
+  <h3>带二维码的恢复密钥</h3>
+  <p>个人使用时，Kripta 会在恢复密钥旁显示<b>二维码</b>：用手机相机扫描即可将密钥保存到密码管理器或受保护的备忘录中，无需专用应用。这样，数据访问依赖三个相互独立的要素：密码、已注册的密钥和恢复密钥。</p>
+  <h3>Mac：时间机器磁盘</h3>
+  <p>在 Mac 上，Kripta 会识别时间机器备份磁盘（包括已加密的）并<b>忽略</b>它们：不要求密码、不进行病毒扫描、不设为只读，因此备份会立即开始。在加密列表中，该磁盘带有 <span class="ui">时间机器</span> 标签且无法选择。在公司计算机上，由 Help Desk 决定始终忽略、仅在加密时忽略，或像其他 USB 驱动器一样处理。</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>时间机器磁盘可见但无法选择。</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>IT 附录</h2>
   <h3>安装包</h3>
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>

@@ -26,7 +26,7 @@ SHOTS = {  # nome: altezza della finestra
     'part1': 760, 'part2': 760, 'part3': 760, 'pdone': 760,
     'unlock': 760, 'recover': 860, 'change': 760,
     'settings': 1330, 'settings-lang': 760, 'cfgimport': 760,
-    'firstrun': 760, 'mode': 760, 'personal': 760, 'srvsetup': 1250, 'server': 1150, 'protect': 1350, 'protect-ent': 1350, 'scanthreat': 760, 'keydone': 1000, 'wizauto': 760, 'unlockkf': 760,
+    'firstrun': 760, 'mode': 760, 'personal': 760, 'srvsetup': 1250, 'server': 1150, 'protect': 1350, 'protect-ent': 1350, 'scanthreat': 760, 'keydone': 1000, 'wizauto': 760, 'unlockkf': 760, 'unlockfido': 760, 'fido': 1000,
 }
 
 
@@ -47,7 +47,17 @@ def serve():
     return httpd
 
 
-def shoot(port, lang, shot):
+def shoot(port, lang, shot, attempts=3):
+    # Chrome headless a volte termina in modo anomalo con molti processi in parallelo: si riprova.
+    for i in range(attempts):
+        try:
+            return shoot_once(port, lang, shot)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if i == attempts - 1:
+                raise
+
+
+def shoot_once(port, lang, shot):
     out_dir = os.path.join(ROOT, 'docs/manuale/img', lang)
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f'{shot}.png')

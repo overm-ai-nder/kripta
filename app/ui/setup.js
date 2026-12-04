@@ -171,6 +171,14 @@
     box.append(el('strong', null, t('key.title')));
     box.append(el('p', null, t('key.text')));
     box.append(el('code', 'key', key));
+    // QR code della chiave: si salva con la fotocamera del telefono (gestore di password, note protette).
+    const qr = el('div', 'keyqr hidden');
+    invoke('qr_svg', { text: key }).then((svg) => {
+      const holder = el('div'); holder.innerHTML = svg; // SVG generato localmente (solo cifre e trattini)
+      qr.append(holder, el('p', 'muted small', t('key.qr')));
+      qr.classList.remove('hidden');
+    }).catch(() => {});
+    box.append(qr);
     box.append(el('p', 'muted small', t('key.volume', volumeId)));
     const row = el('div', 'set-row');
     const copy = el('button', 'btn ghost small', t('key.copy'));

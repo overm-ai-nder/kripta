@@ -16,13 +16,19 @@
     path: '/dev/disk4s1', disk_path: '/dev/disk4', size: 64 * GB - 210e6, sector_size: 512, label: 'DOCUMENTI', filesystem: 'exFAT',
     mount_points: ['/Volumes/DOCUMENTI'], removable: true, model: 'SanDisk Ultra USB 3.0', serial: 'S1', maybe_kripta: false,
   };
+  const tmdisk = {
+    path: '/dev/disk6s2', disk_path: '/dev/disk6', size: 2000 * GB, sector_size: 512, label: 'Backup Mac', filesystem: 'APFS',
+    mount_points: ['/Volumes/Backup Mac'], removable: true, model: 'Samsung T7', serial: 'T7', maybe_kripta: false, time_machine: true, fs_encrypted: true,
+  };
   const disks = [
     { path: '/dev/disk4', model: 'SanDisk Ultra USB 3.0', serial: 'S1', size: 64 * GB, removable: true, bus: 'USB', targets: [sandisk] },
     { path: '/dev/disk5', model: 'Kingston DataTraveler', serial: 'K1', size: 32 * GB, removable: true, bus: 'USB', targets: [kingston] },
+    { path: '/dev/disk6', model: 'Samsung T7', serial: 'T7', size: 2000 * GB, removable: true, bus: 'USB', targets: [tmdisk] },
   ];
 
   const firstRun = ['firstrun', 'mode', 'srvsetup'].includes(SHOT);
-  const personal = ['personal', 'keydone', 'protect', 'unlockkf'].includes(SHOT);
+  const personal = ['personal', 'keydone', 'protect', 'unlockkf', 'unlockfido', 'fido'].includes(SHOT);
+  const fidoShot = ['unlockfido', 'fido'].includes(SHOT);
   const isServer = SHOT === 'server';
   const noConfig = SHOT === 'noconfig' || SHOT === 'setup' || firstRun || personal || isServer;
   const vcMissing = SHOT === 'noconfig' || SHOT === 'setup';
@@ -35,7 +41,7 @@
     server_ok: !noConfig && !offline,
     server_error: offline ? 'error sending request: connection refused' : '',
     veracrypt: vcMissing ? { found: false, path: '', version: '' } : { found: true, path: '/Applications/VeraCrypt.app', version: update ? '1.26.24' : '1.26.31' },
-    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: false, app_version: '2.0.1',
+    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.1.0',
     role: firstRun ? null : isServer ? { role: 'server', mode: null } : { role: 'client', mode: personal ? 'personal' : 'enterprise' },
     organization: 'ACME S.p.A.', device: noConfig ? '' : 'registered',
   };
@@ -91,7 +97,11 @@
       items: [{ id: 'autorun', wanted: true, state: 'not_needed', detail: '' }, { id: 'hid', wanted: SHOT !== 'protect', state: 'managed_by_os', detail: '' },
         { id: 'company_usb', wanted: !personal, state: personal ? 'inactive' : 'active', detail: '' }],
       engine: SHOT === 'protect' ? '' : 'ClamAV 1.4.3/28194', os: 'macOS' }),
-    probe: () => ({ kripta: true, volume_id: '3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c', profile: 'elevato', keyfile: false, keyfile_local: false, company: true, auto_unlock: false }),
+    probe: () => ({ kripta: true, volume_id: '3f2a9c1e-7b4d-4e8a-9c21-5d6e7f8a9b0c', profile: 'elevato', keyfile: false, keyfile_local: false, company: !personal, auto_unlock: false,
+      fido_allowed: true, fido_keys: fidoShot ? [{ id: '9c41e07a', label: 'YubiKey 5C NFC', created_unix: 1795600000 }] : [] }),
+    fido_devices: () => ({ count: 1, allowed: true, keys: [{ product: 'Token2 T2F2-Bio' }],
+      detail: { product: 'Token2 T2F2-Bio', hmac_secret: true, pin_set: true, builtin_uv: true, biometric: true } }),
+    qr_svg: () => fetch('/tools/screenshots/qr-sample.svg').then((r) => r.text()),
     auto_unlock: () => { throw '⟦err.auto_unlock_unavailable⟧'; },
     unlock: () => { throw '⟦err.keyfile_needed⟧'; },
     open_path: () => null,
@@ -157,6 +167,8 @@
     async unlock() { emit('device-inserted', kingston); await wait(100); },
     async unlockkf() { emit('device-inserted', kingston); await wait(100); $('unlock-pw').value = 'Password-Lunga-2026'; $('unlock-go').click(); await wait(150); },
     async wizauto() { await scenarios.wiz2(); },
+    async unlockfido() { emit('device-inserted', kingston); await wait(200); $('unlock-pin').value = '123456'; },
+    async fido() { openFido(kingston); await wait(200); $('fido-label').value = 'Token2 Bio'; $('fido-pw').value = 'Password-Lunga-2026'; },
     async recover() { openRecover(kingston); await wait(50); $('rec-probe').click(); await wait(100); type('rec-key', '482913057316940275318462907153824690173548206915'); },
     async change() { openChange(kingston); },
     async settings() { $('btn-settings').click(); },

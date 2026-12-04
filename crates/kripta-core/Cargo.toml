@@ -25,3 +25,4 @@ ed25519-dalek = { version = "2", features = ["rand_core"] }
 rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
 hex = "0.4"
 pem = "3"
+ring = "0.17"

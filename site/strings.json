@@ -24,6 +24,10 @@
         "Le chiavette aziendali si aprono da sole sui PC dell'azienda e restano illeggibili altrove."
       ],
       [
+        "Chiavette di sicurezza",
+        "Apri le unità con una chiavetta FIDO2 (YubiKey, Feitian, Token2, Nitrokey…) e il suo PIN o impronta, in alternativa alla password. Chiave di ripristino anche come QR code."
+      ],
+      [
         "Protezione USB",
         "Blocco dell'esecuzione automatica e dei finti dispositivi tastiera, controllo antivirus all'inserimento, scrittura solo sulle unità aziendali."
       ],
@@ -33,7 +37,7 @@
       ],
       [
         "Funziona ovunque",
-        "Formato VeraCrypt standard, 9 lingue più nuove lingue in XML, sempre attivo nella barra dei menu."
+        "Formato VeraCrypt standard, 9 lingue più nuove lingue in XML, sempre attivo nella barra dei menu. Sul Mac i dischi Time Machine vengono ignorati: i backup partono subito."
       ]
     ],
     "shot_home": "Schermata iniziale",
@@ -139,6 +143,10 @@
         "Company drives open by themselves on company PCs and stay unreadable elsewhere."
       ],
       [
+        "Security keys",
+        "Open drives with a FIDO2 key (YubiKey, Feitian, Token2, Nitrokey…) and its PIN or fingerprint, as an alternative to the password. Recovery key also as a QR code."
+      ],
+      [
         "USB protection",
         "Blocks autorun and fake keyboard devices, antivirus check on insertion, writing only to company drives."
       ],
@@ -148,7 +156,7 @@
       ],
       [
         "Works everywhere",
-        "Standard VeraCrypt format, 9 languages plus new ones as XML, always on in the menu bar."
+        "Standard VeraCrypt format, 9 languages plus new ones as XML, always on in the menu bar. On the Mac, Time Machine disks are ignored: backups start right away."
       ]
     ],
     "shot_home": "Home screen",
@@ -254,6 +262,10 @@
         "Les clés de l'entreprise s'ouvrent toutes seules sur ses ordinateurs et restent illisibles ailleurs."
       ],
       [
+        "Clés de sécurité",
+        "Ouvrez les lecteurs avec une clé FIDO2 (YubiKey, Feitian, Token2, Nitrokey…) et son PIN ou empreinte, en alternative au mot de passe. Clé de récupération aussi en QR code."
+      ],
+      [
         "Protection USB",
         "Blocage de l'exécution automatique et des faux claviers, contrôle antivirus à l'insertion, écriture uniquement sur les supports de l'entreprise."
       ],
@@ -263,7 +275,7 @@
       ],
       [
         "Fonctionne partout",
-        "Format VeraCrypt standard, 9 langues et de nouvelles en XML, toujours actif dans la barre des menus."
+        "Format VeraCrypt standard, 9 langues et de nouvelles en XML, toujours actif dans la barre des menus. Sur Mac, les disques Time Machine sont ignorés : les sauvegardes démarrent tout de suite."
       ]
     ],
     "shot_home": "Écran d'accueil",
@@ -369,6 +381,10 @@
         "Las memorias de la empresa se abren solas en sus equipos y son ilegibles en cualquier otro."
       ],
       [
+        "Llaves de seguridad",
+        "Abre las unidades con una llave FIDO2 (YubiKey, Feitian, Token2, Nitrokey…) y su PIN o huella, como alternativa a la contraseña. Clave de recuperación también como código QR."
+      ],
+      [
         "Protección USB",
         "Bloqueo de la ejecución automática y de falsos teclados, control antivirus al conectar, escritura solo en las unidades de la empresa."
       ],
@@ -378,7 +394,7 @@
       ],
       [
         "Funciona en todas partes",
-        "Formato VeraCrypt estándar, 9 idiomas y otros nuevos en XML, siempre activo en la barra de menús."
+        "Formato VeraCrypt estándar, 9 idiomas y otros nuevos en XML, siempre activo en la barra de menús. En el Mac, los discos de Time Machine se ignoran: las copias empiezan enseguida."
       ]
     ],
     "shot_home": "Pantalla de inicio",
@@ -484,6 +500,10 @@
         "Firmenlaufwerke öffnen sich auf Firmencomputern von selbst und bleiben anderswo unlesbar."
       ],
       [
+        "Sicherheitsschlüssel",
+        "Laufwerke mit einem FIDO2-Schlüssel (YubiKey, Feitian, Token2, Nitrokey…) und dessen PIN oder Fingerabdruck öffnen – alternativ zum Passwort. Wiederherstellungsschlüssel auch als QR-Code."
+      ],
+      [
         "USB-Schutz",
         "Blockiert Autostart und falsche Tastaturgeräte, Virenprüfung beim Anschließen, Schreiben nur auf Firmenlaufwerke."
       ],
@@ -493,7 +513,7 @@
       ],
       [
         "Läuft überall",
-        "Standard-VeraCrypt-Format, 9 Sprachen plus neue als XML, immer aktiv in der Menüleiste."
+        "Standard-VeraCrypt-Format, 9 Sprachen plus neue als XML, immer aktiv in der Menüleiste. Auf dem Mac werden Time-Machine-Volumes ignoriert: Backups starten sofort."
       ]
     ],
     "shot_home": "Startseite",
@@ -599,6 +619,10 @@
         "Корпоративные носители открываются сами на компьютерах организации и нечитаемы в других местах."
       ],
       [
+        "Ключи безопасности",
+        "Открывайте диски ключом FIDO2 (YubiKey, Feitian, Token2, Nitrokey…) с PIN-кодом или отпечатком вместо пароля. Ключ восстановления также в виде QR-кода."
+      ],
+      [
         "Защита USB",
         "Блокировка автозапуска и поддельных клавиатур, антивирусная проверка при подключении, запись только на носители организации."
       ],
@@ -608,7 +632,7 @@
       ],
       [
         "Работает везде",
-        "Стандартный формат VeraCrypt, 9 языков и новые в XML, всегда активен в строке меню."
+        "Стандартный формат VeraCrypt, 9 языков и новые в XML, всегда активен в строке меню. На Mac диски Time Machine игнорируются: резервное копирование начинается сразу."
       ]
     ],
     "shot_home": "Начальный экран",
@@ -714,6 +738,10 @@
         "تُفتح وحدات المؤسسة تلقائيًا على أجهزتها وتبقى غير مقروءة في أي مكان آخر."
       ],
       [
+        "مفاتيح الأمان",
+        "افتح الوحدات بمفتاح FIDO2 ‏(YubiKey وFeitian وToken2 وNitrokey…) مع رمز PIN أو البصمة، بديلاً عن كلمة المرور. مفتاح الاسترداد متاح أيضاً كرمز QR."
+      ],
+      [
         "حماية USB",
         "منع التشغيل التلقائي ولوحات المفاتيح المزيفة، وفحص مضاد للفيروسات عند التوصيل، والكتابة على وحدات المؤسسة فقط."
       ],
@@ -723,7 +751,7 @@
       ],
       [
         "يعمل في كل مكان",
-        "تنسيق VeraCrypt قياسي، 9 لغات ولغات جديدة بملفات XML، يعمل دائمًا في شريط القوائم."
+        "تنسيق VeraCrypt قياسي، 9 لغات ولغات جديدة بملفات XML، يعمل دائمًا في شريط القوائم. على Mac تُتجاهل أقراص Time Machine: يبدأ النسخ الاحتياطي فوراً."
       ]
     ],
     "shot_home": "الشاشة الرئيسية",
@@ -829,6 +857,10 @@
         "公司驱动器在公司电脑上自动打开,在其他地方无法读取。"
       ],
       [
+        "安全密钥",
+        "使用 FIDO2 密钥（YubiKey、飞天 Feitian、Token2、Nitrokey…）及其 PIN 或指纹打开驱动器，可代替密码。恢复密钥还提供二维码。"
+      ],
+      [
         "USB 防护",
         "阻止自动运行和伪装键盘设备,插入时进行病毒检查,仅允许写入公司驱动器。"
       ],
@@ -838,7 +870,7 @@
       ],
       [
         "随处可用",
-        "标准 VeraCrypt 格式,9 种语言并可用 XML 添加,常驻菜单栏。"
+        "标准 VeraCrypt 格式,9 种语言并可用 XML 添加,常驻菜单栏。 在 Mac 上会忽略时间机器磁盘：备份立即开始。"
       ]
     ],
     "shot_home": "主页",
@@ -944,6 +976,10 @@
         "社内ドライブは社内コンピューターで自動的に開き、それ以外では読めません。"
       ],
       [
+        "セキュリティキー",
+        "FIDO2 キー（YubiKey、Feitian、Token2、Nitrokey など）と PIN または指紋で、パスワードの代わりにドライブを開けます。回復キーは QR コードでも保存できます。"
+      ],
+      [
         "USB 保護",
         "自動実行と偽キーボードをブロックし、接続時にウイルス検査、社内ドライブにのみ書き込みを許可。"
       ],
@@ -953,7 +989,7 @@
       ],
       [
         "どこでも動作",
-        "標準の VeraCrypt 形式、9 言語と XML による追加言語、メニューバーで常駐。"
+        "標準の VeraCrypt 形式、9 言語と XML による追加言語、メニューバーで常駐。 Mac では Time Machine ディスクを無視するため、バックアップがすぐに始まります。"
       ]
     ],
     "shot_home": "ホーム画面",

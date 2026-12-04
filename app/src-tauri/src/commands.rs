@@ -281,14 +281,62 @@ pub async fn change_password(
     old_password: String,
     new_password: String,
     keyfile: Option<String>,
-) -> CmdResult<()> {
+) -> CmdResult<Value> {
     let _g = acquire(&state)?;
     let keyfile = match keyfile.filter(|k| !k.is_empty()) {
         Some(p) => Some(read_keyfile(&p)?),
         None => None,
     };
-    privileged(&app, Request::ChangePassword { target, old_password, new_password, keyfile }).await?;
-    Ok(())
+    privileged(&app, Request::ChangePassword { target, old_password, new_password, keyfile }).await
+}
+
+// ---------------------------------------------------------------- chiavette di sicurezza FIDO2
+
+#[tauri::command]
+pub async fn fido_unlock(app: AppHandle, state: State<'_, AppState>, target: String, pin: Option<String>) -> CmdResult<UnlockResult> {
+    let _g = acquire(&state)?;
+    let (uid, gid) = ids();
+    let v = privileged(&app, Request::FidoUnlock { target: target.clone(), pin, uid, gid }).await?;
+    finish_unlock(&app, &state, target, v)
+}
+
+#[tauri::command]
+pub async fn fido_enroll(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    target: String,
+    password: String,
+    keyfile: Option<String>,
+    pin: Option<String>,
+    label: String,
+) -> CmdResult<Value> {
+    let _g = acquire(&state)?;
+    let keyfile = match keyfile.filter(|k| !k.is_empty()) {
+        Some(p) => Some(read_keyfile(&p)?),
+        None => None,
+    };
+    privileged(&app, Request::FidoEnroll { target, password, keyfile, pin, label }).await
+}
+
+#[tauri::command]
+pub async fn fido_remove(app: AppHandle, state: State<'_, AppState>, target: String, id: String) -> CmdResult<Value> {
+    let _g = acquire(&state)?;
+    privileged(&app, Request::FidoRemove { target, id }).await
+}
+
+#[tauri::command]
+pub async fn fido_devices(app: AppHandle) -> CmdResult<Value> {
+    privileged(&app, Request::FidoDevices).await
+}
+
+/// QR code (SVG) di un testo, es. la chiave di ripristino da salvare con il telefono.
+#[tauri::command]
+pub fn qr_svg(text: String) -> CmdResult<String> {
+    use qrcode::render::svg;
+    let code = qrcode::QrCode::with_error_correction_level(text.as_bytes(), qrcode::EcLevel::M).map_err(e)?;
+    let out = code.render::<svg::Color>().min_dimensions(180, 180).quiet_zone(true).dark_color(svg::Color("#0b1f3a")).light_color(svg::Color("#ffffff")).build();
+    // Solo l'elemento <svg> (senza prologo XML), per inserirlo nella pagina.
+    Ok(out.find("<svg").map(|i| out[i..].to_string()).unwrap_or(out))
 }
 
 /// Uso personale: salva una copia del keyfile (profilo Massimo) nel percorso scelto.
@@ -810,5 +858,19 @@ pub async fn sync_policy(app: &AppHandle) {
             let _ = app.emit("policy-changed", ());
         }
         let _ = app.emit("server-synced", ());
+    }
+}
+
+#[cfg(test)]
+mod qr_tests {
+    /// QR della chiave di ripristino; con KRIPTA_QR_OUT scrive l'esempio per le schermate del manuale.
+    #[test]
+    fn qr_svg_renders() {
+        let key = "482913-057316-940275-318462-907153-824690-173548-206915";
+        let svg = super::qr_svg(key.into()).unwrap();
+        assert!(svg.starts_with("<svg") && svg.contains("#0b1f3a"));
+        if let Ok(p) = std::env::var("KRIPTA_QR_OUT") {
+            std::fs::write(p, svg).unwrap();
+        }
     }
 }

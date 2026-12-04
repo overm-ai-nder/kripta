@@ -10,6 +10,7 @@ mod config;
 mod devices;
 mod engine;
 mod escrow_client;
+mod fido;
 mod helper;
 mod languages;
 mod partition;
@@ -273,6 +274,11 @@ fn run_gui(start_hidden: bool) {
             commands::recover,
             commands::probe,
             commands::change_password,
+            commands::fido_unlock,
+            commands::fido_enroll,
+            commands::fido_remove,
+            commands::fido_devices,
+            commands::qr_svg,
             commands::retry_pending,
             commands::open_path,
             commands::partition_options,

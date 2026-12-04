@@ -24,6 +24,7 @@
     <li><span class="n">11</span>Messaggi e soluzione dei problemi</li>
     <li><span class="n">12</span>Domande frequenti</li>
     <li><span class="n">13</span>Novità della versione 2.0<span class="d">ruoli, profili, sblocco automatico, protezione USB</span></li>
+    <li><span class="n">14</span>Novità della versione 2.1<span class="d">chiavette di sicurezza, QR code, Time Machine</span></li>
     <li><span class="n">A</span>Appendice per l'IT<span class="d">pacchetti, configurazione firmata, lingue</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -406,16 +407,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>Novità della versione 2.1</h2>
+  <h3>Chiavette di sicurezza (YubiKey e simili)</h3>
+  <p>Puoi aprire un'unità con una <b>chiavetta di sicurezza FIDO2</b> invece di digitare la password: YubiKey, Feitian, Token2, Nitrokey, SoloKeys, Google Titan e altri modelli, anche con lettore di impronte. La chiavetta deve supportare l'estensione <code>hmac-secret</code> (quasi tutti i modelli FIDO2 recenti) e avere un <b>PIN</b> o un'<b>impronta</b> registrata: il solo tocco non basta. La chiavetta è facoltativa e <b>la password resta sempre valida</b>.</p>
+  <ol>
+    <li>Nella finestra principale, accanto all'unità bloccata, premi <span class="ui">Chiavette</span>.</li>
+    <li>Collega la chiavetta e premi <span class="ui">Controlla</span>: Kripta mostra il modello e se ha un PIN o un'impronta.</li>
+    <li>Inserisci la password attuale dell'unità, il PIN della chiavetta (vuoto se usi l'impronta) e, se vuoi, un nome.</li>
+    <li>Premi <span class="ui">Registra la chiavetta</span> e tocca la chiavetta due volte quando richiesto.</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>Chiavette registrate su un'unità e registrazione di una nuova chiavetta.</figcaption></figure>
+  <p>Da quel momento, quando colleghi l'unità, la finestra di sblocco offre <span class="ui">Sblocca con la chiavetta</span>: inserisci il PIN (o appoggia il dito sul sensore) e tocca la chiavetta. L'unità si apre anche su altri computer con Kripta, perché i dati necessari sono sull'unità; il segreto invece non esce mai dalla chiavetta.</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>Sblocco con la chiavetta di sicurezza.</figcaption></figure>
+  <ul>
+    <li>Puoi registrare fino a <b>4 chiavette</b> per unità: tienine una di riserva in un posto sicuro.</li>
+    <li>Se perdi una chiavetta, apri l'unità con la password e premi <span class="ui">Rimuovi</span> accanto alla chiavetta persa.</li>
+    <li>Dopo un <b>cambio password</b> o un <b>recupero</b> le chiavette registrate vengono rimosse, perché custodivano la vecchia password: registrale di nuovo.</li>
+    <li>Sui computer aziendali le chiavette si usano solo se l'azienda le consente; le unità con sblocco automatico non ne hanno bisogno.</li>
+  </ul>
+  <h3>Chiave di ripristino con QR code</h3>
+  <p>In uso personale, accanto alla chiave di ripristino Kripta mostra un <b>QR code</b>: inquadralo con la fotocamera del telefono per salvare la chiave nel gestore di password o in una nota protetta. Non serve un'app dedicata. Così l'accesso ai dati si basa su tre elementi indipendenti: la password, le chiavette registrate e la chiave di ripristino.</p>
+  <h3>Mac: dischi Time Machine</h3>
+  <p>Sul Mac Kripta riconosce i dischi di backup Time Machine (anche cifrati) e li <b>ignora</b>: nessuna richiesta di password, nessun controllo antivirus e nessuna sola lettura, così i backup partono subito. Nell'elenco della cifratura il disco ha l'etichetta <span class="ui">Time Machine</span> e non si può selezionare. Sui computer aziendali l'Help Desk decide se ignorarli sempre, solo se cifrati, oppure trattarli come le altre unità USB.</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Il disco Time Machine è visibile ma non selezionabile.</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>Appendice per l'IT</h2>
   <h3>Pacchetti</h3>
   <table>
     <thead><tr><th style="width:22%">Sistema</th><th style="width:38%">Pacchetto</th><th>Note</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contiene gli MSI ufficiali di VeraCrypt (x64 e ARM64). L'app si avvia con privilegi di amministratore.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contiene VeraCrypt (versioni FUSE-T e macFUSE) e FUSE-T, che non richiede estensioni del kernel.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contiene VeraCrypt per Ubuntu 22.04/24.04 e Debian 12/13; per le altre versioni Kripta scarica il pacchetto verificato.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contiene VeraCrypt per Fedora 44; installare anche <code>exfatprogs</code>.</td></tr>
-      <tr><td>Altre distribuzioni</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Eseguibile portabile.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Contiene gli MSI ufficiali di VeraCrypt (x64 e ARM64). L'app si avvia con privilegi di amministratore.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Contiene VeraCrypt (versioni FUSE-T e macFUSE) e FUSE-T, che non richiede estensioni del kernel.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Contiene VeraCrypt per Ubuntu 22.04/24.04 e Debian 12/13; per le altre versioni Kripta scarica il pacchetto verificato.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Contiene VeraCrypt per Fedora 44; installare anche <code>exfatprogs</code>.</td></tr>
+      <tr><td>Altre distribuzioni</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Eseguibile portabile.</td></tr>
     </tbody>
   </table>
   <h3>Configurazione firmata</h3>

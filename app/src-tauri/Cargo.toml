@@ -33,6 +33,8 @@ pgp = "0.21"
 sha2 = "0.10"
 hex = "0.4"
 roxmltree = "0.21"
+ctap-hid-fido2 = "3.6"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

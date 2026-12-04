@@ -421,3 +421,50 @@ Kripta scrive solo valori propri (es. `KriptaHID`) e li rimuove disattivando il 
 * In modalità password (senza sblocco automatico) un utente che conosce la password di un'unità aziendale e ha diritti di scrittura
   raw potrebbe imitarne il blocco su un'altra unità VeraCrypt con la stessa password: per la protezione dalla fuga di dati si
   consiglia di attivare lo sblocco automatico insieme a «solo unità aziendali».
+
+## 13. Versione 2.1 — chiavette di sicurezza FIDO2, QR code, dischi Time Machine
+
+### 13.1 Chiavette FIDO2 in alternativa alla password (`kripta-core/src/fidoblock.rs`, `app/src-tauri/src/fido.rs`)
+* Blocco di 4 KiB all'offset **2560** (zona riservata del header VeraCrypt, dopo slot 512 e blocco organizzazione 1536): magic
+  `KRIPTAF\x01`, lunghezza, JSON con sale `hmac-secret` dell'unità (32 byte) e fino a **4** voci (ID breve, nome, data, ID credenziale,
+  nonce, segreto cifrato). Senza voci la zona è azzerata.
+* Credenziale **non residente** (nessuno spazio occupato sulla chiavetta), RP ID `kripta.local`, estensione `hmac-secret`,
+  **verifica utente obbligatoria** (PIN o impronta; il solo tocco produce un segreto diverso, `CredRandomWithoutUV`). L'asserzione
+  usa la lista delle credenziali dell'unità e un unico sale; si verifica il flag UV della risposta.
+* Segreto cifrato = password del volume + keyfile (Massimo) in JSON; chiave `HKDF-SHA256(hmac-secret, salt = ID volume,
+  info "kripta-fido-v1")`, **ChaCha20-Poly1305**, dati associati `ID volume || ID credenziale`. Il header VeraCrypt non cambia:
+  la password resta valida e l'unità resta apribile con VeraCrypt standard.
+* Il dialogo CTAP2 (crate `ctap-hid-fido2`, HID diretto) avviene nel **processo privilegiato**: su Windows l'accesso HID alle
+  chiavette FIDO è riservato agli amministratori, su Linux non servono regole udev. Il PIN arriva dall'interfaccia come la password.
+* Cambio password e recupero azzerano il blocco (le voci custodiscono la vecchia password); se la password è stata cambiata con
+  VeraCrypt, lo sblocco con chiavetta fallisce con `err.fido_stale`.
+* Criterio aziendale `allow_security_keys` (predefinito falso): senza, registrazione e sblocco con chiavetta sono rifiutati sulle
+  postazioni aziendali. Unità con sblocco automatico: registrazione rifiutata. Uso personale: sempre consentito.
+* Compatibilità della firma dei criteri: i nuovi campi (`time_machine`, `allow_security_keys`) sono omessi dal JSON firmato quando
+  valgono il predefinito, così i client 2.0.x verificano ancora i criteri firmati da un server 2.1.
+
+### 13.2 QR code della chiave di ripristino
+* Uso personale: comando `qr_svg` (crate `qrcode`, SVG generato localmente, correzione M) mostrato accanto alla chiave di 48 cifre.
+  Nessuna app dedicata: la fotocamera del telefono passa il testo al gestore di password.
+
+### 13.3 Dischi Time Machine (macOS, `devices/macos.rs`)
+* Rilevamento: ruolo APFS `Backup` dei volumi (`diskutil apfs list -plist`, funziona anche con disco bloccato) e, per i dischi
+  HFS+, punti di montaggio delle destinazioni locali (`tmutil destinationinfo -X`, solo se c'è un volume esterno non APFS montato).
+* Le partizioni APFS esterne prendono nome, montaggio e ruolo dai volumi del contenitore sintetizzato: prima apparivano «senza
+  file system» (quindi possibili unità Kripta: richiesta di password all'inserimento) e i loro volumi sfuggivano al controllo
+  antivirus e alla sola lettura. La sola lettura su macOS ora lavora per punto di montaggio (`diskutil info <mp>` → identificatore).
+* Criterio `time_machine`: `ignore` (predefinito), `ignore_encrypted`, `control`. Un disco Time Machine non è mai cifrabile
+  (controllo anche nel processo privilegiato, `err.time_machine`).
+
+### 13.4 Verifiche eseguite
+* Disco Time Machine reale (APFS cifrato, USB): rilevato con ruolo Backup e cifratura, non più candidato Kripta.
+* Ciclo completo delle chiavette su file con **autenticatore software** (stessa semantica di `hmac-secret`): registrazione con PIN e
+  con «impronta», PIN mancante/errato, password errata, chiavetta estranea, entrambe le chiavette aprono password + keyfile, la
+  password resta valida, cambio password e azzeramento, slot di ripristino intatto. Firma dei criteri con i nuovi campi.
+
+### 13.5 Limiti noti
+* **Nessuna chiavetta fisica collaudata in questo ambiente**: il dialogo CTAP2 reale (YubiKey, Feitian, Token2…) va collaudato su
+  macOS, Windows e Linux, comprese le chiavette biometriche (verifica integrata senza PIN) e il ricorso al PIN dopo impronte errate.
+* Con più chiavette collegate insieme Kripta chiede di lasciarne una sola.
+* Il PIN viaggia verso il processo privilegiato come la password (socket locale / servizio): mai salvato.
+

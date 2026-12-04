@@ -19,6 +19,28 @@ pub enum Request {
         #[serde(default)]
         keyfile: Option<String>,
     },
+    /// Sblocco con una chiavetta di sicurezza FIDO2 registrata (PIN vuoto = impronta).
+    FidoUnlock {
+        target: String,
+        #[serde(default)]
+        pin: Option<String>,
+        uid: u32,
+        gid: u32,
+    },
+    /// Registra la chiavetta collegata sull'unità (serve la password attuale).
+    FidoEnroll {
+        target: String,
+        password: String,
+        #[serde(default)]
+        keyfile: Option<String>,
+        #[serde(default)]
+        pin: Option<String>,
+        label: String,
+    },
+    /// Rimuove una chiavetta registrata.
+    FidoRemove { target: String, id: String },
+    /// Chiavette collegate e loro caratteristiche.
+    FidoDevices,
     /// Postazione aziendale: sblocco senza password (password chiesta al server, o in cache).
     AutoUnlock { target: String, uid: u32, gid: u32 },
     /// Uso personale: copia del keyfile di un volume Massimo, da salvare dove l'utente sceglie.
@@ -105,6 +127,9 @@ pub struct KeyEscrowResult {
     /// Il volume richiede un keyfile (profilo Massimo).
     #[serde(default)]
     pub keyfile: bool,
+    /// Chiavette di sicurezza rimosse perché custodivano la vecchia password (recupero).
+    #[serde(default)]
+    pub fido_cleared: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -136,4 +161,17 @@ pub struct ProbeResult {
     /// Si apre senza password sui PC aziendali.
     #[serde(default)]
     pub auto_unlock: bool,
+    /// Chiavette di sicurezza registrate.
+    #[serde(default)]
+    pub fido_keys: Vec<FidoKeySummary>,
+    /// Chiavette consentite su questa postazione (criterio aziendale).
+    #[serde(default)]
+    pub fido_allowed: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FidoKeySummary {
+    pub id: String,
+    pub label: String,
+    pub created_unix: u64,
 }

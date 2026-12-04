@@ -24,6 +24,7 @@
     <li><span class="n">11</span>メッセージとトラブルシューティング</li>
     <li><span class="n">12</span>よくある質問</li>
     <li><span class="n">13</span>バージョン 2.0 の新機能<span class="d">役割、プロファイル、自動ロック解除、USB 保護</span></li>
+    <li><span class="n">14</span>バージョン 2.1 の新機能<span class="d">セキュリティキー、QR コード、Time Machine</span></li>
     <li><span class="n">A</span>IT 部門向け付録<span class="d">パッケージ、署名付き構成、言語</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -394,16 +395,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>バージョン 2.1 の新機能</h2>
+  <h3>セキュリティキー（YubiKey など）</h3>
+  <p>パスワードを入力する代わりに <b>FIDO2 セキュリティキー</b>でドライブを開けます。YubiKey、Feitian、Token2、Nitrokey、SoloKeys、Google Titan などのモデルに対応し、指紋センサー付きのものも使えます。キーは <code>hmac-secret</code> 拡張に対応し（最近の FIDO2 モデルのほとんど）、<b>PIN</b> または登録済みの<b>指紋</b>が必要です。タッチだけでは開けません。キーは任意で、<b>パスワードは常に有効なまま</b>です。</p>
+  <ol>
+    <li>メインウィンドウで、ロックされたドライブの横にある <span class="ui">キー</span> を押します。</li>
+    <li>キーを接続して <span class="ui">確認</span> を押すと、Kripta がモデルと PIN・指紋の有無を表示します。</li>
+    <li>ドライブの現在のパスワード、キーの PIN（指紋を使う場合は空欄）、必要なら名前を入力します。</li>
+    <li><span class="ui">キーを登録</span> を押し、求められたらキーに 2 回触れます。</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>ドライブに登録されたキーと新しいキーの登録。</figcaption></figure>
+  <p>以後、ドライブを接続するとロック解除ウィンドウに <span class="ui">キーでロック解除</span> が表示されます。PIN を入力し（またはセンサーに指を置き）、キーに触れてください。必要なデータはドライブ上にあるため、Kripta を入れた他のコンピューターでも開けます。秘密情報そのものがキーの外に出ることはありません。</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>セキュリティキーでのロック解除。</figcaption></figure>
+  <ul>
+    <li>1 台のドライブに最大 <b>4 個のキー</b>を登録できます。予備のキーを安全な場所に保管してください。</li>
+    <li>キーを紛失したら、パスワードでドライブを開き、紛失したキーの横の <span class="ui">削除</span> を押します。</li>
+    <li><b>パスワード変更</b>や<b>回復</b>の後は、古いパスワードを保持していたため登録済みのキーが削除されます。再登録してください。</li>
+    <li>会社のコンピューターでは、会社が許可している場合のみキーを使えます。自動ロック解除のドライブには不要です。</li>
+  </ul>
+  <h3>QR コード付きの回復キー</h3>
+  <p>個人利用では、回復キーの横に <b>QR コード</b>が表示されます。スマートフォンのカメラで読み取ると、パスワードマネージャーや保護されたメモにキーを保存できます。専用アプリは不要です。データへのアクセスは、パスワード、登録済みのキー、回復キーという 3 つの独立した要素で守られます。</p>
+  <h3>Mac：Time Machine ディスク</h3>
+  <p>Mac では、Kripta は Time Machine のバックアップディスク（暗号化されたものも）を認識して<b>無視</b>します。パスワードの要求、ウイルスチェック、読み取り専用化を行わないため、バックアップはすぐに始まります。暗号化の一覧ではディスクに <span class="ui">Time Machine</span> のラベルが付き、選択できません。会社のコンピューターでは、常に無視する、暗号化されている場合のみ無視する、他の USB ドライブと同様に扱う、のいずれかをヘルプデスクが決めます。</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Time Machine ディスクは表示されますが選択できません。</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>IT 部門向け付録</h2>
   <h3>パッケージ</h3>
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>

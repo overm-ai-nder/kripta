@@ -24,6 +24,7 @@
     <li><span class="n">11</span>Mensajes y solución de problemas</li>
     <li><span class="n">12</span>Preguntas frecuentes</li>
     <li><span class="n">13</span>Novedades de la versión 2.0<span class="d">roles, perfiles, desbloqueo automático, protección USB</span></li>
+    <li><span class="n">14</span>Novedades de la versión 2.1<span class="d">llaves de seguridad, código QR, Time Machine</span></li>
     <li><span class="n">A</span>Apéndice para TI<span class="d">paquetes, configuración firmada, idiomas</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -404,16 +405,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>Novedades de la versión 2.1</h2>
+  <h3>Llaves de seguridad (YubiKey y similares)</h3>
+  <p>Puedes abrir una unidad con una <b>llave de seguridad FIDO2</b> en lugar de escribir la contraseña: YubiKey, Feitian, Token2, Nitrokey, SoloKeys, Google Titan y otros modelos, también con lector de huellas. La llave debe admitir la extensión <code>hmac-secret</code> (casi todos los modelos FIDO2 recientes) y tener un <b>PIN</b> o una <b>huella</b> registrada: no basta con tocarla. La llave es opcional y <b>la contraseña sigue siendo siempre válida</b>.</p>
+  <ol>
+    <li>En la ventana principal, junto a la unidad bloqueada, pulsa <span class="ui">Llaves</span>.</li>
+    <li>Conecta la llave y pulsa <span class="ui">Comprobar</span>: Kripta muestra el modelo y si tiene PIN o huella.</li>
+    <li>Introduce la contraseña actual de la unidad, el PIN de la llave (vacío si usas huella) y, si quieres, un nombre.</li>
+    <li>Pulsa <span class="ui">Registrar la llave</span> y toca la llave dos veces cuando se te pida.</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>Llaves registradas en una unidad y registro de una nueva llave.</figcaption></figure>
+  <p>A partir de entonces, al conectar la unidad, la ventana de desbloqueo ofrece <span class="ui">Desbloquear con la llave</span>: introduce el PIN (o apoya el dedo en el sensor) y toca la llave. La unidad también se abre en otros equipos con Kripta, porque los datos necesarios están en la unidad; el secreto, en cambio, nunca sale de la llave.</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>Desbloqueo con la llave de seguridad.</figcaption></figure>
+  <ul>
+    <li>Puedes registrar hasta <b>4 llaves</b> por unidad: guarda una de repuesto en un lugar seguro.</li>
+    <li>Si pierdes una llave, abre la unidad con la contraseña y pulsa <span class="ui">Quitar</span> junto a la llave perdida.</li>
+    <li>Tras un <b>cambio de contraseña</b> o una <b>recuperación</b> se quitan las llaves registradas, porque guardaban la contraseña anterior: regístralas de nuevo.</li>
+    <li>En los equipos de empresa las llaves solo se usan si la empresa lo permite; las unidades con desbloqueo automático no las necesitan.</li>
+  </ul>
+  <h3>Clave de recuperación con código QR</h3>
+  <p>En uso personal, Kripta muestra un <b>código QR</b> junto a la clave de recuperación: escanéalo con la cámara del teléfono para guardar la clave en un gestor de contraseñas o en una nota protegida. No hace falta una aplicación específica. Así el acceso a los datos se basa en tres elementos independientes: la contraseña, las llaves registradas y la clave de recuperación.</p>
+  <h3>Mac: discos de Time Machine</h3>
+  <p>En el Mac, Kripta reconoce los discos de copia de seguridad de Time Machine (también cifrados) y los <b>ignora</b>: sin petición de contraseña, sin análisis antivirus y sin solo lectura, así las copias empiezan enseguida. En la lista de cifrado el disco lleva la etiqueta <span class="ui">Time Machine</span> y no se puede seleccionar. En los equipos de empresa el Help Desk decide si ignorarlos siempre, solo si están cifrados, o tratarlos como las demás unidades USB.</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>El disco de Time Machine es visible pero no se puede seleccionar.</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>Apéndice para TI</h2>
   <h3>Paquetes</h3>
   <table>
     <thead><tr><th style="width:22%">Sistema</th><th style="width:38%">Paquete</th><th>Notas</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contiene los MSI oficiales de VeraCrypt (x64 y ARM64). La aplicación se inicia con permisos de administrador.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contiene VeraCrypt (versiones FUSE-T y macFUSE) y FUSE-T, que no requiere extensiones del kernel.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contiene VeraCrypt para Ubuntu 22.04/24.04 y Debian 12/13; para otras versiones Kripta descarga el paquete verificado.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contiene VeraCrypt para Fedora 44; instalar también <code>exfatprogs</code>.</td></tr>
-      <tr><td>Otras distribuciones</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Ejecutable portátil.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Contiene los MSI oficiales de VeraCrypt (x64 y ARM64). La aplicación se inicia con permisos de administrador.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Contiene VeraCrypt (versiones FUSE-T y macFUSE) y FUSE-T, que no requiere extensiones del kernel.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Contiene VeraCrypt para Ubuntu 22.04/24.04 y Debian 12/13; para otras versiones Kripta descarga el paquete verificado.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Contiene VeraCrypt para Fedora 44; instalar también <code>exfatprogs</code>.</td></tr>
+      <tr><td>Otras distribuciones</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Ejecutable portátil.</td></tr>
     </tbody>
   </table>
   <h3>Configuración firmada</h3>

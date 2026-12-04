@@ -123,7 +123,8 @@ function renderKriptaList() {
     } else {
       const u = el('button', 'btn primary small', t('unlock.go')); u.onclick = () => tryUnlock(tg);
       const c = el('button', 'btn ghost small', t('chg.title')); c.onclick = () => openChange(tg);
-      btns.append(c, u);
+      const k = el('button', 'btn ghost small', t('fido.manage')); k.onclick = () => openFido(tg);
+      btns.append(k, c, u);
     }
     row.append(icon, info, tag, btns);
     list.append(row);
@@ -349,6 +350,13 @@ function openUnlock(tg) {
   $('unlock-name').textContent = `${tg.model || t('dev.drive')} · ${fmtSize(tg.size)} · ${tg.path}`;
   $('unlock-pw').value = ''; $('unlock-err').textContent = ''; $('unlock-go').disabled = false;
   $('unlock-kf').value = ''; $('unlock-kf-row').classList.add('hidden');
+  $('unlock-fido').classList.add('hidden'); $('unlock-pin').value = ''; $('unlock-fido-st').textContent = '';
+  // Chiavette registrate? (solo con il servizio attivo, per non chiedere privilegi a ogni apertura)
+  if (status?.service) {
+    invoke('probe', { target: tg.path }).then((r) => {
+      if (dlgTarget === tg && r.kripta && r.fido_allowed && (r.fido_keys || []).length) $('unlock-fido').classList.remove('hidden');
+    }).catch(() => {});
+  }
   if (!$('dlg-unlock').open) $('dlg-unlock').showModal();
   setTimeout(() => $('unlock-pw').focus(), 50);
 }
@@ -375,6 +383,101 @@ $('unlock-kf-pick').onclick = async () => {
   if (path) $('unlock-kf').value = path;
 };
 $('unlock-forgot').onclick = () => { $('dlg-unlock').close(); openRecover(dlgTarget); };
+
+/* ------------------------------------------------------------- Chiavette di sicurezza (FIDO2) */
+
+// Messaggi di avanzamento della chiavetta ("tocca la chiavetta…") nel dialogo aperto.
+let fidoStatusEl = null;
+$('unlock-fido-go').onclick = async () => {
+  const b = $('unlock-fido-go'); b.disabled = true; $('unlock-go').disabled = true;
+  $('unlock-err').textContent = ''; fidoStatusEl = $('unlock-fido-st'); fidoStatusEl.textContent = t('prog.fido_touch');
+  try {
+    const r = await invoke('fido_unlock', { target: dlgTarget.path, pin: $('unlock-pin').value || null });
+    if (r.readonly) readonlyUnlocked.add(dlgTarget.path); else readonlyUnlocked.delete(dlgTarget.path);
+    $('dlg-unlock').close(); refreshDevices();
+    if (r.readonly) alert(t('unlock.readonly'));
+  } catch (e) { $('unlock-err').textContent = errText(e); fidoStatusEl.textContent = ''; }
+  finally { $('unlock-pin').value = ''; b.disabled = false; $('unlock-go').disabled = false; fidoStatusEl = null; }
+};
+
+function fidoDevText(r) {
+  if (!r || !r.count) return t('fido.connected_none');
+  if (r.count > 1) return t('fido.connected_many');
+  const d = r.detail || r.keys[0] || {};
+  const caps = [];
+  if (r.detail) {
+    if (!d.hmac_secret) caps.push(t('fido.cap_nohmac'));
+    else {
+      if (d.pin_set) caps.push(t('fido.cap_pin'));
+      if (d.builtin_uv) caps.push(t('fido.cap_bio'));
+      if (!d.pin_set && !d.builtin_uv) caps.push(t('fido.cap_nouv'));
+    }
+  }
+  return t('fido.connected', d.product || 'FIDO2') + (caps.length ? ' · ' + caps.join(' · ') : '');
+}
+async function fidoCheckDevice() {
+  $('fido-dev').textContent = '…';
+  try { $('fido-dev').textContent = fidoDevText(await invoke('fido_devices')); }
+  catch (e) { $('fido-dev').textContent = errText(e); }
+}
+async function fidoRefresh() {
+  const list = $('fido-list'); list.replaceChildren();
+  let r;
+  try { r = await invoke('probe', { target: dlgTarget.path }); } catch (e) { $('fido-err').textContent = errText(e); return; }
+  if (!r.kripta) { $('fido-err').textContent = t('rec.not_kripta'); return; }
+  $('fido-policy').classList.toggle('hidden', !!r.fido_allowed);
+  $('fido-add').classList.toggle('hidden', !r.fido_allowed || r.auto_unlock);
+  $('fido-go').classList.toggle('hidden', !r.fido_allowed || r.auto_unlock);
+  $('fido-kf-row').classList.toggle('hidden', !(r.keyfile && !r.keyfile_local));
+  if (r.auto_unlock) list.append(el('p', 'muted small', t('err.fido_auto_unlock')));
+  const keys = r.fido_keys || [];
+  if (!keys.length && !r.auto_unlock) list.append(el('p', 'muted small', t('fido.none')));
+  for (const k of keys) {
+    const row = el('div', 'fido-item');
+    const info = el('div', 'info');
+    info.append(el('div', 'name', '🔑 ' + (k.label || k.id)), el('div', 'meta muted small', `${k.id} · ${t('fido.added_on', k.created_unix)}`));
+    const rm = el('button', 'btn ghost small', t('fido.remove')); rm.type = 'button';
+    rm.onclick = async () => {
+      if (!confirm(t('fido.remove_confirm', k.label || k.id))) return;
+      rm.disabled = true; $('fido-err').textContent = ''; $('fido-ok').textContent = '';
+      try { await invoke('fido_remove', { target: dlgTarget.path, id: k.id }); $('fido-ok').textContent = t('fido.removed'); }
+      catch (e) { $('fido-err').textContent = errText(e); }
+      fidoRefresh();
+    };
+    row.append(info, rm);
+    list.append(row);
+  }
+}
+function openFido(tg) {
+  dlgTarget = tg;
+  $('fido-name').textContent = `${tg.model || t('dev.drive')} · ${fmtSize(tg.size)} · ${tg.path}`;
+  ['fido-pw', 'fido-pin', 'fido-label', 'fido-kf'].forEach((i) => { $(i).value = ''; });
+  ['fido-err', 'fido-ok', 'fido-st'].forEach((i) => { $(i).textContent = ''; });
+  $('fido-go').disabled = false;
+  $('dlg-fido').showModal();
+  fidoRefresh(); fidoCheckDevice();
+}
+$('fido-check').onclick = fidoCheckDevice;
+$('fido-kf-pick').onclick = async () => {
+  const path = await window.__TAURI__.dialog.open({ multiple: false, directory: false, title: t('unlock.kf_pick') });
+  if (path) $('fido-kf').value = path;
+};
+$('form-fido').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  $('fido-err').textContent = ''; $('fido-ok').textContent = '';
+  if (!$('fido-pw').value) { $('fido-err').textContent = t('fido.current_pw'); return; }
+  $('fido-go').disabled = true; fidoStatusEl = $('fido-st'); fidoStatusEl.textContent = t('prog.fido_touch');
+  try {
+    const r = await invoke('fido_enroll', { target: dlgTarget.path, password: $('fido-pw').value, keyfile: $('fido-kf').value || null,
+      pin: $('fido-pin').value || null, label: $('fido-label').value });
+    $('fido-ok').textContent = t('fido.added', r.label);
+    ['fido-pw', 'fido-pin', 'fido-label'].forEach((i) => { $(i).value = ''; });
+  } catch (e) {
+    $('fido-err').textContent = errText(e);
+    if (String(e).includes('err.keyfile_needed')) $('fido-kf-row').classList.remove('hidden');
+  } finally { fidoStatusEl.textContent = ''; fidoStatusEl = null; $('fido-go').disabled = false; }
+  fidoRefresh();
+});
 
 function openRecover(tg) {
   dlgTarget = tg;
@@ -426,6 +529,7 @@ $('form-recover').addEventListener('submit', async (ev) => {
     } else {
       $('rec-ok').textContent = (r.auto_unlock ? t('rec.ok_auto') : t('rec.ok')) + ' ' + (r.escrowed ? t('rec.ok_escrowed') : t('rec.ok_pending'));
     }
+    if (r.fido_cleared) $('rec-ok').textContent += ' ' + t('chg.fido_cleared', r.fido_cleared);
     if (r.keyfile && r.personal) $('rec-newkey').append(keyfileBox(r.volume_id));
   } catch (e) { $('rec-err').textContent = errText(e); $('rec-go').disabled = false; }
   refreshStatus();
@@ -446,8 +550,8 @@ $('form-change').addEventListener('submit', async (ev) => {
   const bad = await invoke('check_password', { password: p1 }); if (bad) { $('chg-err').textContent = tm(bad); return; }
   $('chg-go').disabled = true;
   try {
-    await invoke('change_password', { target: dlgTarget.path, oldPassword: $('chg-old').value, newPassword: p1 });
-    $('chg-ok').textContent = t('chg.ok');
+    const r = await invoke('change_password', { target: dlgTarget.path, oldPassword: $('chg-old').value, newPassword: p1 });
+    $('chg-ok').textContent = t('chg.ok') + (r && r.fido_cleared ? ' ' + t('chg.fido_cleared', r.fido_cleared) : '');
     ['chg-old', 'chg-pw1', 'chg-pw2'].forEach((i) => { $(i).value = ''; });
   } catch (e) { $('chg-err').textContent = errText(e); $('chg-go').disabled = false; }
 });
@@ -481,6 +585,7 @@ listen('op-progress', (ev) => {
   const { phase, pct, detail } = ev.payload;
   if (phase === 'install' || phase === 'download') return; // gestito da settings.js
   if (!$('view-part').classList.contains('hidden')) return; // gestito da partition.js
+  if (phase === 'fido') { if (fidoStatusEl) fidoStatusEl.textContent = tm(detail); return; }
   if (step === 4) { setPhase(phase); setProgress(pct, detail); }
 });
 listen('device-inserted', (ev) => {

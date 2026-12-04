@@ -24,6 +24,7 @@
     <li><span class="n">11</span>Messages et résolution des problèmes</li>
     <li><span class="n">12</span>Questions fréquentes</li>
     <li><span class="n">13</span>Nouveautés de la version 2.0<span class="d">rôles, profils, déverrouillage automatique, protection USB</span></li>
+    <li><span class="n">14</span>Nouveautés de la version 2.1<span class="d">clés de sécurité, QR code, Time Machine</span></li>
     <li><span class="n">A</span>Annexe pour l'informatique<span class="d">paquets, configuration signée, langues</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -405,16 +406,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>Nouveautés de la version 2.1</h2>
+  <h3>Clés de sécurité (YubiKey et similaires)</h3>
+  <p>Vous pouvez ouvrir un lecteur avec une <b>clé de sécurité FIDO2</b> au lieu de saisir le mot de passe : YubiKey, Feitian, Token2, Nitrokey, SoloKeys, Google Titan et d'autres modèles, y compris avec lecteur d'empreintes. La clé doit prendre en charge l'extension <code>hmac-secret</code> (presque tous les modèles FIDO2 récents) et avoir un <b>PIN</b> ou une <b>empreinte</b> enregistrée : un simple toucher ne suffit pas. La clé est facultative et <b>le mot de passe reste toujours valable</b>.</p>
+  <ol>
+    <li>Dans la fenêtre principale, à côté du lecteur verrouillé, cliquez sur <span class="ui">Clés</span>.</li>
+    <li>Branchez la clé et cliquez sur <span class="ui">Vérifier</span> : Kripta affiche le modèle et indique s'il a un PIN ou une empreinte.</li>
+    <li>Saisissez le mot de passe actuel du lecteur, le PIN de la clé (vide si vous utilisez l'empreinte) et, si vous le souhaitez, un nom.</li>
+    <li>Cliquez sur <span class="ui">Enregistrer la clé</span> et touchez la clé deux fois lorsque c'est demandé.</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>Clés enregistrées sur un lecteur et enregistrement d'une nouvelle clé.</figcaption></figure>
+  <p>Dès lors, quand vous branchez le lecteur, la fenêtre de déverrouillage propose <span class="ui">Déverrouiller avec la clé</span> : saisissez le PIN (ou posez le doigt sur le capteur) et touchez la clé. Le lecteur s'ouvre aussi sur d'autres ordinateurs équipés de Kripta, car les données nécessaires sont sur le lecteur ; le secret, lui, ne quitte jamais la clé.</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>Déverrouillage avec la clé de sécurité.</figcaption></figure>
+  <ul>
+    <li>Vous pouvez enregistrer jusqu'à <b>4 clés</b> par lecteur : gardez-en une de secours en lieu sûr.</li>
+    <li>Si vous perdez une clé, ouvrez le lecteur avec le mot de passe et cliquez sur <span class="ui">Supprimer</span> à côté de la clé perdue.</li>
+    <li>Après un <b>changement de mot de passe</b> ou une <b>récupération</b>, les clés enregistrées sont supprimées, car elles contenaient l'ancien mot de passe : enregistrez-les à nouveau.</li>
+    <li>Sur les ordinateurs d'entreprise, les clés ne sont utilisables que si l'entreprise les autorise ; les lecteurs à déverrouillage automatique n'en ont pas besoin.</li>
+  </ul>
+  <h3>Clé de récupération avec QR code</h3>
+  <p>En usage personnel, Kripta affiche un <b>QR code</b> à côté de la clé de récupération : scannez-le avec l'appareil photo du téléphone pour enregistrer la clé dans un gestionnaire de mots de passe ou une note protégée. Aucune application dédiée n'est nécessaire. L'accès aux données repose ainsi sur trois éléments indépendants : le mot de passe, les clés enregistrées et la clé de récupération.</p>
+  <h3>Mac : disques Time Machine</h3>
+  <p>Sur Mac, Kripta reconnaît les disques de sauvegarde Time Machine (même chiffrés) et les <b>ignore</b> : pas de demande de mot de passe, pas d'analyse antivirus ni de lecture seule, les sauvegardes démarrent donc tout de suite. Dans la liste de chiffrement, le disque porte l'étiquette <span class="ui">Time Machine</span> et ne peut pas être sélectionné. Sur les ordinateurs d'entreprise, le Help Desk décide de les ignorer toujours, seulement s'ils sont chiffrés, ou de les traiter comme les autres lecteurs USB.</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Le disque Time Machine est visible mais ne peut pas être sélectionné.</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>Annexe pour l'informatique</h2>
   <h3>Paquets</h3>
   <table>
     <thead><tr><th style="width:22%">Système</th><th style="width:38%">Paquet</th><th>Remarques</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
-      <tr><td>Autres distributions</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
+      <tr><td>Autres distributions</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
     </tbody>
   </table>
   <h3>Configuration signée</h3>

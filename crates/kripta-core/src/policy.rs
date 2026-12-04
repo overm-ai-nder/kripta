@@ -83,6 +83,15 @@ pub struct Policy {
     /// la firma dei criteri resta verificabile anche dai client precedenti (che non conoscono il campo).
     #[serde(default, skip_serializing_if = "TimeMachine::is_default")]
     pub time_machine: TimeMachine,
+    /// Aziendale: consente di registrare e usare chiavette di sicurezza FIDO2 per aprire le unità
+    /// (in alternativa alla password). Nell'uso personale è sempre consentito. Omesso se falso
+    /// (compatibilità della firma con i client precedenti).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub allow_security_keys: bool,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 fn yes() -> bool {
@@ -104,6 +113,7 @@ impl Default for Policy {
             unlock_cache_days: 7,
             company_usb_only: false,
             time_machine: TimeMachine::Ignore,
+            allow_security_keys: false,
         }
     }
 }
@@ -197,7 +207,7 @@ mod tests {
     fn time_machine_compat() {
         // Il valore predefinito non compare nel JSON firmato: i client 2.0.1 verificano ancora la firma.
         let j = serde_json::to_string(&Policy::default()).unwrap();
-        assert!(!j.contains("time_machine"));
+        assert!(!j.contains("time_machine") && !j.contains("allow_security_keys"));
         let (sk, _) = crate::provision::generate_signing_keypair();
         let p = Policy { time_machine: TimeMachine::IgnoreEncrypted, ..Default::default() };
         let s = sign(&p, "ACME", 1, &sk).unwrap();

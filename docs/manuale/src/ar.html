@@ -24,6 +24,7 @@
     <li><span class="n">11</span>الرسائل وحل المشكلات</li>
     <li><span class="n">12</span>الأسئلة الشائعة</li>
     <li><span class="n">13</span>الجديد في الإصدار 2.0<span class="d">الأدوار، الملفات، فتح القفل التلقائي، حماية USB</span></li>
+    <li><span class="n">14</span>الجديد في الإصدار 2.1<span class="d">مفاتيح الأمان، رمز QR، ‏Time Machine</span></li>
     <li><span class="n">A</span>ملحق لقسم تقنية المعلومات<span class="d">الحزم والإعدادات الموقّعة واللغات</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -403,16 +404,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>الجديد في الإصدار 2.1</h2>
+  <h3>مفاتيح الأمان (YubiKey وما يشابهها)</h3>
+  <p>يمكنك فتح وحدة باستخدام <b>مفتاح أمان FIDO2</b> بدلاً من كتابة كلمة المرور: YubiKey وFeitian وToken2 وNitrokey وSoloKeys وGoogle Titan وطرازات أخرى، بما فيها المزودة بقارئ بصمات. يجب أن يدعم المفتاح امتداد <code>hmac-secret</code> (معظم طرازات FIDO2 الحديثة) وأن يكون له <b>رمز PIN</b> أو <b>بصمة</b> مسجلة: اللمس وحده لا يكفي. المفتاح اختياري و<b>تبقى كلمة المرور صالحة دائماً</b>.</p>
+  <ol>
+    <li>في النافذة الرئيسية، بجوار الوحدة المقفلة، اضغط <span class="ui">المفاتيح</span>.</li>
+    <li>وصّل المفتاح واضغط <span class="ui">فحص</span>: يعرض Kripta الطراز وما إذا كان له رمز PIN أو بصمة.</li>
+    <li>أدخل كلمة مرور الوحدة الحالية ورمز PIN للمفتاح (اتركه فارغاً إذا كنت تستخدم البصمة) واسماً إن أردت.</li>
+    <li>اضغط <span class="ui">تسجيل المفتاح</span> والمس المفتاح مرتين عند الطلب.</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>المفاتيح المسجلة على وحدة وتسجيل مفتاح جديد.</figcaption></figure>
+  <p>منذ ذلك الحين، عند توصيل الوحدة تعرض نافذة الفتح <span class="ui">فتح بالمفتاح</span>: أدخل رمز PIN (أو ضع إصبعك على المستشعر) والمس المفتاح. تُفتح الوحدة أيضاً على حواسيب أخرى عليها Kripta، لأن البيانات اللازمة موجودة على الوحدة؛ أما السر نفسه فلا يغادر المفتاح أبداً.</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>الفتح باستخدام مفتاح الأمان.</figcaption></figure>
+  <ul>
+    <li>يمكنك تسجيل حتى <b>4 مفاتيح</b> لكل وحدة: احتفظ بمفتاح احتياطي في مكان آمن.</li>
+    <li>إذا فقدت مفتاحاً، افتح الوحدة بكلمة المرور واضغط <span class="ui">إزالة</span> بجوار المفتاح المفقود.</li>
+    <li>بعد <b>تغيير كلمة المرور</b> أو <b>الاسترداد</b> تُزال المفاتيح المسجلة لأنها كانت تحفظ كلمة المرور القديمة: سجّلها من جديد.</li>
+    <li>على حواسيب الشركة لا تُستخدم المفاتيح إلا إذا سمحت بها الشركة؛ ولا تحتاج إليها الوحدات ذات الفتح التلقائي.</li>
+  </ul>
+  <h3>مفتاح الاسترداد مع رمز QR</h3>
+  <p>في الاستخدام الشخصي يعرض Kripta <b>رمز QR</b> بجوار مفتاح الاسترداد: امسحه بكاميرا الهاتف لحفظ المفتاح في مدير كلمات المرور أو في ملاحظة محمية. لا حاجة إلى تطبيق خاص. وهكذا يعتمد الوصول إلى بياناتك على ثلاثة عناصر مستقلة: كلمة المرور والمفاتيح المسجلة ومفتاح الاسترداد.</p>
+  <h3>Mac: أقراص Time Machine</h3>
+  <p>على Mac يتعرف Kripta على أقراص النسخ الاحتياطي لـ Time Machine (حتى المشفرة) و<b>يتجاهلها</b>: لا طلب لكلمة المرور ولا فحص بمضاد الفيروسات ولا وضع القراءة فقط، فيبدأ النسخ الاحتياطي فوراً. في قائمة التشفير يحمل القرص التسمية <span class="ui">Time Machine</span> ولا يمكن اختياره. على حواسيب الشركة يقرر فريق الدعم تجاهلها دائماً أو عندما تكون مشفرة فقط أو معاملتها كباقي وحدات USB.</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>قرص Time Machine ظاهر لكن لا يمكن اختياره.</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>ملحق لقسم تقنية المعلومات</h2>
   <h3>الحزم</h3>
   <table>
     <thead><tr><th style="width:22%">النظام</th><th style="width:38%">الحزمة</th><th>ملاحظات</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>تحتوي على ملفات MSI الرسمية لـ VeraCrypt (x64 وARM64). يبدأ التطبيق بصلاحيات المسؤول.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>تحتوي على VeraCrypt (إصدارا FUSE-T وmacFUSE) وFUSE-T الذي لا يحتاج إلى امتدادات للنواة.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>تحتوي على VeraCrypt لـ Ubuntu 22.04/24.04 وDebian 12/13؛ للإصدارات الأخرى ينزّل Kripta الحزمة الموثّقة.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>تحتوي على VeraCrypt لـ Fedora 44؛ ثبّت أيضًا <code>exfatprogs</code>.</td></tr>
-      <tr><td>توزيعات أخرى</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>ملف تنفيذي محمول.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>تحتوي على ملفات MSI الرسمية لـ VeraCrypt (x64 وARM64). يبدأ التطبيق بصلاحيات المسؤول.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>تحتوي على VeraCrypt (إصدارا FUSE-T وmacFUSE) وFUSE-T الذي لا يحتاج إلى امتدادات للنواة.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>تحتوي على VeraCrypt لـ Ubuntu 22.04/24.04 وDebian 12/13؛ للإصدارات الأخرى ينزّل Kripta الحزمة الموثّقة.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>تحتوي على VeraCrypt لـ Fedora 44؛ ثبّت أيضًا <code>exfatprogs</code>.</td></tr>
+      <tr><td>توزيعات أخرى</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>ملف تنفيذي محمول.</td></tr>
     </tbody>
   </table>
   <h3>الإعدادات الموقّعة</h3>

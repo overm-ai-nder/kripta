@@ -8,6 +8,7 @@ use crate::veracrypt;
 use anyhow::{bail, Context, Result};
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
 use kripta_core::escrow::{parse_public_key, seal, EscrowSecret};
+use kripta_core::fidoblock::{FidoBlock, FidoSecret, FIDO_OFFSET, FIDO_SIZE};
 use kripta_core::orgblock::{OrgBlock, OrgSecret, ORG_OFFSET, ORG_SIZE};
 use kripta_core::profile::{apply_keyfiles, Params, Profile};
 use kripta_core::slot::{Slot, SLOT_OFFSET, SLOT_SIZE};
@@ -32,6 +33,14 @@ pub fn handle(req: &Request, emit: Emit) {
         Request::Unlock { target, password, uid, gid, keyfile } => {
             unlock(target, password, keyfile.as_deref(), *uid, *gid).map(|r| serde_json::to_value(r).unwrap())
         }
+        Request::FidoUnlock { target, pin, uid, gid } => crate::fido::open()
+            .and_then(|a| fido_unlock(target, pin.as_deref(), *uid, *gid, emit, &*a))
+            .map(|r| serde_json::to_value(r).unwrap()),
+        Request::FidoEnroll { target, password, keyfile, pin, label } => {
+            crate::fido::open().and_then(|a| fido_enroll(target, password, keyfile.as_deref(), pin.as_deref(), label, emit, &*a))
+        }
+        Request::FidoRemove { target, id } => fido_remove(target, id).map(|_| serde_json::json!({})),
+        Request::FidoDevices => Ok(fido_devices()),
         Request::AutoUnlock { target, uid, gid } => auto_unlock(target, *uid, *gid).map(|r| serde_json::to_value(r).unwrap()),
         Request::ExportKeyfile { volume_id } => export_keyfile(volume_id),
         Request::ServerSync => crate::company::sync(),
@@ -42,7 +51,7 @@ pub fn handle(req: &Request, emit: Emit) {
             recover(target, recovery_key, new_password, emit).map(|r| serde_json::to_value(r).unwrap())
         }
         Request::ChangePassword { target, old_password, new_password, keyfile } => {
-            change_password(target, old_password, new_password, keyfile.as_deref()).map(|_| serde_json::json!({}))
+            change_password(target, old_password, new_password, keyfile.as_deref()).map(|n| serde_json::json!({ "fido_cleared": n }))
         }
         Request::Partition { disk, expected_size, scheme, parts } => {
             crate::partition::execute(disk, *expected_size, scheme, parts, emit).map(|t| serde_json::json!({ "targets": t }))
@@ -186,6 +195,32 @@ fn read_org(dev: &mut RawDevice) -> Result<Option<OrgBlock>> {
     Ok(OrgBlock::parse(&dev.read_region(ORG_OFFSET, ORG_SIZE)?))
 }
 
+fn read_fido(dev: &mut RawDevice) -> Result<Option<FidoBlock>> {
+    Ok(FidoBlock::parse(&dev.read_region(FIDO_OFFSET, FIDO_SIZE)?))
+}
+
+fn write_fido(dev: &mut RawDevice, b: &FidoBlock) -> Result<()> {
+    dev.write_region(FIDO_OFFSET, &b.to_bytes().map_err(|e| anyhow::anyhow!(e.to_string()))?)?;
+    dev.sync()
+}
+
+/// Dopo un cambio di password le chiavette registrate custodiscono quella vecchia: vanno rimosse
+/// (l'utente le registra di nuovo). Restituisce quante erano.
+fn clear_fido(dev: &mut RawDevice) -> Result<usize> {
+    let n = read_fido(dev)?.map(|b| b.entries.len()).unwrap_or(0);
+    if n > 0 {
+        dev.write_region(FIDO_OFFSET, &[0u8; FIDO_SIZE])?;
+        dev.sync()?;
+    }
+    Ok(n)
+}
+
+/// Chiavette consentite su questa postazione? (aziendale: deciso dal server; personale: sempre).
+fn fido_allowed() -> bool {
+    let e = crate::config::effective_policy();
+    !e.locked || e.policy.allow_security_keys
+}
+
 fn require_kripta(dev: &mut RawDevice) -> Result<Slot> {
     read_slot(dev)?.context(m!("err.not_kripta"))
 }
@@ -285,6 +320,7 @@ fn seal_key(cfg: Option<&Config>, key: &RecoveryKey, slot: &Slot, t: &Target) ->
         profile: slot.profile,
         auto_unlock: false,
         keyfile: slot.params.keyfile,
+        fido_cleared: 0,
     })
 }
 
@@ -513,9 +549,22 @@ fn probe(path: &str) -> Result<ProbeResult> {
     let t = devices::find_target(path)?;
     let mut dev = RawDevice::open(&t.path, false)?;
     let Some(slot) = read_slot(&mut dev)? else {
-        return Ok(ProbeResult { kripta: false, volume_id: None, profile: Profile::Standard, keyfile: false, keyfile_local: false, company: false, auto_unlock: false });
+        return Ok(ProbeResult {
+            kripta: false,
+            volume_id: None,
+            profile: Profile::Standard,
+            keyfile: false,
+            keyfile_local: false,
+            company: false,
+            auto_unlock: false,
+            fido_keys: vec![],
+            fido_allowed: fido_allowed(),
+        });
     };
     let org = read_org(&mut dev)?;
+    let fido_keys = read_fido(&mut dev)?
+        .map(|b| b.entries.iter().map(|e| FidoKeySummary { id: e.id.clone(), label: e.label.clone(), created_unix: e.created_unix }).collect())
+        .unwrap_or_default();
     let company = match (Config::load().ok(), &org) {
         (Some(c), Some(o)) if crate::role::load().is_some_and(|r| r.is_enterprise()) => {
             parse_public_key(&c.server_public_key).map(|pk| o.belongs_to(&pk)).unwrap_or(false)
@@ -530,6 +579,8 @@ fn probe(path: &str) -> Result<ProbeResult> {
         keyfile_local: slot.params.keyfile && crate::secstore::get(&keyfile_name(&slot.volume_id)).is_some(),
         company,
         auto_unlock: company && org.is_some_and(|o| o.auto_unlock),
+        fido_keys,
+        fido_allowed: fido_allowed(),
     })
 }
 
@@ -681,6 +732,7 @@ fn recover(path: &str, recovery_key: &str, new_password: &str, emit: Emit) -> Re
     progress(emit, "recover", 50.0, m!("prog.new_password"));
     write_headers_with(&mut dev, &header, &secret, &slot.params)?;
     open_header_with(&mut dev, &secret, &slot.params).context(m!("err.new_password_verify"))?;
+    let fido_cleared = clear_fido(&mut dev)?;
     if let Some(k) = &secret.keyfile {
         crate::secstore::put(&keyfile_name(&vid), k)?;
     }
@@ -698,10 +750,11 @@ fn recover(path: &str, recovery_key: &str, new_password: &str, emit: Emit) -> Re
     let mut res = seal_key(cfg.as_ref(), &new_key, &new_slot, &t)?;
     res.auto_unlock = auto;
     res.keyfile = new_keyfile;
+    res.fido_cleared = fido_cleared;
     Ok(deposit(cfg.as_ref(), res))
 }
 
-fn change_password(path: &str, old_password: &str, new_password: &str, keyfile: Option<&str>) -> Result<()> {
+fn change_password(path: &str, old_password: &str, new_password: &str, keyfile: Option<&str>) -> Result<usize> {
     validate_password(new_password).map_err(|e| anyhow::anyhow!(e))?;
     let cfg = Config::load().ok();
     let t = devices::find_target(path)?;
@@ -724,7 +777,121 @@ fn change_password(path: &str, old_password: &str, new_password: &str, keyfile: 
     let new = VolSecret { password: Zeroizing::new(new_password.to_string()), keyfile: old.keyfile.clone() };
     write_headers_with(&mut dev, &header, &new, &slot.params)?;
     open_header_with(&mut dev, &new, &slot.params).context(m!("err.new_password_verify"))?;
-    Ok(())
+    clear_fido(&mut dev)
+}
+
+// ---------------------------------------------------------------- chiavette di sicurezza FIDO2
+
+/// Registra la chiavetta collegata: verifica la password, crea la credenziale e vi cifra la password
+/// (ed eventuale keyfile). Due conferme sulla chiavetta: creazione e calcolo del segreto.
+fn fido_enroll(path: &str, password: &str, keyfile: Option<&str>, pin: Option<&str>, label: &str, emit: Emit, auth: &dyn crate::fido::Authenticator) -> Result<serde_json::Value> {
+    if !fido_allowed() {
+        bail!(m!("err.fido_policy"));
+    }
+    let cfg = Config::load().ok();
+    let t = devices::find_target(path)?;
+    let _writes = crate::protect::allow_kripta_writes();
+    let mut dev = RawDevice::open(&t.path, true)?;
+    let slot = require_kripta(&mut dev)?;
+    let org = read_org(&mut dev)?;
+    if org.as_ref().is_some_and(|o| o.auto_unlock) {
+        bail!(m!("err.fido_auto_unlock"));
+    }
+    let vid = slot.volume_id;
+    let kf = if slot.params.keyfile {
+        let res = company_status(cfg.as_ref(), vid, org.as_ref());
+        Some(find_keyfile(&vid, keyfile, res.as_ref())?.context(m!("err.keyfile_needed"))?)
+    } else {
+        None
+    };
+    let secret = VolSecret { password: Zeroizing::new(password.to_string()), keyfile: kf };
+    let (entry, keys) = fido_enroll_on(&mut dev, &slot, &secret, pin, label, emit, auth)?;
+    progress(emit, "fido", 100.0, m!("prog.fido_done"));
+    Ok(serde_json::json!({ "id": entry.id, "label": entry.label, "keys": keys }))
+}
+
+/// Parte della registrazione che lavora sul dispositivo aperto (anche nei test).
+fn fido_enroll_on(dev: &mut RawDevice, slot: &Slot, secret: &VolSecret, pin: Option<&str>, label: &str, emit: Emit, auth: &dyn crate::fido::Authenticator) -> Result<(kripta_core::fidoblock::FidoEntry, usize)> {
+    let vid = slot.volume_id;
+    open_header_with(dev, secret, &slot.params)?;
+    let mut blk = read_fido(dev)?.unwrap_or_default();
+    if blk.entries.len() >= kripta_core::fidoblock::MAX_KEYS {
+        bail!(m!("err.fido_full"));
+    }
+    let salt = blk.salt_bytes().map_err(|e| anyhow::anyhow!(e.to_string()))?;
+    let info = auth.info().clone();
+    progress(emit, "fido", 10.0, m!("prog.fido_touch"));
+    let cred = auth.register(vid.as_bytes(), &format!("Kripta {}", &vid.simple().to_string()[..8]), pin)?;
+    progress(emit, "fido", 55.0, m!("prog.fido_touch_again"));
+    let (used, out) = auth.derive(std::slice::from_ref(&cred), &salt, pin)?;
+    if used != cred {
+        bail!(m!("err.fido_unknown_key"));
+    }
+    let fs = FidoSecret { password: secret.password.to_string(), keyfile: secret.keyfile.as_ref().map(|k| B64.encode(k.as_slice())) };
+    let label = if label.trim().is_empty() { info.product.clone() } else { label.to_string() };
+    let entry = blk.add(&vid, &cred, &out, &label, crate::util::now_unix(), &fs).map_err(|e| anyhow::anyhow!(e.to_string()))?.clone();
+    write_fido(dev, &blk)?;
+    // Verifica: il blocco riletto si apre con lo stesso segreto.
+    let check = read_fido(dev)?.context(m!("err.fido_block"))?;
+    check.open(&vid, &cred, &out).map_err(|e| anyhow::anyhow!(e.to_string()))?;
+    Ok((entry, check.entries.len()))
+}
+
+/// Segreto del volume aperto con la chiavetta, verificato sul header (anche nei test).
+fn fido_secret_on(dev: &mut RawDevice, slot: &Slot, pin: Option<&str>, emit: Emit, auth: &dyn crate::fido::Authenticator) -> Result<VolSecret> {
+    let blk = read_fido(dev)?.filter(|b| !b.entries.is_empty()).context(m!("err.fido_not_enrolled"))?;
+    let salt = blk.salt_bytes().map_err(|e| anyhow::anyhow!(e.to_string()))?;
+    progress(emit, "fido", 20.0, m!("prog.fido_touch"));
+    let (used, out) = auth.derive(&blk.credentials(), &salt, pin)?;
+    let fs = blk.open(&slot.volume_id, &used, &out).map_err(|e| anyhow::anyhow!(e.to_string()))?;
+    let kf = match &fs.keyfile {
+        Some(k) => Some(Zeroizing::new(B64.decode(k).map_err(|_| anyhow::anyhow!(m!("err.fido_block")))?)),
+        None => None,
+    };
+    let secret = VolSecret { password: Zeroizing::new(fs.password.clone()), keyfile: kf };
+    open_header_with(dev, &secret, &slot.params).context(m!("err.fido_stale"))?;
+    Ok(secret)
+}
+
+fn fido_unlock(path: &str, pin: Option<&str>, uid: u32, gid: u32, emit: Emit, auth: &dyn crate::fido::Authenticator) -> Result<UnlockResult> {
+    if !fido_allowed() {
+        bail!(m!("err.fido_policy"));
+    }
+    let cfg = Config::load().ok();
+    let vc = veracrypt::locate(cfg.as_ref().map(|c| c.veracrypt_path.as_str()).unwrap_or("")).context(m!("err.vc_missing"))?;
+    let t = devices::find_target(path)?;
+    let (slot, org, secret) = {
+        let mut dev = RawDevice::open(&t.path, false)?;
+        let slot = require_kripta(&mut dev)?;
+        let org = read_org(&mut dev)?;
+        let secret = fido_secret_on(&mut dev, &slot, pin, emit, auth)?;
+        (slot, org, secret)
+    };
+    let vid = slot.volume_id;
+    let res = company_status(cfg.as_ref(), vid, org.as_ref());
+    let readonly = company_only() && !res.as_ref().is_some_and(|r| r.company);
+    progress(emit, "fido", 70.0, m!("prog.fido_mount"));
+    let mp = do_mount(&vc, &t, &vid, &secret, &slot.params, readonly, uid, gid)?;
+    Ok(UnlockResult { volume_id: vid, mount_point: mp, readonly, auto: "fido".into() })
+}
+
+fn fido_remove(path: &str, id: &str) -> Result<()> {
+    let t = devices::find_target(path)?;
+    let _writes = crate::protect::allow_kripta_writes();
+    let mut dev = RawDevice::open(&t.path, true)?;
+    require_kripta(&mut dev)?;
+    let mut blk = read_fido(&mut dev)?.context(m!("err.fido_not_enrolled"))?;
+    if !blk.remove(id) {
+        bail!(m!("err.fido_not_enrolled"));
+    }
+    write_fido(&mut dev, &blk)
+}
+
+/// Chiavette collegate: con una sola chiavetta anche PIN/impronta/hmac-secret.
+fn fido_devices() -> serde_json::Value {
+    let list = crate::fido::list();
+    let detail = if list.len() == 1 { crate::fido::open().ok().map(|a| a.info().clone()) } else { None };
+    serde_json::json!({ "count": list.len(), "keys": list, "detail": detail, "allowed": fido_allowed() })
 }
 
 /// Uso personale: copia del keyfile custodito da questa postazione.
@@ -751,6 +918,64 @@ mod tests {
         let size = 24 * 1024 * 1024u64;
         std::fs::File::create(&f).unwrap().set_len(size).unwrap();
         (f.to_string_lossy().into_owned(), size, Some(f))
+    }
+
+    #[test]
+    fn fido_enroll_unlock_on_device() {
+        use crate::fido::soft::Soft;
+        let (path, size, cleanup) = device();
+        let quiet: &dyn Fn(Event) = &|_| {};
+        let pw = "Password-Chiavetta-1";
+        {
+            let mut dev = RawDevice::open(&path, true).unwrap();
+            wipe(&mut dev, 0, size, quiet, 0.0, 100.0).unwrap();
+            // Come Massimo (cascata + keyfile) ma con PIM basso: il test resta veloce anche in debug.
+            let p = Params { pim: 1, ..Profile::Massimo.params() };
+            let header = VolumeHeader::new_normal(size, 512, &mut OsRng).unwrap();
+            let secret = VolSecret { password: Zeroizing::new(pw.into()), keyfile: Some(kripta_core::profile::generate_keyfile()) };
+            write_headers_with(&mut dev, &header, &secret, &p).unwrap();
+            let id = uuid::Uuid::new_v4();
+            let (key, slot) = install_recovery(&mut dev, &header, id, Profile::Massimo, p).unwrap();
+            // Unità senza chiavette (dati casuali nella zona): nessun blocco.
+            assert!(read_fido(&mut dev).unwrap().is_none());
+            let pin_key = Soft::new(1, Some("123456"));
+            let bio_key = Soft::new(2, None);
+            let other = Soft::new(3, Some("0000"));
+            assert!(fido_secret_on(&mut dev, &slot, Some("123456"), quiet, &pin_key).is_err());
+            // Password sbagliata: registrazione rifiutata.
+            let bad = VolSecret { password: Zeroizing::new("Password-Sbagliata-9".into()), keyfile: secret.keyfile.clone() };
+            assert!(fido_enroll_on(&mut dev, &slot, &bad, Some("123456"), "x", quiet, &pin_key).is_err());
+            // PIN mancante o errato.
+            assert!(fido_enroll_on(&mut dev, &slot, &secret, None, "x", quiet, &pin_key).is_err());
+            assert!(fido_enroll_on(&mut dev, &slot, &secret, Some("999"), "x", quiet, &pin_key).is_err());
+            let (e1, n) = fido_enroll_on(&mut dev, &slot, &secret, Some("123456"), "Blu", quiet, &pin_key).unwrap();
+            assert_eq!((e1.label.as_str(), n), ("Blu", 1));
+            let (_, n) = fido_enroll_on(&mut dev, &slot, &secret, None, "", quiet, &bio_key).unwrap();
+            assert_eq!(n, 2);
+            // Ognuna delle due chiavette apre l'unità (password + keyfile del profilo Massimo).
+            let s1 = fido_secret_on(&mut dev, &slot, Some("123456"), quiet, &pin_key).unwrap();
+            assert_eq!(s1.password.as_str(), pw);
+            assert_eq!(s1.keyfile.as_deref(), secret.keyfile.as_deref());
+            assert!(fido_secret_on(&mut dev, &slot, None, quiet, &bio_key).is_ok());
+            assert!(fido_secret_on(&mut dev, &slot, Some("1"), quiet, &pin_key).is_err());
+            // Chiavetta non registrata: rifiutata.
+            assert!(fido_secret_on(&mut dev, &slot, Some("0000"), quiet, &other).is_err());
+            // La password resta valida (la chiavetta è un'alternativa).
+            assert!(open_header_with(&mut dev, &secret, &p).is_ok());
+            // Cambio password: le chiavette custodiscono quella vecchia → rimosse.
+            let new = VolSecret { password: Zeroizing::new("Password-Nuova-22".into()), keyfile: secret.keyfile.clone() };
+            write_headers_with(&mut dev, &header, &new, &p).unwrap();
+            assert!(fido_secret_on(&mut dev, &slot, None, quiet, &bio_key).is_err());
+            assert_eq!(clear_fido(&mut dev).unwrap(), 2);
+            assert!(read_fido(&mut dev).unwrap().is_none());
+            assert_eq!(clear_fido(&mut dev).unwrap(), 0);
+            // Lo slot di ripristino non è stato toccato.
+            assert!(require_kripta(&mut dev).unwrap().open_with_recovery_key(&key).is_some());
+            assert!(read_org(&mut dev).unwrap().is_none());
+        }
+        if let Some(f) = cleanup {
+            let _ = std::fs::remove_file(f);
+        }
     }
 
     #[test]

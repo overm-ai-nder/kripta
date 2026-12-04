@@ -69,7 +69,7 @@ fn serve_rw(r: impl std::io::Read, w: impl std::io::Write, peer: Option<(u32, u3
     zeroize::Zeroize::zeroize(&mut line);
     // In modalità servizio l'identità dell'utente viene dal kernel, non dalla richiesta.
     if let Some((puid, pgid)) = peer {
-        if let Request::Unlock { uid, gid, .. } | Request::AutoUnlock { uid, gid, .. } = &mut req {
+        if let Request::Unlock { uid, gid, .. } | Request::AutoUnlock { uid, gid, .. } | Request::FidoUnlock { uid, gid, .. } = &mut req {
             *uid = puid;
             *gid = pgid;
         }

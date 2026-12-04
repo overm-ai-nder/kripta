@@ -24,6 +24,7 @@
     <li><span class="n">11</span>Meldungen und Fehlerbehebung</li>
     <li><span class="n">12</span>Häufige Fragen</li>
     <li><span class="n">13</span>Neu in Version 2.0<span class="d">Rollen, Profile, automatisches Entsperren, USB-Schutz</span></li>
+    <li><span class="n">14</span>Neu in Version 2.1<span class="d">Sicherheitsschlüssel, QR-Code, Time Machine</span></li>
     <li><span class="n">A</span>Anhang für die IT<span class="d">Pakete, signierte Konfiguration, Sprachen</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
@@ -404,16 +405,42 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">14</span>Neu in Version 2.1</h2>
+  <h3>Sicherheitsschlüssel (YubiKey und ähnliche)</h3>
+  <p>Sie können ein Laufwerk mit einem <b>FIDO2-Sicherheitsschlüssel</b> öffnen, statt das Passwort einzugeben: YubiKey, Feitian, Token2, Nitrokey, SoloKeys, Google Titan und andere Modelle, auch mit Fingerabdrucksensor. Der Schlüssel muss die Erweiterung <code>hmac-secret</code> unterstützen (fast alle aktuellen FIDO2-Modelle) und eine <b>PIN</b> oder einen registrierten <b>Fingerabdruck</b> haben: Antippen allein genügt nicht. Der Schlüssel ist optional, und <b>das Passwort bleibt immer gültig</b>.</p>
+  <ol>
+    <li>Klicken Sie im Hauptfenster neben dem gesperrten Laufwerk auf <span class="ui">Schlüssel</span>.</li>
+    <li>Stecken Sie den Schlüssel ein und klicken Sie auf <span class="ui">Prüfen</span>: Kripta zeigt das Modell und ob eine PIN oder ein Fingerabdruck vorhanden ist.</li>
+    <li>Geben Sie das aktuelle Laufwerkspasswort, die PIN des Schlüssels (leer bei Fingerabdruck) und optional einen Namen ein.</li>
+    <li>Klicken Sie auf <span class="ui">Schlüssel registrieren</span> und berühren Sie den Schlüssel zweimal, wenn Sie dazu aufgefordert werden.</li>
+  </ol>
+  <figure><img src="img/{L}/fido.png" alt=""><figcaption>Auf einem Laufwerk registrierte Schlüssel und Registrierung eines neuen Schlüssels.</figcaption></figure>
+  <p>Ab dann bietet das Entsperrfenster beim Einstecken des Laufwerks <span class="ui">Mit Schlüssel entsperren</span> an: Geben Sie die PIN ein (oder legen Sie den Finger auf den Sensor) und berühren Sie den Schlüssel. Das Laufwerk öffnet sich auch auf anderen Computern mit Kripta, weil die nötigen Daten auf dem Laufwerk liegen; das Geheimnis selbst verlässt den Schlüssel nie.</p>
+  <figure class="half"><img src="img/{L}/unlockfido.png" alt=""><figcaption>Entsperren mit dem Sicherheitsschlüssel.</figcaption></figure>
+  <ul>
+    <li>Pro Laufwerk sind bis zu <b>4 Schlüssel</b> möglich: Bewahren Sie einen Ersatzschlüssel sicher auf.</li>
+    <li>Wenn Sie einen Schlüssel verlieren, öffnen Sie das Laufwerk mit dem Passwort und klicken Sie neben dem verlorenen Schlüssel auf <span class="ui">Entfernen</span>.</li>
+    <li>Nach einer <b>Passwortänderung</b> oder einer <b>Wiederherstellung</b> werden die registrierten Schlüssel entfernt, da sie das alte Passwort enthielten: Registrieren Sie sie erneut.</li>
+    <li>Auf Firmencomputern sind Schlüssel nur nutzbar, wenn die Firma sie erlaubt; Laufwerke mit automatischer Entsperrung brauchen sie nicht.</li>
+  </ul>
+  <h3>Wiederherstellungsschlüssel mit QR-Code</h3>
+  <p>Bei privater Nutzung zeigt Kripta neben dem Wiederherstellungsschlüssel einen <b>QR-Code</b>: Scannen Sie ihn mit der Handykamera, um den Schlüssel in einem Passwortmanager oder einer geschützten Notiz zu speichern. Eine eigene App ist nicht nötig. Der Zugang zu Ihren Daten beruht damit auf drei unabhängigen Elementen: Passwort, registrierte Schlüssel und Wiederherstellungsschlüssel.</p>
+  <h3>Mac: Time-Machine-Volumes</h3>
+  <p>Auf dem Mac erkennt Kripta Time-Machine-Backup-Volumes (auch verschlüsselte) und <b>ignoriert</b> sie: keine Passwortabfrage, keine Virenprüfung und kein Nur-Lese-Modus, sodass Backups sofort starten. In der Verschlüsselungsliste trägt das Volume die Kennzeichnung <span class="ui">Time Machine</span> und ist nicht auswählbar. Auf Firmencomputern entscheidet der Helpdesk, ob sie immer, nur wenn verschlüsselt oder gar nicht ignoriert werden (dann wie andere USB-Laufwerke).</p>
+  <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Das Time-Machine-Volume ist sichtbar, aber nicht auswählbar.</figcaption></figure>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>Anhang für die IT</h2>
   <h3>Pakete</h3>
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.0.1_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.0.1_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.0.1_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.0.1-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.0.1_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>

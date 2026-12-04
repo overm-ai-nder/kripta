@@ -491,6 +491,15 @@
       <p class="muted small" data-i18n="unlock.kf_hint">Questa unità usa il profilo Massimo e richiede anche il suo keyfile, che non si trova su questo computer. Scegli la copia che hai salvato.</p>
       <div class="kf-pick"><input id="unlock-kf" readonly class="mono" dir="ltr"><button type="button" class="btn ghost small" id="unlock-kf-pick" data-i18n="unlock.kf_pick">Scegli il keyfile…</button></div>
     </div>
+    <div id="unlock-fido" class="fido-box hidden">
+      <div class="fido-head"><span class="fido-ico">🔑</span><b data-i18n="fido.unlock_title">Chiavetta di sicurezza</b></div>
+      <p class="muted small" data-i18n="fido.unlock_hint">Collega la chiavetta registrata. Inserisci il suo PIN, oppure lascia vuoto se usa l'impronta digitale.</p>
+      <div class="fido-line">
+        <input type="password" id="unlock-pin" autocomplete="off" spellcheck="false" data-i18n-placeholder="fido.pin" placeholder="PIN della chiavetta">
+        <button type="button" class="btn ghost" id="unlock-fido-go" data-i18n="fido.unlock_go">Sblocca con la chiavetta</button>
+      </div>
+      <p class="muted small" id="unlock-fido-st"></p>
+    </div>
     <p class="error" id="unlock-err"></p>
     <div class="actions spread">
       <button type="button" class="link" id="unlock-forgot" data-i18n="unlock.forgot">Ho dimenticato la password</button>
@@ -559,6 +568,36 @@
     <div class="actions">
       <button type="button" class="btn ghost" data-close data-i18n="common.close">Chiudi</button>
       <button type="submit" class="btn primary" id="chg-go" data-i18n="chg.title">Cambia password</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Chiavette di sicurezza FIDO2 -->
+<dialog id="dlg-fido">
+  <form method="dialog" id="form-fido">
+    <h2 data-i18n="fido.title">Chiavette di sicurezza</h2>
+    <p class="muted" id="fido-name"></p>
+    <p class="small" data-i18n="fido.intro">Una chiavetta FIDO2 apre l'unità al posto della password, dopo il PIN o l'impronta. La password resta valida.</p>
+    <div id="fido-policy" class="alert warn hidden" data-i18n="fido.policy_off">La tua organizzazione non consente le chiavette di sicurezza su questa postazione.</div>
+    <div id="fido-list" class="fido-list"></div>
+    <div id="fido-add">
+      <h3 data-i18n="fido.add_title">Aggiungi una chiavetta</h3>
+      <div class="fido-line"><span id="fido-dev" class="small"></span><button type="button" class="btn ghost small" id="fido-check" data-i18n="fido.check">Controlla</button></div>
+      <label class="field"><span data-i18n="fido.current_pw">Password attuale dell'unità</span><input type="password" id="fido-pw" autocomplete="current-password"></label>
+      <div id="fido-kf-row" class="hidden">
+        <p class="muted small" data-i18n="unlock.kf_hint">Questa unità usa il profilo Massimo e richiede anche il suo keyfile.</p>
+        <div class="kf-pick"><input id="fido-kf" readonly class="mono" dir="ltr"><button type="button" class="btn ghost small" id="fido-kf-pick" data-i18n="unlock.kf_pick">Scegli il keyfile…</button></div>
+      </div>
+      <label class="field"><span data-i18n="fido.pin_field">PIN della chiavetta (vuoto se usa l'impronta)</span><input type="password" id="fido-pin" autocomplete="off"></label>
+      <label class="field"><span data-i18n="fido.label">Nome della chiavetta (facoltativo)</span><input type="text" id="fido-label" maxlength="48" spellcheck="false"></label>
+      <p class="muted small" data-i18n="fido.max">Puoi registrare fino a 4 chiavette per unità: tienine una di riserva in un posto sicuro.</p>
+      <p class="muted small" id="fido-st"></p>
+    </div>
+    <p class="error" id="fido-err"></p>
+    <p class="ok" id="fido-ok"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close data-i18n="common.close">Chiudi</button>
+      <button type="submit" class="btn primary" id="fido-go" data-i18n="fido.add">Registra la chiavetta</button>
     </div>
   </form>
 </dialog>

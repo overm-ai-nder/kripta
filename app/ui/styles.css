@@ -157,11 +157,11 @@ h2 { font-size: 19px; margin: 0 0 6px; }
 
 /* Form */
 .field { display: block; font-weight: 600; font-size: 13px; margin-top: 14px; }
-.field input {
+.field input, .fido-line input {
   display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-size: 15px;
   border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff;
 }
-.field input:focus { outline: 2px solid var(--teal); border-color: transparent; }
+.field input:focus, .fido-line input:focus { outline: 2px solid var(--teal); border-color: transparent; }
 .pw-wrap { position: relative; }
 .pw-wrap input { padding-right: 44px; }
 .eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); margin-top: 3px;
@@ -329,3 +329,15 @@ body.server-role #set-cfg-card,body.server-role #set-setup-card{display:none}
 .enc-facts { margin: 6px 0 12px; padding-inline-start: 20px; font-size: 13px; color: var(--muted); }
 .enc-facts li { margin: 2px 0; }
 .tag.ro { background: #fff4e5; color: #9a5b00; }
+
+/* Chiavette di sicurezza */
+.fido-box{border:1px solid var(--border, #d6e4ea);border-radius:10px;padding:10px 12px;margin:10px 0;background:#f6fafb}
+.fido-head{display:flex;gap:8px;align-items:center}
+.fido-line{display:flex;gap:8px;align-items:center;margin:6px 0}
+.fido-line input{flex:1;min-width:0}
+.fido-line span{flex:1}
+.fido-list{margin:10px 0}
+.fido-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--border, #d6e4ea);border-radius:8px;margin:6px 0}
+.fido-item .info{flex:1;min-width:0}
+.keyqr{display:flex;gap:14px;align-items:center;margin:8px 0}
+.keyqr svg{width:150px;height:150px;flex:none;border-radius:6px;background:#fff}

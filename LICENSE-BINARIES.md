@@ -6,8 +6,7 @@ noncommercial purposes, but you may not modify or redistribute it.
 
 In addition, the licensor grants the following permission for the
 **official builds** published at https://kripta.bytenooks.com (the Kripta
-app for Windows, macOS and Linux and the standalone Kripta Server
-`kripta-escrow`):
+app for Windows, macOS and Linux, which also includes the Kripta Server):
 
 - anyone may install and use them free of charge, for any purpose,
   including professional and commercial use;

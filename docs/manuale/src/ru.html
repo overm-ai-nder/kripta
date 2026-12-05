@@ -443,9 +443,8 @@
     </tbody>
   </table>
   <h3>Подписанная конфигурация</h3>
-  <p>На сервере escrow один раз создайте ключ подписи, затем подпишите клиентскую конфигурацию (шаблон в <code>deploy/client/kripta.toml.example</code>):</p>
-  <pre>kripta-escrow keygen-sign            # закрытый ключ (хранить офлайн) + открытый + отпечаток
-kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+  <p>Файл <code>.kripta-config</code> создаётся в веб-консоли сервера: вкладка <span class="ui">Токены и конфигурации</span> › <span class="ui">Новый токен…</span> (срок действия и максимальное число станций). Файл содержит адрес, порт, отпечаток сертификата и токен и подписан ключом сервера. На сервере без графического интерфейса устанавливается тот же пакет Kripta, а роль «Сервер» настраивается из командной строки:</p>
+  <pre>sudo kripta setup --role server --host kripta.company.local --port 443 --org "ACME"</pre>
   <p>Распространите <code>acme.kripta-config</code> среди пользователей и опубликуйте <b>отпечаток</b> по надёжному каналу (интранет, телефон службы поддержки).
   Kripta сохраняет конфигурацию в системном расположении (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
   <code>/etc/kripta</code>) через привилегированный процесс вместе с ключом подписавшего: последующие обновления должны иметь ту же подпись.

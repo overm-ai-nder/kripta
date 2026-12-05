@@ -434,9 +434,8 @@
     </tbody>
   </table>
   <h3>署名付き構成</h3>
-  <p>escrow サーバーで一度だけ署名キーを生成し、クライアント構成に署名します（テンプレートは <code>deploy/client/kripta.toml.example</code>）。</p>
-  <pre>kripta-escrow keygen-sign            # 秘密鍵（オフライン保管）+ 公開鍵 + フィンガープリント
-kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+  <p><code>.kripta-config</code> ファイルはサーバーの Web コンソールで作成します：<span class="ui">トークンと構成</span> タブ › <span class="ui">新しいトークン…</span>（有効期限と最大端末数）。ファイルにはアドレス、ポート、証明書のフィンガープリント、トークンが含まれ、サーバーの鍵で署名されています。グラフィカル インターフェイスのないサーバーでは、同じ Kripta パッケージをインストールし、コマンドラインでサーバーの役割を設定します。</p>
+  <pre>sudo kripta setup --role server --host kripta.company.local --port 443 --org "ACME"</pre>
   <p><code>acme.kripta-config</code> をユーザーに配布し、信頼できる経路（イントラネット、ヘルプデスクの電話）で<b>フィンガープリント</b>を公開してください。
   Kripta は特権プロセスを通じて構成をシステムの場所（<code>%ProgramData%\Kripta</code>、<code>/Library/Application Support/Kripta</code>、
   <code>/etc/kripta</code>）に署名者のキーとともに保存します。以降の更新には同じ署名が必要です。

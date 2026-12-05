@@ -445,9 +445,8 @@
     </tbody>
   </table>
   <h3>Configuration signée</h3>
-  <p>Sur le serveur escrow, une seule fois, générer la clé de signature ; puis signer la configuration client (modèle dans <code>deploy/client/kripta.toml.example</code>) :</p>
-  <pre>kripta-escrow keygen-sign            # clé privée (à conserver hors ligne) + publique + empreinte
-kripta-escrow sign-config client.toml signature.key "ACME SA" acme.kripta-config</pre>
+  <p>Le fichier <code>.kripta-config</code> se crée depuis la console web du serveur : onglet <span class="ui">Jetons et configurations</span> › <span class="ui">Nouveau jeton…</span> (expiration et nombre maximal de postes). Le fichier contient l'adresse, le port, l'empreinte du certificat et le jeton ; il est signé avec la clé du serveur. Sur un serveur sans interface graphique, installer le même paquet Kripta et configurer le rôle Serveur en ligne de commande :</p>
+  <pre>sudo kripta setup --role server --host kripta.entreprise.local --port 443 --org "ACME"</pre>
   <p>Distribuer <code>acme.kripta-config</code> aux utilisateurs et publier l'<b>empreinte</b> sur un canal fiable (intranet, téléphone du Help Desk).
   Kripta enregistre la configuration à l'emplacement système (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
   <code>/etc/kripta</code>) via le processus privilégié, avec la clé du signataire : les mises à jour suivantes doivent porter la même signature.

@@ -444,9 +444,8 @@
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
-  <p>Auf dem Escrow-Server einmalig den Signaturschlüssel erzeugen; dann die Client-Konfiguration signieren (Vorlage in <code>deploy/client/kripta.toml.example</code>):</p>
-  <pre>kripta-escrow keygen-sign            # privater Schlüssel (offline aufbewahren) + öffentlicher + Fingerabdruck
-kripta-escrow sign-config client.toml signatur.key "ACME GmbH" acme.kripta-config</pre>
+  <p>Die Datei <code>.kripta-config</code> wird in der Webkonsole des Servers erstellt: Registerkarte <span class="ui">Tokens und Konfigurationen</span> › <span class="ui">Neues Token…</span> (Ablauf und maximale Anzahl von Arbeitsplätzen). Die Datei enthält Adresse, Port, Zertifikat-Fingerabdruck und Token und ist mit dem Serverschlüssel signiert. Auf einem Server ohne grafische Oberfläche wird dasselbe Kripta-Paket installiert und die Rolle Server über die Befehlszeile eingerichtet:</p>
+  <pre>sudo kripta setup --role server --host kripta.firma.local --port 443 --org "ACME"</pre>
   <p><code>acme.kripta-config</code> an die Benutzer verteilen und den <b>Fingerabdruck</b> über einen vertrauenswürdigen Kanal veröffentlichen (Intranet, Help-Desk-Telefon).
   Kripta speichert die Konfiguration über den privilegierten Prozess am Systemort (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
   <code>/etc/kripta</code>), zusammen mit dem Schlüssel des Unterzeichners: Spätere Aktualisierungen müssen dieselbe Signatur tragen.

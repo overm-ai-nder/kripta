@@ -443,9 +443,8 @@
     </tbody>
   </table>
   <h3>الإعدادات الموقّعة</h3>
-  <p>على خادم escrow أنشئ مفتاح التوقيع مرة واحدة، ثم وقّع إعدادات العميل (القالب في <code>deploy/client/kripta.toml.example</code>):</p>
-  <pre>kripta-escrow keygen-sign            # private key (keep offline) + public key + fingerprint
-kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+  <p>يُنشأ ملف <code>.kripta-config</code> من وحدة التحكم على الويب في الخادم: علامة التبويب <span class="ui">الرموز والإعدادات</span> › <span class="ui">رمز جديد…</span> (تاريخ الانتهاء والحد الأقصى لعدد الأجهزة). يحتوي الملف على العنوان والمنفذ وبصمة الشهادة والرمز، وهو موقّع بمفتاح الخادم. على خادم بلا واجهة رسومية، ثبّت حزمة Kripta نفسها واضبط دور الخادم من سطر الأوامر:</p>
+  <pre>sudo kripta setup --role server --host kripta.company.local --port 443 --org "ACME"</pre>
   <p>وزّع <code>acme.kripta-config</code> على المستخدمين وانشر <b>البصمة</b> عبر قناة موثوقة (الشبكة الداخلية، هاتف مكتب الدعم).
   يحفظ Kripta الإعدادات في موقع النظام (<code>%ProgramData%\Kripta</code> و<code>/Library/Application Support/Kripta</code>
   و<code>/etc/kripta</code>) عبر العملية ذات الصلاحيات، مع مفتاح الموقّع: يجب أن تحمل التحديثات اللاحقة التوقيع نفسه.

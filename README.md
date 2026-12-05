@@ -50,7 +50,7 @@ Prerequisiti: Rust stabile, Node (solo per la CLI di Tauri), su Linux `libwebkit
 ```bash
 cargo test -p kripta-core --release          # test crittografici e di compatibilità VeraCrypt
 cargo test -p kripta --release engine        # ciclo completo su file (o KRIPTA_TEST_DEVICE=/dev/diskN)
-cargo build --release -p kripta-escrow       # server autonomo (lo stesso codice è incorporato nell'app: `kripta server …`)
+cargo build --release -p kripta-escrow       # server autonomo, solo per sviluppo e prove (non distribuito: il server è incorporato nell'app, `kripta server …`)
 cargo test -p kripta --bin kripta escrow_client   # client ↔ server end-to-end (TLS, registrazione mTLS, deposito, revoca)
 python3 scripts/fetch-veracrypt.py           # installer VeraCrypt (+ FUSE-T) inclusi nel pacchetto
 cd app/src-tauri && npx @tauri-apps/cli@2 build   # pacchetti: .exe, .dmg/.app, .deb/.rpm/.AppImage
@@ -67,7 +67,7 @@ python3 site/serve.py                        # sito su http://127.0.0.1:8080 con
 ## Distribuzione (IT)
 Procedura completa: [docs/HELPDESK.md](docs/HELPDESK.md).
 1. **Server:** installare Kripta e scegliere *Server* al primo avvio, oppure `sudo kripta setup --role server --host <nome> --port 443`
-   (senza interfaccia: `kripta-escrow init --host <nome> --service`). Chiavi, certificato TLS, database, amministratore e servizio
+   (anche su server senza interfaccia grafica: stesso pacchetto, nessun pacchetto server separato). Chiavi, certificato TLS, database, amministratore e servizio
    di sistema vengono creati automaticamente; nessun reverse proxy necessario.
 2. **File di configurazione:** console `https://<server>:<porta>/` › *Token e configurazioni* › *Nuovo token* → `.kripta-config` firmato.
 3. **Postazioni:** installer con il file accanto (Windows `.exe`, macOS `.pkg` da `scripts/make-macos-pkg.sh`) o
@@ -92,7 +92,7 @@ serve i file, `/api/downloads` dà i contatori, `/api/contact` invia via Resend 
 Contatori: `npx wrangler d1 execute bytenooks-stats --remote --command "SELECT * FROM downloads WHERE app='kripta'"`.
 Scheda sulla homepage: `bytenooks.com/bytenooks-chat-e-file/sito/index.html` (logo `img/kripta.png`).
 
-### Prova locale
+### Prova locale (sviluppo, con il server autonomo compilato dai sorgenti)
 ```bash
 KRIPTA_ESCROW_PASSWORD='Password-Admin-1' kripta-escrow init --host 127.0.0.1 --port 18443 --org Prova --dir ./srv-test
 kripta-escrow --config ./srv-test/kripta-escrow.toml serve       # console: https://127.0.0.1:18443/

@@ -154,7 +154,8 @@ Decisioni prese con il committente (novembre 2026) e stato di attuazione.
 
 ### 9.1 App unica con ruolo scelto al primo avvio
 Un solo pacchetto per sistema operativo contiene client e server (`kripta-escrow` è diventato una libreria incorporata nell'app;
-il binario autonomo resta per i server senza interfaccia). Al primo avvio (o con `kripta setup`):
+il binario autonomo resta nel codice solo per sviluppo e prove e non è più distribuito: anche sui server senza interfaccia
+si installa il pacchetto di Kripta e si usa `kripta setup --role server`). Al primo avvio (o con `kripta setup`):
 
 | Ruolo | Comportamento |
 |---|---|

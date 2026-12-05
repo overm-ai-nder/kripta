@@ -43,9 +43,6 @@ PACKAGES = [
     ('deb', 'linux/Kripta_{v}_amd64.deb'),
     ('rpm', 'linux/Kripta-{v}-1.x86_64.rpm'),
     ('appimage', 'linux/Kripta_{v}_amd64.AppImage'),
-    ('server_linux', 'server/linux-x64/kripta-escrow'),
-    ('server_macos', 'server/macos-universal/kripta-escrow'),
-    ('server_windows', 'server/windows-x64/kripta-escrow.exe'),
 ]
 
 
@@ -79,7 +76,7 @@ def collect():
     for key, rel in PACKAGES:
         src = os.path.join(ROOT, 'dist', rel.format(v=VERSION))
         if os.path.exists(src):
-            name = rel.format(v=VERSION).replace('/', '-') if key.startswith('server') else os.path.basename(src)
+            name = os.path.basename(src)
             files['packages'].append((key, copy(src, 'kripta/' + name), os.path.getsize(src), sha256(src)))
     for c in LANGS:
         pdf = os.path.join(ROOT, 'docs/manuale/pdf', f'Kripta-manual-{c}.pdf')
@@ -202,8 +199,7 @@ def page(c, files):
   </section>
 
   <section id="it"><h2>{e(t["it_title"])}</h2><p>{e(t["it_text"])}</p>
-<pre class="ltr">kripta-escrow keygen-sign
-kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+<pre class="ltr">sudo kripta setup --role server --host kripta.example.com --port 443 --org "ACME"</pre>
     <p class="muted">{e(t["it_more"])}</p>
   </section>
 

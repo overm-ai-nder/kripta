@@ -427,9 +427,8 @@
     </tbody>
   </table>
   <h3>签名配置</h3>
-  <p>在 escrow 服务器上一次性生成签名密钥，然后对客户端配置进行签名（模板见 <code>deploy/client/kripta.toml.example</code>）：</p>
-  <pre>kripta-escrow keygen-sign            # 私钥（离线保存）+ 公钥 + 指纹
-kripta-escrow sign-config client.toml signing.key "ACME" acme.kripta-config</pre>
+  <p><code>.kripta-config</code> 文件在服务器的网页控制台中创建：<span class="ui">令牌和配置</span> 选项卡 › <span class="ui">新建令牌…</span>（有效期和最大工作站数量）。文件包含地址、端口、证书指纹和令牌，并由服务器密钥签名。在没有图形界面的服务器上，安装同一个 Kripta 软件包，并通过命令行配置“服务器”角色：</p>
+  <pre>sudo kripta setup --role server --host kripta.company.local --port 443 --org "ACME"</pre>
   <p>将 <code>acme.kripta-config</code> 分发给用户，并通过可信渠道（内网、技术支持中心电话）公布<b>指纹</b>。
   Kripta 通过特权进程将配置保存到系统位置（<code>%ProgramData%\Kripta</code>、<code>/Library/Application Support/Kripta</code>、
   <code>/etc/kripta</code>），同时保存签名者的密钥：之后的更新必须使用相同的签名。

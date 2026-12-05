@@ -8,9 +8,8 @@ Su un computer sempre acceso (Windows, macOS o Linux: i client di qualsiasi sist
 * **Da riga di comando** (anche server senza interfaccia grafica):
   ```bash
   sudo kripta setup --role server --host kripta.azienda.local,10.0.0.5 --port 443 --org "ACME S.p.A." --admin admin
-  # oppure con il binario autonomo:
-  sudo kripta-escrow init --host kripta.azienda.local --port 443 --org "ACME S.p.A." --admin admin --service
   ```
+  Si usa lo stesso pacchetto delle postazioni (`.deb`, `.rpm`, `.pkg`, `.exe`): non esiste un pacchetto server separato.
 * **Subito dopo:** copiare la chiave privata del server (`private.key`, percorso indicato a fine configurazione) in un luogo sicuro
   e separato. Senza di essa le chiavi archiviate e i backup non sono recuperabili.
 * Cartella del server (solo amministratori): Windows `%ProgramData%\Kripta\Server`, macOS `/Library/Application Support/Kripta/Server`,
@@ -150,9 +149,10 @@ può recuperarla. Un PC personale può passare all'uso aziendale importando un `
 
 ## Comandi di amministrazione del server
 ```bash
-kripta server user-add mario.bianchi          # operatore (oppure: kripta-escrow --config … user-add …)
+kripta server user-add mario.bianchi          # operatore
 kripta server user-add anna.verdi admin       # amministratore
 kripta server user-disable mario.bianchi
 kripta server service install|uninstall       # servizio di sistema del server
 ```
-Configurazioni 1.x (`server_url` + token statico) restano accettate: `keygen`, `token`, `keygen-sign`, `sign-config` come prima.
+Configurazioni 1.x (`server_url` + token statico) restano accettate: `kripta server keygen`, `kripta server token`,
+`kripta server keygen-sign`, `kripta server sign-config` come prima.

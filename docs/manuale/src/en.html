@@ -444,9 +444,8 @@
     </tbody>
   </table>
   <h3>Signed configuration</h3>
-  <p>On the escrow server, once, generate the signing key; then sign the client configuration (template in <code>deploy/client/kripta.toml.example</code>):</p>
-  <pre>kripta-escrow keygen-sign            # private key (keep offline) + public key + fingerprint
-kripta-escrow sign-config client.toml signing.key "ACME Ltd" acme.kripta-config</pre>
+  <p>The <code>.kripta-config</code> file is created in the server's web console: <span class="ui">Tokens and configurations</span> tab › <span class="ui">New token…</span> (expiry and maximum number of workstations). The file contains address, port, certificate fingerprint and token, and is signed with the server key. On a server without a graphical interface, install the same Kripta package and set up the Server role from the command line:</p>
+  <pre>sudo kripta setup --role server --host kripta.company.local --port 443 --org "ACME"</pre>
   <p>Distribute <code>acme.kripta-config</code> to users and publish the <b>fingerprint</b> on a trusted channel (intranet, Help Desk phone).
   Kripta saves the configuration in the system location (<code>%ProgramData%\Kripta</code>, <code>/Library/Application Support/Kripta</code>,
   <code>/etc/kripta</code>) through the privileged process, together with the signer's key: later updates must carry the same signature.

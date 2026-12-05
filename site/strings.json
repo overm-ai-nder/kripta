@@ -87,18 +87,6 @@
         "Altre distribuzioni Linux",
         "AppImage portabile"
       ],
-      "server_linux": [
-        "Server Help Desk · Linux",
-        "kripta-escrow, x64"
-      ],
-      "server_macos": [
-        "Server Help Desk · macOS",
-        "kripta-escrow, universale"
-      ],
-      "server_windows": [
-        "Server Help Desk · Windows",
-        "kripta-escrow.exe, x64"
-      ],
       "macos_pkg": [
         "macOS · installazione aziendale",
         ".pkg: importa da solo il file .kripta-config posto accanto"
@@ -205,18 +193,6 @@
       "appimage": [
         "Other Linux distributions",
         "Portable AppImage"
-      ],
-      "server_linux": [
-        "Help Desk server · Linux",
-        "kripta-escrow, x64"
-      ],
-      "server_macos": [
-        "Help Desk server · macOS",
-        "kripta-escrow, universal"
-      ],
-      "server_windows": [
-        "Help Desk server · Windows",
-        "kripta-escrow.exe, x64"
       ],
       "macos_pkg": [
         "macOS · company installation",
@@ -325,18 +301,6 @@
         "Autres distributions Linux",
         "AppImage portable"
       ],
-      "server_linux": [
-        "Serveur Help Desk · Linux",
-        "kripta-escrow, x64"
-      ],
-      "server_macos": [
-        "Serveur Help Desk · macOS",
-        "kripta-escrow, universel"
-      ],
-      "server_windows": [
-        "Serveur Help Desk · Windows",
-        "kripta-escrow.exe, x64"
-      ],
       "macos_pkg": [
         "macOS · installation entreprise",
         ".pkg : importe tout seul le fichier .kripta-config placé à côté"
@@ -443,18 +407,6 @@
       "appimage": [
         "Otras distribuciones Linux",
         "AppImage portátil"
-      ],
-      "server_linux": [
-        "Servidor Help Desk · Linux",
-        "kripta-escrow, x64"
-      ],
-      "server_macos": [
-        "Servidor Help Desk · macOS",
-        "kripta-escrow, universal"
-      ],
-      "server_windows": [
-        "Servidor Help Desk · Windows",
-        "kripta-escrow.exe, x64"
       ],
       "macos_pkg": [
         "macOS · instalación de empresa",
@@ -563,18 +515,6 @@
         "Andere Linux-Distributionen",
         "Portables AppImage"
       ],
-      "server_linux": [
-        "Help-Desk-Server · Linux",
-        "kripta-escrow, x64"
-      ],
-      "server_macos": [
-        "Help-Desk-Server · macOS",
-        "kripta-escrow, universal"
-      ],
-      "server_windows": [
-        "Help-Desk-Server · Windows",
-        "kripta-escrow.exe, x64"
-      ],
       "macos_pkg": [
         "macOS · Firmeninstallation",
         ".pkg: importiert die daneben liegende .kripta-config-Datei automatisch"
@@ -681,18 +621,6 @@
       "appimage": [
         "Другие дистрибутивы Linux",
         "Переносимый AppImage"
-      ],
-      "server_linux": [
-        "Сервер службы поддержки · Linux",
-        "kripta-escrow, x64"
-      ],
-      "server_macos": [
-        "Сервер службы поддержки · macOS",
-        "kripta-escrow, универсальный"
-      ],
-      "server_windows": [
-        "Сервер службы поддержки · Windows",
-        "kripta-escrow.exe, x64"
       ],
       "macos_pkg": [
         "macOS · корпоративная установка",
@@ -801,18 +729,6 @@
         "توزيعات Linux أخرى",
         "AppImage محمول"
       ],
-      "server_linux": [
-        "خادم مكتب الدعم · Linux",
-        "kripta-escrow، x64"
-      ],
-      "server_macos": [
-        "خادم مكتب الدعم · macOS",
-        "kripta-escrow، عام"
-      ],
-      "server_windows": [
-        "خادم مكتب الدعم · Windows",
-        "kripta-escrow.exe، x64"
-      ],
       "macos_pkg": [
         "macOS · تثبيت المؤسسة",
         "‏.pkg: يستورد تلقائيًا ملف ‎.kripta-config الموضوع بجانبه"
@@ -920,18 +836,6 @@
         "其他 Linux 发行版",
         "便携式 AppImage"
       ],
-      "server_linux": [
-        "技术支持中心服务器 · Linux",
-        "kripta-escrow，x64"
-      ],
-      "server_macos": [
-        "技术支持中心服务器 · macOS",
-        "kripta-escrow，通用版"
-      ],
-      "server_windows": [
-        "技术支持中心服务器 · Windows",
-        "kripta-escrow.exe，x64"
-      ],
       "macos_pkg": [
         "macOS · 企业安装",
         ".pkg:自动导入放在旁边的 .kripta-config 文件"
@@ -1038,18 +942,6 @@
       "appimage": [
         "その他の Linux ディストリビューション",
         "ポータブル AppImage"
-      ],
-      "server_linux": [
-        "ヘルプデスクサーバー · Linux",
-        "kripta-escrow、x64"
-      ],
-      "server_macos": [
-        "ヘルプデスクサーバー · macOS",
-        "kripta-escrow、ユニバーサル"
-      ],
-      "server_windows": [
-        "ヘルプデスクサーバー · Windows",
-        "kripta-escrow.exe、x64"
       ],
       "macos_pkg": [
         "macOS · 企業向けインストール",

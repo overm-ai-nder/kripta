@@ -2,12 +2,12 @@
 export const PUBLISHED = new Set([
  "download/Kripta-lingue-xml.zip",
  "download/Kripta-manuali-tutte-le-lingue.zip",
- "download/kripta/Kripta-2.0.0-1.x86_64.rpm",
- "download/kripta/Kripta-2.0.0.pkg",
- "download/kripta/Kripta_2.0.0_amd64.AppImage",
- "download/kripta/Kripta_2.0.0_amd64.deb",
- "download/kripta/Kripta_2.0.0_universal.dmg",
- "download/kripta/Kripta_2.0.0_x64-setup.exe",
+ "download/kripta/Kripta-2.1.0-1.x86_64.rpm",
+ "download/kripta/Kripta-2.1.0.pkg",
+ "download/kripta/Kripta_2.1.0_amd64.AppImage",
+ "download/kripta/Kripta_2.1.0_amd64.deb",
+ "download/kripta/Kripta_2.1.0_universal.dmg",
+ "download/kripta/Kripta_2.1.0_x64-setup.exe",
  "download/kripta/SHA256SUMS.txt",
  "download/kripta/server-linux-x64-kripta-escrow",
  "download/kripta/server-macos-universal-kripta-escrow",
@@ -33,10 +33,10 @@ export const PUBLISHED = new Set([
 ]);
 export const LARGE = new Set([
  "download/Kripta-manuali-tutte-le-lingue.zip",
- "download/kripta/Kripta-2.0.0-1.x86_64.rpm",
- "download/kripta/Kripta-2.0.0.pkg",
- "download/kripta/Kripta_2.0.0_amd64.AppImage",
- "download/kripta/Kripta_2.0.0_amd64.deb",
- "download/kripta/Kripta_2.0.0_universal.dmg",
- "download/kripta/Kripta_2.0.0_x64-setup.exe"
+ "download/kripta/Kripta-2.1.0-1.x86_64.rpm",
+ "download/kripta/Kripta-2.1.0.pkg",
+ "download/kripta/Kripta_2.1.0_amd64.AppImage",
+ "download/kripta/Kripta_2.1.0_amd64.deb",
+ "download/kripta/Kripta_2.1.0_universal.dmg",
+ "download/kripta/Kripta_2.1.0_x64-setup.exe"
 ]);

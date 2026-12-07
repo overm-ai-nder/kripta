@@ -451,7 +451,8 @@ mod tests {
         }));
         std::thread::sleep(Duration::from_millis(400));
 
-        // Token creato come farebbe il portale (massimo 1 postazione).
+        // Token creato come farebbe il portale (massimo 1 postazione). Il file usa un nome ("localhost") che non è
+        // nel certificato (solo 127.0.0.1), come l'indirizzo esterno di un port forwarding: vale l'impronta.
         let token = "e2e-token-0123456789";
         let db = rt.block_on(Db::connect(storage_cfg.clone())).unwrap();
         rt.block_on(db.create_token("e2e", &kripta_escrow::web::sha256_hex(token.as_bytes()), "admin", 0, 1)).unwrap();
@@ -459,7 +460,7 @@ mod tests {
             policy: kripta_core::policy::Policy { block_new_hid: true, av_action: kripta_core::policy::AvAction::Eject, ..Default::default() },
             issued_unix: 0,
         };
-        let toml = kripta_escrow::web::client_config_toml_with_policy("ACME", "127.0.0.1", port, &summary.fingerprint, token, &summary.public_key, false, "oggi", &pol);
+        let toml = kripta_escrow::web::client_config_toml_with_policy("ACME", "localhost", port, &summary.fingerprint, token, &summary.public_key, false, "oggi", &pol);
         let sign_key = std::fs::read_to_string(srv_dir.join("signing.key")).unwrap();
         let pkg = serde_json::to_vec(&kripta_core::provision::sign(&toml, "ACME", 1, sign_key.trim()).unwrap()).unwrap();
 

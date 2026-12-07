@@ -709,6 +709,10 @@ struct CreateTokenReq {
     max_uses: u32,
     #[serde(default = "yes")]
     full_wipe: bool,
+    /// Nome DNS o indirizzo IP da scrivere nel file (es. l'indirizzo esterno del port forwarding).
+    /// Vuoto = `public_host` della configurazione del server.
+    #[serde(default)]
+    host: String,
 }
 fn yes() -> bool {
     true
@@ -786,9 +790,11 @@ async fn create_token(
     let (Some(sk), Some(fp)) = (&st.signing_key, &st.fingerprint) else {
         return err(StatusCode::BAD_REQUEST, "server senza chiave di firma o senza TLS integrato: eseguire la configurazione iniziale (init)");
     };
-    if st.cfg.public_host.trim().is_empty() {
-        return err(StatusCode::BAD_REQUEST, "indirizzo pubblico del server (public_host) non configurato");
-    }
+    let host = match client_host(&req.host, &st.cfg.public_host) {
+        Ok(h) => h,
+        Err(m) => return err(StatusCode::BAD_REQUEST, m),
+    };
+    let port = main_port(&st).await;
     let token = random_hex(32);
     let expires = if req.expires_days == 0 { 0 } else { now() + req.expires_days as i64 * 86_400 };
     let id = match st.db.create_token(&name, &sha256_hex(token.as_bytes()), &user, expires, req.max_uses as i64).await {
@@ -799,8 +805,8 @@ async fn create_token(
     let policy = st.policy.read().await.clone();
     let toml_text = client_config_toml_with_policy(
         &st.cfg.organization,
-        st.cfg.public_host.trim(),
-        main_port(&st).await,
+        &host,
+        port,
         fp,
         &token,
         &st.public_key,
@@ -812,7 +818,12 @@ async fn create_token(
         Ok(p) => p,
         Err(_) => return err(StatusCode::INTERNAL_SERVER_ERROR, "chiave di firma non valida"),
     };
-    let detail = format!("scadenza={} utilizzi={}", if expires == 0 { "mai".into() } else { crate::fmt_date(expires) }, req.max_uses);
+    let detail = format!(
+        "server={}:{port} scadenza={} utilizzi={}",
+        if host.contains(':') { format!("[{host}]") } else { host.clone() },
+        if expires == 0 { "mai".into() } else { crate::fmt_date(expires) },
+        req.max_uses
+    );
     let _ = st.db.audit(&user, "token-created", &format!("#{id} {name}"), &detail, &ip).await;
     let org = if st.cfg.organization.is_empty() { "kripta".to_string() } else { safe_filename(&st.cfg.organization) };
     Json(json!({
@@ -820,8 +831,40 @@ async fn create_token(
         "filename": format!("{org}-{}.kripta-config", safe_filename(&name)),
         "package": serde_json::to_string_pretty(&pkg).unwrap_or_default(),
         "signer_fingerprint": pkg.fingerprint(),
+        "host": host,
+        "port": port,
     }))
     .into_response()
+}
+
+/// Indirizzo da scrivere nel file di configurazione: quello indicato dall'amministratore oppure
+/// `public_host`. Accetta un nome DNS, un indirizzo IPv4 o IPv6 (senza schema né porta).
+fn client_host(requested: &str, public_host: &str) -> Result<String, &'static str> {
+    let h = requested.trim();
+    let h = if h.is_empty() { public_host.trim() } else { h };
+    // Indirizzo web incollato dal browser: si toglie lo schema e la barra finale.
+    let h = h.strip_prefix("https://").or_else(|| h.strip_prefix("HTTPS://")).unwrap_or(h).trim_end_matches('/');
+    if h.is_empty() {
+        return Err("indicare l'indirizzo del server per le postazioni (nome DNS o indirizzo IP)");
+    }
+    if h.contains("://") || h.contains('/') {
+        return Err("indicare solo il nome o l'indirizzo del server (es. kripta.azienda.it), senza percorso");
+    }
+    let bare = h.strip_prefix('[').and_then(|x| x.strip_suffix(']')).unwrap_or(h);
+    if let Ok(ip) = bare.parse::<std::net::IpAddr>() {
+        return Ok(ip.to_string());
+    }
+    if h.contains(':') {
+        return Err("indicare l'indirizzo senza porta: la porta è quella del server (scheda Server)");
+    }
+    let name = h.trim_end_matches('.').to_ascii_lowercase();
+    let label_ok = |l: &str| {
+        !l.is_empty() && l.len() <= 63 && !l.starts_with('-') && !l.ends_with('-') && l.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+    };
+    if name.len() > 253 || !name.split('.').all(label_ok) {
+        return Err("nome del server non valido: usare lettere, cifre, trattini e punti (es. kripta.azienda.it) oppure un indirizzo IP");
+    }
+    Ok(name)
 }
 
 async fn revoke_token(
@@ -1387,4 +1430,32 @@ async fn policy_save(
     *st.policy.write().await = p.clone();
     let _ = st.db.audit(&user, "policy-changed", "", &detail, &client_ip(&st, &headers, &addr)).await;
     Json(json!({ "policy": p.policy, "issued_unix": p.issued_unix })).into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::client_host;
+
+    #[test]
+    fn client_host_accepts_names_and_ips() {
+        assert_eq!(client_host("", "kripta.acme.local").unwrap(), "kripta.acme.local");
+        assert_eq!(client_host("  Kripta.Azienda.IT. ", "srv").unwrap(), "kripta.azienda.it");
+        assert_eq!(client_host("203.0.113.7", "srv").unwrap(), "203.0.113.7");
+        assert_eq!(client_host("[2001:db8::1]", "srv").unwrap(), "2001:db8::1");
+        assert_eq!(client_host("2001:db8::1", "srv").unwrap(), "2001:db8::1");
+        assert_eq!(client_host("https://Kripta.Azienda.it/", "srv").unwrap(), "kripta.azienda.it");
+        assert_eq!(client_host("https://203.0.113.7", "srv").unwrap(), "203.0.113.7");
+    }
+
+    #[test]
+    fn client_host_rejects_urls_ports_and_junk() {
+        assert!(client_host("", "").is_err());
+        assert!(client_host("http://kripta.azienda.it", "srv").is_err());
+        assert!(client_host("https://kripta.azienda.it/console", "srv").is_err());
+        assert!(client_host("kripta.azienda.it:8443", "srv").is_err());
+        assert!(client_host("kripta azienda", "srv").is_err());
+        assert!(client_host("-bad.example", "srv").is_err());
+        assert!(client_host("a..b", "srv").is_err());
+        assert!(client_host("kripta.azienda.it/path", "srv").is_err());
+    }
 }

@@ -144,9 +144,15 @@ function download(pkg) {
   const a = document.createElement('a'); a.href = url; a.download = pkg.filename; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-$('tok-new').addEventListener('click', () => {
+const HOST_KEY = 'kripta.tokenHost';
+$('tok-new').addEventListener('click', async () => {
   lastPkg = null; $('tn').value = ''; $('te').value = 30; $('tm').value = 25; $('tw').checked = true; $('tok-err').textContent = '';
   $('tok-fields').classList.remove('hidden'); $('tok-result').classList.add('hidden'); $('tok-go').classList.remove('hidden');
+  // Indirizzo proposto: l'ultimo usato in questo browser, altrimenti quello configurato sul server.
+  const s = await api('/helpdesk/api/server').catch(() => null);
+  let saved = ''; try { saved = localStorage.getItem(HOST_KEY) || ''; } catch { /* archiviazione non disponibile */ }
+  $('th').value = saved || (s && s.public_host) || '';
+  $('th-port').textContent = s ? ` (${s.port})` : '';
   $('tok-dlg').showModal();
 });
 $('tok-close').addEventListener('click', () => { lastPkg = null; $('tok-dlg').close(); loadTokens(); });
@@ -155,8 +161,11 @@ $('tok-form').addEventListener('submit', async (e) => {
   e.preventDefault(); $('tok-err').textContent = '';
   try {
     lastPkg = await api('/helpdesk/api/tokens', { method: 'POST', body: JSON.stringify({
-      name: $('tn').value, expires_days: +$('te').value || 0, max_uses: +$('tm').value || 0, full_wipe: $('tw').checked }) });
+      name: $('tn').value, host: $('th').value.trim(), expires_days: +$('te').value || 0, max_uses: +$('tm').value || 0,
+      full_wipe: $('tw').checked }) });
     download(lastPkg);
+    try { localStorage.setItem(HOST_KEY, lastPkg.host); } catch { /* archiviazione non disponibile */ }
+    $('tok-srv').textContent = `${lastPkg.host.includes(':') ? `[${lastPkg.host}]` : lastPkg.host}:${lastPkg.port}`;
     $('tok-fp').textContent = lastPkg.signer_fingerprint;
     $('tok-fields').classList.add('hidden'); $('tok-result').classList.remove('hidden'); $('tok-go').classList.add('hidden');
   } catch (err) { $('tok-err').textContent = err.message; }

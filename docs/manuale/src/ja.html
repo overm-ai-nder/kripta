@@ -26,6 +26,7 @@
     <li><span class="n">13</span>バージョン 2.0 の新機能<span class="d">役割、プロファイル、自動ロック解除、USB 保護</span></li>
     <li><span class="n">14</span>バージョン 2.1 の新機能<span class="d">セキュリティキー、QR コード、Time Machine</span></li>
     <li><span class="n">A</span>IT 部門向け付録<span class="d">パッケージ、署名付き構成、言語</span></li>
+    <li><span class="n">B</span>IT 部門向け付録：ヘルプデスクサーバー<span class="d">インストール、ポートとネットワーク、ポート転送、コンソール、バックアップ</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>表記について</b>
@@ -391,7 +392,7 @@
   <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>社内コンピューターの設定:組織が決めたポリシー。</figcaption></figure>
   <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>USB メモリで見つかった脅威。</figcaption></figure>
   <h3>ヘルプデスク向け:サーバーの役割</h3>
-  <p>初回起動時に<span class="ui">サーバー</span>を選ぶと、Kripta はヘルプデスクサーバー(単一の TLS ポート、SQLite・PostgreSQL・SQL Server のストレージ、システムサービス)を構成し、Web コンソールを開きます。回復キー、端末、トークン、ポリシー、バックアップ、サーバーキーの保管をここで管理します。詳細はヘルプデスクガイドを参照してください。</p>
+  <p>初回起動時に<span class="ui">サーバー</span>を選ぶと、Kripta はヘルプデスクサーバー(単一の TLS ポート、SQLite・PostgreSQL・SQL Server のストレージ、システムサービス)を構成し、Web コンソールを開きます。回復キー、端末、トークン、ポリシー、バックアップ、サーバーキーの保管をここで管理します。詳細（ルーターで開放または転送するポートを含む）は付録 B を参照してください。</p>
 </section>
 
 <section class="chapter">
@@ -426,11 +427,11 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -460,4 +461,130 @@
   </ul>
   <h3 id="licenza">ソフトウェアのライセンス</h3>
   <p>kripta.bytenooks.comからダウンロードした Kripta アプリケーションは無料で、誰でも、業務や商用を含むあらゆる目的に使用できます。再配布は無償で、改変せず、kripta.bytenooks.comを入手元として明記する場合に限り認められ、販売はできません。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">ソースコード</a>は検証のために <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> ライセンスで公開されています。読む、ビルドする、非商用目的で使用することはできますが、改変や再配布はできません。ソフトウェアは「現状のまま」提供され、商品性、特定目的への適合性、権利非侵害の保証を含め、明示または黙示を問わずいかなる保証もありません。作者はいかなる場合も、ソフトウェアの使用から生じた損害について責任を負いません。 パッケージには、VeraCrypt（IDRIX、Apache License 2.0 および TrueCrypt License 3.0）と FUSE-T の公式インストーラーが改変なしで含まれており、それぞれ固有のライセンスに従います。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">B</span>IT 部門向け付録：ヘルプデスクサーバー</h2>
+  <p>サーバーは会社のドライブの回復キーを保管し、端末を登録し、ポリシーを配布し、ヘルプデスクの Web コンソールを提供します。サーバー専用のパッケージはありません。端末と同じ Kripta パッケージを使います。Windows、macOS、Linux のいずれかで常時稼働するコンピューターが必要です。どのシステムの端末も、どのシステムのサーバーとも通信できます。</p>
+
+  <h3>インストール</h3>
+  <p><b>グラフィカル インターフェイスを使う場合。</b>Kripta をインストールし、初回起動時に<span class="ui">サーバー</span>を選んで次の項目を入力します。</p>
+  <ul>
+    <li><span class="ui">サーバー名またはアドレス（端末からの接続先）</span>：端末がサーバーに接続するときの DNS 名または IP アドレス。カンマ区切りで複数指定できます（すべて証明書に入ります）が、<b>最初の 1 つだけ</b>が <code>.kripta-config</code> ファイルに書き込まれます。正しい選び方は後述の「インターネットからサーバーに接続する」を参照してください。</li>
+    <li><span class="ui">ポート</span>：サーバーが待ち受ける TCP ポート。<b>443</b> を推奨します（既定値）。</li>
+    <li><span class="ui">組織</span>と<span class="ui">コンソールの管理者ユーザー</span>（パスワードは 12 文字以上）。</li>
+    <li><span class="ui">キーの保管先</span>：内蔵データベース（推奨）、または会社の PostgreSQL / SQL Server。後者の場合はサーバー、ポート（5432 / 1433）、データベース、ユーザー、パスワードを入力し、<span class="ui">接続をテスト</span>を押します。ユーザーにはテーブル作成権限が必要です。</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/srvsetup.png" alt=""><figcaption>サーバーの設定。</figcaption></figure>
+  <p>Kripta はサーバーの鍵、TLS 証明書、保管先、最初の管理者、システムサービスを作成し、システムのファイアウォール（Windows、firewalld、ufw）でポートを開きます。グラフィカル インターフェイスのないサーバーでは、コマンドラインで同じことができます。</p>
+  <pre>sudo kripta setup --role server --host kripta.company.co.jp,10.0.0.5 --port 443 \
+     --org "ACME" --admin admin
+# 外部の保管先(パスワードは KRIPTA_DB_PASSWORD に設定、または入力を求められます):
+#   --db postgres --db-host db.company.local --db-name kripta --db-user kripta</pre>
+  <p>設定後、Kripta のウィンドウにサーバーの状態が表示されます。アドレスとポート、廃止予定のポート（ある場合）、証明書のフィンガープリント、署名のフィンガープリント、構成ファイルの場所です。</p>
+  <figure class="half"><img src="img/{L}/server.png" alt=""><figcaption>サーバーの役割で動作する Kripta。</figcaption></figure>
+  <div class="warn"><b>インストール直後に</b>サーバーの秘密鍵（<code>private.key</code>）を安全な別の場所にコピーするか、保管用シートを印刷してください（後述）。この鍵がないと、保存された回復キーもバックアップも復元できません。</div>
+  <table>
+    <thead><tr><th style="width:22%">システム</th><th>サーバーフォルダー（管理者のみ）</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td><code>%ProgramData%\Kripta\Server</code></td></tr>
+      <tr><td>macOS</td><td><code>/Library/Application Support/Kripta/Server</code></td></tr>
+      <tr><td>Linux</td><td><code>/etc/kripta/server</code></td></tr>
+    </tbody>
+  </table>
+  <p>内容：<code>kripta-escrow.toml</code>（構成）、<code>private.key</code>（回復キーを復号）、<code>signing.key</code>（構成ファイルに署名）、<code>tls-cert.pem</code> / <code>tls-key.pem</code>（サーバー証明書）、内蔵データベース、使用する場合は <code>db-password</code>。</p>
+
+  <h3>端末とサーバーの通信</h3>
+  <table>
+    <thead><tr><th style="width:30%">項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>ポート</td><td>サーバー側の<b>受信 TCP ポート 1 つだけ</b>。既定は <b>443</b>（インストール時に選択、コンソールで変更可能）。UDP ポートは使わず、端末側のポートも不要です。</td></tr>
+      <tr><td>方向</td><td>接続するのは常に端末からサーバーへです。サーバーから端末に接続することはありません。端末では何も開く必要はありません。</td></tr>
+      <tr><td>プロトコル</td><td>TLS 1.3 または 1.2 上の HTTPS（HTTP/2 または HTTP/1.1）。同じポートで端末向けサービス（<code>/api/v1/…</code>）と Web コンソール（<code>/</code> と <code>/helpdesk/…</code>）の両方を提供します。</td></tr>
+      <tr><td>サーバー証明書</td><td>自己署名で、インストール時に生成され、有効期間は 15 年です。端末は認証局ではなく、<code>.kripta-config</code> ファイルに書かれた <b>SHA-256 フィンガープリント</b>で証明書を識別します。そのため、サーバーへの接続に使う名前が証明書内の名前と一致する必要はなく、プロキシが通信を傍受することもできません。</td></tr>
+      <tr><td>端末の識別</td><td>各端末は独自の証明書を持ちます（相互 TLS）。最初の接続時に構成ファイルのトークンで登録し、以後サーバーは証明書で端末を識別し、失効させることができます。</td></tr>
+      <tr><td>端末が接続するタイミング</td><td>起動時とその後 10 分ごと（ポリシー、保留中のキーの送信）、暗号化のたび（回復キーの預託は必須で、サーバーがないと暗号化は始まりません）、自動ロック解除のたび。タイムアウト：接続 8 秒、要求 20 秒。</td></tr>
+      <tr><td>サーバーに接続できないとき</td><td>暗号化済みのドライブはパスワードでロック解除できます。自動ロック解除はポリシーで決めた日数だけキャッシュした許可を使います。預託するキーは（封印された状態で）キューに残り、サーバーに再び接続できたらすぐに送信されます。</td></tr>
+      <tr><td>プロキシ</td><td>システムにプロキシが設定されている場合（変数 <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>）、Kripta は CONNECT メソッドで通過します。TLS を検査するプロキシでは接続に失敗するため、サーバーのアドレスを検査の対象外にしてください。</td></tr>
+      <tr><td>簡易チェック</td><td>端末から <code>curl -k https://&lt;サーバー&gt;:&lt;ポート&gt;/api/v1/health</code> を実行し、<code>{"status":"ok"}</code> が返ることを確認します。端末の状態：<code>kripta setup --status</code>。</td></tr>
+    </tbody>
+  </table>
+  <p>サーバーからの<b>送信</b>接続（設定した場合のみ）：会社のデータベース（PostgreSQL 5432、SQL Server 1433）、バックアップ先（SMB ネットワークフォルダー、HTTPS 443 経由の S3、SFTP 22）、通知用メールサーバー（STARTTLS の SMTP 587、TLS の 465、または社内リレー）。</p>
+
+  <h3>インターネットからサーバーに接続する（ポート転送）</h3>
+  <p>端末が VPN なしで社外からキーを預託したりドライブをロック解除したりする必要がある場合にのみ必要です。ルーターまたは境界ファイアウォールで次を行います。</p>
+  <ol>
+    <li>選んだ <b>TCP</b> ポート（例:443）を、グローバルアドレスからサーバーの内部アドレスへ<b>同じポート番号で</b>転送します。公開ポートがサーバーのポートと異なる場合（例：外部 8443 → 内部 443）、社外の端末は動作しますが社内の端末は動作しません。構成ファイルにはポートが 1 つしか書かれないためです。両側で同じ番号を使ってください。</li>
+    <li>サーバーの最初の名前には、インターネットからはグローバルアドレス、社内ネットワークからは内部アドレスに解決される <b>DNS 名</b>（例：<code>kripta.company.co.jp</code>）を使います（スプリット DNS）。または、ルーターが NAT ループバック（ヘアピン）に対応している必要があります。プライベート IP アドレス（10.x、192.168.x）は社内でしか使えません。</li>
+    <li>転送は <b>TCP</b> レベルで行ってください（ポート転送、またはパススルーモードのロードバランサー）。TLS を終端するリバースプロキシ（nginx、IIS、プロキシを有効にした Cloudflare）は<b>使えません</b>。証明書が置き換わり、端末の証明書が失われるためです。</li>
+    <li>外部ネットワーク（例:4G 接続のスマートフォン）からテストします：<code>https://kripta.company.co.jp/api/v1/health</code>。</li>
+  </ol>
+  <div class="warn"><b>注意：</b>管理コンソールも同じポートにあるため、インターネットから接続できるようになります。ログインは 5 回失敗すると 5 分間ロックされます。オペレーターのパスワードは強固なものにし、すべてのアクセスは監査ログに記録されます。社外の端末がすでに VPN を使っている場合は、サーバーを公開<b>せず</b>、社内ネットワークと VPN からのみ接続できるようにするのが望ましい構成です。なお、サーバーキーのエクスポートは、サーバー本体で開いたコンソールからしか行えません。</div>
+  <p>ファイルに書き込むアドレスは、新しいトークンを作るたびに<span class="ui">新しいトークン…</span>ウィンドウで選びます。社内用（内部名）と社外で働く人用（外部名）に別々のファイルを作ることもできます。端末は証明書のフィンガープリントでサーバーを識別するため、その名前が証明書に含まれている必要はありません。インストール済みの端末は、新しいファイルをインポートするまで元のファイルのアドレスを使い続けます。</p>
+
+  <h3>管理コンソール</h3>
+  <p>アドレス：<code>https://&lt;サーバー&gt;:&lt;ポート&gt;/</code>（Kripta のウィンドウの<span class="ui">管理コンソールを開く</span>ボタン）。初回アクセス時にブラウザーが自己署名証明書について警告します。フィンガープリントを Kripta の表示と照合してから続行してください。セッションは 30 分で期限切れになります。</p>
+  <table>
+    <thead><tr><th style="width:24%">タブ</th><th style="width:24%">利用者</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>回復キー</td><td>オペレーターと管理者</td><td>キーの検索と表示（チケット番号と理由が必須、記録されます）</td></tr>
+      <tr><td>端末</td><td>全員（失効は管理者）</td><td>登録済みのコンピューター、最終接続、失効（紛失したコンピューター、退職者）</td></tr>
+      <tr><td>トークンと構成</td><td>管理者</td><td><code>.kripta-config</code> ファイルの作成、トークンの失効</td></tr>
+      <tr><td>ポリシー</td><td>管理者</td><td>ドライブの暗号化と USB 保護</td></tr>
+      <tr><td>サーバー</td><td>管理者</td><td>フィンガープリント、ポートの変更</td></tr>
+      <tr><td>バックアップ</td><td>管理者</td><td>保存先、時刻、世代管理、メール通知、即時バックアップ、履歴</td></tr>
+      <tr><td>サーバーキー</td><td>管理者（サーバー本体で開いたコンソールのみ）</td><td>秘密鍵の保管用シート</td></tr>
+      <tr><td>監査ログ</td><td>管理者</td><td>接続元アドレスを含むすべての操作</td></tr>
+    </tbody>
+  </table>
+  <p>コマンドラインでのコンソールユーザー管理：<code>kripta server user-add taro.yamada</code>（オペレーター）、<code>kripta server user-add hanako.sato admin</code>（管理者）、<code>kripta server user-disable taro.yamada</code>。</p>
+
+  <h3>端末用の構成ファイルを作成する</h3>
+  <ol>
+    <li><span class="ui">トークンと構成</span> › <span class="ui">新しいトークン…</span>：名前（部署、拠点、担当者）、有効日数、最大端末数。<span class="ui">端末用のサーバーアドレス</span>には、端末がサーバーに接続するときの Web 名（例：<code>kripta.company.co.jp</code>）または IP アドレスを入力します。ポート転送の外部アドレスも指定できます。前回使ったアドレス、なければインストール時のアドレスが入力済みです。ポートは付けません。ファイルにはサーバーのポートが書き込まれます。</li>
+    <li><span class="ui">作成してダウンロード</span>：ブラウザーが <code>&lt;組織&gt;-&lt;名前&gt;.kripta-config</code> を保存し、署名者のフィンガープリントを表示します。これを信頼できる経路でユーザーに伝えます。</li>
+    <li>ファイルにはサーバー名とポート、証明書のフィンガープリント、トークン、封印用公開鍵、ポリシーが含まれ、署名されています。サーバーはトークンを平文で保存しません。ファイルを紛失したら、トークンを失効させて新しく作成してください。</li>
+  </ol>
+  <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
+  <ul>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.1.1.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
+    <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
+  </ul>
+
+  <h3>ポートを変更する</h3>
+  <p><span class="ui">サーバー</span> › <span class="ui">ネットワークポート</span>：新しいポートはすぐに開き（使用中ならエラー）、以前のポートは移行期間中（既定 30 日、最大 365 日）有効なままです。各端末は最初の接続時に新しいポートを記憶します。移行期間中ずっと電源が切れていた端末には、新しい構成ファイルが必要です。移行期間中は<b>両方</b>のポートをファイアウォールで開け、ルーターで転送しておいてください。サーバーのシステムファイアウォールは Kripta が更新しますが、ルーターは更新しません。</p>
+
+  <h3>ポリシー</h3>
+  <p><span class="ui">ポリシー</span> › <span class="ui">ドライブの暗号化</span>（以後暗号化するドライブに適用）：プロファイル（標準、高、最大）、会社のコンピューターでの自動ロック解除とオフラインキャッシュの日数、会社のドライブのみ書き込み可、FIDO2 セキュリティキー、Time Machine ディスクの扱い。<span class="ui">ポリシー</span> › <span class="ui">USB 保護</span>：自動実行のブロック、新しい入力デバイスのブロック（BadUSB）、ウイルススキャンと脅威検出時の動作。<span class="ui">保存して配布</span>を押すと、端末は約 10 分以内に署名済みのポリシーを受け取ります。Linux で BadUSB をブロックするには USBGuard が、macOS と Linux でウイルススキャンを行うには ClamAV が必要です。</p>
+
+  <h3>バックアップとキーの保管</h3>
+  <ol>
+    <li><span class="ui">バックアップ</span>：サーバーのディスク以外の保存先を選びます。ネットワークフォルダー（<code>\\nas\backup\kripta</code>）、S3 ストレージ（Object Lock またはバージョニング推奨）、SFTP サーバー（<span class="ui">SSH キーを生成</span>し、公開鍵を <code>~/.ssh/authorized_keys</code> に追加）。</li>
+    <li><span class="ui">保存先をテスト</span>、<span class="ui">保存</span>、メール通知を設定して<span class="ui">テストメール</span>を送ります。</li>
+    <li><span class="ui">今すぐバックアップ</span>を実行し、履歴を確認します。毎日のバックアップは指定時刻（既定 02:00）に始まり、失敗すると 1 時間ごとに最大 3 回再試行してメールを送ります。</li>
+  </ol>
+  <p>バックアップはサーバーの公開鍵で封印され、<code>private.key</code> がなければ読めません。保管するには、サーバー本体で <code>https://localhost:&lt;ポート&gt;/</code> › <span class="ui">サーバーキー</span> を開き、<span class="ui">3 分の 2</span> を選び、シートを生成・印刷して別々の保管者に渡します。グラフィカル インターフェイスのないサーバー：<code>kripta server key export --threshold 2 --shares 3 --html sheets.html</code> を実行し、印刷後にファイルを削除します。</p>
+
+  <h3>障害後の復旧と保管先の変更</h3>
+  <ol>
+    <li>新しいコンピューターに Kripta をサーバーとしてインストールし、<b>同じ名前</b>と<b>同じポート</b>を指定します。旧サーバーのフォルダーから少なくとも <code>tls-cert.pem</code>、<code>tls-key.pem</code>、<code>signing.key</code> をコピーしてください。コピーしないとフィンガープリントが変わり、すべての端末に新しい構成ファイルが必要になります。内部アドレスが変わる場合はルーターの転送設定も更新します。</li>
+    <li><code>private.key</code> を失った場合：<code>kripta server key restore --share "KRIPTA-SHARE-1-…" --share "KRIPTA-SHARE-1-…" --out private.key</code> を実行し、サーバーフォルダーにコピーします。</li>
+    <li>空の保管先で：<code>kripta server backup verify &lt;ファイル.kbk&gt;</code>、続いて <code>kripta server backup restore &lt;ファイル.kbk&gt;</code>。サービスを再起動します。</li>
+  </ol>
+  <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
+
+  <h3>接続のトラブル</h3>
+  <table>
+    <thead><tr><th style="width:34%">症状</th><th>確認すること</th></tr></thead>
+    <tbody>
+      <tr><td>ヘルプデスクサーバーに接続できない</td><td>サーバーでサービスが起動しているか。サーバーのファイアウォールでポートが開いているか、社外からの場合はルーターで転送されているか。端末からサーバー名を解決できるか。<code>curl -k https://&lt;サーバー&gt;:&lt;ポート&gt;/api/v1/health</code> でテストします。</td></tr>
+      <tr><td>サーバーの証明書が一致しない</td><td>証明書が再生成された（<code>tls-*.pem</code> をコピーせずにサーバーを再インストールした）、または経路上にリバースプロキシや TLS 検査がある。TCP 転送を使ってください。証明書が実際に変わった場合は新しい構成ファイルを配布します。</td></tr>
+      <tr><td>社内では動くが社外では動かない（またはその逆）</td><td>サーバーの最初の名前がプライベート IP、または一方の環境でしか解決できない名前になっている。外部ポートと内部ポートが異なる。</td></tr>
+      <tr><td>トークンが期限切れ、使用済み、または無効</td><td>新しいトークンを作成し、ファイルを再インポートします。</td></tr>
+      <tr><td>端末が失効している</td><td>コンソールで失効済み。新しい構成ファイルが必要です。</td></tr>
+      <tr><td>ポート変更後にコンソールが開かない</td><td>アドレスに新しいポートを使います。そのポートが他のサービス（IIS、Apache、Skype…）に使われていないか確認します。</td></tr>
+    </tbody>
+  </table>
 </section>

@@ -26,6 +26,7 @@
     <li><span class="n">13</span>Neu in Version 2.0<span class="d">Rollen, Profile, automatisches Entsperren, USB-Schutz</span></li>
     <li><span class="n">14</span>Neu in Version 2.1<span class="d">Sicherheitsschlüssel, QR-Code, Time Machine</span></li>
     <li><span class="n">A</span>Anhang für die IT<span class="d">Pakete, signierte Konfiguration, Sprachen</span></li>
+    <li><span class="n">B</span>Anhang für die IT: der Helpdesk-Server<span class="d">Installation, Port und Netzwerk, Portweiterleitung, Konsole, Backup</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>Konventionen</b>
@@ -401,7 +402,7 @@
   <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>Einstellungen auf einem Firmencomputer: vom Unternehmen festgelegte Richtlinien.</figcaption></figure>
   <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>Bedrohung auf einem USB-Stick gefunden.</figcaption></figure>
   <h3>Für den Helpdesk: die Rolle Server</h3>
-  <p>Wählen Sie beim ersten Start <span class="ui">Server</span>, richtet Kripta den Helpdesk-Server ein (ein TLS-Port, Speicher SQLite, PostgreSQL oder SQL Server, Systemdienst) und öffnet die Webkonsole für Wiederherstellungsschlüssel, Arbeitsplätze, Token, Richtlinien, Backups und die Verwahrung des Serverschlüssels. Details im Helpdesk-Leitfaden.</p>
+  <p>Wählen Sie beim ersten Start <span class="ui">Server</span>, richtet Kripta den Helpdesk-Server ein (ein TLS-Port, Speicher SQLite, PostgreSQL oder SQL Server, Systemdienst) und öffnet die Webkonsole für Wiederherstellungsschlüssel, Arbeitsplätze, Token, Richtlinien, Backups und die Verwahrung des Serverschlüssels. Details, einschließlich des Ports, der am Router geöffnet oder weitergeleitet werden muss, stehen in Anhang B.</p>
 </section>
 
 <section class="chapter">
@@ -436,11 +437,11 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
@@ -471,4 +472,130 @@
   </ul>
   <h3 id="licenza">Softwarelizenz</h3>
   <p>Die von kripta.bytenooks.com heruntergeladene Anwendung Kripta ist kostenlos und darf von allen für jeden Zweck genutzt werden, auch beruflich oder kommerziell. Sie darf nur unverändert und unter Angabe von kripta.bytenooks.com als Quelle kostenlos weitergegeben werden; ein Verkauf ist nicht erlaubt. Der <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">Quellcode</a> wird zur Überprüfung unter der Lizenz <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> veröffentlicht: Er darf gelesen, kompiliert und für nicht kommerzielle Zwecke genutzt, aber nicht geändert oder weitergegeben werden. Die Software wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung jeglicher Art, einschließlich der Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten. Die Autoren haften in keinem Fall für Schäden, die aus der Nutzung der Software entstehen. Die Pakete enthalten unverändert die offiziellen Installationsprogramme von VeraCrypt (IDRIX, Apache License 2.0 und TrueCrypt License 3.0) und FUSE-T, die jeweils ihrer eigenen Lizenz unterliegen.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">B</span>Anhang für die IT: der Helpdesk-Server</h2>
+  <p>Der Server verwahrt die Wiederherstellungsschlüssel der Firmenlaufwerke, registriert die Arbeitsplätze, verteilt die Richtlinien und stellt die Webkonsole des Helpdesks bereit. Ein separates Serverpaket gibt es nicht: Es wird dasselbe Kripta-Paket wie auf den Arbeitsplätzen verwendet. Benötigt wird ein ständig eingeschalteter Computer mit Windows, macOS oder Linux. Arbeitsplätze jedes Systems kommunizieren mit einem Server jedes Systems.</p>
+
+  <h3>Installation</h3>
+  <p><b>Mit grafischer Oberfläche.</b> Installieren Sie Kripta, wählen Sie beim ersten Start <span class="ui">Server</span> und füllen Sie die Felder aus:</p>
+  <ul>
+    <li><span class="ui">Servername oder -adresse (wie die Arbeitsplätze ihn erreichen)</span>: der DNS-Name oder die IP-Adresse, über die die Arbeitsplätze den Server erreichen. Mehrere Einträge sind durch Kommas getrennt möglich (alle landen im Zertifikat), aber <b>nur der erste</b> wird in die <code>.kripta-config</code>-Dateien geschrieben. Zur richtigen Wahl siehe unten „Server aus dem Internet erreichen“.</li>
+    <li><span class="ui">Port</span>: TCP-Port, auf dem der Server lauscht, empfohlen <b>443</b> (Standard).</li>
+    <li><span class="ui">Organisation</span> und <span class="ui">Administratorbenutzer der Konsole</span> (Passwort mit mindestens 12 Zeichen).</li>
+    <li><span class="ui">Schlüsselspeicher</span>: integrierte Datenbank (empfohlen) oder PostgreSQL / SQL Server des Unternehmens. Für Letztere Server, Port (5432 / 1433), Datenbank, Benutzer und Passwort eingeben und <span class="ui">Verbindung testen</span> drücken. Der Benutzer muss Tabellen anlegen dürfen.</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/srvsetup.png" alt=""><figcaption>Servereinrichtung.</figcaption></figure>
+  <p>Kripta erzeugt die Serverschlüssel, das TLS-Zertifikat, den Speicher, den ersten Administrator und den Systemdienst und öffnet den Port in der System-Firewall (Windows, firewalld, ufw). Auf einem Server ohne grafische Oberfläche erreicht man dasselbe über die Kommandozeile:</p>
+  <pre>sudo kripta setup --role server --host kripta.firma.de,10.0.0.5 --port 443 \
+     --org "ACME GmbH" --admin admin
+# externer Speicher (Passwort in KRIPTA_DB_PASSWORD oder Abfrage):
+#   --db postgres --db-host db.firma.local --db-name kripta --db-user kripta</pre>
+  <p>Nach der Einrichtung zeigt das Kripta-Fenster den Serverstatus: Adresse und Port, gegebenenfalls den Port in Ablösung, Zertifikat-Fingerabdruck, Signatur-Fingerabdruck und Speicherort der Konfiguration.</p>
+  <figure class="half"><img src="img/{L}/server.png" alt=""><figcaption>Kripta in der Rolle Server.</figcaption></figure>
+  <div class="warn"><b>Direkt nach der Installation</b> den privaten Serverschlüssel (<code>private.key</code>) an einen sicheren, getrennten Ort kopieren oder die Verwahrungsblätter drucken (siehe unten). Ohne diesen Schlüssel sind die gespeicherten Wiederherstellungsschlüssel und die Backups nicht wiederherstellbar.</div>
+  <table>
+    <thead><tr><th style="width:22%">System</th><th>Serverordner (nur Administratoren)</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td><code>%ProgramData%\Kripta\Server</code></td></tr>
+      <tr><td>macOS</td><td><code>/Library/Application Support/Kripta/Server</code></td></tr>
+      <tr><td>Linux</td><td><code>/etc/kripta/server</code></td></tr>
+    </tbody>
+  </table>
+  <p>Inhalt: <code>kripta-escrow.toml</code> (Konfiguration), <code>private.key</code> (entschlüsselt die Wiederherstellungsschlüssel), <code>signing.key</code> (signiert die Konfigurationsdateien), <code>tls-cert.pem</code> / <code>tls-key.pem</code> (Serverzertifikat), die integrierte Datenbank und gegebenenfalls <code>db-password</code>.</p>
+
+  <h3>Kommunikation zwischen Arbeitsplätzen und Server</h3>
+  <table>
+    <thead><tr><th style="width:30%">Punkt</th><th>Wert</th></tr></thead>
+    <tbody>
+      <tr><td>Port</td><td><b>Ein einziger eingehender TCP-Port</b> auf dem Server, standardmäßig <b>443</b> (bei der Installation gewählt, in der Konsole änderbar). Kein UDP-Port, kein Port auf den Arbeitsplätzen.</td></tr>
+      <tr><td>Richtung</td><td>Immer verbinden sich die Arbeitsplätze mit dem Server. Der Server kontaktiert die Arbeitsplätze nie: Dort muss nichts geöffnet werden.</td></tr>
+      <tr><td>Protokoll</td><td>HTTPS (HTTP/2 oder HTTP/1.1) über TLS 1.3 oder 1.2. Derselbe Port bedient den Dienst für die Arbeitsplätze (<code>/api/v1/…</code>) und die Webkonsole (<code>/</code> und <code>/helpdesk/…</code>).</td></tr>
+      <tr><td>Serverzertifikat</td><td>Selbstsigniert, bei der Installation erzeugt, 15 Jahre gültig. Die Arbeitsplätze erkennen es <b>am SHA-256-Fingerabdruck</b> in der <code>.kripta-config</code>-Datei, nicht über eine Zertifizierungsstelle: Der Name, über den der Server erreicht wird, muss nicht mit dem im Zertifikat übereinstimmen, und kein Proxy kann die Verbindung abfangen.</td></tr>
+      <tr><td>Identität des Arbeitsplatzes</td><td>Jeder Arbeitsplatz hat ein eigenes Zertifikat (gegenseitiges TLS). Beim ersten Kontakt registriert er sich mit dem Token aus der Konfigurationsdatei; danach erkennt ihn der Server am Zertifikat und kann ihn sperren.</td></tr>
+      <tr><td>Wann sich Arbeitsplätze verbinden</td><td>Beim Start und dann alle 10 Minuten (Richtlinien, Senden wartender Schlüssel), bei jeder Verschlüsselung (Hinterlegung des Wiederherstellungsschlüssels, Pflicht: ohne Server startet die Verschlüsselung nicht), bei jeder automatischen Entsperrung. Zeitlimits: 8 s für den Verbindungsaufbau, 20 s pro Anfrage.</td></tr>
+      <tr><td>Ohne Server</td><td>Bereits verschlüsselte Laufwerke lassen sich mit dem Passwort entsperren; die automatische Entsperrung nutzt die zwischengespeicherte Berechtigung für die in den Richtlinien festgelegten Tage; zu hinterlegende Schlüssel bleiben (versiegelt) in der Warteschlange und werden gesendet, sobald der Server wieder erreichbar ist.</td></tr>
+      <tr><td>Proxy</td><td>Ist im System ein Proxy eingestellt (Variablen <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>), nutzt Kripta ihn mit der CONNECT-Methode. Ein Proxy mit TLS-Inspektion lässt die Verbindung dagegen scheitern: Serveradresse von der Inspektion ausnehmen.</td></tr>
+      <tr><td>Schnelltest</td><td>Von einem Arbeitsplatz: <code>curl -k https://&lt;server&gt;:&lt;port&gt;/api/v1/health</code> muss <code>{"status":"ok"}</code> antworten. Status des Arbeitsplatzes: <code>kripta setup --status</code>.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Ausgehende</b> Verbindungen des Servers, nur wenn konfiguriert: Firmendatenbank (PostgreSQL 5432, SQL Server 1433), Backup-Ziel (SMB-Netzwerkordner, S3 über HTTPS 443, SFTP 22), Mailserver für Benachrichtigungen (SMTP 587 mit STARTTLS, 465 mit TLS oder interner Relay).</p>
+
+  <h3>Server aus dem Internet erreichen (Portweiterleitung)</h3>
+  <p>Nur nötig, wenn Arbeitsplätze auch außerhalb des Firmennetzes ohne VPN Schlüssel hinterlegen oder Laufwerke entsperren sollen. Auf dem Router bzw. der Perimeter-Firewall:</p>
+  <ol>
+    <li>Den gewählten <b>TCP</b>-Port (zum Beispiel 443) von der öffentlichen Adresse auf die interne Adresse des Servers weiterleiten, <b>auf denselben Port</b>. Weicht der öffentliche Port vom Serverport ab (zum Beispiel 8443 extern → 443 intern), funktionieren externe Arbeitsplätze, interne aber nicht, weil die Konfigurationsdatei nur einen Port enthält: auf beiden Seiten dieselbe Nummer verwenden.</li>
+    <li>Als ersten Servernamen einen <b>DNS-Namen</b> verwenden (zum Beispiel <code>kripta.firma.de</code>), der aus dem Internet zur öffentlichen und im Firmennetz zur internen Adresse aufgelöst wird (Split-DNS). Alternativ muss der Router NAT-Loopback (Hairpin) unterstützen. Eine private IP-Adresse (10.x, 192.168.x) funktioniert nur intern.</li>
+    <li>Die Weiterleitung muss auf <b>TCP</b>-Ebene erfolgen (Portweiterleitung oder Load Balancer im Passthrough-Modus). Ein Reverse Proxy, der TLS terminiert (nginx, IIS, Cloudflare mit aktivem Proxy), <b>funktioniert nicht</b>: Er ändert das Zertifikat und entfernt das des Arbeitsplatzes.</li>
+    <li>Aus einem externen Netz testen (zum Beispiel Smartphone über 4G): <code>https://kripta.firma.de/api/v1/health</code>.</li>
+  </ol>
+  <div class="warn"><b>Achtung:</b> Auf demselben Port liegt auch die Verwaltungskonsole, die damit aus dem Internet erreichbar wird. Die Anmeldung wird nach 5 Fehlversuchen für 5 Minuten gesperrt, die Passwörter der Operatoren müssen stark sein und jeder Zugriff steht im Audit-Protokoll. Nutzen externe Arbeitsplätze bereits ein VPN, ist es besser, den Server <b>nicht</b> freizugeben und ihn nur aus dem internen Netz und dem VPN erreichbar zu lassen. Der Export des Serverschlüssels ist ohnehin nur aus der auf dem Server selbst geöffneten Konsole möglich.</div>
+  <p>Die in die Datei geschriebene Adresse wird bei jedem neuen Token im Fenster <span class="ui">Neues Token…</span> gewählt: Sie können getrennte Dateien für den Standort (interner Name) und für externe Mitarbeiter (externer Name) erstellen. Die Arbeitsplätze erkennen den Server am Fingerabdruck seines Zertifikats, daher muss der Name nicht im Zertifikat stehen. Bereits installierte Arbeitsplätze verwenden die Adresse ihrer Datei, bis sie eine neue importieren.</p>
+
+  <h3>Verwaltungskonsole</h3>
+  <p>Adresse: <code>https://&lt;server&gt;:&lt;port&gt;/</code> (Schaltfläche <span class="ui">Verwaltungskonsole öffnen</span> im Kripta-Fenster). Beim ersten Zugriff meldet der Browser das selbstsignierte Zertifikat: Fingerabdruck mit dem in Kripta angezeigten vergleichen und fortfahren. Die Sitzung läuft nach 30 Minuten ab.</p>
+  <table>
+    <thead><tr><th style="width:24%">Registerkarte</th><th style="width:24%">Wer</th><th>Was</th></tr></thead>
+    <tbody>
+      <tr><td>Wiederherstellungsschlüssel</td><td>Operatoren und Administratoren</td><td>Suche und Anzeige der Schlüssel (Ticket und Begründung Pflicht, protokolliert)</td></tr>
+      <tr><td>Arbeitsplätze</td><td>alle (Sperren: Administratoren)</td><td>registrierte Computer, letzter Kontakt, Sperrung (Computer verloren, Mitarbeiter ausgeschieden)</td></tr>
+      <tr><td>Tokens und Konfigurationen</td><td>Administratoren</td><td>Erstellen von <code>.kripta-config</code>-Dateien, Widerruf von Tokens</td></tr>
+      <tr><td>Richtlinien</td><td>Administratoren</td><td>Laufwerksverschlüsselung und USB-Schutz</td></tr>
+      <tr><td>Server</td><td>Administratoren</td><td>Fingerabdrücke, Portwechsel</td></tr>
+      <tr><td>Backup</td><td>Administratoren</td><td>Ziel, Uhrzeit, Rotation, E-Mail-Benachrichtigungen, sofortiges Backup, Verlauf</td></tr>
+      <tr><td>Serverschlüssel</td><td>Administratoren, nur aus der Konsole auf dem Server</td><td>Verwahrungsblätter des privaten Schlüssels</td></tr>
+      <tr><td>Audit-Protokoll</td><td>Administratoren</td><td>alle Vorgänge, mit Herkunftsadresse</td></tr>
+    </tbody>
+  </table>
+  <p>Konsolenbenutzer über die Kommandozeile: <code>kripta server user-add max.mueller</code> (Operator), <code>kripta server user-add anna.schmidt admin</code> (Administrator), <code>kripta server user-disable max.mueller</code>.</p>
+
+  <h3>Konfigurationsdateien für die Arbeitsplätze erstellen</h3>
+  <ol>
+    <li><span class="ui">Tokens und Konfigurationen</span> › <span class="ui">Neues Token…</span>: Name (Abteilung, Standort, Techniker), Ablauf in Tagen, maximale Anzahl der Arbeitsplätze. Unter <span class="ui">Serveradresse für die Arbeitsplätze</span> den Webnamen (zum Beispiel <code>kripta.firma.de</code>) oder die IP-Adresse eingeben, über die die Arbeitsplätze den Server erreichen, auch die externe Adresse der Portweiterleitung; vorgeschlagen wird die zuletzt verwendete, sonst die bei der Installation angegebene. Ohne Port: In die Datei kommt der Port des Servers.</li>
+    <li><span class="ui">Erstellen und herunterladen</span>: Der Browser speichert <code>&lt;organisation&gt;-&lt;name&gt;.kripta-config</code> und zeigt den Fingerabdruck des Signierers, der den Benutzern über einen vertrauenswürdigen Kanal mitzuteilen ist.</li>
+    <li>Die Datei enthält Servername und Port, Zertifikat-Fingerabdruck, Token, öffentlichen Versiegelungsschlüssel und Richtlinien und ist signiert. Der Server speichert das Token nicht im Klartext: Geht die Datei verloren, Token widerrufen und ein neues erstellen.</li>
+  </ol>
+  <p>Installation auf den Arbeitsplätzen (die Datei wird importiert und anschließend gelöscht):</p>
+  <ul>
+    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.1.1.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> oder <code>--yes</code> in Skripten).</li>
+    <li><b>Ohne Datei bei der Installation:</b> Beim ersten Start wählt der Benutzer <span class="ui">Unternehmen</span> und gibt die Datei an.</li>
+  </ul>
+
+  <h3>Port wechseln</h3>
+  <p><span class="ui">Server</span> › <span class="ui">Netzwerkport</span>: Der neue Port öffnet sofort (Fehler, wenn er belegt ist), der bisherige bleibt für die Übergangszeit aktiv (Standard 30 Tage, maximal 365). Jeder Arbeitsplatz speichert den neuen Port beim ersten Kontakt. Arbeitsplätze, die die ganze Zeit ausgeschaltet waren, brauchen eine neue Konfigurationsdatei. Während der Übergangszeit <b>beide</b> Ports in der Firewall offen halten und am Router weiterleiten; Kripta aktualisiert die System-Firewall des Servers, nicht aber den Router.</p>
+
+  <h3>Richtlinien</h3>
+  <p><span class="ui">Richtlinien</span> › <span class="ui">Laufwerksverschlüsselung</span> (gilt für ab dann verschlüsselte Laufwerke): Profil (Standard, Hoch, Maximal), automatische Entsperrung auf Firmencomputern mit Offline-Cache in Tagen, Schreiben nur auf Firmenlaufwerke, FIDO2-Sicherheitsschlüssel, Behandlung von Time-Machine-Festplatten. <span class="ui">Richtlinien</span> › <span class="ui">USB-Schutz</span>: Sperre der automatischen Ausführung, Sperre neuer Eingabegeräte (BadUSB), Virenprüfung und Aktion bei Bedrohungen. Mit <span class="ui">Speichern und verteilen</span> erhalten die Arbeitsplätze die signierten Richtlinien innerhalb von etwa 10 Minuten. Unter Linux erfordert die BadUSB-Sperre USBGuard; unter macOS und Linux erfordert die Virenprüfung ClamAV.</p>
+
+  <h3>Backup und Verwahrung des Schlüssels</h3>
+  <ol>
+    <li><span class="ui">Backup</span>: ein anderes Ziel als die Serverfestplatte wählen: Netzwerkordner (<code>\\nas\backup\kripta</code>), S3-Speicher (am besten mit Object Lock oder Versionierung) oder SFTP-Server (<span class="ui">SSH-Schlüssel erzeugen</span> und den öffentlichen Schlüssel in <code>~/.ssh/authorized_keys</code> eintragen).</li>
+    <li><span class="ui">Ziel testen</span>, <span class="ui">Speichern</span>, E-Mail-Benachrichtigungen einrichten und <span class="ui">Test-E-Mail</span> verwenden.</li>
+    <li><span class="ui">Backup jetzt ausführen</span> und den Verlauf prüfen. Das tägliche Backup startet zur eingestellten Uhrzeit (Standard 02:00); bei Fehlern wird stündlich, bis zu 3-mal, wiederholt und eine E-Mail gesendet.</li>
+  </ol>
+  <p>Backups sind mit dem öffentlichen Serverschlüssel versiegelt und nur mit <code>private.key</code> lesbar. Zur Verwahrung: auf dem Server selbst <code>https://localhost:&lt;port&gt;/</code> › <span class="ui">Serverschlüssel</span> öffnen, <span class="ui">2 von 3</span> wählen, Blätter erzeugen und drucken und an verschiedene Verwahrer übergeben. Server ohne grafische Oberfläche: <code>kripta server key export --threshold 2 --shares 3 --html blaetter.html</code>, dann drucken und die Datei löschen.</p>
+
+  <h3>Wiederherstellung nach einem Ausfall und Speicherwechsel</h3>
+  <ol>
+    <li>Kripta auf einem neuen Computer als Server mit <b>demselben Namen</b> und <b>demselben Port</b> installieren. Aus dem Ordner des alten Servers mindestens <code>tls-cert.pem</code>, <code>tls-key.pem</code> und <code>signing.key</code> kopieren: Sonst ändert sich der Fingerabdruck und alle Arbeitsplätze brauchen neue Konfigurationsdateien. Die Weiterleitung am Router anpassen, wenn sich die interne Adresse ändert.</li>
+    <li>Wenn <code>private.key</code> verloren ist: <code>kripta server key restore --share "KRIPTA-SHARE-1-…" --share "KRIPTA-SHARE-1-…" --out private.key</code> und in den Serverordner kopieren.</li>
+    <li>Auf einem leeren Speicher: <code>kripta server backup verify &lt;datei.kbk&gt;</code>, dann <code>kripta server backup restore &lt;datei.kbk&gt;</code>. Dienst neu starten.</li>
+  </ol>
+  <p>Wechsel von der integrierten Datenbank zu PostgreSQL oder SQL Server: Dienst anhalten, <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> ausführen (kopiert die Daten, vergleicht die Zählungen, aktualisiert die Konfiguration; der alte Speicher bleibt unverändert) und neu starten. Systemdienst: <code>kripta server service install</code> / <code>uninstall</code>.</p>
+
+  <h3>Verbindungsprobleme</h3>
+  <table>
+    <thead><tr><th style="width:34%">Symptom</th><th>Was prüfen</th></tr></thead>
+    <tbody>
+      <tr><td>Helpdesk-Server nicht erreichbar</td><td>Dienst auf dem Server gestartet; Port in der Server-Firewall offen und, von extern, am Router weitergeleitet; Servername vom Arbeitsplatz auflösbar; Test mit <code>curl -k https://&lt;server&gt;:&lt;port&gt;/api/v1/health</code>.</td></tr>
+      <tr><td>Das Serverzertifikat stimmt nicht überein</td><td>Zertifikat neu erzeugt (Server neu installiert, ohne <code>tls-*.pem</code> zu kopieren), Reverse Proxy oder TLS-Inspektion auf dem Weg. TCP-Weiterleitung verwenden; hat sich das Zertifikat wirklich geändert, neue Konfigurationsdateien verteilen.</td></tr>
+      <tr><td>Funktioniert intern, aber nicht extern (oder umgekehrt)</td><td>Erster Servername ist eine private IP oder ein Name, der nur in einer Umgebung aufgelöst wird; externer Port weicht vom internen ab.</td></tr>
+      <tr><td>Token abgelaufen, aufgebraucht oder ungültig</td><td>Neues Token erstellen und die Datei erneut importieren.</td></tr>
+      <tr><td>Arbeitsplatz gesperrt</td><td>In der Konsole gesperrt: Eine neue Konfigurationsdatei ist nötig.</td></tr>
+      <tr><td>Konsole öffnet nach dem Portwechsel nicht</td><td>Den neuen Port in der Adresse verwenden; prüfen, dass er nicht von einem anderen Dienst belegt ist (IIS, Apache, Skype…).</td></tr>
+    </tbody>
+  </table>
 </section>

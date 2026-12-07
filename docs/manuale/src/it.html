@@ -26,6 +26,7 @@
     <li><span class="n">13</span>Novità della versione 2.0<span class="d">ruoli, profili, sblocco automatico, protezione USB</span></li>
     <li><span class="n">14</span>Novità della versione 2.1<span class="d">chiavette di sicurezza, QR code, Time Machine</span></li>
     <li><span class="n">A</span>Appendice per l'IT<span class="d">pacchetti, configurazione firmata, lingue</span></li>
+    <li><span class="n">B</span>Appendice per l'IT: il server dell'Help Desk<span class="d">installazione, porta e rete, port forwarding, console, backup</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>Convenzioni</b>
@@ -403,7 +404,7 @@
   <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>Impostazioni su un computer aziendale: criteri decisi dall'azienda.</figcaption></figure>
   <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>Minaccia trovata su una chiavetta.</figcaption></figure>
   <h3>Per l'Help Desk: il ruolo Server</h3>
-  <p>Scegliendo <span class="ui">Server</span> al primo avvio Kripta configura il server dell'Help Desk (porta TLS unica, archivio SQLite, PostgreSQL o SQL Server, servizio di sistema) e apre la console web, dove si gestiscono chiavi di ripristino, postazioni, token, criteri, backup e custodia della chiave del server. I dettagli sono nella guida Help Desk.</p>
+  <p>Scegliendo <span class="ui">Server</span> al primo avvio Kripta configura il server dell'Help Desk (porta TLS unica, archivio SQLite, PostgreSQL o SQL Server, servizio di sistema) e apre la console web, dove si gestiscono chiavi di ripristino, postazioni, token, criteri, backup e custodia della chiave del server. I dettagli, compresa la porta da aprire o inoltrare sul router, sono nell'Appendice B.</p>
 </section>
 
 <section class="chapter">
@@ -438,11 +439,11 @@
   <table>
     <thead><tr><th style="width:22%">Sistema</th><th style="width:38%">Pacchetto</th><th>Note</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>Contiene gli MSI ufficiali di VeraCrypt (x64 e ARM64). L'app si avvia con privilegi di amministratore.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>Contiene VeraCrypt (versioni FUSE-T e macFUSE) e FUSE-T, che non richiede estensioni del kernel.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>Contiene VeraCrypt per Ubuntu 22.04/24.04 e Debian 12/13; per le altre versioni Kripta scarica il pacchetto verificato.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>Contiene VeraCrypt per Fedora 44; installare anche <code>exfatprogs</code>.</td></tr>
-      <tr><td>Altre distribuzioni</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>Eseguibile portabile.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>Contiene gli MSI ufficiali di VeraCrypt (x64 e ARM64). L'app si avvia con privilegi di amministratore.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>Contiene VeraCrypt (versioni FUSE-T e macFUSE) e FUSE-T, che non richiede estensioni del kernel.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Contiene VeraCrypt per Ubuntu 22.04/24.04 e Debian 12/13; per le altre versioni Kripta scarica il pacchetto verificato.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Contiene VeraCrypt per Fedora 44; installare anche <code>exfatprogs</code>.</td></tr>
+      <tr><td>Altre distribuzioni</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>Eseguibile portabile.</td></tr>
     </tbody>
   </table>
   <h3>Configurazione firmata</h3>
@@ -473,4 +474,130 @@
   </ul>
   <h3 id="licenza">Licenza del software</h3>
   <p>L'applicazione Kripta scaricata da kripta.bytenooks.com è gratuita e può essere usata da chiunque, per qualsiasi scopo, anche professionale o commerciale. Può essere ridistribuita gratuitamente solo senza modifiche e indicando kripta.bytenooks.com come fonte; non può essere venduta. Il <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">codice sorgente</a> è pubblicato a fini di verifica con licenza <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a>: si può leggere, compilare e usare per scopi non commerciali, ma non modificare né ridistribuire. Il software è fornito «così com'è», senza garanzie di alcun tipo, esplicite o implicite, comprese quelle di commerciabilità, idoneità a uno scopo particolare e non violazione. In nessun caso gli autori potranno essere ritenuti responsabili per danni derivanti dall'uso del software. I pacchetti includono, senza modifiche, gli installer ufficiali di VeraCrypt (IDRIX, licenza Apache 2.0 e TrueCrypt License 3.0) e di FUSE-T, ciascuno soggetto alla propria licenza.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">B</span>Appendice per l'IT: il server dell'Help Desk</h2>
+  <p>Il server custodisce le chiavi di ripristino delle unità aziendali, registra le postazioni, distribuisce i criteri e offre la console web dell'Help Desk. Non esiste un pacchetto server separato: si usa lo stesso pacchetto di Kripta delle postazioni. Serve un computer sempre acceso, con Windows, macOS o Linux. Le postazioni di qualsiasi sistema parlano con un server di qualsiasi sistema.</p>
+
+  <h3>Installazione</h3>
+  <p><b>Con interfaccia grafica.</b> Installa Kripta, al primo avvio scegli <span class="ui">Server</span> e compila i campi:</p>
+  <ul>
+    <li><span class="ui">Nome o indirizzo del server</span>: il nome DNS o l'indirizzo IP con cui le postazioni raggiungono il server. Puoi indicarne più d'uno separati da virgola (finiscono tutti nel certificato), ma <b>solo il primo</b> viene scritto nei file <code>.kripta-config</code>. Vedi «Raggiungere il server da Internet» più avanti per la scelta corretta.</li>
+    <li><span class="ui">Porta</span>: porta TCP su cui il server ascolta, <b>443</b> consigliata (predefinita).</li>
+    <li><span class="ui">Organizzazione</span> e <span class="ui">Utente amministratore</span> della console (password di almeno 12 caratteri).</li>
+    <li><span class="ui">Archivio delle chiavi</span>: database integrato (consigliato) oppure PostgreSQL o SQL Server dell'azienda. Per questi ultimi inserisci server, porta (5432 / 1433), database, utente e password, poi premi <span class="ui">Prova connessione</span>. L'utente deve poter creare tabelle.</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/srvsetup.png" alt=""><figcaption>Configurazione del server.</figcaption></figure>
+  <p>Kripta crea le chiavi del server, il certificato TLS, l'archivio, il primo amministratore e il servizio di sistema, e apre la porta nel firewall del sistema (Windows, firewalld, ufw). Su un server senza interfaccia grafica lo stesso risultato si ottiene da riga di comando:</p>
+  <pre>sudo kripta setup --role server --host kripta.azienda.it,10.0.0.5 --port 443 \
+     --org "ACME S.p.A." --admin admin
+# archivio esterno (password in KRIPTA_DB_PASSWORD o richiesta):
+#   --db postgres --db-host db.azienda.local --db-name kripta --db-user kripta</pre>
+  <p>Dopo la configurazione la finestra di Kripta mostra lo stato del server: indirizzo e porta, eventuale porta in dismissione, impronta del certificato, impronta della firma e posizione della configurazione.</p>
+  <figure class="half"><img src="img/{L}/server.png" alt=""><figcaption>Kripta nel ruolo Server.</figcaption></figure>
+  <div class="warn"><b>Subito dopo l'installazione</b> copia la chiave privata del server (<code>private.key</code>) in un luogo sicuro e separato, oppure stampa i fogli di custodia (vedi sotto). Senza questa chiave le chiavi di ripristino archiviate e i backup non sono recuperabili.</div>
+  <table>
+    <thead><tr><th style="width:22%">Sistema</th><th>Cartella del server (solo amministratori)</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td><code>%ProgramData%\Kripta\Server</code></td></tr>
+      <tr><td>macOS</td><td><code>/Library/Application Support/Kripta/Server</code></td></tr>
+      <tr><td>Linux</td><td><code>/etc/kripta/server</code></td></tr>
+    </tbody>
+  </table>
+  <p>Contenuto: <code>kripta-escrow.toml</code> (configurazione), <code>private.key</code> (decifra le chiavi di ripristino), <code>signing.key</code> (firma i file di configurazione), <code>tls-cert.pem</code> / <code>tls-key.pem</code> (certificato del server), il database integrato e, se usato, <code>db-password</code>.</p>
+
+  <h3>Comunicazione tra postazioni e server</h3>
+  <table>
+    <thead><tr><th style="width:30%">Voce</th><th>Valore</th></tr></thead>
+    <tbody>
+      <tr><td>Porta</td><td><b>Una sola porta TCP</b> in ingresso sul server, <b>443</b> per impostazione predefinita (scelta in installazione, modificabile dalla console). Nessuna porta UDP, nessuna porta sulle postazioni.</td></tr>
+      <tr><td>Direzione</td><td>Sono sempre le postazioni a collegarsi al server. Il server non contatta mai le postazioni: sulle postazioni non va aperto nulla.</td></tr>
+      <tr><td>Protocollo</td><td>HTTPS (HTTP/2 o HTTP/1.1) su TLS 1.3 o 1.2. Sulla stessa porta ci sono sia il servizio per le postazioni (<code>/api/v1/…</code>) sia la console web (<code>/</code> e <code>/helpdesk/…</code>).</td></tr>
+      <tr><td>Certificato del server</td><td>Autofirmato, generato in installazione, valido 15 anni. Le postazioni lo riconoscono <b>dall'impronta SHA-256</b> scritta nel file <code>.kripta-config</code>, non da un'autorità di certificazione: il nome usato per raggiungere il server non deve coincidere con quello nel certificato, e nessun proxy può intercettare la connessione.</td></tr>
+      <tr><td>Identità della postazione</td><td>Ogni postazione ha un proprio certificato (TLS reciproco). Al primo contatto si registra con il token del file di configurazione; da quel momento il server la riconosce dal certificato e può revocarla.</td></tr>
+      <tr><td>Quando si collegano le postazioni</td><td>All'avvio e poi ogni 10 minuti (criteri, invio delle chiavi in attesa), a ogni cifratura (deposito della chiave di ripristino, obbligatorio: senza server la cifratura non parte), a ogni sblocco automatico. Timeout: 8 s per la connessione, 20 s per la richiesta.</td></tr>
+      <tr><td>Senza server</td><td>Le unità già cifrate si sbloccano con la password; lo sblocco automatico usa l'autorizzazione in cache per i giorni impostati nei criteri; le chiavi da depositare restano in coda (sigillate) e partono appena il server torna raggiungibile.</td></tr>
+      <tr><td>Proxy</td><td>Se nel sistema è impostato un proxy (variabili <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>), Kripta lo attraversa con il metodo CONNECT. Un proxy che ispeziona il TLS invece fa fallire la connessione: escludere l'indirizzo del server dall'ispezione.</td></tr>
+      <tr><td>Verifica rapida</td><td>Da una postazione: <code>curl -k https://&lt;server&gt;:&lt;porta&gt;/api/v1/health</code> deve rispondere <code>{"status":"ok"}</code>. Stato della postazione: <code>kripta setup --status</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Connessioni <b>in uscita</b> dal server, solo se configurate: database aziendale (PostgreSQL 5432, SQL Server 1433), destinazione dei backup (cartella di rete SMB, S3 su HTTPS 443, SFTP 22), server di posta per gli avvisi (SMTP 587 con STARTTLS, 465 con TLS, oppure relay interno).</p>
+
+  <h3>Raggiungere il server da Internet (port forwarding)</h3>
+  <p>Serve solo se le postazioni devono depositare le chiavi o sbloccare le unità anche fuori dalla rete aziendale senza VPN. Sul router o firewall perimetrale:</p>
+  <ol>
+    <li>Inoltra la porta <b>TCP</b> scelta (per esempio 443) dall'indirizzo pubblico all'indirizzo interno del server, <b>sulla stessa porta</b>. Se la porta pubblica è diversa da quella del server (per esempio 8443 esterna → 443 interna), le postazioni fuori sede funzionano ma quelle in sede no, perché il file di configurazione contiene una sola porta: conviene usare lo stesso numero da entrambi i lati.</li>
+    <li>Come primo nome del server usa un <b>nome DNS</b> (per esempio <code>kripta.azienda.it</code>) che si risolve nell'indirizzo pubblico da Internet e nell'indirizzo interno dalla rete aziendale (DNS separato o «split DNS»). In alternativa il router deve supportare il NAT loopback (hairpin). Un indirizzo IP privato (10.x, 192.168.x) funziona solo in sede.</li>
+    <li>L'inoltro deve essere a livello <b>TCP</b> (port forwarding o bilanciatore in modalità «passthrough»). Un reverse proxy che termina il TLS (nginx, IIS, Cloudflare con proxy attivo) <b>non funziona</b>: cambia il certificato e toglie quello della postazione.</li>
+    <li>Prova da una rete esterna (per esempio dal telefono in 4G): <code>https://kripta.azienda.it/api/v1/health</code>.</li>
+  </ol>
+  <div class="warn"><b>Attenzione:</b> sulla stessa porta c'è anche la console di amministrazione, che diventa raggiungibile da Internet. Il login si blocca per 5 minuti dopo 5 tentativi errati, le password degli operatori devono essere robuste e ogni accesso è nel registro di audit. Se le postazioni fuori sede usano già una VPN, è preferibile <b>non</b> esporre il server e lasciarlo raggiungibile solo dalla rete interna e dalla VPN. L'esportazione della chiave del server è comunque possibile solo dalla console aperta sul server stesso.</div>
+  <p>L'indirizzo scritto nel file si sceglie a ogni nuovo token nella finestra <span class="ui">Nuovo token…</span>: puoi creare file diversi per la sede (nome interno) e per chi lavora fuori (nome esterno). Le postazioni riconoscono il server dall'impronta del certificato, quindi il nome non deve essere presente nel certificato. Le postazioni già installate continuano a usare l'indirizzo del loro file finché non importano un file nuovo.</p>
+
+  <h3>Console di amministrazione</h3>
+  <p>Indirizzo: <code>https://&lt;server&gt;:&lt;porta&gt;/</code> (pulsante <span class="ui">Apri la console di amministrazione</span> nella finestra di Kripta). Al primo accesso il browser segnala il certificato autofirmato: confronta l'impronta con quella mostrata da Kripta e prosegui. La sessione scade dopo 30 minuti.</p>
+  <table>
+    <thead><tr><th style="width:24%">Scheda</th><th style="width:24%">Chi</th><th>Cosa</th></tr></thead>
+    <tbody>
+      <tr><td>Chiavi di ripristino</td><td>operatori e amministratori</td><td>ricerca e visualizzazione delle chiavi (ticket e motivazione obbligatori, registrati)</td></tr>
+      <tr><td>Postazioni</td><td>tutti (revoca: amministratori)</td><td>computer registrati, ultimo contatto, revoca (computer smarrito, dipendente uscito)</td></tr>
+      <tr><td>Token e configurazioni</td><td>amministratori</td><td>creazione dei file <code>.kripta-config</code>, revoca dei token</td></tr>
+      <tr><td>Criteri</td><td>amministratori</td><td>cifratura delle unità e protezione USB</td></tr>
+      <tr><td>Server</td><td>amministratori</td><td>impronte, cambio della porta</td></tr>
+      <tr><td>Backup</td><td>amministratori</td><td>destinazione, orario, rotazione, avvisi email, backup immediato, storico</td></tr>
+      <tr><td>Chiave del server</td><td>amministratori, solo dalla console aperta sul server</td><td>fogli di custodia della chiave privata</td></tr>
+      <tr><td>Registro di audit</td><td>amministratori</td><td>tutte le operazioni, con indirizzo di provenienza</td></tr>
+    </tbody>
+  </table>
+  <p>Utenti della console da riga di comando: <code>kripta server user-add mario.bianchi</code> (operatore), <code>kripta server user-add anna.verdi admin</code> (amministratore), <code>kripta server user-disable mario.bianchi</code>.</p>
+
+  <h3>Creare i file di configurazione per le postazioni</h3>
+  <ol>
+    <li><span class="ui">Token e configurazioni</span> › <span class="ui">Nuovo token…</span>: nome (reparto, sede, tecnico), scadenza in giorni, numero massimo di postazioni. Nel campo <span class="ui">Indirizzo del server per le postazioni</span> scrivi il nome web (per esempio <code>kripta.azienda.it</code>) o l'indirizzo IP con cui le postazioni raggiungono il server, anche l'indirizzo esterno del port forwarding; è proposto l'ultimo usato, altrimenti quello indicato in installazione. Senza porta: nel file va la porta del server.</li>
+    <li><span class="ui">Crea e scarica</span>: il browser salva <code>&lt;organizzazione&gt;-&lt;nome&gt;.kripta-config</code> e mostra l'impronta del firmatario, da comunicare agli utenti su un canale affidabile.</li>
+    <li>Il file contiene nome e porta del server, impronta del certificato, token, chiave pubblica di sigillatura e criteri, ed è firmato. Il server non conserva il token in chiaro: se il file va perso, revoca il token e creane un altro.</li>
+  </ol>
+  <p>Installazione sulle postazioni (il file viene importato e poi cancellato):</p>
+  <ul>
+    <li><b>Windows:</b> file nella stessa cartella dell'installer, oppure in modo silenzioso: <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> file nella stessa cartella di <code>Kripta-2.1.1.pkg</code> (anche via MDM). Registro: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> o <code>--yes</code> negli script).</li>
+    <li><b>Senza file all'installazione:</b> al primo avvio l'utente sceglie <span class="ui">Aziendale</span> e indica il file.</li>
+  </ul>
+
+  <h3>Cambiare la porta</h3>
+  <p><span class="ui">Server</span> › <span class="ui">Porta di rete</span>: la nuova porta si apre subito (errore se è occupata) e la precedente resta attiva per il periodo di transizione (predefinito 30 giorni, massimo 365). Ogni postazione, al primo contatto, memorizza la nuova porta. Le postazioni rimaste spente per tutto il periodo hanno bisogno di un nuovo file di configurazione. Durante la transizione tieni aperte nel firewall e inoltrate sul router <b>entrambe</b> le porte; il firewall di sistema del server viene aggiornato da Kripta, quello del router no.</p>
+
+  <h3>Criteri</h3>
+  <p><span class="ui">Criteri</span> › <span class="ui">Cifratura delle unità</span> (vale per le unità cifrate da quel momento): profilo (Standard, Elevato, Massimo), sblocco automatico sui computer aziendali con cache offline in giorni, scrittura solo sulle unità aziendali, chiavette di sicurezza FIDO2, trattamento dei dischi Time Machine. <span class="ui">Criteri</span> › <span class="ui">Protezione USB</span>: blocco dell'esecuzione automatica, blocco dei nuovi dispositivi di input (BadUSB), controllo antivirus e azione in caso di minaccia. Con <span class="ui">Salva e distribuisci</span> le postazioni ricevono i criteri firmati entro circa 10 minuti. Su Linux il blocco BadUSB richiede USBGuard; su macOS e Linux il controllo antivirus richiede ClamAV.</p>
+
+  <h3>Backup e custodia della chiave</h3>
+  <ol>
+    <li><span class="ui">Backup</span>: scegli una destinazione diversa dal disco del server: cartella di rete (<code>\\nas\backup\kripta</code>), archivio S3 (meglio con Object Lock o versioning) o server SFTP (<span class="ui">Genera chiave SSH</span> e aggiungi la chiave pubblica a <code>~/.ssh/authorized_keys</code>).</li>
+    <li><span class="ui">Prova destinazione</span>, <span class="ui">Salva</span>, configura gli avvisi email e usa <span class="ui">Email di prova</span>.</li>
+    <li><span class="ui">Esegui backup ora</span> e controlla lo storico. Il backup giornaliero parte all'ora indicata (predefinita 02:00); in caso di errore riprova ogni ora, fino a 3 volte, e invia un'email.</li>
+  </ol>
+  <p>I backup sono sigillati con la chiave pubblica del server e si leggono solo con <code>private.key</code>. Per custodirla: apri sul server stesso <code>https://localhost:&lt;porta&gt;/</code> › <span class="ui">Chiave del server</span>, scegli <span class="ui">2 su 3</span>, genera e stampa i fogli e consegnali a custodi diversi. Server senza interfaccia: <code>kripta server key export --threshold 2 --shares 3 --html fogli.html</code>, poi stampa e cancella il file.</p>
+
+  <h3>Ripristino dopo un guasto e cambio di archivio</h3>
+  <ol>
+    <li>Installa Kripta su un nuovo computer come server con lo <b>stesso nome</b> e la <b>stessa porta</b>. Copia dalla cartella del vecchio server almeno <code>tls-cert.pem</code>, <code>tls-key.pem</code> e <code>signing.key</code>: altrimenti l'impronta cambia e servono nuovi file di configurazione per tutte le postazioni. Aggiorna l'inoltro sul router se cambia l'indirizzo interno.</li>
+    <li>Se <code>private.key</code> è perso: <code>kripta server key restore --share "KRIPTA-SHARE-1-…" --share "KRIPTA-SHARE-1-…" --out private.key</code>, e copialo nella cartella del server.</li>
+    <li>Su un archivio vuoto: <code>kripta server backup verify &lt;file.kbk&gt;</code>, poi <code>kripta server backup restore &lt;file.kbk&gt;</code>. Riavvia il servizio.</li>
+  </ol>
+  <p>Per passare dal database integrato a PostgreSQL o SQL Server: arresta il servizio, esegui <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (copia i dati, confronta i conteggi, aggiorna la configurazione; il vecchio archivio resta intatto) e riavvia. Servizio di sistema: <code>kripta server service install</code> / <code>uninstall</code>.</p>
+
+  <h3>Problemi di collegamento</h3>
+  <table>
+    <thead><tr><th style="width:34%">Sintomo</th><th>Cosa controllare</th></tr></thead>
+    <tbody>
+      <tr><td>Server dell'Help Desk non raggiungibile</td><td>Servizio avviato sul server; porta aperta nel firewall del server e, da fuori sede, inoltrata sul router; il nome del server si risolve dalla postazione; prova con <code>curl -k https://&lt;server&gt;:&lt;porta&gt;/api/v1/health</code>.</td></tr>
+      <tr><td>Il certificato del server non corrisponde</td><td>Certificato rigenerato (server reinstallato senza copiare <code>tls-*.pem</code>), reverse proxy o ispezione TLS sul percorso. Usa l'inoltro TCP; se il certificato è davvero cambiato, distribuisci nuovi file di configurazione.</td></tr>
+      <tr><td>Funziona in sede ma non fuori (o viceversa)</td><td>Il primo nome del server è un IP privato o un nome che si risolve solo in un ambiente; porta esterna diversa da quella interna.</td></tr>
+      <tr><td>Token scaduto, esaurito o non valido</td><td>Crea un nuovo token e reimporta il file.</td></tr>
+      <tr><td>Postazione revocata</td><td>Revocata nella console: serve un nuovo file di configurazione.</td></tr>
+      <tr><td>La console non si apre dopo il cambio porta</td><td>Usa la nuova porta nell'indirizzo; verifica che non sia occupata da un altro servizio (IIS, Apache, Skype…).</td></tr>
+    </tbody>
+  </table>
 </section>

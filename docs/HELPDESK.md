@@ -19,6 +19,19 @@ Su un computer sempre acceso (Windows, macOS o Linux: i client di qualsiasi sist
   inserire server, database, utente e password e premere *Prova connessione* (l'utente deve poter creare tabelle). Da riga di comando:
   `--db postgres --db-host db.azienda.local --db-name kripta --db-user kripta` (password in `KRIPTA_DB_PASSWORD` o richiesta).
 
+## Rete e porta
+* **Una sola porta TCP in ingresso** sul server (443 predefinita): HTTPS su TLS 1.3/1.2, servizio postazioni (`/api/v1/…`) e
+  console web sulla stessa porta. Nessuna porta UDP, nulla da aprire sulle postazioni: sono sempre loro a collegarsi.
+* Certificato autofirmato (15 anni) riconosciuto dalle postazioni per impronta SHA-256, più certificato della postazione (mTLS).
+  Il nome usato per raggiungere il server non deve coincidere col certificato; ispezione TLS e reverse proxy che terminano il TLS
+  fanno fallire la connessione. Proxy di sistema (`HTTPS_PROXY`) attraversato con CONNECT.
+* **Port forwarding:** inoltro TCP sulla stessa porta interna/esterna; come primo `--host` un nome DNS che risolve all'IP pubblico
+  da fuori e a quello interno da dentro (split DNS o NAT loopback). Il nome nei `.kripta-config` è `public_host` di
+  `kripta-escrow.toml`. Esporre la porta espone anche la console (blocco 5 minuti dopo 5 tentativi falliti): con una VPN già
+  disponibile è meglio non esporla.
+* Uscite del server (se configurate): PostgreSQL 5432, SQL Server 1433, SMB, S3 (443), SFTP 22, SMTP 587/465.
+* Verifica: `curl -k https://<server>:<porta>/api/v1/health` → `{"status":"ok"}`.
+
 ## Console di amministrazione
 `https://<server>:<porta>/` — al primo accesso il browser segnala il certificato autofirmato: confrontare l'impronta con quella
 mostrata dall'app Kripta Server e proseguire.
@@ -111,8 +124,8 @@ Il file `.kripta-config` viene importato durante l'installazione e poi **cancell
 
 * **Windows:** mettere il file nella stessa cartella dell'installer e avviarlo, oppure scegliere il file quando l'installer lo chiede.
   L'installer mostra organizzazione, server e impronta del firmatario da confermare. Installazione silenziosa:
-  `Kripta_2.1.0_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
-* **macOS:** mettere il file nella stessa cartella di `Kripta-2.1.0.pkg` (anche via MDM) e installare il pacchetto.
+  `Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
+* **macOS:** mettere il file nella stessa cartella di `Kripta-2.1.1.pkg` (anche via MDM) e installare il pacchetto.
   Registro: `/Library/Logs/Kripta/install.log`.
 * **Linux:** installare il pacchetto, poi `sudo kripta setup --role client --mode enterprise --config acme.kripta-config`
   (chiede conferma dell'impronta; `--fingerprint "…"` o `--yes` per gli script).

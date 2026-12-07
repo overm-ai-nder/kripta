@@ -305,6 +305,9 @@
     <h2>Nuovo token di registrazione</h2>
     <div id="tok-fields">
       <label>Nome (reparto, sede o tecnico)<input id="tn" required minlength="2" maxlength="80" placeholder="es. Amministrazione — Milano"></label>
+      <label>Indirizzo del server per le postazioni<input id="th" required maxlength="253" autocomplete="off" spellcheck="false" placeholder="es. kripta.azienda.it oppure 203.0.113.7"></label>
+      <p class="muted small" id="th-hint">Nome DNS o indirizzo IP con cui le postazioni raggiungono il server, per esempio l'indirizzo esterno
+        usato con il port forwarding. Indirizzo web (nome DNS) o IP, senza porta: la porta scritta nel file è quella del server<span id="th-port"></span>.</p>
       <label>Scadenza (giorni, 0 = nessuna)<input id="te" type="number" min="0" max="3650" value="30"></label>
       <label>Numero massimo di postazioni (0 = illimitato)<input id="tm" type="number" min="0" max="100000" value="25"></label>
       <label class="check"><input type="checkbox" id="tw" checked> Cancellazione sicura completa dell'unità prima della cifratura</label>
@@ -312,6 +315,7 @@
     <div id="tok-result" class="hidden">
       <p><b>File di configurazione creato e scaricato.</b> Per sicurezza il server non conserva il token in chiaro: se il file va perso,
         revoca questo token e creane uno nuovo.</p>
+      <p class="muted">Server scritto nel file: <code id="tok-srv"></code></p>
       <p class="muted">Impronta del firmatario da confermare durante l'installazione:</p>
       <code id="tok-fp" class="key"></code>
       <button type="button" id="tok-again" class="ghost small">Scarica di nuovo</button>

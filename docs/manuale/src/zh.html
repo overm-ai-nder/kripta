@@ -26,6 +26,7 @@
     <li><span class="n">13</span>2.0 版新功能<span class="d">角色、配置、自动解锁、USB 防护</span></li>
     <li><span class="n">14</span>2.1 版新功能<span class="d">安全密钥、二维码、时间机器</span></li>
     <li><span class="n">A</span>IT 附录<span class="d">安装包、签名配置、语言</span></li>
+    <li><span class="n">B</span>IT 附录：服务台服务器<span class="d">安装、端口与网络、端口转发、控制台、备份</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>约定</b>
@@ -384,7 +385,7 @@
   <figure><img src="img/{L}/protect-ent.png" alt=""><figcaption>公司电脑上的设置:由公司决定的策略。</figcaption></figure>
   <figure class="half"><img src="img/{L}/scanthreat.png" alt=""><figcaption>在 U 盘上发现威胁。</figcaption></figure>
   <h3>服务台:服务器角色</h3>
-  <p>首次启动时选择<span class="ui">服务器</span>,Kripta 会配置服务台服务器(单一 TLS 端口,SQLite、PostgreSQL 或 SQL Server 存储,系统服务)并打开网页控制台,用于管理恢复密钥、工作站、令牌、策略、备份以及服务器密钥的保管。详见服务台指南。</p>
+  <p>首次启动时选择<span class="ui">服务器</span>,Kripta 会配置服务台服务器(单一 TLS 端口,SQLite、PostgreSQL 或 SQL Server 存储,系统服务)并打开网页控制台,用于管理恢复密钥、工作站、令牌、策略、备份以及服务器密钥的保管。详细信息（包括需要在路由器上开放或转发的端口）见附录 B。</p>
 </section>
 
 <section class="chapter">
@@ -419,11 +420,11 @@
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.0_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.0_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.0_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.0-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.1.0_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>
@@ -452,4 +453,130 @@
   </ul>
   <h3 id="licenza">软件许可</h3>
   <p>从网站 kripta.bytenooks.com下载的 Kripta 应用免费提供，任何人均可将其用于任何用途，包括专业或商业用途。只能在不作修改并注明网站 kripta.bytenooks.com为来源的前提下免费再分发，不得出售。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">源代码</a>以 <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> 许可证公开，供查验之用：可以阅读、编译并用于非商业目的，但不得修改或再分发。本软件按“原样”提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性和不侵权的保证。在任何情况下，作者均不对因使用本软件而产生的损害承担责任。 安装包未经修改地包含 VeraCrypt（IDRIX，Apache 2.0 许可证和 TrueCrypt License 3.0）和 FUSE-T 的官方安装程序，它们各自受其许可证约束。</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="num">B</span>IT 附录：服务台服务器</h2>
+  <p>服务器保管公司驱动器的恢复密钥,登记工作站,分发策略,并提供服务台网页控制台。没有单独的服务器安装包：使用与工作站相同的 Kripta 安装包。需要一台始终开机的计算机,系统可以是 Windows、macOS 或 Linux。任何系统的工作站都能与任何系统的服务器通信。</p>
+
+  <h3>安装</h3>
+  <p><b>使用图形界面。</b>安装 Kripta,首次启动时选择<span class="ui">服务器</span>并填写以下字段：</p>
+  <ul>
+    <li><span class="ui">服务器名称或地址（工作站访问它的方式）</span>：工作站访问服务器所用的 DNS 名称或 IP 地址。可以用逗号分隔填写多个（全部写入证书）,但<b>只有第一个</b>会写入 <code>.kripta-config</code> 文件。如何正确选择,请参见下文“从互联网访问服务器”。</li>
+    <li><span class="ui">端口</span>：服务器监听的 TCP 端口,建议使用 <b>443</b>（默认）。</li>
+    <li><span class="ui">组织</span>和<span class="ui">控制台管理员用户</span>（密码至少 12 个字符）。</li>
+    <li><span class="ui">密钥存储</span>：内置数据库（推荐）或公司的 PostgreSQL / SQL Server。对于后两者,请输入服务器、端口（5432 / 1433）、数据库、用户和密码,然后点击<span class="ui">测试连接</span>。该用户必须有建表权限。</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/srvsetup.png" alt=""><figcaption>服务器设置。</figcaption></figure>
+  <p>Kripta 会创建服务器密钥、TLS 证书、存储、第一个管理员和系统服务,并在系统防火墙（Windows、firewalld、ufw）中开放端口。在没有图形界面的服务器上,可以用命令行完成同样的操作：</p>
+  <pre>sudo kripta setup --role server --host kripta.company.cn,10.0.0.5 --port 443 \
+     --org "ACME" --admin admin
+# 外部存储(密码放在 KRIPTA_DB_PASSWORD 中或运行时输入):
+#   --db postgres --db-host db.company.local --db-name kripta --db-user kripta</pre>
+  <p>设置完成后,Kripta 窗口显示服务器状态：地址和端口、正在停用的端口（如有）、证书指纹、签名指纹以及配置文件位置。</p>
+  <figure class="half"><img src="img/{L}/server.png" alt=""><figcaption>服务器角色下的 Kripta。</figcaption></figure>
+  <div class="warn"><b>安装完成后请立即</b>将服务器私钥（<code>private.key</code>）复制到安全且独立的地方,或打印保管单（见下文）。没有这把密钥,已保存的恢复密钥和备份都无法恢复。</div>
+  <table>
+    <thead><tr><th style="width:22%">系统</th><th>服务器文件夹（仅限管理员）</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td><code>%ProgramData%\Kripta\Server</code></td></tr>
+      <tr><td>macOS</td><td><code>/Library/Application Support/Kripta/Server</code></td></tr>
+      <tr><td>Linux</td><td><code>/etc/kripta/server</code></td></tr>
+    </tbody>
+  </table>
+  <p>内容：<code>kripta-escrow.toml</code>（配置）、<code>private.key</code>（解密恢复密钥）、<code>signing.key</code>（为配置文件签名）、<code>tls-cert.pem</code> / <code>tls-key.pem</code>（服务器证书）、内置数据库,以及（如使用）<code>db-password</code>。</p>
+
+  <h3>工作站与服务器之间的通信</h3>
+  <table>
+    <thead><tr><th style="width:30%">项目</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>端口</td><td>服务器上<b>只有一个入站 TCP 端口</b>,默认 <b>443</b>（安装时选择,可在控制台中修改）。不使用 UDP 端口,工作站上也不需要开放端口。</td></tr>
+      <tr><td>方向</td><td>始终由工作站连接服务器。服务器从不主动连接工作站：工作站上无需开放任何端口。</td></tr>
+      <tr><td>协议</td><td>基于 TLS 1.3 或 1.2 的 HTTPS（HTTP/2 或 HTTP/1.1）。同一端口同时提供工作站服务（<code>/api/v1/…</code>）和网页控制台（<code>/</code> 和 <code>/helpdesk/…</code>）。</td></tr>
+      <tr><td>服务器证书</td><td>自签名,安装时生成,有效期 15 年。工作站通过 <code>.kripta-config</code> 文件中的 <b>SHA-256 指纹</b>识别它,而不是通过证书颁发机构：访问服务器所用的名称不必与证书中的名称一致,任何代理都无法拦截连接。</td></tr>
+      <tr><td>工作站身份</td><td>每台工作站都有自己的证书（双向 TLS）。首次连接时使用配置文件中的令牌注册;此后服务器通过证书识别它,并可将其吊销。</td></tr>
+      <tr><td>工作站何时连接</td><td>启动时,之后每 10 分钟一次（策略、发送待提交的密钥）;每次加密时（必须托管恢复密钥：没有服务器则无法开始加密）;每次自动解锁时。超时：连接 8 秒,每个请求 20 秒。</td></tr>
+      <tr><td>服务器不可用时</td><td>已加密的驱动器可用密码解锁;自动解锁使用缓存的授权,有效天数由策略设定;待托管的密钥留在队列中（已密封）,服务器恢复可达后立即发送。</td></tr>
+      <tr><td>代理</td><td>如果系统设置了代理（变量 <code>HTTPS_PROXY</code> / <code>NO_PROXY</code>）,Kripta 会通过 CONNECT 方法穿过代理。但检查 TLS 内容的代理会导致连接失败：请将服务器地址排除在检查之外。</td></tr>
+      <tr><td>快速检查</td><td>在工作站上执行：<code>curl -k https://&lt;服务器&gt;:&lt;端口&gt;/api/v1/health</code> 应返回 <code>{"status":"ok"}</code>。工作站状态：<code>kripta setup --status</code>。</td></tr>
+    </tbody>
+  </table>
+  <p>服务器的<b>出站</b>连接（仅在已配置时）：公司数据库（PostgreSQL 5432、SQL Server 1433）、备份目标（SMB 网络文件夹、通过 HTTPS 443 的 S3、SFTP 22）、发送告警的邮件服务器（SMTP 587 + STARTTLS、465 + TLS,或内部中继）。</p>
+
+  <h3>从互联网访问服务器（端口转发）</h3>
+  <p>仅当工作站需要在公司网络之外、不使用 VPN 的情况下托管密钥或解锁驱动器时才需要。在路由器或边界防火墙上：</p>
+  <ol>
+    <li>将所选的 <b>TCP</b> 端口（例如 443）从公网地址转发到服务器的内网地址,<b>使用相同端口</b>。如果公网端口与服务器端口不同（例如外部 8443 → 内部 443）,外部工作站可以使用,但内部工作站不行,因为配置文件中只有一个端口：两边请使用相同的端口号。</li>
+    <li>服务器的第一个名称请使用 <b>DNS 名称</b>（例如 <code>kripta.company.cn</code>）,从互联网解析为公网地址,从公司网络解析为内网地址（分离 DNS / split DNS）。或者路由器必须支持 NAT 回环（hairpin）。私有 IP 地址（10.x、192.168.x）只能在公司内部使用。</li>
+    <li>转发必须在 <b>TCP</b> 层进行（端口转发或 passthrough 模式的负载均衡器）。终止 TLS 的反向代理（nginx、IIS、开启代理的 Cloudflare）<b>无法使用</b>：它会替换证书并去掉工作站的证书。</li>
+    <li>从外部网络测试（例如使用 4G 的手机）：<code>https://kripta.company.cn/api/v1/health</code>。</li>
+  </ol>
+  <div class="warn"><b>注意：</b>管理控制台也在同一端口上,会因此暴露在互联网上。连续 5 次登录失败后锁定 5 分钟,操作员密码必须足够强,每次访问都记录在审计日志中。如果外部工作站已经使用 VPN,最好<b>不要</b>暴露服务器,只允许从内网和 VPN 访问。无论如何,服务器密钥只能在服务器本机打开的控制台中导出。</div>
+  <p>写入文件的地址在每次新建令牌时于<span class="ui">新建令牌…</span>窗口中选择：可以为公司内部（内部名称）和外部办公人员（外部名称）分别创建不同的文件。工作站通过证书指纹识别服务器,因此该名称不必出现在证书中。已安装的工作站会继续使用其文件中的地址,直到导入新文件。</p>
+
+  <h3>管理控制台</h3>
+  <p>地址：<code>https://&lt;服务器&gt;:&lt;端口&gt;/</code>（Kripta 窗口中的<span class="ui">打开管理控制台</span>按钮）。首次访问时浏览器会提示自签名证书：将指纹与 Kripta 显示的指纹比对后继续。会话 30 分钟后过期。</p>
+  <table>
+    <thead><tr><th style="width:24%">选项卡</th><th style="width:24%">谁</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>恢复密钥</td><td>操作员和管理员</td><td>搜索和查看密钥（必须填写工单号和原因,并记录）</td></tr>
+      <tr><td>工作站</td><td>所有人（吊销：管理员）</td><td>已注册的计算机、最后联系时间、吊销（计算机丢失、员工离职）</td></tr>
+      <tr><td>令牌和配置</td><td>管理员</td><td>创建 <code>.kripta-config</code> 文件,吊销令牌</td></tr>
+      <tr><td>策略</td><td>管理员</td><td>驱动器加密和 USB 保护</td></tr>
+      <tr><td>服务器</td><td>管理员</td><td>指纹、更改端口</td></tr>
+      <tr><td>备份</td><td>管理员</td><td>目标、时间、轮换、邮件告警、立即备份、历史记录</td></tr>
+      <tr><td>服务器密钥</td><td>管理员,仅限在服务器本机打开的控制台</td><td>私钥保管单</td></tr>
+      <tr><td>审计日志</td><td>管理员</td><td>所有操作及来源地址</td></tr>
+    </tbody>
+  </table>
+  <p>通过命令行管理控制台用户：<code>kripta server user-add zhang.wei</code>（操作员）、<code>kripta server user-add li.na admin</code>（管理员）、<code>kripta server user-disable zhang.wei</code>。</p>
+
+  <h3>为工作站创建配置文件</h3>
+  <ol>
+    <li><span class="ui">令牌和配置</span> › <span class="ui">新建令牌…</span>：名称（部门、地点、技术人员）、有效天数、最大工作站数量。在<span class="ui">供工作站使用的服务器地址</span>中填写工作站访问服务器所用的网址名称（例如 <code>kripta.company.cn</code>）或 IP 地址,也可以是端口转发的外部地址;默认填入上次使用的地址,否则为安装时填写的地址。不要带端口：文件中写入的是服务器的端口。</li>
+    <li><span class="ui">创建并下载</span>：浏览器保存 <code>&lt;组织&gt;-&lt;名称&gt;.kripta-config</code> 并显示签名者指纹,请通过可信渠道告知用户。</li>
+    <li>该文件包含服务器名称和端口、证书指纹、令牌、密封公钥和策略,并经过签名。服务器不保存令牌明文：如果文件丢失,请吊销该令牌并新建一个。</li>
+  </ol>
+  <p>在工作站上安装（文件导入后即被删除）：</p>
+  <ul>
+    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b>将文件放在 <code>Kripta-2.1.1.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（脚本中使用 <code>--fingerprint "…"</code> 或 <code>--yes</code>）。</li>
+    <li><b>安装时没有文件：</b>首次启动时用户选择<span class="ui">公司</span>并指定文件。</li>
+  </ul>
+
+  <h3>更改端口</h3>
+  <p><span class="ui">服务器</span> › <span class="ui">网络端口</span>：新端口立即开放（若被占用则报错）,旧端口在过渡期内保持可用（默认 30 天,最长 365 天）。每台工作站在首次连接时记住新端口。在整个过渡期内都处于关机状态的工作站需要新的配置文件。过渡期内请在防火墙中开放并在路由器上转发<b>两个</b>端口;Kripta 会更新服务器的系统防火墙,但不会更新路由器。</p>
+
+  <h3>策略</h3>
+  <p><span class="ui">策略</span> › <span class="ui">驱动器加密</span>（适用于此后加密的驱动器）：配置文件（标准、增强、最高）、公司计算机上的自动解锁及离线缓存天数、仅允许写入公司驱动器、FIDO2 安全密钥、Time Machine 磁盘的处理方式。<span class="ui">策略</span> › <span class="ui">USB 保护</span>：阻止自动运行、阻止新的输入设备（BadUSB）、病毒扫描及发现威胁时的操作。点击<span class="ui">保存并分发</span>后,工作站约在 10 分钟内收到签名的策略。在 Linux 上阻止 BadUSB 需要 USBGuard;在 macOS 和 Linux 上病毒扫描需要 ClamAV。</p>
+
+  <h3>备份与密钥保管</h3>
+  <ol>
+    <li><span class="ui">备份</span>：选择服务器磁盘以外的目标：网络文件夹（<code>\\nas\backup\kripta</code>）、S3 存储（最好启用 Object Lock 或版本控制）或 SFTP 服务器（<span class="ui">生成 SSH 密钥</span>,并将公钥添加到 <code>~/.ssh/authorized_keys</code>）。</li>
+    <li><span class="ui">测试目标</span>、<span class="ui">保存</span>,配置邮件告警并使用<span class="ui">测试邮件</span>。</li>
+    <li><span class="ui">立即备份</span>并查看历史记录。每日备份在设定时间开始（默认 02:00）;出错时每小时重试一次,最多 3 次,并发送邮件。</li>
+  </ol>
+  <p>备份使用服务器公钥密封,只能用 <code>private.key</code> 读取。保管方法：在服务器本机打开 <code>https://localhost:&lt;端口&gt;/</code> › <span class="ui">服务器密钥</span>,选择 <span class="ui">2/3</span>,生成并打印保管单,交给不同的保管人。无图形界面的服务器：<code>kripta server key export --threshold 2 --shares 3 --html sheets.html</code>,打印后删除该文件。</p>
+
+  <h3>故障后恢复与更换存储</h3>
+  <ol>
+    <li>在新计算机上将 Kripta 安装为服务器,使用<b>相同名称</b>和<b>相同端口</b>。至少从旧服务器文件夹复制 <code>tls-cert.pem</code>、<code>tls-key.pem</code> 和 <code>signing.key</code>：否则指纹会改变,所有工作站都需要新的配置文件。如果内网地址变化,请更新路由器上的转发规则。</li>
+    <li>如果 <code>private.key</code> 丢失：<code>kripta server key restore --share "KRIPTA-SHARE-1-…" --share "KRIPTA-SHARE-1-…" --out private.key</code>,然后复制到服务器文件夹。</li>
+    <li>在空存储上：<code>kripta server backup verify &lt;文件.kbk&gt;</code>,然后 <code>kripta server backup restore &lt;文件.kbk&gt;</code>。重启服务。</li>
+  </ol>
+  <p>从内置数据库迁移到 PostgreSQL 或 SQL Server：停止服务,执行 <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code>（复制数据、核对数量、更新配置;旧存储保持不变）,然后重启。系统服务：<code>kripta server service install</code> / <code>uninstall</code>。</p>
+
+  <h3>连接问题</h3>
+  <table>
+    <thead><tr><th style="width:34%">现象</th><th>检查项</th></tr></thead>
+    <tbody>
+      <tr><td>无法访问服务台服务器</td><td>服务器上的服务已启动;服务器防火墙已开放端口,外部访问时路由器已转发;工作站能解析服务器名称;用 <code>curl -k https://&lt;服务器&gt;:&lt;端口&gt;/api/v1/health</code> 测试。</td></tr>
+      <tr><td>服务器证书不匹配</td><td>证书被重新生成（重装服务器时未复制 <code>tls-*.pem</code>）,或路径上存在反向代理或 TLS 检查。请使用 TCP 转发;如果证书确实已更换,请分发新的配置文件。</td></tr>
+      <tr><td>公司内可用、外部不可用（或相反）</td><td>服务器的第一个名称是私有 IP,或只能在一种环境中解析的名称;外部端口与内部端口不同。</td></tr>
+      <tr><td>令牌已过期、已用完或无效</td><td>新建令牌并重新导入文件。</td></tr>
+      <tr><td>工作站已被吊销</td><td>已在控制台中吊销：需要新的配置文件。</td></tr>
+      <tr><td>更改端口后控制台打不开</td><td>在地址中使用新端口;确认该端口未被其他服务（IIS、Apache、Skype…）占用。</td></tr>
+    </tbody>
+  </table>
 </section>

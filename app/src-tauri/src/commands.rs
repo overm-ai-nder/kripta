@@ -76,6 +76,9 @@ pub struct Status {
     /// Archivio dei segreti della postazione ("keychain", "dpapi", "systemd-creds", "file").
     secret_store: String,
     last_sync_unix: u64,
+    /// Proposta iniziale della cancellazione sicura completa nella procedura di cifratura
+    /// (configurazione aziendale; uso personale: no, è facoltativa e lunga).
+    full_wipe_default: bool,
 }
 
 /// Servizio privilegiato in ascolto (le chiamate al server passano da lì).
@@ -129,6 +132,7 @@ pub async fn status(state: State<'_, AppState>) -> CmdResult<Status> {
         app_version: env!("CARGO_PKG_VERSION").into(),
         secret_store: sync.secret_store,
         last_sync_unix: sync.last_sync_unix,
+        full_wipe_default: !personal && cfg.as_ref().is_ok_and(|c| c.full_wipe),
     })
 }
 
@@ -178,13 +182,28 @@ fn escrow(r: &KeyEscrowResult) -> Value {
 }
 
 #[tauri::command]
-pub async fn encrypt(app: AppHandle, state: State<'_, AppState>, target: String, password: String) -> CmdResult<Value> {
+pub async fn encrypt(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    target: String,
+    password: String,
+    full_wipe: Option<bool>,
+) -> CmdResult<Value> {
     let _g = acquire(&state)?;
     // Aziendale: registrazione e raggiungibilità del server sono verificate dal processo
     // privilegiato PRIMA di modificare il disco.
-    let v = privileged(&app, Request::Encrypt { target, password }).await?;
+    let v = privileged(&app, Request::Encrypt { target, password, full_wipe }).await?;
     let r: KeyEscrowResult = serde_json::from_value(v).map_err(e)?;
     Ok(escrow(&r))
+}
+
+/// Interrompe la cancellazione sicura in corso: `mode` = "skip" (prosegue con la cifratura)
+/// o "abort" (annulla l'operazione).
+#[tauri::command]
+pub fn cancel_operation(mode: String) -> CmdResult<()> {
+    let code = crate::engine::cancel_code(&mode).ok_or_else(|| "modalità di interruzione non valida".to_string())?;
+    crate::helper::request_cancel(code);
+    Ok(())
 }
 
 #[tauri::command]

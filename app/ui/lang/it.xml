@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">Attenzione: tutti i dati presenti sull'unità verranno cancellati definitivamente.</string>
   <string id="wiz.danger_text">Copia altrove i file che vuoi conservare prima di continuare. Dopo la cifratura potrai copiarli di nuovo sull'unità protetta.</string>
   <string id="wiz.confirm_check">Ho salvato i miei file e voglio cancellare e cifrare questa unità</string>
+  <string id="wiz.wipe_stopping">Interruzione in corso…</string>
+  <string id="wiz.wipe_resume">Continua la cancellazione</string>
+  <string id="wiz.wipe_abort">Annulla la cifratura</string>
+  <string id="wiz.wipe_skip">Interrompi e cifra subito</string>
+  <string id="wiz.wipe_stop_q">Interrompere la cancellazione sicura? La parte dell'unità non ancora sovrascritta potrebbe contenere vecchi file recuperabili con strumenti specialistici.</string>
+  <string id="wiz.wipe_stop">Interrompi la cancellazione sicura</string>
+  <string id="wiz.ph_wipe_quick">Riempimento casuale delle aree del volume</string>
+  <string id="wiz.wipe_hint">Sovrascrive tutta l'unità con dati casuali, così i vecchi file non si possono recuperare nemmeno con strumenti specialistici. Può richiedere molto tempo (anche ore per le unità grandi) e si può interrompere mentre è in corso. Senza, la cifratura richiede pochi secondi, ma i vecchi file potrebbero essere ancora recuperabili con strumenti specialistici.</string>
+  <string id="wiz.wipe_check">Cancellazione sicura completa (facoltativa)</string>
   <string id="wiz.go">Cancella e cifra</string>
   <string id="wiz.run_title">Cifratura in corso…</string>
   <string id="wiz.run_hint">Non scollegare l'unità e non spegnere il computer. Puoi continuare a usare il computer nel frattempo.</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">Creazione delle partizioni e formattazione…</string>
   <string id="prog.unmount">Smontaggio dell'unità…</string>
   <string id="prog.wipe_table">Cancellazione della tabella delle partizioni…</string>
+  <string id="prog.wipe_skipped">Cancellazione sicura interrotta: si prosegue con la cifratura</string>
   <string id="prog.part_create">Creazione delle partizioni…</string>
   <string id="prog.formatting">Formattazione di {1} ({2})…</string>
   <string id="prog.verify_result">Verifica del risultato…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">Impossibile smontare {1}: chiudi i file aperti e riprova.</string>
   <string id="err.too_small">L'unità è troppo piccola (minimo 16 MB).</string>
   <string id="err.time_machine">È un disco di backup Time Machine: Kripta non lo cifra. Per riutilizzarlo, cancellalo prima con Utility Disco.</string>
+  <string id="err.wipe_aborted">Cifratura annullata durante la cancellazione sicura. L'unità non contiene più i dati di prima né un volume cifrato: per usarla, cifrala di nuovo o formattala.</string>
   <string id="err.fido_none">Nessuna chiavetta di sicurezza collegata.</string>
   <string id="err.fido_many">Sono collegate più chiavette di sicurezza: lasciane collegata una sola.</string>
   <string id="err.fido_hid">Impossibile accedere alle chiavette USB su questo sistema.</string>

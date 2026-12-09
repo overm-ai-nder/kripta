@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">Warning: all data on the drive will be permanently erased.</string>
   <string id="wiz.danger_text">Copy the files you want to keep somewhere else before continuing. After encryption you can copy them back onto the protected drive.</string>
   <string id="wiz.confirm_check">I have saved my files and I want to erase and encrypt this drive</string>
+  <string id="wiz.wipe_stopping">Stopping…</string>
+  <string id="wiz.wipe_resume">Keep erasing</string>
+  <string id="wiz.wipe_abort">Cancel the encryption</string>
+  <string id="wiz.wipe_skip">Stop and encrypt now</string>
+  <string id="wiz.wipe_stop_q">Stop the secure erase? The part of the drive not yet overwritten might still hold old files recoverable with specialist tools.</string>
+  <string id="wiz.wipe_stop">Stop the secure erase</string>
+  <string id="wiz.ph_wipe_quick">Random fill of the volume areas</string>
+  <string id="wiz.wipe_hint">Overwrites the whole drive with random data, so old files cannot be recovered even with specialist tools. It can take a long time (hours on large drives) and can be stopped while it runs. Without it, encryption takes a few seconds, but old files might still be recoverable with specialist tools.</string>
+  <string id="wiz.wipe_check">Full secure erase (optional)</string>
   <string id="wiz.go">Erase and encrypt</string>
   <string id="wiz.run_title">Encrypting…</string>
   <string id="wiz.run_hint">Do not disconnect the drive or turn off the computer. You can keep using the computer in the meantime.</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">Creating partitions and formatting…</string>
   <string id="prog.unmount">Unmounting the drive…</string>
   <string id="prog.wipe_table">Erasing the partition table…</string>
+  <string id="prog.wipe_skipped">Secure erase stopped: continuing with the encryption</string>
   <string id="prog.part_create">Creating the partitions…</string>
   <string id="prog.formatting">Formatting {1} ({2})…</string>
   <string id="prog.verify_result">Checking the result…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">Cannot unmount {1}: close the open files and try again.</string>
   <string id="err.too_small">The drive is too small (minimum 16 MB).</string>
   <string id="err.time_machine">This is a Time Machine backup disk: Kripta will not encrypt it. To reuse it, erase it first with Disk Utility.</string>
+  <string id="err.wipe_aborted">Encryption cancelled during the secure erase. The drive no longer holds its previous data or an encrypted volume: to use it, encrypt it again or format it.</string>
   <string id="err.fido_none">No security key connected.</string>
   <string id="err.fido_many">Several security keys are connected: leave only one plugged in.</string>
   <string id="err.fido_hid">Cannot access USB security keys on this system.</string>

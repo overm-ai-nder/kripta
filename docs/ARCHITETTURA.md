@@ -71,7 +71,7 @@ Un volume VeraCrypt ha un'area header di 128 KiB: il header vero occupa i byte 0
 
 1. Verifiche preliminari: configurazione, VeraCrypt presente, **server Help Desk raggiungibile** (altrimenti non si tocca il disco), password conforme.
 2. Smontaggio dell'unità (`diskutil unmountDisk` / `umount` / blocco del volume su Windows).
-3. Riempimento con dati casuali ChaCha20 dell'intera unità (`full_wipe`, avanzamento con velocità e tempo residuo) — equivale alla formattazione completa VeraCrypt ed elimina i vecchi dati in chiaro.
+3. Facoltativo (casella nel passo di conferma; proposta predefinita dal `full_wipe` della configurazione aziendale, disattivata nell'uso personale): riempimento con dati casuali ChaCha20 dell'intera unità, avanzamento con velocità e tempo residuo — equivale alla formattazione completa VeraCrypt ed elimina i vecchi dati in chiaro. Interrompibile: l'interfaccia invia sulla stessa connessione la riga `skip` (si prosegue come in modalità rapida) o `abort` (operazione annullata); se l'interfaccia si chiude durante la cancellazione l'operazione viene annullata. Senza cancellazione completa vengono riempite solo le aree header.
 4. Creazione del volume:
    * Linux/macOS: `veracrypt --text --non-interactive --stdin --create … --encryption=AES --hash=SHA-512 --filesystem=exFAT --quick` (password su stdin, mai negli argomenti);
    * Windows: `VeraCrypt Format.exe` non supporta da riga di comando la creazione su partizione, quindi Kripta scrive header principale e di backup (formato verificato sopra), monta con `VeraCrypt.exe` e formatta in exFAT.

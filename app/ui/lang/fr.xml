@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">Attention : toutes les données du lecteur seront définitivement effacées.</string>
   <string id="wiz.danger_text">Copiez ailleurs les fichiers à conserver avant de continuer. Après le chiffrement, vous pourrez les recopier sur le lecteur protégé.</string>
   <string id="wiz.confirm_check">J'ai sauvegardé mes fichiers et je veux effacer et chiffrer ce lecteur</string>
+  <string id="wiz.wipe_stopping">Interruption en cours…</string>
+  <string id="wiz.wipe_resume">Poursuivre l'effacement</string>
+  <string id="wiz.wipe_abort">Annuler le chiffrement</string>
+  <string id="wiz.wipe_skip">Interrompre et chiffrer maintenant</string>
+  <string id="wiz.wipe_stop_q">Interrompre l'effacement sécurisé ? La partie du lecteur pas encore écrasée pourrait contenir d'anciens fichiers récupérables avec des outils spécialisés.</string>
+  <string id="wiz.wipe_stop">Interrompre l'effacement sécurisé</string>
+  <string id="wiz.ph_wipe_quick">Remplissage aléatoire des zones du volume</string>
+  <string id="wiz.wipe_hint">Écrase tout le lecteur avec des données aléatoires : les anciens fichiers ne pourront plus être récupérés, même avec des outils spécialisés. Cela peut être long (des heures sur les gros lecteurs) et peut être interrompu en cours d'exécution. Sans cette option, le chiffrement prend quelques secondes, mais les anciens fichiers pourraient encore être récupérés avec des outils spécialisés.</string>
+  <string id="wiz.wipe_check">Effacement sécurisé complet (facultatif)</string>
   <string id="wiz.go">Effacer et chiffrer</string>
   <string id="wiz.run_title">Chiffrement en cours…</string>
   <string id="wiz.run_hint">Ne débranchez pas le lecteur et n'éteignez pas l'ordinateur. Vous pouvez continuer à utiliser l'ordinateur en attendant.</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">Création des partitions et formatage…</string>
   <string id="prog.unmount">Démontage du lecteur…</string>
   <string id="prog.wipe_table">Effacement de la table des partitions…</string>
+  <string id="prog.wipe_skipped">Effacement sécurisé interrompu : poursuite du chiffrement</string>
   <string id="prog.part_create">Création des partitions…</string>
   <string id="prog.formatting">Formatage de {1} ({2})…</string>
   <string id="prog.verify_result">Vérification du résultat…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">Impossible de démonter {1} : fermez les fichiers ouverts et réessayez.</string>
   <string id="err.too_small">Le lecteur est trop petit (16 Mo minimum).</string>
   <string id="err.time_machine">C'est un disque de sauvegarde Time Machine : Kripta ne le chiffre pas. Pour le réutiliser, effacez-le d'abord avec Utilitaire de disque.</string>
+  <string id="err.wipe_aborted">Chiffrement annulé pendant l'effacement sécurisé. Le lecteur ne contient plus ses données précédentes ni de volume chiffré : pour l'utiliser, chiffrez-le à nouveau ou formatez-le.</string>
   <string id="err.fido_none">Aucune clé de sécurité connectée.</string>
   <string id="err.fido_many">Plusieurs clés de sécurité sont connectées : n'en laissez qu'une seule.</string>
   <string id="err.fido_hid">Impossible d'accéder aux clés USB sur ce système.</string>

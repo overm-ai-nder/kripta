@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">Achtung: Alle Daten auf dem Laufwerk werden endgültig gelöscht.</string>
   <string id="wiz.danger_text">Kopieren Sie die Dateien, die Sie behalten möchten, vorher an einen anderen Ort. Nach der Verschlüsselung können Sie sie wieder auf das geschützte Laufwerk kopieren.</string>
   <string id="wiz.confirm_check">Ich habe meine Dateien gesichert und möchte dieses Laufwerk löschen und verschlüsseln</string>
+  <string id="wiz.wipe_stopping">Wird abgebrochen…</string>
+  <string id="wiz.wipe_resume">Weiter löschen</string>
+  <string id="wiz.wipe_abort">Verschlüsselung abbrechen</string>
+  <string id="wiz.wipe_skip">Abbrechen und jetzt verschlüsseln</string>
+  <string id="wiz.wipe_stop_q">Sicheres Löschen abbrechen? Der noch nicht überschriebene Teil des Laufwerks könnte alte Dateien enthalten, die mit Spezialwerkzeugen wiederherstellbar sind.</string>
+  <string id="wiz.wipe_stop">Sicheres Löschen abbrechen</string>
+  <string id="wiz.ph_wipe_quick">Zufallsdaten in den Volume-Bereichen</string>
+  <string id="wiz.wipe_hint">Überschreibt das gesamte Laufwerk mit Zufallsdaten, sodass alte Dateien selbst mit Spezialwerkzeugen nicht wiederhergestellt werden können. Das kann lange dauern (bei großen Laufwerken Stunden) und lässt sich während der Ausführung abbrechen. Ohne diese Option dauert die Verschlüsselung nur wenige Sekunden, alte Dateien könnten aber mit Spezialwerkzeugen noch wiederherstellbar sein.</string>
+  <string id="wiz.wipe_check">Vollständiges sicheres Löschen (optional)</string>
   <string id="wiz.go">Löschen und verschlüsseln</string>
   <string id="wiz.run_title">Verschlüsselung läuft…</string>
   <string id="wiz.run_hint">Trennen Sie das Laufwerk nicht und schalten Sie den Computer nicht aus. Sie können den Computer währenddessen weiter benutzen.</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">Partitionen werden erstellt und formatiert…</string>
   <string id="prog.unmount">Laufwerk wird ausgehängt…</string>
   <string id="prog.wipe_table">Partitionstabelle wird gelöscht…</string>
+  <string id="prog.wipe_skipped">Sicheres Löschen abgebrochen: Verschlüsselung wird fortgesetzt</string>
   <string id="prog.part_create">Partitionen werden erstellt…</string>
   <string id="prog.formatting">{1} ({2}) wird formatiert…</string>
   <string id="prog.verify_result">Ergebnis wird geprüft…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">{1} kann nicht ausgehängt werden: Schließen Sie geöffnete Dateien und versuchen Sie es erneut.</string>
   <string id="err.too_small">Das Laufwerk ist zu klein (mindestens 16 MB).</string>
   <string id="err.time_machine">Dies ist ein Time-Machine-Backup-Volume: Kripta verschlüsselt es nicht. Um es weiterzuverwenden, zuerst mit dem Festplattendienstprogramm löschen.</string>
+  <string id="err.wipe_aborted">Verschlüsselung während des sicheren Löschens abgebrochen. Das Laufwerk enthält weder die bisherigen Daten noch ein verschlüsseltes Volume: Um es zu nutzen, verschlüsseln oder formatieren Sie es erneut.</string>
   <string id="err.fido_none">Kein Sicherheitsschlüssel angeschlossen.</string>
   <string id="err.fido_many">Mehrere Sicherheitsschlüssel angeschlossen: Lassen Sie nur einen eingesteckt.</string>
   <string id="err.fido_hid">Auf diesem System ist kein Zugriff auf USB-Sicherheitsschlüssel möglich.</string>

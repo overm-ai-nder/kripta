@@ -1,6 +1,8 @@
 //! Protocollo tra interfaccia (utente) e processo privilegiato.
 //! Una richiesta JSON per riga; il processo privilegiato risponde con una
 //! sequenza di eventi JSON (uno per riga) terminata da `done` o `error`.
+//! Durante l'esecuzione l'interfaccia può inviare una riga `skip` (interrompe la cancellazione
+//! sicura e prosegue) o `abort` (annulla l'operazione).
 
 use serde::{Deserialize, Serialize};
 use zeroize::{Zeroize, ZeroizeOnDrop};
@@ -8,7 +10,14 @@ use zeroize::{Zeroize, ZeroizeOnDrop};
 #[derive(Serialize, Deserialize, Zeroize, ZeroizeOnDrop)]
 #[serde(tag = "op", rename_all = "snake_case")]
 pub enum Request {
-    Encrypt { target: String, password: String },
+    Encrypt {
+        target: String,
+        password: String,
+        /// Cancellazione sicura completa scelta dall'utente (None = impostazione della configurazione).
+        #[zeroize(skip)]
+        #[serde(default)]
+        full_wipe: Option<bool>,
+    },
     Probe { target: String },
     Unlock {
         target: String,

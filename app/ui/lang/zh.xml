@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">警告：驱动器上的所有数据都将被永久删除。</string>
   <string id="wiz.danger_text">继续之前，请将要保留的文件复制到其他位置。加密完成后，您可以将它们复制回受保护的驱动器。</string>
   <string id="wiz.confirm_check">我已保存文件，确认要清除并加密此驱动器</string>
+  <string id="wiz.wipe_stopping">正在中断…</string>
+  <string id="wiz.wipe_resume">继续擦除</string>
+  <string id="wiz.wipe_abort">取消加密</string>
+  <string id="wiz.wipe_skip">中断并立即加密</string>
+  <string id="wiz.wipe_stop_q">要中断安全擦除吗？驱动器上尚未覆盖的部分可能仍有可被专业工具恢复的旧文件。</string>
+  <string id="wiz.wipe_stop">中断安全擦除</string>
+  <string id="wiz.ph_wipe_quick">随机填充卷区域</string>
+  <string id="wiz.wipe_hint">用随机数据覆盖整个驱动器，即使使用专业工具也无法恢复旧文件。这可能需要很长时间（大容量驱动器需要数小时），并且可以在运行过程中中断。不选此项时加密只需几秒钟，但旧文件仍可能被专业工具恢复。</string>
+  <string id="wiz.wipe_check">完整安全擦除（可选）</string>
   <string id="wiz.go">清除并加密</string>
   <string id="wiz.run_title">正在加密…</string>
   <string id="wiz.run_hint">请勿断开驱动器或关闭计算机。在此期间您可以继续使用计算机。</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">正在创建分区并格式化…</string>
   <string id="prog.unmount">正在卸载驱动器…</string>
   <string id="prog.wipe_table">正在清除分区表…</string>
+  <string id="prog.wipe_skipped">安全擦除已中断：继续加密</string>
   <string id="prog.part_create">正在创建分区…</string>
   <string id="prog.formatting">正在格式化 {1}（{2}）…</string>
   <string id="prog.verify_result">正在检查结果…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">无法卸载 {1}：请关闭已打开的文件后重试。</string>
   <string id="err.too_small">驱动器太小（至少 16 MB）。</string>
   <string id="err.time_machine">这是时间机器备份磁盘：Kripta 不会加密它。如需重新使用，请先用“磁盘工具”抹掉。</string>
+  <string id="err.wipe_aborted">在安全擦除过程中取消了加密。驱动器上已没有原来的数据，也没有加密卷：如需使用，请重新加密或格式化。</string>
   <string id="err.fido_none">未连接安全密钥。</string>
   <string id="err.fido_many">连接了多个安全密钥：请只保留一个。</string>
   <string id="err.fido_hid">无法在此系统上访问 USB 安全密钥。</string>

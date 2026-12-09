@@ -16,8 +16,32 @@ use kripta_core::vcheader::{VolumeHeader, HEADER_GROUP_SIZE, HEADER_SIZE};
 use kripta_core::{make_recovery_material, validate_password, RecoveryKey};
 use rand::rngs::OsRng;
 use rand::{RngCore, SeedableRng};
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::time::Instant;
 use zeroize::Zeroizing;
+
+/// Richiesta di interruzione dell'operazione in corso (inviata dall'interfaccia).
+pub const CANCEL_NONE: u8 = 0;
+/// Interrompe la cancellazione sicura e prosegue con la cifratura (come in modalità rapida).
+pub const CANCEL_SKIP: u8 = 1;
+/// Annulla l'operazione: l'unità resta senza volume e va cifrata o formattata di nuovo.
+pub const CANCEL_ABORT: u8 = 2;
+
+pub fn cancel_code(word: &str) -> Option<u8> {
+    match word.trim() {
+        "skip" => Some(CANCEL_SKIP),
+        "abort" => Some(CANCEL_ABORT),
+        _ => None,
+    }
+}
+
+pub fn cancel_word(code: u8) -> Option<&'static str> {
+    match code {
+        CANCEL_SKIP => Some("skip"),
+        CANCEL_ABORT => Some("abort"),
+        _ => None,
+    }
+}
 
 pub type Emit<'a> = &'a dyn Fn(Event);
 
@@ -26,9 +50,12 @@ fn progress(emit: Emit, phase: &str, pct: f64, detail: impl Into<String>) {
 }
 
 /// Esegue una richiesta ed emette gli eventi (sempre terminati da Done/Error).
-pub fn handle(req: &Request, emit: Emit) {
+/// `cancel`: richiesta di interruzione che l'interfaccia può impostare durante l'esecuzione.
+pub fn handle_with_cancel(req: &Request, emit: Emit, cancel: &AtomicU8) {
     let r = match req {
-        Request::Encrypt { target, password } => encrypt(target, password, emit).map(|r| serde_json::to_value(r).unwrap()),
+        Request::Encrypt { target, password, full_wipe } => {
+            encrypt(target, password, *full_wipe, emit, cancel).map(|r| serde_json::to_value(r).unwrap())
+        }
         Request::Probe { target } => probe(target).map(|r| serde_json::to_value(r).unwrap()),
         Request::Unlock { target, password, uid, gid, keyfile } => {
             unlock(target, password, keyfile.as_deref(), *uid, *gid).map(|r| serde_json::to_value(r).unwrap())
@@ -434,6 +461,12 @@ fn unmount_all(t: &Target) -> Result<()> {
 
 /// Riempie [from, to) con dati pseudo-casuali crittograficamente sicuri.
 fn wipe(dev: &mut RawDevice, from: u64, to: u64, emit: Emit, pct_from: f64, pct_to: f64) -> Result<()> {
+    wipe_cancellable(dev, from, to, emit, pct_from, pct_to, &AtomicU8::new(CANCEL_NONE)).map(|_| ())
+}
+
+/// Come `wipe`, ma si ferma se l'interfaccia lo chiede: `Ok(false)` = interrotta
+/// («salta», si prosegue), errore = operazione annullata.
+fn wipe_cancellable(dev: &mut RawDevice, from: u64, to: u64, emit: Emit, pct_from: f64, pct_to: f64, cancel: &AtomicU8) -> Result<bool> {
     const CHUNK: usize = 4 * 1024 * 1024;
     let mut rng = rand_chacha::ChaCha20Rng::from_rng(OsRng)?;
     let mut buf = vec![0u8; CHUNK];
@@ -442,6 +475,17 @@ fn wipe(dev: &mut RawDevice, from: u64, to: u64, emit: Emit, pct_from: f64, pct_
     let start = Instant::now();
     let mut last = Instant::now();
     while done < total {
+        match cancel.load(Ordering::SeqCst) {
+            CANCEL_SKIP => {
+                dev.sync()?;
+                return Ok(false);
+            }
+            CANCEL_ABORT => {
+                let _ = dev.sync();
+                bail!(m!("err.wipe_aborted"));
+            }
+            _ => {}
+        }
         let n = ((total - done) as usize).min(CHUNK);
         rng.fill_bytes(&mut buf[..n]);
         dev.write_all_at(from + done, &buf[..n])?;
@@ -460,10 +504,12 @@ fn wipe(dev: &mut RawDevice, from: u64, to: u64, emit: Emit, pct_from: f64, pct_
             );
         }
     }
-    dev.sync()
+    dev.sync()?;
+    Ok(true)
 }
 
-fn encrypt(path: &str, password: &str, emit: Emit) -> Result<KeyEscrowResult> {
+/// `full_wipe`: scelta dell'utente (None = impostazione della configurazione aziendale, o rapida).
+fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, emit: Emit, cancel: &AtomicU8) -> Result<KeyEscrowResult> {
     // Tutte le verifiche prima di toccare il disco.
     let cfg = mode_config()?;
     let (profile, auto, cache_days) = encryption_choice(cfg.as_ref());
@@ -483,7 +529,7 @@ fn encrypt(path: &str, password: &str, emit: Emit) -> Result<KeyEscrowResult> {
         crate::company::ensure_enrolled(c)
             .map_err(|err| anyhow::anyhow!(m!("err.server_unreachable_encrypt", crate::i18n::marker_text(&format!("{err:#}")))))?;
     }
-    let full_wipe = cfg.as_ref().map(|c| c.full_wipe).unwrap_or(true);
+    let full_wipe = full_wipe.unwrap_or_else(|| cfg.as_ref().is_some_and(|c| c.full_wipe));
     let vc = vc_path(cfg.as_ref())?;
     let t = devices::find_target(path)?;
     if t.time_machine {
@@ -501,9 +547,12 @@ fn encrypt(path: &str, password: &str, emit: Emit) -> Result<KeyEscrowResult> {
 
     {
         let mut dev = RawDevice::open(&t.path, true)?;
-        if full_wipe {
-            wipe(&mut dev, 0, host_size, emit, 2.0, 90.0)?;
-        } else {
+        let completed = full_wipe && wipe_cancellable(&mut dev, 0, host_size, emit, 2.0, 90.0, cancel)?;
+        if full_wipe && !completed {
+            // Cancellazione sicura interrotta: si prosegue come in modalità rapida.
+            progress(emit, "wipe", 90.0, m!("prog.wipe_skipped"));
+        }
+        if !completed {
             // Anche in modalità rapida le aree header (incluse quelle del volume
             // nascosto) devono contenere dati casuali.
             wipe(&mut dev, 0, HEADER_GROUP_SIZE, emit, 2.0, 45.0)?;
@@ -996,6 +1045,33 @@ mod tests {
             assert!(require_kripta(&mut dev).unwrap().open_with_recovery_key(&key).is_some());
             assert!(read_org(&mut dev).unwrap().is_none());
         }
+        if let Some(f) = cleanup {
+            let _ = std::fs::remove_file(f);
+        }
+    }
+
+    #[test]
+    fn wipe_can_be_interrupted() {
+        let (path, size, cleanup) = device();
+        let quiet: &dyn Fn(Event) = &|_| {};
+        {
+            let mut dev = RawDevice::open(&path, true).unwrap();
+            // Nessuna interruzione: completa.
+            assert!(wipe_cancellable(&mut dev, 0, size.min(8 << 20), quiet, 0.0, 100.0, &AtomicU8::new(CANCEL_NONE)).unwrap());
+            // «Salta»: si ferma senza errore.
+            assert!(!wipe_cancellable(&mut dev, 0, size, quiet, 0.0, 100.0, &AtomicU8::new(CANCEL_SKIP)).unwrap());
+            // «Annulla»: errore.
+            assert!(wipe_cancellable(&mut dev, 0, size, quiet, 0.0, 100.0, &AtomicU8::new(CANCEL_ABORT)).is_err());
+            // Richiesta arrivata durante l'esecuzione (dall'avanzamento, come fa l'interfaccia).
+            let flag = AtomicU8::new(CANCEL_NONE);
+            let set: &dyn Fn(Event) = &|_| flag.store(CANCEL_SKIP, Ordering::SeqCst);
+            let big = size.min(64 << 20);
+            let _ = wipe_cancellable(&mut dev, 0, big, set, 0.0, 100.0, &flag).unwrap();
+        }
+        assert_eq!(cancel_code("skip\n"), Some(CANCEL_SKIP));
+        assert_eq!(cancel_code("abort"), Some(CANCEL_ABORT));
+        assert_eq!(cancel_code("altro"), None);
+        assert_eq!(cancel_word(CANCEL_ABORT), Some("abort"));
         if let Some(f) = cleanup {
             let _ = std::fs::remove_file(f);
         }

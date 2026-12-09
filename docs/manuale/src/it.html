@@ -178,12 +178,18 @@
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Riepilogo e conferma della cancellazione.</figcaption></figure>
   <p>Controlla il riepilogo, seleziona <span class="ui">Ho salvato i miei file e voglio cancellare e cifrare questa unità</span> e premi
   <span class="ui">Cancella e cifra</span>. Il sistema può chiederti l'autorizzazione di amministratore.</p>
+  <div class="note"><b>Cancellazione sicura completa (facoltativa)</b>Se selezioni <span class="ui">Cancellazione sicura completa</span>, prima della cifratura Kripta sovrascrive tutta l'unità con dati casuali: i vecchi file non si potranno recuperare nemmeno con strumenti specialistici, ma sulle unità grandi l'operazione può durare ore. Senza questa opzione la cifratura richiede pochi secondi: i vecchi file non sono più visibili, ma potrebbero essere recuperati con strumenti specialistici. Sulle postazioni aziendali la casella può essere già selezionata dall'Help Desk.</div>
   <h3>Passo 4 — Cifratura</h3>
   <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Avanzamento con velocità e tempo residuo.</figcaption></figure>
-  <p>Kripta prepara l'unità, la riscrive interamente con dati casuali (la fase più lunga), crea il volume cifrato exFAT, genera la chiave di
+  <p>Kripta prepara l'unità, la riscrive interamente con dati casuali se hai scelto la cancellazione sicura (la fase più lunga), crea il volume cifrato exFAT, genera la chiave di
   ripristino e la invia all'Help Desk.</p>
+  <p>Durante la cancellazione sicura compare il pulsante <span class="ui">Interrompi la cancellazione sicura</span>, che ti lascia scegliere tra
+  <span class="ui">Interrompi e cifra subito</span> (la parte già sovrascritta resta cancellata, il resto dell'unità viene cifrato senza sovrascrittura),
+  <span class="ui">Annulla la cifratura</span> (l'unità resta senza i dati di prima e senza volume: per usarla dovrai cifrarla di nuovo o formattarla) e
+  <span class="ui">Continua la cancellazione</span>.</p>
+  <figure class="half"><img src="img/{L}/wizstop.png" alt=""><figcaption>Interruzione della cancellazione sicura.</figcaption></figure>
   <div class="warn"><b>Durante la cifratura</b>Non scollegare l'unità e non spegnere né sospendere il computer.
-    Una chiavetta da 64 GB richiede indicativamente da 15 minuti a un'ora.</div>
+    Con la cancellazione sicura una chiavetta da 64 GB richiede indicativamente da 15 minuti a un'ora; senza, pochi secondi.</div>
   <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>Cifratura completata.</figcaption></figure>
   <p>Se compare <b>la chiave di ripristino non è ancora stata inviata</b>, l'unità è comunque cifrata e utilizzabile: lascia Kripta aperto e connesso,
   invierà la chiave appena possibile. Se la cifratura non riesce, il messaggio spiega il motivo (capitolo 11).</p>
@@ -462,12 +468,12 @@
   <table>
     <thead><tr><th style="width:22%">Sistema</th><th style="width:38%">Pacchetto</th><th>Note</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.0_x64-setup.exe</code></td><td>Contiene gli MSI ufficiali di VeraCrypt (x64 e ARM64). L'app si avvia con privilegi di amministratore.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.0_universal.dmg</code></td><td>Contiene VeraCrypt (versioni FUSE-T e macFUSE) e FUSE-T, che non richiede estensioni del kernel.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.0_amd64.deb</code></td><td>Contiene VeraCrypt per Ubuntu 22.04/24.04 e Debian 12/13; per le altre versioni Kripta scarica il pacchetto verificato.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.0-1.x86_64.rpm</code></td><td>Contiene VeraCrypt per Fedora 44; installare anche <code>exfatprogs</code>.</td></tr>
-      <tr><td>Altre distribuzioni</td><td><code>Kripta_2.2.0_amd64.AppImage</code></td><td>Eseguibile portabile.</td></tr>
-      <tr><td>Raspberry Pi (solo server)</td><td><code>kripta-server_2.2.0_arm64.deb</code></td><td>Solo Kripta Server, senza interfaccia grafica: Raspberry Pi 4/5 con Raspberry Pi OS a 64 bit (bookworm o successivo) e altri Linux arm64 Debian/Ubuntu. Vedi Appendice B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.1_x64-setup.exe</code></td><td>Contiene gli MSI ufficiali di VeraCrypt (x64 e ARM64). L'app si avvia con privilegi di amministratore.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.1_universal.dmg</code></td><td>Contiene VeraCrypt (versioni FUSE-T e macFUSE) e FUSE-T, che non richiede estensioni del kernel.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.1_amd64.deb</code></td><td>Contiene VeraCrypt per Ubuntu 22.04/24.04 e Debian 12/13; per le altre versioni Kripta scarica il pacchetto verificato.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.1-1.x86_64.rpm</code></td><td>Contiene VeraCrypt per Fedora 44; installare anche <code>exfatprogs</code>.</td></tr>
+      <tr><td>Altre distribuzioni</td><td><code>Kripta_2.2.1_amd64.AppImage</code></td><td>Eseguibile portabile.</td></tr>
+      <tr><td>Raspberry Pi (solo server)</td><td><code>kripta-server_2.2.1_arm64.deb</code></td><td>Solo Kripta Server, senza interfaccia grafica: Raspberry Pi 4/5 con Raspberry Pi OS a 64 bit (bookworm o successivo) e altri Linux arm64 Debian/Ubuntu. Vedi Appendice B.</td></tr>
     </tbody>
   </table>
   <h3>Configurazione firmata</h3>
@@ -584,8 +590,8 @@
   </ol>
   <p>Installazione sulle postazioni (il file viene importato e poi cancellato):</p>
   <ul>
-    <li><b>Windows:</b> file nella stessa cartella dell'installer, oppure in modo silenzioso: <code>Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> file nella stessa cartella di <code>Kripta-2.2.0.pkg</code> (anche via MDM). Registro: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> file nella stessa cartella dell'installer, oppure in modo silenzioso: <code>Kripta_2.2.1_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> file nella stessa cartella di <code>Kripta-2.2.1.pkg</code> (anche via MDM). Registro: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> o <code>--yes</code> negli script).</li>
     <li><b>Senza file all'installazione:</b> al primo avvio l'utente sceglie <span class="ui">Aziendale</span> e indica il file.</li>
   </ul>
@@ -613,8 +619,8 @@
   <p>Per passare dal database integrato a PostgreSQL o SQL Server: arresta il servizio, esegui <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (copia i dati, confronta i conteggi, aggiorna la configurazione; il vecchio archivio resta intatto) e riavvia. Servizio di sistema: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Per un piccolo ufficio o per casa basta un <b>Raspberry Pi 4 o 5</b> (2 GB di RAM o più) con <b>Raspberry Pi OS a 64 bit</b> (bookworm o successivo), meglio con un SSD USB al posto della scheda microSD e con un indirizzo IP fisso (prenotazione DHCP sul router). Il pacchetto <code>kripta-server_2.2.0_arm64.deb</code> contiene solo il server, senza interfaccia grafica, e funziona anche su altri Linux arm64 Debian o Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.2.0_arm64.deb</pre>
+  <p>Per un piccolo ufficio o per casa basta un <b>Raspberry Pi 4 o 5</b> (2 GB di RAM o più) con <b>Raspberry Pi OS a 64 bit</b> (bookworm o successivo), meglio con un SSD USB al posto della scheda microSD e con un indirizzo IP fisso (prenotazione DHCP sul router). Il pacchetto <code>kripta-server_2.2.1_arm64.deb</code> contiene solo il server, senza interfaccia grafica, e funziona anche su altri Linux arm64 Debian o Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.2.1_arm64.deb</pre>
   <p>Al termine il server parte in <b>modalità configurazione</b>. Da un altro computer apri <code>https://&lt;indirizzo-del-raspberry&gt;/</code> (il browser avvisa che il certificato è temporaneo: prosegui) e inserisci il <b>codice di configurazione</b> mostrato dall'installazione; lo rileggi con <code>sudo cat /etc/kripta/server/setup-code</code>. Poi scegli:</p>
   <ul>
     <li><span class="ui">Nuovo server</span>: gli stessi campi della configurazione con interfaccia grafica (nome o indirizzo, porta, organizzazione, amministratore).</li>

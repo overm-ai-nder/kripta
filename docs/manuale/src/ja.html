@@ -171,10 +171,18 @@
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>概要と消去の確認。</figcaption></figure>
   <p>概要を確認し、<span class="ui">ファイルを保存しました。このドライブを消去して暗号化します</span>にチェックを入れ、<span class="ui">消去して暗号化</span>を押します。
   システムが管理者の承認を求める場合があります。</p>
+  <div class="note"><b>完全な安全消去（任意）</b><span class="ui">完全な安全消去</span> を選択すると、Kripta は暗号化の前にドライブ全体をランダムなデータで上書きします。専門ツールでも古いファイルは復元できなくなりますが、大容量ドライブでは数時間かかることがあります。選択しない場合、暗号化は数秒で終わります。古いファイルは見えなくなりますが、専門ツールで復元される可能性があります。会社のコンピューターでは、ヘルプデスクによってあらかじめ選択されている場合があります。</div>
   <h3>ステップ 4 — 暗号化</h3>
   <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>速度と残り時間付きの進行状況。</figcaption></figure>
-  <p>Kripta はドライブを準備し、全体をランダムデータで上書きし（最も時間のかかる段階）、exFAT の暗号化ボリュームを作成して、回復キーを生成しヘルプデスクへ送信します。</p>
-  <div class="warn"><b>暗号化中は</b>ドライブを取り外したり、コンピューターの電源を切ったりスリープさせたりしないでください。64 GB の USB メモリでおよそ 15 分〜1 時間かかります。</div>
+  <p>Kripta はドライブを準備し、安全消去を選んだ場合はドライブ全体をランダムなデータで上書きし（最も時間のかかる段階）、exFAT の暗号化ボリュームを作成し、
+  回復キーを生成してヘルプデスクに送信します。</p>
+  <p>安全消去の実行中は <span class="ui">安全消去を中断</span> ボタンが表示され、次から選べます：
+  <span class="ui">中断してすぐに暗号化</span>（上書き済みの部分は消去されたまま、残りの部分は上書きせずに暗号化されます）、
+  <span class="ui">暗号化をキャンセル</span>（ドライブには以前のデータもボリュームも残りません。使用するには、もう一度暗号化するかフォーマットする必要があります）、
+  <span class="ui">消去を続ける</span>。</p>
+  <figure class="half"><img src="img/{L}/wizstop.png" alt=""><figcaption>安全消去の中断。</figcaption></figure>
+  <div class="warn"><b>暗号化の実行中</b>ドライブを取り外したり、コンピューターの電源を切ったりスリープさせたりしないでください。
+    安全消去ありの場合、64 GB の USB メモリでおよそ 15 分から 1 時間かかります。なしの場合は数秒です。</div>
   <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>暗号化完了。</figcaption></figure>
   <p><b>回復キーはまだ送信されていません</b>と表示されても、ドライブは暗号化されて使用できます。Kripta を起動したままネットワークに接続しておけば、できるだけ早くキーが送信されます。
   暗号化に失敗した場合は、メッセージに理由が表示されます（第 11 章）。</p>
@@ -450,12 +458,12 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.0_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.0_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.0_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.0-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.0_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
-      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.0_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.1_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -571,8 +579,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.2.0.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.2.1.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>
@@ -600,8 +608,8 @@
   <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>Raspberry Pi</h3>
-  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.0_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
-  <pre>sudo apt install ./kripta-server_2.2.0_arm64.deb</pre>
+  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.1_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
+  <pre>sudo apt install ./kripta-server_2.2.1_arm64.deb</pre>
   <p>インストールが終わると、サーバーは<b>セットアップ モード</b>で起動します。別のコンピューターで <code>https://&lt;raspberry-のアドレス&gt;/</code> を開き（ブラウザーが一時的な証明書について警告しますが、そのまま進みます）、インストール時に表示された<b>セットアップ コード</b>を入力します。コードは <code>sudo cat /etc/kripta/server/setup-code</code> で再確認できます。続いて次のいずれかを選びます：</p>
   <ul>
     <li><span class="ui">新しいサーバー</span>：グラフィカルなセットアップと同じ項目（名前またはアドレス、ポート、組織、管理者）。</li>

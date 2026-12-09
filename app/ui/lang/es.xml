@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">Atención: todos los datos de la unidad se borrarán definitivamente.</string>
   <string id="wiz.danger_text">Copia en otro lugar los archivos que quieras conservar antes de continuar. Después del cifrado podrás volver a copiarlos en la unidad protegida.</string>
   <string id="wiz.confirm_check">He guardado mis archivos y quiero borrar y cifrar esta unidad</string>
+  <string id="wiz.wipe_stopping">Interrumpiendo…</string>
+  <string id="wiz.wipe_resume">Continuar el borrado</string>
+  <string id="wiz.wipe_abort">Cancelar el cifrado</string>
+  <string id="wiz.wipe_skip">Interrumpir y cifrar ahora</string>
+  <string id="wiz.wipe_stop_q">¿Interrumpir el borrado seguro? La parte de la unidad aún no sobrescrita podría contener archivos antiguos recuperables con herramientas especializadas.</string>
+  <string id="wiz.wipe_stop">Interrumpir el borrado seguro</string>
+  <string id="wiz.ph_wipe_quick">Relleno aleatorio de las áreas del volumen</string>
+  <string id="wiz.wipe_hint">Sobrescribe toda la unidad con datos aleatorios, de modo que los archivos antiguos no puedan recuperarse ni siquiera con herramientas especializadas. Puede tardar mucho (horas en unidades grandes) y se puede interrumpir mientras se ejecuta. Sin él, el cifrado tarda unos segundos, pero los archivos antiguos podrían recuperarse con herramientas especializadas.</string>
+  <string id="wiz.wipe_check">Borrado seguro completo (opcional)</string>
   <string id="wiz.go">Borrar y cifrar</string>
   <string id="wiz.run_title">Cifrando…</string>
   <string id="wiz.run_hint">No desconectes la unidad ni apagues el ordenador. Mientras tanto puedes seguir usando el ordenador.</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">Creando particiones y formateando…</string>
   <string id="prog.unmount">Desmontando la unidad…</string>
   <string id="prog.wipe_table">Borrando la tabla de particiones…</string>
+  <string id="prog.wipe_skipped">Borrado seguro interrumpido: se continúa con el cifrado</string>
   <string id="prog.part_create">Creando las particiones…</string>
   <string id="prog.formatting">Formateando {1} ({2})…</string>
   <string id="prog.verify_result">Comprobando el resultado…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">No se puede desmontar {1}: cierra los archivos abiertos y vuelve a intentarlo.</string>
   <string id="err.too_small">La unidad es demasiado pequeña (mínimo 16 MB).</string>
   <string id="err.time_machine">Es un disco de copia de seguridad de Time Machine: Kripta no lo cifra. Para reutilizarlo, bórralo antes con Utilidad de Discos.</string>
+  <string id="err.wipe_aborted">Cifrado cancelado durante el borrado seguro. La unidad ya no contiene sus datos anteriores ni un volumen cifrado: para usarla, cífrela de nuevo o formatéela.</string>
   <string id="err.fido_none">No hay ninguna llave de seguridad conectada.</string>
   <string id="err.fido_many">Hay varias llaves de seguridad conectadas: deja solo una.</string>
   <string id="err.fido_hid">No se puede acceder a las llaves USB en este sistema.</string>

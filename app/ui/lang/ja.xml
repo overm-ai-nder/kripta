@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">注意：ドライブ上のすべてのデータが完全に消去されます。</string>
   <string id="wiz.danger_text">続行する前に、残したいファイルを別の場所にコピーしてください。暗号化後、保護されたドライブにコピーし直せます。</string>
   <string id="wiz.confirm_check">ファイルを保存しました。このドライブを消去して暗号化します</string>
+  <string id="wiz.wipe_stopping">中断しています…</string>
+  <string id="wiz.wipe_resume">消去を続ける</string>
+  <string id="wiz.wipe_abort">暗号化をキャンセル</string>
+  <string id="wiz.wipe_skip">中断してすぐに暗号化</string>
+  <string id="wiz.wipe_stop_q">安全消去を中断しますか？まだ上書きされていない部分には、専門ツールで復元できる古いファイルが残っている可能性があります。</string>
+  <string id="wiz.wipe_stop">安全消去を中断</string>
+  <string id="wiz.ph_wipe_quick">ボリューム領域のランダム埋め</string>
+  <string id="wiz.wipe_hint">ドライブ全体をランダムなデータで上書きし、専門ツールでも古いファイルを復元できないようにします。時間がかかる場合があり（大容量ドライブでは数時間）、実行中に中断できます。選択しない場合、暗号化は数秒で終わりますが、古いファイルは専門ツールで復元される可能性があります。</string>
+  <string id="wiz.wipe_check">完全な安全消去（任意）</string>
   <string id="wiz.go">消去して暗号化</string>
   <string id="wiz.run_title">暗号化中…</string>
   <string id="wiz.run_hint">ドライブを取り外したり、コンピューターの電源を切ったりしないでください。その間もコンピューターは使用できます。</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">パーティションを作成してフォーマット中…</string>
   <string id="prog.unmount">ドライブをマウント解除中…</string>
   <string id="prog.wipe_table">パーティションテーブルを消去中…</string>
+  <string id="prog.wipe_skipped">安全消去を中断しました。暗号化を続行します</string>
   <string id="prog.part_create">パーティションを作成中…</string>
   <string id="prog.formatting">{1}（{2}）をフォーマット中…</string>
   <string id="prog.verify_result">結果を確認中…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">{1} をマウント解除できません。開いているファイルを閉じてから再試行してください。</string>
   <string id="err.too_small">ドライブが小さすぎます（16 MB 以上が必要）。</string>
   <string id="err.time_machine">これは Time Machine のバックアップディスクです。Kripta は暗号化しません。再利用するには、先にディスクユーティリティで消去してください。</string>
+  <string id="err.wipe_aborted">安全消去中に暗号化がキャンセルされました。ドライブには以前のデータも暗号化ボリュームもありません。使用するには、もう一度暗号化するかフォーマットしてください。</string>
   <string id="err.fido_none">セキュリティキーが接続されていません。</string>
   <string id="err.fido_many">複数のセキュリティキーが接続されています。1 つだけにしてください。</string>
   <string id="err.fido_hid">このシステムでは USB セキュリティキーにアクセスできません。</string>

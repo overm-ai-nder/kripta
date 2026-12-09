@@ -175,12 +175,18 @@
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Сводка и подтверждение удаления.</figcaption></figure>
   <p>Проверьте сводку, отметьте <span class="ui">Я сохранил(а) свои файлы и хочу стереть и зашифровать этот диск</span> и нажмите
   <span class="ui">Стереть и зашифровать</span>. Система может запросить разрешение администратора.</p>
+  <div class="note"><b>Полное безопасное стирание (необязательно)</b>Если отметить <span class="ui">Полное безопасное стирание</span>, перед шифрованием Kripta перезапишет весь накопитель случайными данными: старые файлы нельзя будет восстановить даже специальными средствами, но для больших накопителей это может занять часы. Без этой опции шифрование занимает несколько секунд: старые файлы больше не видны, но их, возможно, удастся восстановить специальными средствами. На корпоративных компьютерах флажок может быть уже установлен службой поддержки.</div>
   <h3>Шаг 4 — Шифрование</h3>
   <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Ход выполнения со скоростью и оставшимся временем.</figcaption></figure>
-  <p>Kripta подготавливает диск, полностью перезаписывает его случайными данными (самый долгий этап), создаёт зашифрованный том exFAT,
-  генерирует ключ восстановления и отправляет его в службу поддержки.</p>
-  <div class="warn"><b>Во время шифрования</b>Не отключайте диск, не выключайте компьютер и не переводите его в спящий режим.
-    Накопитель на 64 ГБ шифруется примерно от 15 минут до часа.</div>
+  <p>Kripta подготавливает накопитель, полностью перезаписывает его случайными данными, если выбрано безопасное стирание (самый долгий этап), создаёт зашифрованный том exFAT, генерирует
+  ключ восстановления и отправляет его в службу поддержки.</p>
+  <p>Во время безопасного стирания появляется кнопка <span class="ui">Прервать безопасное стирание</span>, позволяющая выбрать
+  <span class="ui">Прервать и зашифровать сейчас</span> (уже перезаписанная часть остаётся стёртой, остальная часть накопителя шифруется без перезаписи),
+  <span class="ui">Отменить шифрование</span> (на накопителе не остаётся ни прежних данных, ни тома: чтобы им пользоваться, его нужно снова зашифровать или отформатировать) или
+  <span class="ui">Продолжить стирание</span>.</p>
+  <figure class="half"><img src="img/{L}/wizstop.png" alt=""><figcaption>Прерывание безопасного стирания.</figcaption></figure>
+  <div class="warn"><b>Во время шифрования</b>Не отключайте накопитель и не выключайте компьютер и не переводите его в спящий режим.
+    С безопасным стиранием флешка на 64 ГБ обрабатывается примерно от 15 минут до часа; без него — несколько секунд.</div>
   <figure class="half"><img src="img/{L}/done.png" alt=""><figcaption>Шифрование завершено.</figcaption></figure>
   <p>Если появилось сообщение <b>Ключ восстановления ещё не отправлен</b>, диск всё равно зашифрован и готов к работе: не закрывайте Kripta и оставайтесь в сети,
   ключ будет отправлен при первой возможности. Если шифрование не удалось, причина указана в сообщении (глава 11).</p>
@@ -459,12 +465,12 @@
   <table>
     <thead><tr><th style="width:22%">Система</th><th style="width:38%">Пакет</th><th>Примечания</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.0_x64-setup.exe</code></td><td>Содержит официальные MSI VeraCrypt (x64 и ARM64). Приложение запускается с правами администратора.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.0_universal.dmg</code></td><td>Содержит VeraCrypt (сборки для FUSE-T и macFUSE) и FUSE-T, не требующий расширений ядра.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.0_amd64.deb</code></td><td>Содержит VeraCrypt для Ubuntu 22.04/24.04 и Debian 12/13; для других версий Kripta загружает проверенный пакет.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.0-1.x86_64.rpm</code></td><td>Содержит VeraCrypt для Fedora 44; установите также <code>exfatprogs</code>.</td></tr>
-      <tr><td>Другие дистрибутивы</td><td><code>Kripta_2.2.0_amd64.AppImage</code></td><td>Переносимый исполняемый файл.</td></tr>
-      <tr><td>Raspberry Pi (только сервер)</td><td><code>kripta-server_2.2.0_arm64.deb</code></td><td>Только Kripta Server, без графического интерфейса: Raspberry Pi 4/5 с 64-битной Raspberry Pi OS (bookworm или новее) и другие Linux arm64 на базе Debian/Ubuntu. См. приложение B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.1_x64-setup.exe</code></td><td>Содержит официальные MSI VeraCrypt (x64 и ARM64). Приложение запускается с правами администратора.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.1_universal.dmg</code></td><td>Содержит VeraCrypt (сборки для FUSE-T и macFUSE) и FUSE-T, не требующий расширений ядра.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.1_amd64.deb</code></td><td>Содержит VeraCrypt для Ubuntu 22.04/24.04 и Debian 12/13; для других версий Kripta загружает проверенный пакет.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.1-1.x86_64.rpm</code></td><td>Содержит VeraCrypt для Fedora 44; установите также <code>exfatprogs</code>.</td></tr>
+      <tr><td>Другие дистрибутивы</td><td><code>Kripta_2.2.1_amd64.AppImage</code></td><td>Переносимый исполняемый файл.</td></tr>
+      <tr><td>Raspberry Pi (только сервер)</td><td><code>kripta-server_2.2.1_arm64.deb</code></td><td>Только Kripta Server, без графического интерфейса: Raspberry Pi 4/5 с 64-битной Raspberry Pi OS (bookworm или новее) и другие Linux arm64 на базе Debian/Ubuntu. См. приложение B.</td></tr>
     </tbody>
   </table>
   <h3>Подписанная конфигурация</h3>
@@ -581,8 +587,8 @@
   </ol>
   <p>Установка на рабочие станции (файл импортируется, затем удаляется):</p>
   <ul>
-    <li><b>Windows:</b> файл в той же папке, что и установщик, или в тихом режиме: <code>Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\путь\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> файл в той же папке, что и <code>Kripta-2.2.0.pkg</code> (в том числе через MDM). Журнал: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> файл в той же папке, что и установщик, или в тихом режиме: <code>Kripta_2.2.1_x64-setup.exe /S /CONFIG=C:\путь\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> файл в той же папке, что и <code>Kripta-2.2.1.pkg</code> (в том числе через MDM). Журнал: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> или <code>--yes</code> в сценариях).</li>
     <li><b>Без файла при установке:</b> при первом запуске пользователь выбирает <span class="ui">Корпоративное</span> и указывает файл.</li>
   </ul>
@@ -610,8 +616,8 @@
   <p>Переход со встроенной базы на PostgreSQL или SQL Server: остановите службу, выполните <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (копирует данные, сверяет количество записей, обновляет конфигурацию; старое хранилище не изменяется) и перезапустите. Системная служба: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Для небольшого офиса или дома достаточно <b>Raspberry Pi 4 или 5</b> (от 2 ГБ ОЗУ) с <b>64-битной Raspberry Pi OS</b> (bookworm или новее), лучше с USB-SSD вместо карты microSD и с постоянным IP-адресом (резервирование DHCP на маршрутизаторе). Пакет <code>kripta-server_2.2.0_arm64.deb</code> содержит только сервер, без графического интерфейса, и работает также на других Linux arm64 на базе Debian или Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.2.0_arm64.deb</pre>
+  <p>Для небольшого офиса или дома достаточно <b>Raspberry Pi 4 или 5</b> (от 2 ГБ ОЗУ) с <b>64-битной Raspberry Pi OS</b> (bookworm или новее), лучше с USB-SSD вместо карты microSD и с постоянным IP-адресом (резервирование DHCP на маршрутизаторе). Пакет <code>kripta-server_2.2.1_arm64.deb</code> содержит только сервер, без графического интерфейса, и работает также на других Linux arm64 на базе Debian или Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.2.1_arm64.deb</pre>
   <p>После установки сервер запускается в <b>режиме настройки</b>. На другом компьютере откройте <code>https://&lt;адрес-raspberry&gt;/</code> (браузер предупредит о временном сертификате: продолжите) и введите <b>код настройки</b>, показанный при установке; его можно прочитать снова командой <code>sudo cat /etc/kripta/server/setup-code</code>. Затем выберите:</p>
   <ul>
     <li><span class="ui">Новый сервер</span>: те же поля, что и при графической настройке (имя или адрес, порт, организация, администратор).</li>

@@ -344,3 +344,12 @@ body.server-role #set-cfg-card,body.server-role #set-setup-card{display:none}
 .keyqr svg{width:150px;height:150px;flex:none;border-radius:6px;background:#fff}
 .un-kf { margin: 4px 0 10px; display: grid; gap: 6px; }
 .un-kf-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border-radius: 8px; padding: 6px 10px; }
+
+/* Cancellazione sicura facoltativa e interrompibile */
+.wipe-opt { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 10px; }
+.wipe-opt .check input { accent-color: var(--teal); }
+.wipe-opt p { margin: 6px 0 0; margin-inline-start: 26px; font-size: 13px; }
+.wipe-stop { margin-top: 14px; }
+.wipe-stop .alert { flex-direction: column; align-items: stretch; gap: 10px; }
+.wipe-stop .alert p { margin: 0; }
+.wipe-stop-actions { display: flex; flex-wrap: wrap; gap: 8px; }

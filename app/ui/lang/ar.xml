@@ -60,6 +60,15 @@
   <string id="wiz.danger_title">تحذير: سيتم حذف جميع البيانات الموجودة على المحرك نهائيًا.</string>
   <string id="wiz.danger_text">انسخ الملفات التي تريد الاحتفاظ بها إلى مكان آخر قبل المتابعة. بعد التشفير يمكنك نسخها مرة أخرى إلى المحرك المحمي.</string>
   <string id="wiz.confirm_check">لقد حفظت ملفاتي وأريد مسح هذا المحرك وتشفيره</string>
+  <string id="wiz.wipe_stopping">جارٍ الإيقاف…</string>
+  <string id="wiz.wipe_resume">متابعة المسح</string>
+  <string id="wiz.wipe_abort">إلغاء التشفير</string>
+  <string id="wiz.wipe_skip">إيقاف والتشفير الآن</string>
+  <string id="wiz.wipe_stop_q">هل تريد إيقاف المسح الآمن؟ قد يحتوي الجزء الذي لم يُكتب فوقه بعد على ملفات قديمة يمكن استعادتها بأدوات متخصصة.</string>
+  <string id="wiz.wipe_stop">إيقاف المسح الآمن</string>
+  <string id="wiz.ph_wipe_quick">ملء مناطق وحدة التخزين ببيانات عشوائية</string>
+  <string id="wiz.wipe_hint">يكتب بيانات عشوائية فوق محرك الأقراص بالكامل، فلا يمكن استعادة الملفات القديمة حتى بالأدوات المتخصصة. قد يستغرق وقتًا طويلًا (ساعات للمحركات الكبيرة) ويمكن إيقافه أثناء التنفيذ. بدونه يستغرق التشفير بضع ثوانٍ، لكن قد يظل ممكنًا استعادة الملفات القديمة بأدوات متخصصة.</string>
+  <string id="wiz.wipe_check">مسح آمن كامل (اختياري)</string>
   <string id="wiz.go">مسح وتشفير</string>
   <string id="wiz.run_title">جارٍ التشفير…</string>
   <string id="wiz.run_hint">لا تفصل المحرك ولا تطفئ الحاسوب. يمكنك متابعة استخدام الحاسوب في هذه الأثناء.</string>
@@ -345,6 +354,7 @@
   <string id="prog.part_and_format">جارٍ إنشاء الأقسام والتهيئة…</string>
   <string id="prog.unmount">جارٍ فصل المحرك…</string>
   <string id="prog.wipe_table">جارٍ مسح جدول الأقسام…</string>
+  <string id="prog.wipe_skipped">تم إيقاف المسح الآمن: متابعة التشفير</string>
   <string id="prog.part_create">جارٍ إنشاء الأقسام…</string>
   <string id="prog.formatting">جارٍ تهيئة {1} ({2})…</string>
   <string id="prog.verify_result">جارٍ التحقق من النتيجة…</string>
@@ -386,6 +396,7 @@
   <string id="err.dismount_busy_at">تعذّر فصل {1}: أغلق الملفات المفتوحة وأعد المحاولة.</string>
   <string id="err.too_small">المحرك صغير جدًا (16 ميغابايت على الأقل).</string>
   <string id="err.time_machine">هذا قرص نسخ احتياطي لـ Time Machine: لن يشفّره Kripta. لإعادة استخدامه، امسحه أولاً باستخدام أداة القرص.</string>
+  <string id="err.wipe_aborted">أُلغي التشفير أثناء المسح الآمن. لم يعد محرك الأقراص يحتوي على بياناته السابقة ولا على وحدة تخزين مشفرة: لاستخدامه، شفّره من جديد أو قم بتهيئته.</string>
   <string id="err.fido_none">لا يوجد مفتاح أمان متصل.</string>
   <string id="err.fido_many">هناك عدة مفاتيح أمان متصلة: اترك مفتاحاً واحداً فقط.</string>
   <string id="err.fido_hid">تعذّر الوصول إلى مفاتيح USB على هذا النظام.</string>

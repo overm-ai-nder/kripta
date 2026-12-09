@@ -112,7 +112,7 @@ KRIPTA_CONFIG=client.toml cargo run -p kripta     # solo build di sviluppo; clie
 ## Criteri di accettazione
 | # | Criterio | Implementazione |
 |---|---|---|
-| 1 | Cifratura guidata | Wizard in 4 passi: unità → password (regole e robustezza) → conferma con avviso di cancellazione → avanzamento per fasi con velocità/tempo residuo |
+| 1 | Cifratura guidata | Wizard in 4 passi: unità → password (regole e robustezza) → conferma con avviso di cancellazione e cancellazione sicura completa facoltativa → avanzamento per fasi con velocità/tempo residuo; la cancellazione sicura si può interrompere (prosegui con la cifratura o annulla) |
 | 2 | Protezione dei dati | Volume VeraCrypt AES-256; all'inserimento Kripta (in area di notifica) mostra la richiesta di password, verifica e monta; “Blocca” smonta |
 | 3 | Integrazione Help Desk | Chiave generata e sigillata nell'helper, inviata subito; coda persistente con nuovi tentativi; la cifratura non parte se il server non è raggiungibile |
 | 4 | Interoperabilità | Formato VeraCrypt standard + exFAT, apribile anche con VeraCrypt su qualunque OS; header verificato contro un volume VeraCrypt reale |

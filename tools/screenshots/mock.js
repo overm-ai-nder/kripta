@@ -41,7 +41,7 @@
     server_ok: !noConfig && !offline,
     server_error: offline ? 'error sending request: connection refused' : '',
     veracrypt: vcMissing ? { found: false, path: '', version: '' } : { found: true, path: '/Applications/VeraCrypt.app', version: update ? '1.26.24' : '1.26.31' },
-    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.0',
+    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.1',
     role: firstRun ? null : isServer ? { role: 'server', mode: null } : { role: 'client', mode: personal ? 'personal' : 'enterprise' },
     organization: 'ACME S.p.A.', device: noConfig ? '' : 'registered',
   };
@@ -108,6 +108,7 @@
     open_path: () => null,
     retry_pending: () => ({ sent: 0, left: 1 }),
     encrypt: () => new Promise(() => {}),
+    cancel_operation: () => null,
     install_veracrypt: () => new Promise(() => {}),
   };
 
@@ -140,11 +141,12 @@
       await scenarios.wiz1(); $('next-1').click(); await wait(100);
       type('pw1', 'Treno-Lago-Verde-47'); type('pw2', 'Treno-Lago-Verde-47'); await wait(200); $('pw1').blur();
     },
-    async wiz3() { await scenarios.wiz2(); $('next-2').click(); await wait(100); $('confirm-chk').click(); },
+    async wiz3() { await scenarios.wiz2(); $('next-2').click(); await wait(100); $('wipe-chk').checked = true; $('confirm-chk').click(); },
     async wiz4() {
       await scenarios.wiz3(); $('btn-go').click(); await wait(100);
       emit('op-progress', { phase: 'wipe', pct: 38.4, detail: '⟦prog.speed|31.6|1130⟧' });
     },
+    async wizstop() { await scenarios.wiz4(); $('btn-wipe-stop').click(); },
     async done() {
       await scenarios.wiz3();
       goStep(4); document.querySelectorAll('#phases li').forEach((li) => li.classList.add('done'));

@@ -161,6 +161,7 @@ function goStep(n) {
 /* Avvia la cifratura con una partizione già scelta (dopo la suddivisione di un disco). */
 async function startWizardWith(path) {
   selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false;
+  $('wipe-chk').checked = !!(status && status.full_wipe_default);
   updatePw(); showView('wizard'); goStep(1); loadEncPolicy();
   await loadDeviceStep();
   const row = [...document.querySelectorAll('.target')].find((r) => r.dataset.path === path);
@@ -171,6 +172,7 @@ async function startWizardWith(path) {
 
 function startWizard() {
   selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false;
+  $('wipe-chk').checked = !!(status && status.full_wipe_default);
   updatePw(); showView('wizard'); goStep(1); loadDeviceStep(); loadEncPolicy();
 }
 
@@ -268,9 +270,26 @@ function fillSummary() {
   add(t('sum.recovery'), t('sum.recovery_value'));
 }
 
+/* Cancellazione sicura completa: facoltativa (proposta dalla configurazione aziendale), interrompibile. */
+let fullWipe = false;
+function showWipeStop(on) {
+  $('wipe-stop').classList.toggle('hidden', !on);
+  if (!on) { $('wipe-stop-ask').classList.add('hidden'); $('wipe-stopping').classList.add('hidden'); $('btn-wipe-stop').classList.remove('hidden'); }
+}
+$('btn-wipe-stop').onclick = () => { $('btn-wipe-stop').classList.add('hidden'); $('wipe-stop-ask').classList.remove('hidden'); };
+$('btn-wipe-resume').onclick = () => { $('wipe-stop-ask').classList.add('hidden'); $('btn-wipe-stop').classList.remove('hidden'); };
+async function stopWipe(mode) {
+  $('wipe-stop-ask').classList.add('hidden'); $('wipe-stopping').classList.remove('hidden');
+  try { await invoke('cancel_operation', { mode }); } catch (e) { $('wipe-stopping').textContent = errText(e); }
+}
+$('btn-wipe-skip').onclick = () => stopWipe('skip');
+$('btn-wipe-abort').onclick = () => stopWipe('abort');
+
 const PHASE_ORDER = ['prepare', 'wipe', 'create', 'format', 'recovery', 'escrow'];
 function setPhase(phase) {
   const p = phase === 'format' ? 'create' : phase;
+  const ws = fullWipe && phase === 'wipe';
+  if (ws === $('wipe-stop').classList.contains('hidden')) showWipeStop(ws);
   const idx = PHASE_ORDER.indexOf(phase);
   document.querySelectorAll('#phases li').forEach((li) => {
     const i = PHASE_ORDER.indexOf(li.dataset.phase);
@@ -287,10 +306,14 @@ function setProgress(pct, detail) {
 async function runEncryption() {
   goStep(4);
   $('run-box').classList.remove('hidden'); $('done-box').classList.add('hidden'); $('fail-box').classList.add('hidden');
+  fullWipe = $('wipe-chk').checked;
+  $('wipe-stopping').textContent = t('wiz.wipe_stopping');
+  showWipeStop(false);
+  document.querySelector('#phases li[data-phase="wipe"]').textContent = t(fullWipe ? 'wiz.ph_wipe' : 'wiz.ph_wipe_quick');
   setPhase('prepare'); setProgress(0, t('wiz.waiting_auth'));
   const password = autoPw() ? '' : $('pw1').value;
   try {
-    const res = await invoke('encrypt', { target: selected.path, password });
+    const res = await invoke('encrypt', { target: selected.path, password, fullWipe });
     setPhase('escrow'); setProgress(100, '');
     document.querySelectorAll('#phases li').forEach((li) => li.classList.add('done'));
     showEncryptDone(res);
@@ -298,6 +321,7 @@ async function runEncryption() {
     $('run-box').classList.add('hidden'); $('fail-box').classList.remove('hidden');
     setErr($('fail-text'), e);
   } finally {
+    showWipeStop(false);
     $('pw1').value = ''; $('pw2').value = '';
     refreshStatus(); refreshDevices();
   }

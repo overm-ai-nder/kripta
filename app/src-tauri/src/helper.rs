@@ -16,15 +16,18 @@
 use crate::engine;
 use crate::protocol::{Event, Request};
 use anyhow::{bail, Result};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+use std::sync::Arc;
 
 /// Esegue `req` con privilegi elevati; `on_progress` riceve gli eventi di avanzamento.
 pub fn run_privileged(req: &Request, on_progress: &dyn Fn(&str, f64, &str)) -> Result<serde_json::Value> {
+    CANCEL_REQ.store(engine::CANCEL_NONE, Ordering::SeqCst);
     if crate::util::is_elevated() {
         let result = std::cell::RefCell::new(None);
-        engine::handle(req, &|ev| match ev {
+        engine::handle_with_cancel(req, &|ev| match ev {
             Event::Progress { phase, pct, detail } => on_progress(&phase, pct, &detail),
             other => *result.borrow_mut() = Some(other),
-        });
+        }, &CANCEL_REQ);
         return finish(result.into_inner());
     }
     #[cfg(unix)]
@@ -37,6 +40,15 @@ pub fn run_privileged(req: &Request, on_progress: &dyn Fn(&str, f64, &str)) -> R
     }
 }
 
+/// Interruzione chiesta dall'interfaccia per l'operazione privilegiata in corso
+/// (`engine::CANCEL_SKIP` / `engine::CANCEL_ABORT`).
+pub static CANCEL_REQ: AtomicU8 = AtomicU8::new(0);
+
+/// Chiede di interrompere l'operazione in corso (oggi: la cancellazione sicura).
+pub fn request_cancel(code: u8) {
+    CANCEL_REQ.store(code, Ordering::SeqCst);
+}
+
 /// Invia la richiesta e legge gli eventi fino a `done`/`error`.
 fn exchange_rw(mut w: impl std::io::Write, r: impl std::io::Read, req: &Request, on_progress: &dyn Fn(&str, f64, &str)) -> Result<serde_json::Value> {
     use std::io::BufRead;
@@ -46,8 +58,19 @@ fn exchange_rw(mut w: impl std::io::Write, r: impl std::io::Read, req: &Request,
     w.flush()?;
     zeroize::Zeroize::zeroize(&mut line);
     let mut last = None;
+    let mut sent = engine::CANCEL_NONE;
     for l in std::io::BufReader::new(r).lines() {
         let ev: Event = serde_json::from_str(&l?)?;
+        // L'interruzione viaggia sulla stessa connessione: inviata al primo avanzamento
+        // ricevuto dopo la richiesta (durante la cancellazione arriva ogni mezzo secondo).
+        let want = CANCEL_REQ.load(Ordering::SeqCst);
+        if want != sent {
+            if let Some(word) = engine::cancel_word(want) {
+                let _ = w.write_all(format!("{word}\n").as_bytes());
+                let _ = w.flush();
+            }
+            sent = want;
+        }
         match ev {
             Event::Progress { phase, pct, detail } => on_progress(&phase, pct, &detail),
             other => {
@@ -60,7 +83,14 @@ fn exchange_rw(mut w: impl std::io::Write, r: impl std::io::Read, req: &Request,
 }
 
 /// Legge una richiesta, la esegue ed emette gli eventi. `peer`: identità (uid, gid) verificata dal kernel.
-fn serve_rw(r: impl std::io::Read, w: impl std::io::Write, peer: Option<(u32, u32)>) -> Result<()> {
+/// `watch`: avviato dopo la lettura della richiesta, ascolta le righe di interruzione e imposta il flag;
+/// `done` diventa vero quando l'operazione è terminata.
+fn serve_rw(
+    r: impl std::io::Read,
+    w: impl std::io::Write,
+    peer: Option<(u32, u32)>,
+    watch: impl FnOnce(Arc<AtomicU8>, Arc<AtomicBool>),
+) -> Result<()> {
     use std::io::BufRead;
     let mut br = std::io::BufReader::new(r);
     let mut line = String::new();
@@ -74,16 +104,28 @@ fn serve_rw(r: impl std::io::Read, w: impl std::io::Write, peer: Option<(u32, u3
             *gid = pgid;
         }
     }
+    let cancel = Arc::new(AtomicU8::new(engine::CANCEL_NONE));
+    let done = Arc::new(AtomicBool::new(false));
+    watch(cancel.clone(), done.clone());
     let w2 = std::sync::Mutex::new(w);
-    engine::handle(&req, &|ev| {
+    engine::handle_with_cancel(&req, &|ev| {
         if let Ok(mut s) = serde_json::to_string(&ev) {
             s.push('\n');
             let mut g = w2.lock().unwrap();
             let _ = g.write_all(s.as_bytes());
             let _ = g.flush();
         }
-    });
+    }, &cancel);
+    done.store(true, Ordering::SeqCst);
     Ok(())
+}
+
+/// Applica una riga ricevuta durante l'esecuzione (`skip` / `abort`).
+fn apply_cancel_line(line: &str, cancel: &AtomicU8) {
+    if let Some(code) = engine::cancel_code(line) {
+        // `abort` prevale su `skip`.
+        cancel.fetch_max(code, Ordering::SeqCst);
+    }
 }
 
 fn finish(ev: Option<Event>) -> Result<serde_json::Value> {
@@ -203,7 +245,84 @@ pub mod unix {
 
     fn serve_stream(stream: UnixStream, peer: Option<(u32, u32)>) -> Result<()> {
         let w = stream.try_clone()?;
-        serve_rw(stream, w, peer)
+        let rd = stream.try_clone()?;
+        serve_rw(stream, w, peer, move |cancel, done| watch_stream(rd, cancel, done))
+    }
+
+    /// Il socket consente lettura e scrittura contemporanee: un thread ascolta le interruzioni.
+    fn watch_stream(rd: UnixStream, cancel: Arc<AtomicU8>, done: Arc<AtomicBool>) {
+        std::thread::spawn(move || {
+            for l in BufReader::new(rd).lines() {
+                let Ok(l) = l else { break };
+                apply_cancel_line(&l, &cancel);
+            }
+            // Interfaccia chiusa durante l'operazione: non c'è più nessuno a cui mostrare la
+            // chiave di ripristino, l'eventuale cancellazione sicura si annulla.
+            if !done.load(Ordering::SeqCst) {
+                cancel.store(engine::CANCEL_ABORT, Ordering::SeqCst);
+            }
+        });
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        /// Processo privilegiato simulato: avanzamento finché non arriva l'interruzione.
+        fn fake_server(s: UnixStream) -> std::thread::JoinHandle<u8> {
+            std::thread::spawn(move || {
+                let mut r = BufReader::new(s.try_clone().unwrap());
+                let mut line = String::new();
+                r.read_line(&mut line).unwrap();
+                let cancel = Arc::new(AtomicU8::new(0));
+                let done = Arc::new(AtomicBool::new(false));
+                watch_stream(s.try_clone().unwrap(), cancel.clone(), done.clone());
+                let mut w = s;
+                for _ in 0..200 {
+                    if cancel.load(Ordering::SeqCst) != 0 {
+                        break;
+                    }
+                    let ev = serde_json::to_string(&Event::Progress { phase: "wipe".into(), pct: 10.0, detail: String::new() }).unwrap();
+                    let _ = w.write_all(format!("{ev}\n").as_bytes()); // interfaccia chiusa: errore ignorato
+                    std::thread::sleep(Duration::from_millis(20));
+                }
+                let code = cancel.load(Ordering::SeqCst);
+                done.store(true, Ordering::SeqCst);
+                let ev = serde_json::to_string(&Event::Done { result: serde_json::json!(code) }).unwrap();
+                let _ = w.write_all(format!("{ev}\n").as_bytes());
+                code
+            })
+        }
+
+        #[test]
+        fn cancel_travels_to_privileged_process() {
+            let req = Request::Probe { target: "x".into() };
+            for (want, word) in [(engine::CANCEL_SKIP, "skip"), (engine::CANCEL_ABORT, "abort")] {
+                let (a, b) = UnixStream::pair().unwrap();
+                let srv = fake_server(b);
+                let calls = std::cell::Cell::new(0);
+                CANCEL_REQ.store(0, Ordering::SeqCst);
+                let res = exchange(a, &req, &|_, _, _| {
+                    calls.set(calls.get() + 1);
+                    if calls.get() == 3 {
+                        request_cancel(engine::cancel_code(word).unwrap());
+                    }
+                })
+                .unwrap();
+                assert_eq!(res, serde_json::json!(want));
+                assert_eq!(srv.join().unwrap(), want);
+            }
+            // Interfaccia chiusa durante l'operazione: annullata.
+            let (a, b) = UnixStream::pair().unwrap();
+            let srv = fake_server(b);
+            CANCEL_REQ.store(0, Ordering::SeqCst);
+            std::thread::sleep(Duration::from_millis(10));
+            let mut a2 = a.try_clone().unwrap();
+            a2.write_all(b"{}\n").unwrap();
+            drop(a2);
+            drop(a);
+            assert_eq!(srv.join().unwrap(), engine::CANCEL_ABORT);
+        }
     }
 
     /// Helper elevato su richiesta: si collega all'interfaccia ed esegue una richiesta.
@@ -368,6 +487,46 @@ pub mod win {
         exchange_rw(w, f, req, on_progress)
     }
 
+    /// La pipe è sincrona: una lettura bloccante fermerebbe anche le scritture dell'avanzamento.
+    /// Si controlla quindi periodicamente con `PeekNamedPipe` e si legge solo ciò che è già arrivato.
+    fn watch_pipe(rd: std::fs::File, cancel: Arc<AtomicU8>, done: Arc<AtomicBool>) {
+        use std::io::Read;
+        use std::os::windows::io::AsRawHandle;
+        use windows_sys::Win32::System::Pipes::PeekNamedPipe;
+        std::thread::spawn(move || {
+            let mut rd = rd;
+            let mut pending = String::new();
+            while !done.load(Ordering::SeqCst) {
+                let mut avail: u32 = 0;
+                let ok = unsafe {
+                    PeekNamedPipe(rd.as_raw_handle() as _, std::ptr::null_mut(), 0, std::ptr::null_mut(), &mut avail, std::ptr::null_mut())
+                } != 0;
+                if !ok {
+                    // Interfaccia chiusa durante l'operazione.
+                    if !done.load(Ordering::SeqCst) {
+                        cancel.store(engine::CANCEL_ABORT, Ordering::SeqCst);
+                    }
+                    break;
+                }
+                if avail > 0 {
+                    let mut buf = vec![0u8; (avail as usize).min(256)];
+                    match rd.read(&mut buf) {
+                        Ok(n) if n > 0 => {
+                            pending.push_str(&String::from_utf8_lossy(&buf[..n]));
+                            while let Some(i) = pending.find('\n') {
+                                let line: String = pending.drain(..=i).collect();
+                                apply_cancel_line(&line, &cancel);
+                            }
+                        }
+                        _ => break,
+                    }
+                } else {
+                    std::thread::sleep(std::time::Duration::from_millis(200));
+                }
+            }
+        });
+    }
+
     /// Ciclo del servizio: un'istanza della pipe per connessione, un thread per richiesta.
     pub fn serve_forever() -> Result<()> {
         // SYSTEM e Administrators: controllo completo; utenti autenticati: lettura/scrittura.
@@ -412,7 +571,8 @@ pub mod win {
             let file = unsafe { std::fs::File::from_raw_handle(h as _) };
             std::thread::spawn(move || {
                 let Ok(w) = file.try_clone() else { return };
-                if let Err(e) = serve_rw(file, w, None) {
+                let Ok(rd) = file.try_clone() else { return };
+                if let Err(e) = serve_rw(file, w, None, move |cancel, done| watch_pipe(rd, cancel, done)) {
                     eprintln!("richiesta fallita: {e:#}");
                 }
             });

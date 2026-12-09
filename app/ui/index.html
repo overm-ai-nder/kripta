@@ -110,6 +110,10 @@
   <section class="card step hidden" data-step="3">
     <h2 data-i18n="wiz.s3">Conferma</h2>
     <div class="summary" id="summary"></div>
+    <div class="wipe-opt">
+      <label class="check"><input type="checkbox" id="wipe-chk"> <span data-i18n="wiz.wipe_check">Cancellazione sicura completa (facoltativa)</span></label>
+      <p class="muted" data-i18n="wiz.wipe_hint">Sovrascrive tutta l'unità con dati casuali, così i vecchi file non si possono recuperare nemmeno con strumenti specialistici. Può richiedere molto tempo (anche ore per le unità grandi) e si può interrompere mentre è in corso. Senza, la cifratura richiede pochi secondi, ma i vecchi file potrebbero essere ancora recuperabili con strumenti specialistici.</p>
+    </div>
     <div class="danger">
       <strong data-i18n="wiz.danger_title">Attenzione: tutti i dati presenti sull'unità verranno cancellati definitivamente.</strong>
       <p data-i18n="wiz.danger_text">Copia altrove i file che vuoi conservare prima di continuare. Dopo la cifratura potrai copiarli di nuovo sull'unità protetta.</p>
@@ -135,6 +139,18 @@
       </ul>
       <div class="progress"><div id="progress-bar"></div></div>
       <div class="progress-info"><span id="progress-pct">0%</span><span id="progress-detail"></span></div>
+      <div id="wipe-stop" class="wipe-stop hidden">
+        <button class="btn ghost small" id="btn-wipe-stop" data-i18n="wiz.wipe_stop">Interrompi la cancellazione sicura</button>
+        <div id="wipe-stop-ask" class="alert warn hidden">
+          <p data-i18n="wiz.wipe_stop_q">Interrompere la cancellazione sicura? La parte dell'unità non ancora sovrascritta potrebbe contenere vecchi file recuperabili con strumenti specialistici.</p>
+          <div class="wipe-stop-actions">
+            <button class="btn primary small" id="btn-wipe-skip" data-i18n="wiz.wipe_skip">Interrompi e cifra subito</button>
+            <button class="btn danger-btn small" id="btn-wipe-abort" data-i18n="wiz.wipe_abort">Annulla la cifratura</button>
+            <button class="btn ghost small" id="btn-wipe-resume" data-i18n="wiz.wipe_resume">Continua la cancellazione</button>
+          </div>
+        </div>
+        <p class="muted hidden" id="wipe-stopping" data-i18n="wiz.wipe_stopping">Interruzione in corso…</p>
+      </div>
     </div>
     <div id="done-box" class="hidden">
       <div class="done-icon">✓</div>

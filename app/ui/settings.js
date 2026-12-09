@@ -17,7 +17,7 @@
 
   /* Testi del menu dell'icona e della richiesta di autorizzazione, nella lingua corrente. */
   function pushUiStrings() {
-    const keys = ['tray.open', 'tray.encrypt', 'tray.partition', 'tray.lock_all', 'tray.settings', 'tray.quit', 'auth.prompt'];
+    const keys = ['tray.open', 'tray.encrypt', 'tray.partition', 'tray.lock_all', 'tray.settings', 'tray.quit', 'auth.prompt', 'auth.replace'];
     const strings = {}; for (const k of keys) strings[k] = t(k);
     invoke('set_ui_strings', { strings }).catch(() => {});
   }
@@ -122,7 +122,53 @@
       add(t('set.cfg_fingerprint'), cfgInfo.fingerprint);
     }
     $('cfg-import').textContent = cfgInfo.signed ? t('set.cfg_update') : t('set.cfg_import');
+    $('cfg-replace').classList.toggle('hidden', status?.role?.role === 'server');
   }
+
+  /* Passaggio a un altro server (firmatario diverso): sempre con l'autorizzazione di un amministratore. */
+  let replacePath = null, replaceFp = '';
+  $('cfg-replace').onclick = async () => {
+    clearMsgs('cfg-err', 'cfg-ok');
+    let path;
+    try {
+      path = await window.__TAURI__.dialog.open({ multiple: false, directory: false, filters: [{ name: 'Kripta', extensions: ['kripta-config', 'json'] }] });
+    } catch (e) { $('cfg-err').textContent = errText(e); return; }
+    if (!path) return;
+    let info;
+    try { info = await invoke('inspect_config_replace', { path }); } catch (e) { $('cfg-err').textContent = errText(e); return; }
+    replacePath = path; replaceFp = info.fingerprint;
+    const dl = $('repl-info'); dl.replaceChildren();
+    const add = (k, v) => dl.append(el('dt', null, k), el('dd', null, v));
+    add(t('repl.current'), [info.current_organization, info.current_server].filter(Boolean).join(' · ') || '—');
+    add(t('repl.new'), [info.organization, info.server_url].filter(Boolean).join(' · '));
+    if (info.server_cert_sha256) add(t('set.cfg_cert'), info.server_cert_sha256);
+    add(t('set.cfg_issued'), fmtDate(info.issued_unix));
+    add(t('set.cfg_fingerprint'), info.fingerprint);
+    const block = $('repl-block'); block.replaceChildren();
+    let blocked = false;
+    if (info.trust === 'pinned') { block.append(el('div', 'alert info', t('repl.same'))); blocked = true; }
+    else if (info.pending > 0) { block.append(el('div', 'alert warn', tm(`⟦err.replace_pending|${info.pending}⟧`))); blocked = true; }
+    $('repl-chk').checked = false; $('repl-chk').disabled = blocked;
+    $('repl-go').disabled = true; $('repl-err').textContent = '';
+    $('dlg-replace').showModal();
+  };
+  $('repl-chk').onchange = () => { $('repl-go').disabled = !$('repl-chk').checked; };
+  $('form-replace').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (!replacePath || !$('repl-chk').checked) return;
+    $('repl-go').disabled = true; $('repl-err').textContent = '';
+    try {
+      const r = await invoke('replace_config', { path: replacePath, fingerprint: replaceFp });
+      replacePath = null;
+      $('dlg-replace').close();
+      const notes = [t('repl.done', r.organization || r.server_url)];
+      notes.push(r.deleted ? t('set.cfg_deleted') : t('set.cfg_not_deleted', r.delete_error));
+      notes.push(r.enrolled ? t('set.cfg_enrolled') : t('set.cfg_enroll_later', errText(r.enroll_error)));
+      $('cfg-ok').textContent = notes.join(' ');
+      await refreshStatus();
+      renderConfig();
+    } catch (e) { $('repl-err').textContent = errText(e); $('repl-go').disabled = false; }
+  });
 
   function importConfig() {
     clearMsgs('cfg-err', 'cfg-ok');

@@ -11,7 +11,7 @@ Su un computer sempre acceso (Windows, macOS o Linux: i client di qualsiasi sist
   ```
   Si usa lo stesso pacchetto delle postazioni (`.deb`, `.rpm`, `.pkg`, `.exe`).
 * **Raspberry Pi (piccoli uffici, casa):** Raspberry Pi 4/5 con Raspberry Pi OS 64 bit (bookworm o successivo), meglio con SSD USB e
-  IP fisso. `sudo apt install ./kripta-server_2.2.2_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
+  IP fisso. `sudo apt install ./kripta-server_2.2.3_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
   codice di configurazione (`sudo cat /etc/kripta/server/setup-code`), quindi *Nuovo server* o *Importa da un server esistente*.
   Servizio `kripta-server` (`journalctl -u kripta-server`); comandi con `sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml …`.
   `apt remove` conserva l'archivio, `apt purge` cancella tutto.
@@ -132,6 +132,11 @@ Il vecchio server deve avere Kripta 2.2+. Le postazioni non vanno toccate: stess
   ritentano da sole. In caso di errore prima della verifica il nuovo si azzera e il vecchio riprende a funzionare.
 * PostgreSQL / SQL Server del vecchio server confluiscono nel database integrato del nuovo; destinazioni di backup su cartelle della
   vecchia macchina vanno riconfigurate (avviso a fine importazione).
+* **Nuovo server invece dello spostamento** (firma e certificato diversi): le postazioni già configurate rifiutano il nuovo file
+  (protezione contro i dirottamenti). Su ogni postazione: Impostazioni › *Passa a un altro server…* (sempre con password di
+  amministratore / UAC) oppure `sudo kripta setup --replace-config file.kripta-config --fingerprint "<impronta firma>"`. La vecchia
+  configurazione resta in `previous-config-<istante>` nella cartella di sistema; bloccato se ci sono chiavi ancora da consegnare.
+  Le unità cifrate prima restano con la chiave di ripristino sul vecchio server: se non esiste più, vanno cifrate di nuovo.
 * Riga di comando: `sudo kripta server migrate-from 192.168.1.20 --user admin --service` (Raspberry Pi: `sudo kripta-escrow --config … migrate-from …`).
 
 ## Disinstallare Kripta
@@ -154,8 +159,8 @@ Il file `.kripta-config` viene importato durante l'installazione e poi **cancell
 
 * **Windows:** mettere il file nella stessa cartella dell'installer e avviarlo, oppure scegliere il file quando l'installer lo chiede.
   L'installer mostra organizzazione, server e impronta del firmatario da confermare. Installazione silenziosa:
-  `Kripta_2.2.2_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
-* **macOS:** mettere il file nella stessa cartella di `Kripta-2.2.2.pkg` (anche via MDM) e installare il pacchetto.
+  `Kripta_2.2.3_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
+* **macOS:** mettere il file nella stessa cartella di `Kripta-2.2.3.pkg` (anche via MDM) e installare il pacchetto.
   Registro: `/Library/Logs/Kripta/install.log`.
 * **Linux:** installare il pacchetto, poi `sudo kripta setup --role client --mode enterprise --config acme.kripta-config`
   (chiede conferma dell'impronta; `--fingerprint "…"` o `--yes` per gli script).

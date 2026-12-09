@@ -589,6 +589,74 @@ pub async fn import_config(app: AppHandle, state: State<'_, AppState>, path: Str
     Ok(info)
 }
 
+/// Passaggio a un altro server: verifica del file scelto (firma valida, anche se di un altro firmatario).
+#[tauri::command]
+pub fn inspect_config_replace(path: String) -> CmdResult<Value> {
+    let data = read_config_file(&path)?;
+    let info = crate::config::inspect_replacement(data.as_bytes()).map_err(e)?;
+    let cur = crate::config::installed_info();
+    let mut v = serde_json::to_value(&info).map_err(e)?;
+    v["current_organization"] = json!(cur.organization);
+    v["current_server"] = json!(cur.server_url);
+    v["pending"] = json!(escrow_client::pending_count(&crate::company::pending_dir()));
+    Ok(v)
+}
+
+/// Passaggio a un altro server: `kripta setup --replace-config` eseguito come amministratore con la
+/// richiesta di autorizzazione del sistema a ogni uso (mai tramite il servizio privilegiato, che
+/// accetta richieste da tutti gli utenti locali). Il file scelto viene copiato in una cartella privata
+/// (il processo amministratore potrebbe non poter leggere Download/Scrivania) e, se il passaggio
+/// riesce, cancellato dall'utente come nell'importazione.
+#[tauri::command]
+pub async fn replace_config(state: State<'_, AppState>, path: String, fingerprint: String) -> CmdResult<Value> {
+    let _g = acquire(&state)?;
+    let data = read_config_file(&path)?;
+    let info = crate::config::inspect_replacement(data.as_bytes()).map_err(e)?;
+    let norm = |s: &str| s.chars().filter(|c| c.is_ascii_hexdigit()).collect::<String>().to_uppercase();
+    if norm(&fingerprint) != norm(&info.fingerprint) {
+        return Err(m!("err.replace_fp_mismatch"));
+    }
+    let dir = std::env::temp_dir().join(format!("kripta-replace-{}", uuid::Uuid::new_v4().simple()));
+    std::fs::create_dir(&dir).map_err(e)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700));
+    }
+    let copy = dir.join("nuovo.kripta-config");
+    let result = dir.join("esito.json");
+    let out = (|| -> CmdResult<Value> {
+        std::fs::write(&copy, data.as_bytes()).map_err(e)?;
+        let args = vec![
+            "setup".to_string(),
+            "--replace-config".into(),
+            copy.display().to_string(),
+            "--fingerprint".into(),
+            fingerprint.clone(),
+            "--result-file".into(),
+            result.display().to_string(),
+        ];
+        let prompt = crate::i18n::ui("auth.replace", "Kripta: passaggio a un altro server. Serve l'autorizzazione di un amministratore.");
+        crate::util::run_self_elevated(&args, &prompt).map_err(e)?;
+        let raw = std::fs::read(&result).map_err(|_| m!("err.auth_cancelled"))?;
+        let v: Value = serde_json::from_slice(&raw).map_err(e)?;
+        if v["ok"].as_bool() != Some(true) {
+            return Err(v["error"].as_str().unwrap_or("errore").to_string());
+        }
+        Ok(v)
+    })();
+    if copy.exists() {
+        let _ = crate::util::secure_delete(&copy);
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut v = out?;
+    // il file originale lo cancella l'utente stesso (come nell'importazione)
+    let deleted = crate::util::secure_delete(std::path::Path::new(&path));
+    v["deleted"] = json!(deleted.is_ok());
+    v["delete_error"] = json!(deleted.err().map(|x| x.to_string()).unwrap_or_default());
+    Ok(v)
+}
+
 // ------------------------------------------------------------------ ruolo e server
 
 #[tauri::command]

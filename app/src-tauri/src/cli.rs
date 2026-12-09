@@ -133,6 +133,63 @@ fn import_enterprise(args: &[String]) -> Result<()> {
     Ok(())
 }
 
+/// `kripta setup --replace-config <file> --fingerprint "<impronta>" [--result-file <file>]`:
+/// passaggio a un altro server Kripta (firmatario diverso). Solo amministratori: l'app lo avvia con la
+/// richiesta della password di amministratore (macOS/Linux) o con la conferma UAC (Windows) e legge
+/// l'esito da `--result-file` (JSON; gli errori restano marcatori da tradurre nell'interfaccia).
+fn replace_config(args: &[String]) -> Result<()> {
+    let result_file = opt(args, "--result-file").map(PathBuf::from);
+    let r = (|| -> Result<serde_json::Value> {
+        require_admin()?;
+        let file = PathBuf::from(opt(args, "--replace-config").context("indicare --replace-config <file.kripta-config>")?);
+        let fp = opt(args, "--fingerprint").context("indicare --fingerprint \"…\" (impronta del firmatario comunicata dall'Help Desk)")?;
+        let meta = std::fs::metadata(&file)?;
+        if meta.len() > kripta_core::provision::MAX_PACKAGE_BYTES as u64 {
+            bail!(crate::m!("err.cfg_too_big"));
+        }
+        let data = std::fs::read(&file)?;
+        let (info, backup) = crate::config::replace_package(&data, &fp)?;
+        let deleted = crate::util::secure_delete(&file);
+        let mut enrolled = Ok(());
+        if let Ok(cfg) = crate::config::Config::load() {
+            if cfg.is_v2() {
+                let rt = tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                enrolled = rt.block_on(crate::escrow_client::ensure_enrolled(&cfg)).map(|_| ());
+            }
+        }
+        Ok(serde_json::json!({
+            "ok": true,
+            "organization": info.organization,
+            "server_url": info.server_url,
+            "backup": backup.display().to_string(),
+            "deleted": deleted.is_ok(),
+            "delete_error": deleted.err().map(|e| e.to_string()).unwrap_or_default(),
+            "enrolled": enrolled.is_ok(),
+            "enroll_error": enrolled.err().map(|e| format!("{e:#}")).unwrap_or_default(),
+        }))
+    })();
+    let out = match &r {
+        Ok(v) => v.clone(),
+        Err(e) => serde_json::json!({ "ok": false, "error": format!("{e:#}") }),
+    };
+    if let Some(f) = &result_file {
+        let _ = std::fs::write(f, serde_json::to_vec(&out).unwrap_or_default());
+    }
+    match r {
+        Ok(v) => {
+            println!("Passaggio al nuovo server completato: {} ({}).", v["organization"].as_str().unwrap_or(""), v["server_url"].as_str().unwrap_or(""));
+            println!("Configurazione precedente conservata in {}", v["backup"].as_str().unwrap_or(""));
+            if v["enrolled"].as_bool() == Some(true) {
+                println!("Postazione registrata presso il nuovo server.");
+            } else {
+                println!("Registrazione rimandata: {}", crate::i18n::render_cli(v["enroll_error"].as_str().unwrap_or("")));
+            }
+            Ok(())
+        }
+        Err(e) => bail!(crate::i18n::render_cli(&format!("{e:#}"))),
+    }
+}
+
 fn setup_server(args: &[String]) -> Result<()> {
     require_admin()?;
     let mut rest = args.to_vec();
@@ -178,6 +235,9 @@ pub fn setup(args: &[String]) -> Result<()> {
         inspect(&PathBuf::from(f))?;
         return Ok(());
     }
+    if opt(args, "--replace-config").is_some() {
+        return replace_config(args);
+    }
     if flag(args, "--reset") {
         require_admin()?;
         crate::role::reset()?;
@@ -194,7 +254,7 @@ pub fn setup(args: &[String]) -> Result<()> {
             Ok(())
         }
         (Some("server"), _) => setup_server(args),
-        _ => bail!("uso: kripta setup --role client --mode personal|enterprise [--config file] | --role server --host nome | --status | --reset"),
+        _ => bail!("uso: kripta setup --role client --mode personal|enterprise [--config file] | --role server --host nome | --replace-config file --fingerprint \"…\" | --status | --reset"),
     }
 }
 

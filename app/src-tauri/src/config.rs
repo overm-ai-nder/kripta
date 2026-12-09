@@ -481,6 +481,98 @@ pub fn inspect_package(data: &[u8]) -> Result<PackageInfo> {
     })
 }
 
+/// Verifica un pacchetto per il passaggio a un altro server: la firma deve essere valida (e, nelle
+/// build con chiavi incorporate, una di quelle), ma può essere diversa da quella in uso.
+/// `trust`: "pinned" (stesso firmatario: è un semplice aggiornamento), "embedded" o "other".
+pub fn inspect_replacement(data: &[u8]) -> Result<PackageInfo> {
+    let (pkg, cfg) = parse_package(data)?;
+    let embedded = embedded_keys();
+    if !embedded.is_empty() && !embedded.iter().any(|k| k == pkg.signer.trim()) {
+        bail!(crate::m!("err.cfg_untrusted"));
+    }
+    let pinned = std::fs::read_to_string(pinned_key_path()).ok().filter(|p| p.trim() == pkg.signer.trim());
+    let trust = if pinned.is_some() {
+        "pinned"
+    } else if !embedded.is_empty() {
+        "embedded"
+    } else {
+        "other"
+    };
+    Ok(PackageInfo {
+        organization: pkg.organization.clone(),
+        issued_unix: pkg.issued_unix,
+        fingerprint: pkg.fingerprint(),
+        server_url: cfg.server_label(),
+        server_port: cfg.server_port,
+        server_cert_sha256: cfg.pin().unwrap_or_default(),
+        trust: trust.into(),
+    })
+}
+
+fn norm_fingerprint(s: &str) -> String {
+    s.chars().filter(|c| c.is_ascii_hexdigit()).collect::<String>().to_uppercase()
+}
+
+/// File della configurazione aziendale in uso, spostati quando si passa a un altro server.
+/// L'identità della postazione resta: il nuovo server registra lo stesso computer.
+fn enterprise_files() -> Vec<PathBuf> {
+    vec![
+        pinned_key_path(),
+        package_copy_path(),
+        package_info_path(),
+        path(),
+        public_path(),
+        policy_path(),
+        dir().join("server-status.json"),
+    ]
+}
+
+/// Passaggio a un altro server (solo processo amministratore, chiamato da `kripta setup
+/// --replace-config`). `expected_fingerprint`: impronta del firmatario confermata dall'utente.
+/// La configurazione in uso viene spostata in `previous-config-<istante>` nella cartella di sistema
+/// (ripristinata se l'installazione fallisce). Ritorna i dati del pacchetto e la cartella di backup.
+pub fn replace_package(data: &[u8], expected_fingerprint: &str) -> Result<(PackageInfo, PathBuf)> {
+    let info = inspect_replacement(data)?;
+    if norm_fingerprint(expected_fingerprint).is_empty() || norm_fingerprint(expected_fingerprint) != norm_fingerprint(&info.fingerprint) {
+        bail!(crate::m!("err.replace_fp_mismatch"));
+    }
+    if crate::role::load().is_some_and(|r| r.role == crate::role::Role::Server) {
+        bail!(crate::m!("err.role_is_server"));
+    }
+    // Chiavi di ripristino ancora da consegnare al server attuale: andrebbero perse.
+    let pending = crate::escrow_client::pending_count(&crate::company::pending_dir());
+    if pending > 0 {
+        bail!(crate::m!("err.replace_pending", pending));
+    }
+    let backup = dir().join(format!("previous-config-{}", crate::util::now_unix()));
+    std::fs::create_dir_all(&backup)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&backup, std::fs::Permissions::from_mode(0o700))?;
+    }
+    #[cfg(windows)]
+    crate::secstore::restrict_file(&backup);
+    let mut moved = Vec::new();
+    for f in enterprise_files() {
+        if f.exists() {
+            let to = backup.join(f.file_name().unwrap_or_default());
+            std::fs::rename(&f, &to).with_context(|| format!("spostamento di {}", f.display()))?;
+            moved.push((f, to));
+        }
+    }
+    match install_package(data) {
+        Ok(i) => Ok((i, backup)),
+        Err(e) => {
+            for (f, to) in moved {
+                let _ = std::fs::rename(&to, &f);
+            }
+            let _ = std::fs::remove_dir(&backup);
+            Err(e)
+        }
+    }
+}
+
 /// Scrittura atomica di un file pubblico (leggibile da tutti, scrivibile solo dal proprietario).
 pub fn write_atomic(path: &std::path::Path, data: &[u8]) -> Result<()> {
     write_with_mode(path, data, false)
@@ -651,10 +743,32 @@ mod tests {
         bad["config"] = serde_json::Value::String(toml.replace("srv.example", "evil.example"));
         assert!(inspect_package(&serde_json::to_vec(&bad).unwrap()).is_err());
 
+        // Passaggio a un altro server (solo amministratori): serve l'impronta giusta, la configurazione
+        // precedente resta nella cartella di backup, poi il nuovo firmatario è quello di fiducia.
+        assert_eq!(inspect_replacement(&pkg(&sk2, 30)).unwrap().trust, "other");
+        assert_eq!(inspect_replacement(&pkg(&sk1, 30)).unwrap().trust, "pinned");
+        assert!(replace_package(&pkg(&sk2, 30), "AAAA BBBB").unwrap_err().to_string().contains("err.replace_fp_mismatch"));
+        assert_eq!(inspect_package(&pkg(&sk1, 21)).unwrap().trust, "pinned"); // nulla è cambiato
+        let fp2 = inspect_replacement(&pkg(&sk2, 30)).unwrap().fingerprint;
+        let (info2, backup) = replace_package(&pkg(&sk2, 30), &fp2.to_lowercase()).unwrap();
+        assert_eq!(info2.trust, "new");
+        assert!(backup.join("provisioning.pub").exists() && backup.join("kripta.toml").exists());
+        assert_eq!(inspect_package(&pkg(&sk2, 31)).unwrap().trust, "pinned");
+        assert!(inspect_package(&pkg(&sk1, 60)).unwrap_err().to_string().contains("err.cfg_other_signer"));
+        // Chiavi ancora da consegnare al server attuale: passaggio bloccato.
+        let pend = crate::company::pending_dir();
+        std::fs::create_dir_all(&pend).unwrap();
+        std::fs::write(pend.join("x.json"), b"{}").unwrap();
+        if crate::escrow_client::pending_count(&pend) > 0 {
+            let fp1 = inspect_replacement(&pkg(&sk1, 70)).unwrap().fingerprint;
+            assert!(replace_package(&pkg(&sk1, 70), &fp1).unwrap_err().to_string().contains("err.replace_pending"));
+        }
+        std::fs::remove_file(pend.join("x.json")).unwrap();
+
         // Configurazione distribuita a mano dall'IT: non sostituibile con una chiave sconosciuta.
         std::fs::remove_file(dir.join("provisioning.pub")).unwrap();
         std::fs::remove_file(dir.join("kripta-config.json")).unwrap();
-        assert!(install_package(&pkg(&sk2, 50)).unwrap_err().to_string().contains("err.cfg_managed"));
+        assert!(install_package(&pkg(&sk1, 50)).unwrap_err().to_string().contains("err.cfg_managed"));
         std::fs::remove_dir_all(&dir).unwrap();
     }
 }

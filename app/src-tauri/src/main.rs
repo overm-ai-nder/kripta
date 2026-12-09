@@ -270,6 +270,8 @@ fn run_gui(start_hidden: bool) {
             commands::unlocked,
             commands::encrypt,
             commands::cancel_operation,
+            commands::inspect_config_replace,
+            commands::replace_config,
             commands::unlock,
             commands::auto_unlock,
             commands::export_keyfile,

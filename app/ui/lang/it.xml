@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">Disinstallazione bloccata: ci sono keyfile mai esportati o chiavi di ripristino non ancora consegnate al server.</string>
   <string id="err.uninstall_server">Questo computer ospita Kripta Server: conferma esplicitamente la cancellazione dei dati del server.</string>
   <string id="err.srv_server_migrating">Il server è in fase di migrazione su un'altra macchina: Kripta riproverà tra qualche minuto.</string>
+  <string id="set.cfg_replace">Passa a un altro server…</string>
+  <string id="repl.title">Passare a un altro server?</string>
+  <string id="repl.hint">Usalo solo se l'Help Desk ha creato un nuovo server Kripta (non uno spostamento con «Importa da un server esistente»). Il file deve venire dal nuovo server.</string>
+  <string id="repl.current">Server attuale</string>
+  <string id="repl.new">Nuovo server</string>
+  <string id="repl.warn">Le unità cifrate finora restano apribili con la loro password, ma la loro chiave di ripristino resta sul vecchio server: se non è più disponibile, cifrale di nuovo per depositare la chiave sul nuovo. La configurazione attuale viene conservata in una cartella di backup.</string>
+  <string id="repl.check">Ho verificato con l'Help Desk che l'impronta del firmatario è quella del nuovo server</string>
+  <string id="repl.go">Passa al nuovo server</string>
+  <string id="repl.same">Questo file è firmato dallo stesso server già in uso: per aggiornare la configurazione usa «Aggiorna configurazione».</string>
+  <string id="repl.done">Passaggio completato: ora Kripta usa il server di {1}.</string>
+  <string id="auth.replace">Kripta: passaggio a un altro server. Serve l'autorizzazione di un amministratore.</string>
+  <string id="err.replace_fp_mismatch">L'impronta del firmatario non corrisponde a quella del file: passaggio annullato.</string>
+  <string id="err.replace_pending">Ci sono ancora {1} chiavi di ripristino da consegnare al server attuale: lascia Kripta collegato finché non vengono inviate, poi riprova.</string>
 </kripta-language>

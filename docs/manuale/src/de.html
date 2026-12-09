@@ -300,6 +300,9 @@
   <h3>Unternehmenskonfiguration</h3>
   <p>Zeigt Organisation, Help-Desk-Server, Datum und Fingerabdruck der installierten Konfiguration. <span class="ui">Konfiguration aktualisieren…</span>
   importiert eine neue Datei vom Help Desk (Kapitel 2).</p>
+  <p>Hat der Help Desk einen <b>neuen Server</b> eingerichtet (statt den bestehenden umzuziehen), verwenden Sie <span class="ui">Zu einem anderen Server wechseln…</span> und wählen die Konfigurationsdatei des neuen Servers. Kripta zeigt den aktuellen und den neuen Server mit dem Fingerabdruck der Signatur: Vergleichen Sie ihn mit dem vom Help Desk mitgeteilten, bestätigen Sie und geben Sie das Administratorpasswort ein (unter Windows die Benutzerkontensteuerung bestätigen). Die bisherige Konfiguration bleibt in einem Sicherungsordner, der Computer registriert sich beim neuen Server. Der Wechsel ist gesperrt, solange noch Wiederherstellungsschlüssel an den aktuellen Server zu übermitteln sind.</p>
+  <figure class="half"><img src="img/{L}/cfgreplace.png" alt=""><figcaption>Wechsel zu einem neuen Server mit dem zu prüfenden Fingerabdruck der Signatur.</figcaption></figure>
+  <div class="warn"><b>Vor dem Wechsel verschlüsselte Laufwerke</b>Sie lassen sich weiter mit ihrem Passwort öffnen, der Wiederherstellungsschlüssel bleibt aber auf dem alten Server. Gibt es den alten Server nicht mehr, verschlüsseln Sie sie erneut, um den Schlüssel auf dem neuen zu hinterlegen.</div>
   <h3>Komponenten</h3>
   <p>Zeigt die installierte VeraCrypt-Version, die in Kripta enthaltene und die neueste verfügbare. <span class="ui">Jetzt prüfen</span> prüft sofort,
   <span class="ui">Installieren</span> / <span class="ui">VeraCrypt aktualisieren</span> startet die Installation. Das Kästchen
@@ -466,12 +469,12 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.2_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.2_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.2_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.2-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.2.2_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
-      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.2.2_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.3_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.3_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.3_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.3-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.2.3_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.2.3_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
@@ -588,8 +591,8 @@
   </ol>
   <p>Installation auf den Arbeitsplätzen (die Datei wird importiert und anschließend gelöscht):</p>
   <ul>
-    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.2.2_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.2.2.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.2.3_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.2.3.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> oder <code>--yes</code> in Skripten).</li>
     <li><b>Ohne Datei bei der Installation:</b> Beim ersten Start wählt der Benutzer <span class="ui">Unternehmen</span> und gibt die Datei an.</li>
   </ul>
@@ -617,8 +620,8 @@
   <p>Wechsel von der integrierten Datenbank zu PostgreSQL oder SQL Server: Dienst anhalten, <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> ausführen (kopiert die Daten, vergleicht die Zählungen, aktualisiert die Konfiguration; der alte Speicher bleibt unverändert) und neu starten. Systemdienst: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.2.2_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.2.2_arm64.deb</pre>
+  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.2.3_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.2.3_arm64.deb</pre>
   <p>Danach startet der Server im <b>Einrichtungsmodus</b>. Öffnen Sie auf einem anderen Computer <code>https://&lt;adresse-des-raspberry&gt;/</code> (der Browser warnt vor dem vorläufigen Zertifikat: fortfahren) und geben Sie den <b>Einrichtungscode</b> ein, den die Installation anzeigt; Sie lesen ihn erneut mit <code>sudo cat /etc/kripta/server/setup-code</code>. Wählen Sie dann:</p>
   <ul>
     <li><span class="ui">Neuer Server</span>: dieselben Felder wie bei der grafischen Einrichtung (Name oder Adresse, Port, Organisation, Administrator).</li>
@@ -639,6 +642,7 @@
   </ol>
   <div class="warn">Während der Übertragung (meist wenige Sekunden, höchstens 30 Minuten) nimmt der alte Server keine neuen Registrierungen und Schlüssel an: Die Arbeitsplätze senden sie später von selbst erneut. Geht vor der Prüfung etwas schief, setzt sich der neue Server zurück und der alte arbeitet weiter wie bisher. Der neue Server muss den alten über dessen Port erreichen. Nutzt der alte Server PostgreSQL oder SQL Server, wandern die Daten in die integrierte Datenbank des neuen; ein Sicherungsziel in einem Ordner des alten Computers muss neu eingerichtet werden (die Seite weist darauf hin).</div>
   <p>Auf der Kommandozeile, auf jedem System: <code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code> (auf dem Raspberry Pi: <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>).</p>
+  <div class="note"><b>Neuer Server statt Umzug</b>Wenn Sie mit <span class="ui">Neuer Server</span> einen Server erstellen, statt den bestehenden zu importieren, verbinden sich bereits eingerichtete Computer erst, wenn Sie sie darauf umstellen: auf jedem Computer Einstellungen › <span class="ui">Zu einem anderen Server wechseln…</span> mit einer vom neuen Server erstellten Konfigurationsdatei (Konsole › Neues Token) oder auf der Kommandozeile <code>sudo kripta setup --replace-config datei.kripta-config --fingerprint "&lt;Fingerabdruck der Signatur&gt;"</code>.</div>
 
   <h3>Verbindungsprobleme</h3>
   <table>

@@ -423,6 +423,7 @@
     <dl class="summary" id="cfg-info"></dl>
     <div class="set-row">
       <button class="btn primary small" id="cfg-import" data-i18n="set.cfg_import">Importa configurazione firmata…</button>
+      <button class="btn ghost small hidden" id="cfg-replace" data-i18n="set.cfg_replace">Passa a un altro server…</button>
       <input type="file" id="cfg-file" accept=".kripta-config,.json" class="hidden">
     </div>
     <p class="error" id="cfg-err"></p>
@@ -634,6 +635,23 @@
     <div class="actions">
       <button type="button" class="btn ghost" data-close data-i18n="common.cancel">Annulla</button>
       <button type="submit" class="btn primary" id="cfgdlg-go" data-i18n="cfgdlg.go">Importa</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Passaggio a un altro server -->
+<dialog id="dlg-replace">
+  <form method="dialog" id="form-replace">
+    <h2 data-i18n="repl.title">Passare a un altro server?</h2>
+    <p class="muted" data-i18n="repl.hint">Usalo solo se l'Help Desk ha creato un nuovo server Kripta (non uno spostamento con «Importa da un server esistente»). Il file deve venire dal nuovo server.</p>
+    <dl class="summary" id="repl-info"></dl>
+    <div class="alert warn" data-i18n="repl.warn">Le unità cifrate finora restano apribili con la loro password, ma la loro chiave di ripristino resta sul vecchio server: se non è più disponibile, cifrale di nuovo per depositare la chiave sul nuovo. La configurazione attuale viene conservata in una cartella di backup.</div>
+    <div id="repl-block"></div>
+    <label class="check"><input type="checkbox" id="repl-chk"> <span data-i18n="repl.check">Ho verificato con l'Help Desk che l'impronta del firmatario è quella del nuovo server</span></label>
+    <p class="error" id="repl-err"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close data-i18n="common.cancel">Annulla</button>
+      <button type="submit" class="btn danger-btn" id="repl-go" disabled data-i18n="repl.go">Passa al nuovo server</button>
     </div>
   </form>
 </dialog>

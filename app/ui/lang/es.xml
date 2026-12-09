@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">Desinstalación bloqueada: hay archivos de claves nunca exportados o claves de recuperación aún no entregadas al servidor.</string>
   <string id="err.uninstall_server">Este equipo aloja Kripta Server: confirme expresamente el borrado de los datos del servidor.</string>
   <string id="err.srv_server_migrating">El servidor se está trasladando a otra máquina: Kripta lo volverá a intentar dentro de unos minutos.</string>
+  <string id="set.cfg_replace">Cambiar a otro servidor…</string>
+  <string id="repl.title">¿Cambiar a otro servidor?</string>
+  <string id="repl.hint">Úselo solo si el Help Desk ha creado un nuevo servidor Kripta (no un traslado con «Importar desde un servidor existente»). El archivo debe proceder del nuevo servidor.</string>
+  <string id="repl.current">Servidor actual</string>
+  <string id="repl.new">Servidor nuevo</string>
+  <string id="repl.warn">Las unidades cifradas hasta ahora siguen abriéndose con su contraseña, pero su clave de recuperación queda en el servidor antiguo: si ya no está disponible, cífrelas de nuevo para depositar la clave en el nuevo. La configuración actual se conserva en una carpeta de copia de seguridad.</string>
+  <string id="repl.check">He comprobado con el Help Desk que la huella del firmante es la del nuevo servidor</string>
+  <string id="repl.go">Cambiar al nuevo servidor</string>
+  <string id="repl.same">Este archivo está firmado por el servidor que ya se usa: para actualizar la configuración use «Actualizar configuración».</string>
+  <string id="repl.done">Cambio completado: Kripta usa ahora el servidor de {1}.</string>
+  <string id="auth.replace">Kripta: cambio a otro servidor. Se necesita la autorización de un administrador.</string>
+  <string id="err.replace_fp_mismatch">La huella del firmante no coincide con el archivo: cambio cancelado.</string>
+  <string id="err.replace_pending">Aún quedan {1} claves de recuperación por entregar al servidor actual: mantenga Kripta conectado hasta que se envíen y vuelva a intentarlo.</string>
 </kripta-language>

@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">Deinstallation blockiert: Es gibt nie exportierte Schlüsseldateien oder noch nicht an den Server übermittelte Wiederherstellungsschlüssel.</string>
   <string id="err.uninstall_server">Auf diesem Computer läuft Kripta Server: Bestätigen Sie ausdrücklich das Löschen der Serverdaten.</string>
   <string id="err.srv_server_migrating">Der Server wird gerade auf einen anderen Rechner verschoben: Kripta versucht es in einigen Minuten erneut.</string>
+  <string id="set.cfg_replace">Zu einem anderen Server wechseln…</string>
+  <string id="repl.title">Zu einem anderen Server wechseln?</string>
+  <string id="repl.hint">Nur verwenden, wenn der Help Desk einen neuen Kripta-Server eingerichtet hat (kein Umzug mit „Von einem bestehenden Server importieren“). Die Datei muss vom neuen Server stammen.</string>
+  <string id="repl.current">Aktueller Server</string>
+  <string id="repl.new">Neuer Server</string>
+  <string id="repl.warn">Bisher verschlüsselte Laufwerke lassen sich weiter mit ihrem Passwort öffnen, ihr Wiederherstellungsschlüssel bleibt aber auf dem alten Server: Ist er nicht mehr verfügbar, verschlüsseln Sie sie erneut, um den Schlüssel auf dem neuen zu hinterlegen. Die aktuelle Konfiguration wird in einem Sicherungsordner aufbewahrt.</string>
+  <string id="repl.check">Ich habe mit dem Help Desk geprüft, dass der Fingerabdruck des Unterzeichners zum neuen Server gehört</string>
+  <string id="repl.go">Zum neuen Server wechseln</string>
+  <string id="repl.same">Diese Datei ist vom bereits verwendeten Server signiert: Zum Aktualisieren verwenden Sie „Konfiguration aktualisieren“.</string>
+  <string id="repl.done">Wechsel abgeschlossen: Kripta verwendet jetzt den Server von {1}.</string>
+  <string id="auth.replace">Kripta: Wechsel zu einem anderen Server. Administratorberechtigung erforderlich.</string>
+  <string id="err.replace_fp_mismatch">Der Fingerabdruck des Unterzeichners stimmt nicht mit der Datei überein: Wechsel abgebrochen.</string>
+  <string id="err.replace_pending">{1} Wiederherstellungsschlüssel müssen noch an den aktuellen Server übermittelt werden: Lassen Sie Kripta verbunden, bis sie gesendet sind, und versuchen Sie es dann erneut.</string>
 </kripta-language>

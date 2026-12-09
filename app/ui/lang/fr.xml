@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">Désinstallation bloquée : des fichiers clés n'ont jamais été exportés ou des clés de récupération n'ont pas encore été transmises au serveur.</string>
   <string id="err.uninstall_server">Cet ordinateur héberge Kripta Server : confirmez explicitement l'effacement des données du serveur.</string>
   <string id="err.srv_server_migrating">Le serveur est en cours de transfert vers une autre machine : Kripta réessaiera dans quelques minutes.</string>
+  <string id="set.cfg_replace">Passer à un autre serveur…</string>
+  <string id="repl.title">Passer à un autre serveur ?</string>
+  <string id="repl.hint">À utiliser seulement si le Help Desk a créé un nouveau serveur Kripta (et non un déplacement avec « Importer depuis un serveur existant »). Le fichier doit provenir du nouveau serveur.</string>
+  <string id="repl.current">Serveur actuel</string>
+  <string id="repl.new">Nouveau serveur</string>
+  <string id="repl.warn">Les lecteurs chiffrés jusqu'ici s'ouvrent toujours avec leur mot de passe, mais leur clé de récupération reste sur l'ancien serveur : s'il n'est plus disponible, chiffrez-les à nouveau pour déposer la clé sur le nouveau. La configuration actuelle est conservée dans un dossier de sauvegarde.</string>
+  <string id="repl.check">J'ai vérifié avec le Help Desk que l'empreinte du signataire est celle du nouveau serveur</string>
+  <string id="repl.go">Passer au nouveau serveur</string>
+  <string id="repl.same">Ce fichier est signé par le serveur déjà utilisé : pour mettre à jour la configuration, utilisez « Mettre à jour la configuration ».</string>
+  <string id="repl.done">Changement terminé : Kripta utilise maintenant le serveur de {1}.</string>
+  <string id="auth.replace">Kripta : passage à un autre serveur. L'autorisation d'un administrateur est nécessaire.</string>
+  <string id="err.replace_fp_mismatch">L'empreinte du signataire ne correspond pas au fichier : changement annulé.</string>
+  <string id="err.replace_pending">{1} clés de récupération doivent encore être remises au serveur actuel : laissez Kripta connecté jusqu'à leur envoi, puis réessayez.</string>
 </kripta-language>

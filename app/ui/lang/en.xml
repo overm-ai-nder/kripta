@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">Uninstallation blocked: there are keyfiles never exported or recovery keys not yet delivered to the server.</string>
   <string id="err.uninstall_server">This computer hosts Kripta Server: explicitly confirm the deletion of the server data.</string>
   <string id="err.srv_server_migrating">The server is being moved to another machine: Kripta will try again in a few minutes.</string>
+  <string id="set.cfg_replace">Switch to another server…</string>
+  <string id="repl.title">Switch to another server?</string>
+  <string id="repl.hint">Use this only if the Help Desk has set up a new Kripta server (not a move with “Import from an existing server”). The file must come from the new server.</string>
+  <string id="repl.current">Current server</string>
+  <string id="repl.new">New server</string>
+  <string id="repl.warn">Drives encrypted so far still open with their password, but their recovery key stays on the old server: if it is no longer available, encrypt them again to deposit the key on the new one. The current configuration is kept in a backup folder.</string>
+  <string id="repl.check">I have checked with the Help Desk that the signer fingerprint belongs to the new server</string>
+  <string id="repl.go">Switch to the new server</string>
+  <string id="repl.same">This file is signed by the server already in use: to update the configuration use “Update configuration”.</string>
+  <string id="repl.done">Switch completed: Kripta now uses the {1} server.</string>
+  <string id="auth.replace">Kripta: switching to another server. Administrator authorization is required.</string>
+  <string id="err.replace_fp_mismatch">The signer fingerprint does not match the file: switch cancelled.</string>
+  <string id="err.replace_pending">{1} recovery keys still have to be delivered to the current server: keep Kripta connected until they are sent, then try again.</string>
 </kripta-language>

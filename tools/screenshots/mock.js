@@ -41,7 +41,7 @@
     server_ok: !noConfig && !offline,
     server_error: offline ? 'error sending request: connection refused' : '',
     veracrypt: vcMissing ? { found: false, path: '', version: '' } : { found: true, path: '/Applications/VeraCrypt.app', version: update ? '1.26.24' : '1.26.31' },
-    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.2',
+    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.3',
     role: firstRun ? null : isServer ? { role: 'server', mode: null } : { role: 'client', mode: personal ? 'personal' : 'enterprise' },
     organization: 'ACME S.p.A.', device: noConfig ? '' : 'registered',
   };
@@ -109,6 +109,10 @@
     retry_pending: () => ({ sent: 0, left: 1 }),
     encrypt: () => new Promise(() => {}),
     cancel_operation: () => null,
+    inspect_config_replace: () => ({ organization: 'ACME S.p.A.', server_url: 'kripta-nuovo.acme.example:443', server_port: 443,
+      server_cert_sha256: '7E:21:C9:04:5B:D8:13:AF:62:90:E7:3C:48:B1:0D:F5:A6:29:84:CE:1B:73:D0:5F:92:E8:36:4A:C1:07:BD:58',
+      issued_unix: 1796848068, fingerprint: '5F3A 91C2 7D08 E64B 2A19 C7F0 83DE 4B65', trust: 'other',
+      current_organization: 'ACME S.p.A.', current_server: 'helpdesk.acme.example:443', pending: 0 }),
     install_veracrypt: () => new Promise(() => {}),
   };
 
@@ -120,7 +124,7 @@
         try { return Promise.resolve(h ? h(args || {}) : null); } catch (e) { return Promise.reject(e); }
       },
     },
-    dialog: { open: () => Promise.resolve(null), save: () => Promise.resolve(null) },
+    dialog: { open: () => Promise.resolve(window.__mockOpen || null), save: () => Promise.resolve(null) },
     event: {
       listen: (name, cb) => { (listeners[name] = listeners[name] || []).push(cb); return Promise.resolve(() => {}); },
     },
@@ -183,6 +187,12 @@
     async cfgimport() {
       $('btn-settings').click(); await wait(200);
       window.kriptaSettings.showConfigDialog(await window.__TAURI__.core.invoke('inspect_config'), '{}');
+    },
+    async cfgreplace() {
+      $('btn-settings').click(); await wait(200);
+      window.__mockOpen = '/Users/mario/Downloads/ACME-nuovo.kripta-config';
+      $('cfg-replace').click(); await wait(300);
+      $('repl-chk').checked = true; $('repl-chk').dispatchEvent(new Event('change'));
     },
     async firstrun() {},
     async protect() { $('btn-settings').click(); await wait(300); $('set-lang-card').style.display = 'none'; $('set-cfg-card').style.display = 'none'; },

@@ -90,3 +90,71 @@ mod tests {
         std::fs::remove_dir_all(&d).unwrap();
     }
 }
+
+/// Esegue questo stesso programma con `args` come amministratore, chiedendo ogni volta
+/// l'autorizzazione all'utente (finestra di macOS, pkexec, UAC) senza passare dal servizio
+/// privilegiato, e ne attende la fine. `prompt`: testo della richiesta (macOS).
+/// Errore `err.auth_cancelled` se l'utente rifiuta.
+pub fn run_self_elevated(args: &[String], prompt: &str) -> anyhow::Result<()> {
+    let exe = std::env::current_exe()?;
+    #[cfg(target_os = "macos")]
+    {
+        let q = |s: &str| format!("'{}'", s.replace('\'', "'\\''"));
+        let mut cmd = q(&exe.to_string_lossy());
+        for a in args {
+            cmd.push(' ');
+            cmd.push_str(&q(a));
+        }
+        let esc = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
+        let script = format!("do shell script \"{}\" with administrator privileges with prompt \"{}\"", esc(&cmd), esc(prompt));
+        let st = command("/usr/bin/osascript").args(["-e", &script]).output()?;
+        if !st.status.success() {
+            // -128: l'utente ha annullato la finestra di autorizzazione
+            let err = String::from_utf8_lossy(&st.stderr);
+            if err.contains("-128") {
+                anyhow::bail!(crate::m!("err.auth_cancelled"));
+            }
+        }
+        Ok(())
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let _ = prompt;
+        let st = command("pkexec").arg(&exe).args(args).status().map_err(|_| anyhow::anyhow!(crate::m!("err.tool_missing", "pkexec")))?;
+        // 126/127: autorizzazione rifiutata o annullata
+        if matches!(st.code(), Some(126) | Some(127)) {
+            anyhow::bail!(crate::m!("err.auth_cancelled"));
+        }
+        Ok(())
+    }
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::Foundation::{CloseHandle, GetLastError, ERROR_CANCELLED};
+        use windows_sys::Win32::System::Threading::{WaitForSingleObject, INFINITE};
+        use windows_sys::Win32::UI::Shell::{ShellExecuteExW, SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW};
+        let _ = prompt;
+        let wide = |s: &str| s.encode_utf16().chain(std::iter::once(0)).collect::<Vec<u16>>();
+        let params: Vec<String> = args.iter().map(|a| format!("\"{}\"", a.replace('"', ""))).collect();
+        let (verb, file, par) = (wide("runas"), wide(&exe.to_string_lossy()), wide(&params.join(" ")));
+        let mut info: SHELLEXECUTEINFOW = unsafe { std::mem::zeroed() };
+        info.cbSize = std::mem::size_of::<SHELLEXECUTEINFOW>() as u32;
+        info.fMask = SEE_MASK_NOCLOSEPROCESS;
+        info.lpVerb = verb.as_ptr();
+        info.lpFile = file.as_ptr();
+        info.lpParameters = par.as_ptr();
+        info.nShow = 0; // SW_HIDE
+        if unsafe { ShellExecuteExW(&mut info) } == 0 {
+            if unsafe { GetLastError() } == ERROR_CANCELLED {
+                anyhow::bail!(crate::m!("err.auth_cancelled"));
+            }
+            anyhow::bail!("avvio come amministratore non riuscito (errore {})", unsafe { GetLastError() });
+        }
+        if !info.hProcess.is_null() {
+            unsafe {
+                WaitForSingleObject(info.hProcess, INFINITE);
+                CloseHandle(info.hProcess);
+            }
+        }
+        Ok(())
+    }
+}

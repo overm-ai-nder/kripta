@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">アンインストールが止められました：書き出していないキーファイル、またはサーバーへ未送信の回復キーがあります。</string>
   <string id="err.uninstall_server">このコンピューターでは Kripta Server が動作しています：サーバーのデータ削除を明示的に確認してください。</string>
   <string id="err.srv_server_migrating">サーバーを別のマシンへ移行中です。Kripta は数分後に再試行します。</string>
+  <string id="set.cfg_replace">別のサーバーに切り替え…</string>
+  <string id="repl.title">別のサーバーに切り替えますか？</string>
+  <string id="repl.hint">ヘルプデスクが新しい Kripta サーバーを作成した場合にのみ使用してください（「既存のサーバーからインポート」による移行ではありません）。ファイルは新しいサーバーから入手したものである必要があります。</string>
+  <string id="repl.current">現在のサーバー</string>
+  <string id="repl.new">新しいサーバー</string>
+  <string id="repl.warn">これまでに暗号化したドライブは引き続きパスワードで開けますが、回復キーは古いサーバーに残ります。古いサーバーが使えない場合は、もう一度暗号化して新しいサーバーにキーを預けてください。現在の構成はバックアップ フォルダーに保存されます。</string>
+  <string id="repl.check">署名者のフィンガープリントが新しいサーバーのものであることをヘルプデスクに確認しました</string>
+  <string id="repl.go">新しいサーバーに切り替え</string>
+  <string id="repl.same">このファイルは使用中のサーバーによって署名されています。構成を更新するには「構成を更新」を使ってください。</string>
+  <string id="repl.done">切り替えが完了しました。Kripta は {1} のサーバーを使用しています。</string>
+  <string id="auth.replace">Kripta：別のサーバーへの切り替えには管理者の承認が必要です。</string>
+  <string id="err.replace_fp_mismatch">署名者のフィンガープリントがファイルと一致しません。切り替えを中止しました。</string>
+  <string id="err.replace_pending">現在のサーバーにまだ {1} 件の回復キーを送信する必要があります。送信が終わるまで Kripta を接続したままにして、もう一度お試しください。</string>
 </kripta-language>

@@ -719,4 +719,17 @@
   <string id="err.uninstall_blocked">إلغاء التثبيت محظور: توجد ملفات مفاتيح لم تُصدَّر قط أو مفاتيح استرداد لم تُسلَّم بعد إلى الخادم.</string>
   <string id="err.uninstall_server">يستضيف هذا الحاسوب Kripta Server: أكّد صراحةً حذف بيانات الخادم.</string>
   <string id="err.srv_server_migrating">يجري نقل الخادم إلى جهاز آخر: سيعيد Kripta المحاولة بعد بضع دقائق.</string>
+  <string id="set.cfg_replace">الانتقال إلى خادم آخر…</string>
+  <string id="repl.title">هل تريد الانتقال إلى خادم آخر؟</string>
+  <string id="repl.hint">استخدم هذا فقط إذا أنشأ مكتب الدعم خادم Kripta جديدًا (وليس نقلًا عبر «الاستيراد من خادم موجود»). يجب أن يأتي الملف من الخادم الجديد.</string>
+  <string id="repl.current">الخادم الحالي</string>
+  <string id="repl.new">الخادم الجديد</string>
+  <string id="repl.warn">تظل المحركات المشفرة حتى الآن تُفتح بكلمة مرورها، لكن مفتاح الاسترداد الخاص بها يبقى على الخادم القديم: إذا لم يعد متاحًا، شفّرها من جديد لإيداع المفتاح على الخادم الجديد. تُحفظ الإعدادات الحالية في مجلد نسخ احتياطي.</string>
+  <string id="repl.check">تحققت مع مكتب الدعم من أن بصمة الموقّع تخص الخادم الجديد</string>
+  <string id="repl.go">الانتقال إلى الخادم الجديد</string>
+  <string id="repl.same">هذا الملف موقّع من الخادم المستخدم حاليًا: لتحديث الإعدادات استخدم «تحديث الإعدادات».</string>
+  <string id="repl.done">اكتمل الانتقال: يستخدم Kripta الآن خادم {1}.</string>
+  <string id="auth.replace">Kripta: الانتقال إلى خادم آخر. يلزم تفويض المسؤول.</string>
+  <string id="err.replace_fp_mismatch">بصمة الموقّع لا تطابق الملف: أُلغي الانتقال.</string>
+  <string id="err.replace_pending">لا يزال هناك {1} من مفاتيح الاسترداد يجب تسليمها إلى الخادم الحالي: اترك Kripta متصلًا حتى يتم إرسالها، ثم أعد المحاولة.</string>
 </kripta-language>

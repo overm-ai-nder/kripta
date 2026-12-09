@@ -246,7 +246,7 @@
       renderResult(res.targets || [], req);
     } catch (e) {
       $('p-run').classList.add('hidden'); $('p-fail').classList.remove('hidden');
-      $('p-fail-text').textContent = errText(e);
+      setErr($('p-fail-text'), e);
     } finally {
       refreshDevices();
     }

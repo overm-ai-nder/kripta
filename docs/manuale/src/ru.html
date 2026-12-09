@@ -344,6 +344,7 @@
       <tr><td>Система не обнаружила новые разделы</td><td>Отключите и снова подключите диск.</td></tr>
       <tr><td>Языковой файл не является корректным XML / недопустимый элемент</td><td>Исправьте указанный файл: допускаются только элементы <code>&lt;string&gt;</code> с простым текстом.</td></tr>
       <tr><td>Окно разблокировки не появляется при подключении</td><td>Убедитесь, что Kripta запущен (значок на панели), и нажмите <span class="ui">Разблокировать</span> в главном окне.</td></tr>
+      <tr><td>macOS запретила доступ к накопителю (Mac)</td><td>Нажмите <span class="ui">Открыть настройки конфиденциальности</span> (или откройте <span class="ui">Системные настройки</span> › <span class="ui">Конфиденциальность и безопасность</span> › <span class="ui">Полный доступ к диску</span>), включите <b>Kripta</b>, затем закройте и снова откройте Kripta и повторите попытку. Если Kripta уже в списке, но ошибка остаётся, удалите её кнопкой <b>−</b> и добавьте снова (<code>/Applications/Kripta.app</code>). Накопитель не был изменён.</td></tr>
     </tbody>
   </table>
 </section>
@@ -428,6 +429,8 @@
   <h3>Mac: диски Time Machine</h3>
   <p>На Mac Kripta распознаёт диски резервного копирования Time Machine (в том числе зашифрованные) и <b>игнорирует</b> их: без запроса пароля, без антивирусной проверки и без режима только для чтения, поэтому резервное копирование начинается сразу. В списке шифрования диск помечен <span class="ui">Time Machine</span> и недоступен для выбора. На корпоративных компьютерах служба поддержки решает, игнорировать ли их всегда, только зашифрованные или обрабатывать как другие USB-диски.</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Диск Time Machine виден, но недоступен для выбора.</figcaption></figure>
+  <h3>Mac: полный доступ к диску (2.1.2)</h3>
+  <p>Последние версии macOS защищают диски даже от администраторов: чтобы читать и записывать данные непосредственно на флешку, Kripta нужен <b>полный доступ к диску</b>. Откройте <span class="ui">Системные настройки</span> › <span class="ui">Конфиденциальность и безопасность</span> › <span class="ui">Полный доступ к диску</span> и включите <b>Kripta</b>, затем закройте и снова откройте Kripta. Если разрешения нет, Kripta сообщит об этом при первой попытке с кнопкой <span class="ui">Открыть настройки конфиденциальности</span> — <b>до</b> отключения или изменения накопителя. После каждого обновления Kripta может потребоваться удалить её из списка кнопкой <b>−</b> и добавить снова. Разрешение действует и для VeraCrypt, когда его использует Kripta. На корпоративных Mac ИТ-отдел может выдать его всем рабочим местам профилем MDM (PPPC, служба <code>SystemPolicyAllFiles</code>, bundle <code>com.kripta.desktop</code>).</p>
 </section>
 
 <section class="chapter">
@@ -436,11 +439,11 @@
   <table>
     <thead><tr><th style="width:22%">Система</th><th style="width:38%">Пакет</th><th>Примечания</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>Содержит официальные MSI VeraCrypt (x64 и ARM64). Приложение запускается с правами администратора.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>Содержит VeraCrypt (сборки для FUSE-T и macFUSE) и FUSE-T, не требующий расширений ядра.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Содержит VeraCrypt для Ubuntu 22.04/24.04 и Debian 12/13; для других версий Kripta загружает проверенный пакет.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Содержит VeraCrypt для Fedora 44; установите также <code>exfatprogs</code>.</td></tr>
-      <tr><td>Другие дистрибутивы</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>Переносимый исполняемый файл.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>Содержит официальные MSI VeraCrypt (x64 и ARM64). Приложение запускается с правами администратора.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>Содержит VeraCrypt (сборки для FUSE-T и macFUSE) и FUSE-T, не требующий расширений ядра.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Содержит VeraCrypt для Ubuntu 22.04/24.04 и Debian 12/13; для других версий Kripta загружает проверенный пакет.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Содержит VeraCrypt для Fedora 44; установите также <code>exfatprogs</code>.</td></tr>
+      <tr><td>Другие дистрибутивы</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>Переносимый исполняемый файл.</td></tr>
     </tbody>
   </table>
   <h3>Подписанная конфигурация</h3>
@@ -557,8 +560,8 @@
   </ol>
   <p>Установка на рабочие станции (файл импортируется, затем удаляется):</p>
   <ul>
-    <li><b>Windows:</b> файл в той же папке, что и установщик, или в тихом режиме: <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\путь\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> файл в той же папке, что и <code>Kripta-2.1.1.pkg</code> (в том числе через MDM). Журнал: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> файл в той же папке, что и установщик, или в тихом режиме: <code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\путь\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> файл в той же папке, что и <code>Kripta-2.1.2.pkg</code> (в том числе через MDM). Журнал: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> или <code>--yes</code> в сценариях).</li>
     <li><b>Без файла при установке:</b> при первом запуске пользователь выбирает <span class="ui">Корпоративное</span> и указывает файл.</li>
   </ul>

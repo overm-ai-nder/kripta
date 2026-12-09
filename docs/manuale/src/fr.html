@@ -346,6 +346,7 @@
       <tr><td>Le système n'a pas détecté les nouvelles partitions</td><td>Débranchez puis rebranchez le lecteur.</td></tr>
       <tr><td>Le fichier de langue n'est pas un XML valide / élément non autorisé</td><td>Corrigez le fichier indiqué dans le message : seuls les éléments <code>&lt;string&gt;</code> avec du texte brut sont autorisés.</td></tr>
       <tr><td>La fenêtre de déverrouillage n'apparaît pas au branchement</td><td>Vérifiez que Kripta est en cours d'exécution (icône dans la barre) et utilisez <span class="ui">Déverrouiller</span> depuis la fenêtre principale.</td></tr>
+      <tr><td>macOS a refusé l’accès au lecteur (Mac)</td><td>Appuyez sur <span class="ui">Ouvrir les réglages de confidentialité</span> (ou ouvrez <span class="ui">Réglages Système</span> › <span class="ui">Confidentialité et sécurité</span> › <span class="ui">Accès complet au disque</span>), activez <b>Kripta</b>, puis quittez et rouvrez Kripta et réessayez. Si Kripta figure déjà dans la liste mais que l’erreur persiste, supprimez-le avec <b>−</b> et ajoutez-le de nouveau (<code>/Applications/Kripta.app</code>). Le lecteur n’a pas été modifié.</td></tr>
     </tbody>
   </table>
 </section>
@@ -430,6 +431,8 @@
   <h3>Mac : disques Time Machine</h3>
   <p>Sur Mac, Kripta reconnaît les disques de sauvegarde Time Machine (même chiffrés) et les <b>ignore</b> : pas de demande de mot de passe, pas d'analyse antivirus ni de lecture seule, les sauvegardes démarrent donc tout de suite. Dans la liste de chiffrement, le disque porte l'étiquette <span class="ui">Time Machine</span> et ne peut pas être sélectionné. Sur les ordinateurs d'entreprise, le Help Desk décide de les ignorer toujours, seulement s'ils sont chiffrés, ou de les traiter comme les autres lecteurs USB.</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Le disque Time Machine est visible mais ne peut pas être sélectionné.</figcaption></figure>
+  <h3>Mac : accès complet au disque (2.1.2)</h3>
+  <p>Les versions récentes de macOS protègent les disques même contre les administrateurs : pour lire et écrire directement sur une clé USB, Kripta a besoin de l’<b>accès complet au disque</b>. Ouvrez <span class="ui">Réglages Système</span> › <span class="ui">Confidentialité et sécurité</span> › <span class="ui">Accès complet au disque</span> et activez <b>Kripta</b>, puis quittez et rouvrez Kripta. S’il manque, Kripta le signale dès la première tentative avec le bouton <span class="ui">Ouvrir les réglages de confidentialité</span>, <b>avant</b> de démonter ou de modifier le lecteur. Après chaque mise à jour de Kripta, il peut être nécessaire de le supprimer de la liste avec <b>−</b> et de l’ajouter de nouveau. L’autorisation vaut aussi pour VeraCrypt quand Kripta l’utilise. Sur les Mac d’entreprise, l’IT peut l’accorder à tous les postes avec un profil MDM (PPPC, service <code>SystemPolicyAllFiles</code>, bundle <code>com.kripta.desktop</code>).</p>
 </section>
 
 <section class="chapter">
@@ -438,11 +441,11 @@
   <table>
     <thead><tr><th style="width:22%">Système</th><th style="width:38%">Paquet</th><th>Remarques</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
-      <tr><td>Autres distributions</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
+      <tr><td>Autres distributions</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
     </tbody>
   </table>
   <h3>Configuration signée</h3>
@@ -559,8 +562,8 @@
   </ol>
   <p>Installation sur les postes (le fichier est importé puis supprimé) :</p>
   <ul>
-    <li><b>Windows :</b> fichier dans le même dossier que l'installateur, ou en mode silencieux : <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\chemin\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS :</b> fichier dans le même dossier que <code>Kripta-2.1.1.pkg</code> (aussi via MDM). Journal : <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows :</b> fichier dans le même dossier que l'installateur, ou en mode silencieux : <code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\chemin\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS :</b> fichier dans le même dossier que <code>Kripta-2.1.2.pkg</code> (aussi via MDM). Journal : <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux :</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> ou <code>--yes</code> dans les scripts).</li>
     <li><b>Sans fichier à l'installation :</b> au premier lancement, l'utilisateur choisit <span class="ui">Entreprise</span> et indique le fichier.</li>
   </ul>

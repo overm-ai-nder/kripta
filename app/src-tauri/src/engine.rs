@@ -489,6 +489,7 @@ fn encrypt(path: &str, password: &str, emit: Emit) -> Result<KeyEscrowResult> {
     let _writes = crate::protect::allow_kripta_writes();
 
     progress(emit, "prepare", 1.0, m!("prog.prepare"));
+    crate::rawio::check_access(&t.path)?;
     unmount_all(&t)?;
 
     {

@@ -420,6 +420,8 @@
   <string id="err.tool_failed">{1} 失败：{2}</string>
   <string id="err.device_not_found">未找到设备 {1} 或不允许使用（系统磁盘？）。</string>
   <string id="err.open_device">无法打开 {1}。</string>
+  <string id="err.macos_disk_access">macOS 拒绝访问 {1}。请打开 系统设置 → 隐私与安全性 → 完全磁盘访问权限，开启 Kripta（如果已在列表中，请用“−”移除，并在每次更新后重新添加），然后退出并重新打开 Kripta 再试一次。该驱动器未被修改。</string>
+  <string id="err.macos_disk_access_open">打开隐私设置</string>
   <string id="err.lock_volume_busy">无法锁定卷：请关闭正在使用该驱动器的窗口和程序后重试。</string>
   <string id="err.vc_start">无法启动 VeraCrypt。</string>
   <string id="err.no_drive_letter">没有可用的驱动器号。</string>

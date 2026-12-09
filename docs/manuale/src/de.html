@@ -345,6 +345,7 @@
       <tr><td>Das System hat die neuen Partitionen nicht erkannt</td><td>Trennen Sie das Laufwerk und schließen Sie es wieder an.</td></tr>
       <tr><td>Die Sprachdatei ist kein gültiges XML / Element nicht erlaubt</td><td>Korrigieren Sie die genannte Datei: Erlaubt sind nur <code>&lt;string&gt;</code>-Elemente mit reinem Text.</td></tr>
       <tr><td>Das Entsperrfenster erscheint beim Anschließen nicht</td><td>Prüfen Sie, ob Kripta läuft (Symbol in der Leiste), und verwenden Sie <span class="ui">Entsperren</span> im Hauptfenster.</td></tr>
+      <tr><td>macOS hat den Zugriff auf das Laufwerk verweigert (Mac)</td><td>Drücke <span class="ui">Datenschutz-Einstellungen öffnen</span> (oder öffne <span class="ui">Systemeinstellungen</span> › <span class="ui">Datenschutz &amp; Sicherheit</span> › <span class="ui">Festplattenvollzugriff</span>), aktiviere <b>Kripta</b>, beende Kripta, öffne es erneut und versuche es noch einmal. Ist Kripta schon aufgeführt und der Fehler bleibt, entferne es mit <b>−</b> und füge es erneut hinzu (<code>/Programme/Kripta.app</code>). Das Laufwerk wurde nicht verändert.</td></tr>
     </tbody>
   </table>
 </section>
@@ -429,6 +430,8 @@
   <h3>Mac: Time-Machine-Volumes</h3>
   <p>Auf dem Mac erkennt Kripta Time-Machine-Backup-Volumes (auch verschlüsselte) und <b>ignoriert</b> sie: keine Passwortabfrage, keine Virenprüfung und kein Nur-Lese-Modus, sodass Backups sofort starten. In der Verschlüsselungsliste trägt das Volume die Kennzeichnung <span class="ui">Time Machine</span> und ist nicht auswählbar. Auf Firmencomputern entscheidet der Helpdesk, ob sie immer, nur wenn verschlüsselt oder gar nicht ignoriert werden (dann wie andere USB-Laufwerke).</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Das Time-Machine-Volume ist sichtbar, aber nicht auswählbar.</figcaption></figure>
+  <h3>Mac: Festplattenvollzugriff (2.1.2)</h3>
+  <p>Aktuelle macOS-Versionen schützen Datenträger auch vor Administratoren: Um direkt auf einen USB-Stick zu lesen und zu schreiben, braucht Kripta den <b>Festplattenvollzugriff</b>. Öffne <span class="ui">Systemeinstellungen</span> › <span class="ui">Datenschutz &amp; Sicherheit</span> › <span class="ui">Festplattenvollzugriff</span> und aktiviere <b>Kripta</b>, beende Kripta und öffne es erneut. Fehlt die Berechtigung, meldet Kripta das beim ersten Versuch mit der Schaltfläche <span class="ui">Datenschutz-Einstellungen öffnen</span>, <b>bevor</b> das Laufwerk ausgehängt oder verändert wird. Nach jedem Kripta-Update kann es nötig sein, Kripta mit <b>−</b> aus der Liste zu entfernen und erneut hinzuzufügen. Die Berechtigung gilt auch für VeraCrypt, wenn Kripta es verwendet. Auf Firmen-Macs kann die IT sie allen Arbeitsplätzen per MDM-Profil erteilen (PPPC, Dienst <code>SystemPolicyAllFiles</code>, Bundle <code>com.kripta.desktop</code>).</p>
 </section>
 
 <section class="chapter">
@@ -437,11 +440,11 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
@@ -558,8 +561,8 @@
   </ol>
   <p>Installation auf den Arbeitsplätzen (die Datei wird importiert und anschließend gelöscht):</p>
   <ul>
-    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.1.1.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.1.2.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> oder <code>--yes</code> in Skripten).</li>
     <li><b>Ohne Datei bei der Installation:</b> Beim ersten Start wählt der Benutzer <span class="ui">Unternehmen</span> und gibt die Datei an.</li>
   </ul>

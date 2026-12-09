@@ -420,6 +420,8 @@
   <string id="err.tool_failed">{1} ha fallado: {2}</string>
   <string id="err.device_not_found">Dispositivo {1} no encontrado o no permitido (¿disco del sistema?).</string>
   <string id="err.open_device">No se puede abrir {1}.</string>
+  <string id="err.macos_disk_access">macOS ha denegado el acceso a {1}. Abre Ajustes del Sistema → Privacidad y seguridad → Acceso total al disco, activa Kripta (si ya aparece, elimínalo con «−» y vuelve a añadirlo después de cada actualización), cierra y vuelve a abrir Kripta e inténtalo de nuevo. La unidad no se ha modificado.</string>
+  <string id="err.macos_disk_access_open">Abrir ajustes de privacidad</string>
   <string id="err.lock_volume_busy">No se puede bloquear el volumen: cierra las ventanas y programas que usan la unidad y vuelve a intentarlo.</string>
   <string id="err.vc_start">No se puede iniciar VeraCrypt.</string>
   <string id="err.no_drive_letter">No hay ninguna letra de unidad libre.</string>

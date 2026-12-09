@@ -420,6 +420,8 @@
   <string id="err.tool_failed">فشل {1}: {2}</string>
   <string id="err.device_not_found">الجهاز {1} غير موجود أو غير مسموح به (قرص النظام؟).</string>
   <string id="err.open_device">تعذّر فتح {1}.</string>
+  <string id="err.macos_disk_access">رفض macOS الوصول إلى {1}. افتح إعدادات النظام ← الخصوصية والأمن ← الوصول الكامل إلى القرص، وفعّل Kripta (إذا كان مدرجًا بالفعل فاحذفه بالزر «−» ثم أضفه من جديد بعد كل تحديث)، ثم أغلق Kripta وأعد فتحه وحاول مرة أخرى. لم يتم تغيير الوحدة.</string>
+  <string id="err.macos_disk_access_open">فتح إعدادات الخصوصية</string>
   <string id="err.lock_volume_busy">تعذّر قفل المجلد: أغلق النوافذ والبرامج التي تستخدم المحرك وأعد المحاولة.</string>
   <string id="err.vc_start">تعذّر تشغيل VeraCrypt.</string>
   <string id="err.no_drive_letter">لا يوجد حرف محرك أقراص متاح.</string>

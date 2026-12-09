@@ -64,7 +64,7 @@ fn main() {
     #[cfg(unix)]
     {
         if args.get(1).map(String::as_str) == Some("--helper-connect") && args.len() >= 4 {
-            if let Err(e) = helper::unix::helper_connect(&args[2], &args[3]) {
+            if let Err(e) = helper::unix::helper_connect(&args[2], &args[3], args.get(4).map(String::as_str) == Some("--disclaimed")) {
                 eprintln!("{e:#}");
                 std::process::exit(1);
             }
@@ -281,6 +281,7 @@ fn run_gui(start_hidden: bool) {
             commands::qr_svg,
             commands::retry_pending,
             commands::open_path,
+            commands::open_disk_access_settings,
             commands::partition_options,
             commands::partition,
             commands::get_settings,

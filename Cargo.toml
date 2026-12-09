@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/kripta-core", "crates/kripta-escrow", "app/src-tauri"]
 
 [workspace.package]
-version = "2.1.1"
+version = "2.1.2"
 edition = "2021"
 license = "PolyForm-Strict-1.0.0"
 authors = ["Kripta"]

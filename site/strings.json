@@ -59,7 +59,7 @@
       ]
     ],
     "download_title": "Download",
-    "download_hint": "I pacchetti per postazione includono già gli installer ufficiali di VeraCrypt (e FUSE-T per macOS).",
+    "download_hint": "I pacchetti per postazione includono già gli installer ufficiali di VeraCrypt (e FUSE-T per macOS). Sul Mac, dopo l'installazione o un aggiornamento, attiva Kripta in Impostazioni di Sistema › Privacy e sicurezza › Accesso completo al disco.",
     "col_system": "Sistema",
     "col_file": "File",
     "col_size": "Dimensione",
@@ -166,7 +166,7 @@
       ]
     ],
     "download_title": "Download",
-    "download_hint": "Workstation packages already include the official VeraCrypt installers (and FUSE-T for macOS).",
+    "download_hint": "Workstation packages already include the official VeraCrypt installers (and FUSE-T for macOS). On the Mac, after installing or updating, turn on Kripta in System Settings › Privacy & Security › Full Disk Access.",
     "col_system": "System",
     "col_file": "File",
     "col_size": "Size",
@@ -273,7 +273,7 @@
       ]
     ],
     "download_title": "Téléchargement",
-    "download_hint": "Les paquets pour postes de travail incluent déjà les programmes d'installation officiels de VeraCrypt (et FUSE-T pour macOS).",
+    "download_hint": "Les paquets pour postes de travail incluent déjà les programmes d'installation officiels de VeraCrypt (et FUSE-T pour macOS). Sur Mac, après l’installation ou une mise à jour, activez Kripta dans Réglages Système › Confidentialité et sécurité › Accès complet au disque.",
     "col_system": "Système",
     "col_file": "Fichier",
     "col_size": "Taille",
@@ -380,7 +380,7 @@
       ]
     ],
     "download_title": "Descargas",
-    "download_hint": "Los paquetes para puestos de trabajo ya incluyen los instaladores oficiales de VeraCrypt (y FUSE-T para macOS).",
+    "download_hint": "Los paquetes para puestos de trabajo ya incluyen los instaladores oficiales de VeraCrypt (y FUSE-T para macOS). En el Mac, después de instalar o actualizar, activa Kripta en Ajustes del Sistema › Privacidad y seguridad › Acceso total al disco.",
     "col_system": "Sistema",
     "col_file": "Archivo",
     "col_size": "Tamaño",
@@ -487,7 +487,7 @@
       ]
     ],
     "download_title": "Download",
-    "download_hint": "Die Arbeitsplatzpakete enthalten bereits die offiziellen VeraCrypt-Installationsprogramme (und FUSE-T für macOS).",
+    "download_hint": "Die Arbeitsplatzpakete enthalten bereits die offiziellen VeraCrypt-Installationsprogramme (und FUSE-T für macOS). Auf dem Mac nach der Installation oder einem Update Kripta unter Systemeinstellungen › Datenschutz & Sicherheit › Festplattenvollzugriff aktivieren.",
     "col_system": "System",
     "col_file": "Datei",
     "col_size": "Größe",
@@ -594,7 +594,7 @@
       ]
     ],
     "download_title": "Загрузки",
-    "download_hint": "Пакеты для рабочих станций уже содержат официальные установщики VeraCrypt (и FUSE-T для macOS).",
+    "download_hint": "Пакеты для рабочих станций уже содержат официальные установщики VeraCrypt (и FUSE-T для macOS). На Mac после установки или обновления включите Kripta в разделе Системные настройки › Конфиденциальность и безопасность › Полный доступ к диску.",
     "col_system": "Система",
     "col_file": "Файл",
     "col_size": "Размер",
@@ -701,7 +701,7 @@
       ]
     ],
     "download_title": "التنزيل",
-    "download_hint": "تتضمن حزم محطات العمل مسبقًا المثبّتات الرسمية لـ VeraCrypt (وFUSE-T لنظام macOS).",
+    "download_hint": "تتضمن حزم محطات العمل مسبقًا المثبّتات الرسمية لـ VeraCrypt (وFUSE-T لنظام macOS). على Mac، بعد التثبيت أو التحديث، فعّل Kripta في إعدادات النظام › الخصوصية والأمن › الوصول الكامل إلى القرص.",
     "col_system": "النظام",
     "col_file": "الملف",
     "col_size": "الحجم",
@@ -808,7 +808,7 @@
       ]
     ],
     "download_title": "下载",
-    "download_hint": "工作站安装包已包含 VeraCrypt 官方安装程序（macOS 版还包含 FUSE-T）。",
+    "download_hint": "工作站安装包已包含 VeraCrypt 官方安装程序（macOS 版还包含 FUSE-T）。 在 Mac 上，安装或更新后，请在 系统设置 › 隐私与安全性 › 完全磁盘访问权限 中开启 Kripta。",
     "col_system": "系统",
     "col_file": "文件",
     "col_size": "大小",
@@ -915,7 +915,7 @@
       ]
     ],
     "download_title": "ダウンロード",
-    "download_hint": "端末用パッケージには VeraCrypt の公式インストーラー（macOS 用は FUSE-T も）が同梱されています。",
+    "download_hint": "端末用パッケージには VeraCrypt の公式インストーラー（macOS 用は FUSE-T も）が同梱されています。 Mac では、インストールまたはアップデートの後、システム設定 › プライバシーとセキュリティ › フルディスクアクセス で Kripta をオンにしてください。",
     "col_system": "システム",
     "col_file": "ファイル",
     "col_size": "サイズ",

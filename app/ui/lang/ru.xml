@@ -420,6 +420,8 @@
   <string id="err.tool_failed">Ошибка {1}: {2}</string>
   <string id="err.device_not_found">Устройство {1} не найдено или не разрешено (системный диск?).</string>
   <string id="err.open_device">Не удаётся открыть {1}.</string>
+  <string id="err.macos_disk_access">macOS запретила доступ к {1}. Откройте Системные настройки → Конфиденциальность и безопасность → Полный доступ к диску, включите Kripta (если она уже в списке, удалите её кнопкой «−» и добавьте снова после каждого обновления), затем закройте и снова откройте Kripta и повторите попытку. Накопитель не был изменён.</string>
+  <string id="err.macos_disk_access_open">Открыть настройки конфиденциальности</string>
   <string id="err.lock_volume_busy">Не удаётся заблокировать том: закройте окна и программы, использующие диск, и повторите попытку.</string>
   <string id="err.vc_start">Не удаётся запустить VeraCrypt.</string>
   <string id="err.no_drive_letter">Нет свободной буквы диска.</string>

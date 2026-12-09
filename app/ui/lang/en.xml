@@ -420,6 +420,8 @@
   <string id="err.tool_failed">{1} failed: {2}</string>
   <string id="err.device_not_found">Device {1} not found or not allowed (system disk?).</string>
   <string id="err.open_device">Cannot open {1}.</string>
+  <string id="err.macos_disk_access">macOS denied access to {1}. Open System Settings → Privacy &amp; Security → Full Disk Access, turn on Kripta (if it is already listed, remove it with “−” and add it again after every update), then quit and reopen Kripta and try again. The drive has not been changed.</string>
+  <string id="err.macos_disk_access_open">Open Privacy Settings</string>
   <string id="err.lock_volume_busy">Cannot lock the volume: close the windows and programs using the drive and try again.</string>
   <string id="err.vc_start">Cannot start VeraCrypt.</string>
   <string id="err.no_drive_letter">No free drive letter.</string>

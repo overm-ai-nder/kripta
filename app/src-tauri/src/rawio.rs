@@ -1,7 +1,7 @@
 //! Accesso diretto (raw) ai dispositivi a blocchi, con I/O allineato a 4 KiB
 //! (compatibile con dischi a settori da 512 e 4096 byte).
 
-use anyhow::{bail, Context, Result};
+use anyhow::{bail, Result};
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
 
@@ -31,6 +31,12 @@ fn os_path(path: &str) -> String {
     path.to_string()
 }
 
+/// Verifica, senza modificare nulla, che il dispositivo si possa aprire: va chiamata prima di
+/// smontare o cancellare, così un permesso mancante non lascia l'unità smontata per niente.
+pub fn check_access(path: &str) -> Result<()> {
+    RawDevice::open(path, false).map(|_| ())
+}
+
 impl RawDevice {
     pub fn open(path: &str, write: bool) -> Result<Self> {
         let p = os_path(path);
@@ -42,7 +48,13 @@ impl RawDevice {
             use windows_sys::Win32::Storage::FileSystem::{FILE_SHARE_READ, FILE_SHARE_WRITE};
             opts.share_mode(FILE_SHARE_READ | FILE_SHARE_WRITE);
         }
-        let file = opts.open(&p).with_context(|| m!("err.open_device", p))?;
+        let file = match opts.open(&p) {
+            Ok(f) => f,
+            // macOS: accesso ai dischi negato dalla protezione della privacy (TCC), anche a root.
+            #[cfg(target_os = "macos")]
+            Err(e) if e.raw_os_error() == Some(libc::EPERM) => bail!(m!("err.macos_disk_access", p)),
+            Err(e) => return Err(anyhow::Error::new(e).context(m!("err.open_device", p))),
+        };
         #[allow(unused_mut)]
         let mut dev = RawDevice {
             file,

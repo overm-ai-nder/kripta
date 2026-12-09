@@ -345,6 +345,7 @@
       <tr><td>The system did not detect the new partitions</td><td>Disconnect and reconnect the drive.</td></tr>
       <tr><td>The language file is not valid XML / element not allowed</td><td>Fix the file indicated in the message: only <code>&lt;string&gt;</code> elements with plain text are allowed.</td></tr>
       <tr><td>The unlock window does not appear when inserting the drive</td><td>Check that Kripta is running (icon in the bar) and use <span class="ui">Unlock</span> in the main window.</td></tr>
+      <tr><td>macOS denied access to the drive (Mac)</td><td>Press <span class="ui">Open Privacy Settings</span> (or open <span class="ui">System Settings</span> › <span class="ui">Privacy &amp; Security</span> › <span class="ui">Full Disk Access</span>), turn on <b>Kripta</b>, then quit and reopen Kripta and try again. If Kripta is already listed but the error persists, remove it with <b>−</b> and add it again (<code>/Applications/Kripta.app</code>). The drive has not been changed.</td></tr>
     </tbody>
   </table>
 </section>
@@ -429,6 +430,8 @@
   <h3>Mac: Time Machine disks</h3>
   <p>On the Mac, Kripta recognizes Time Machine backup disks (encrypted ones too) and <b>ignores</b> them: no password prompt, no antivirus check and no read-only mode, so backups start right away. In the encryption list the disk is labelled <span class="ui">Time Machine</span> and cannot be selected. On company computers the Help Desk decides whether to always ignore them, only when encrypted, or to treat them like other USB drives.</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>The Time Machine disk is visible but cannot be selected.</figcaption></figure>
+  <h3>Mac: Full Disk Access (2.1.2)</h3>
+  <p>Recent versions of macOS protect disks even from administrators: to read and write directly to a USB drive Kripta needs <b>Full Disk Access</b>. Open <span class="ui">System Settings</span> › <span class="ui">Privacy &amp; Security</span> › <span class="ui">Full Disk Access</span> and turn on <b>Kripta</b>, then quit and reopen Kripta. If it is missing, Kripta tells you on the first attempt with the <span class="ui">Open Privacy Settings</span> button, <b>before</b> unmounting or changing the drive. After each Kripta update you may need to remove it from the list with <b>−</b> and add it again. The permission also covers VeraCrypt when Kripta uses it. On company Macs IT can grant it to all workstations with an MDM profile (PPPC, service <code>SystemPolicyAllFiles</code>, bundle <code>com.kripta.desktop</code>).</p>
 </section>
 
 <section class="chapter">
@@ -437,11 +440,11 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Package</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
-      <tr><td>Other distributions</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>Portable executable.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
+      <tr><td>Other distributions</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>Portable executable.</td></tr>
     </tbody>
   </table>
   <h3>Signed configuration</h3>
@@ -558,8 +561,8 @@
   </ol>
   <p>Installation on the workstations (the file is imported and then deleted):</p>
   <ul>
-    <li><b>Windows:</b> file in the same folder as the installer, or silently: <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> file in the same folder as <code>Kripta-2.1.1.pkg</code> (also via MDM). Log: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> file in the same folder as the installer, or silently: <code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> file in the same folder as <code>Kripta-2.1.2.pkg</code> (also via MDM). Log: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> or <code>--yes</code> in scripts).</li>
     <li><b>No file at installation:</b> at first launch the user chooses <span class="ui">Company</span> and selects the file.</li>
   </ul>

@@ -393,6 +393,21 @@ pub fn open_path(path: String) -> CmdResult<()> {
     r.map(|_| ()).map_err(e)
 }
 
+/// macOS: apre Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco.
+#[tauri::command]
+pub fn open_disk_access_settings() -> CmdResult<()> {
+    #[cfg(target_os = "macos")]
+    {
+        crate::util::command("open")
+            .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")
+            .spawn()
+            .map(|_| ())
+            .map_err(e)
+    }
+    #[cfg(not(target_os = "macos"))]
+    Ok(())
+}
+
 #[tauri::command]
 pub fn partition_options() -> crate::partition::Options {
     crate::partition::options()

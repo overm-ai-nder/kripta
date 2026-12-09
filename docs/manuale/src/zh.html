@@ -328,6 +328,7 @@
       <tr><td>系统未检测到新分区</td><td>断开并重新连接驱动器。</td></tr>
       <tr><td>语言文件不是有效的 XML / 包含不允许的元素</td><td>修正提示中指出的文件：只允许包含纯文本的 <code>&lt;string&gt;</code> 元素。</td></tr>
       <tr><td>插入驱动器时没有出现解锁窗口</td><td>确认 Kripta 正在运行（任务栏中有图标），然后在主窗口中使用<span class="ui">解锁</span>。</td></tr>
+      <tr><td>macOS 拒绝访问驱动器（Mac）</td><td>按 <span class="ui">打开隐私设置</span>（或打开 <span class="ui">系统设置</span> › <span class="ui">隐私与安全性</span> › <span class="ui">完全磁盘访问权限</span>），开启 <b>Kripta</b>，然后退出并重新打开 Kripta 再试一次。如果 Kripta 已在列表中但错误仍然存在，请用 <b>−</b> 将其移除后重新添加（<code>/应用程序/Kripta.app</code>）。该驱动器未被修改。</td></tr>
     </tbody>
   </table>
 </section>
@@ -412,6 +413,8 @@
   <h3>Mac：时间机器磁盘</h3>
   <p>在 Mac 上，Kripta 会识别时间机器备份磁盘（包括已加密的）并<b>忽略</b>它们：不要求密码、不进行病毒扫描、不设为只读，因此备份会立即开始。在加密列表中，该磁盘带有 <span class="ui">时间机器</span> 标签且无法选择。在公司计算机上，由 Help Desk 决定始终忽略、仅在加密时忽略，或像其他 USB 驱动器一样处理。</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>时间机器磁盘可见但无法选择。</figcaption></figure>
+  <h3>Mac：完全磁盘访问权限（2.1.2）</h3>
+  <p>较新版本的 macOS 即使对管理员也会保护磁盘：要直接读写 U 盘，Kripta 需要<b>完全磁盘访问权限</b>。打开 <span class="ui">系统设置</span> › <span class="ui">隐私与安全性</span> › <span class="ui">完全磁盘访问权限</span> 并开启 <b>Kripta</b>，然后退出并重新打开 Kripta。如果缺少此权限，Kripta 会在第一次尝试时、在卸载或修改驱动器<b>之前</b>，通过 <span class="ui">打开隐私设置</span> 按钮提示你。每次更新 Kripta 后，可能需要用 <b>−</b> 将其从列表中移除并重新添加。Kripta 使用 VeraCrypt 时，该权限同样适用。在公司的 Mac 上，IT 部门可以通过 MDM 描述文件（PPPC，服务 <code>SystemPolicyAllFiles</code>，bundle <code>com.kripta.desktop</code>）为所有工作站授予此权限。</p>
 </section>
 
 <section class="chapter">
@@ -420,11 +423,11 @@
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>
@@ -539,8 +542,8 @@
   </ol>
   <p>在工作站上安装（文件导入后即被删除）：</p>
   <ul>
-    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b>将文件放在 <code>Kripta-2.1.1.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b>将文件放在 <code>Kripta-2.1.2.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（脚本中使用 <code>--fingerprint "…"</code> 或 <code>--yes</code>）。</li>
     <li><b>安装时没有文件：</b>首次启动时用户选择<span class="ui">公司</span>并指定文件。</li>
   </ul>

@@ -6,6 +6,16 @@ const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const errText = (e) => tm(String(e));
+/* Mostra un errore; se macOS ha negato l'accesso al disco aggiunge il pulsante per le Impostazioni. */
+function setErr(box, e) {
+  box.textContent = errText(e);
+  if (String(e).includes('⟦err.macos_disk_access')) {
+    const b = el('button', 'btn ghost small', t('err.macos_disk_access_open'));
+    b.type = 'button'; b.style.marginInlineStart = '8px';
+    b.onclick = () => invoke('open_disk_access_settings').catch(() => {});
+    box.append(' ', b);
+  }
+}
 
 const fmtSize = (b) => {
   if (!b) return '—';
@@ -286,7 +296,7 @@ async function runEncryption() {
     showEncryptDone(res);
   } catch (e) {
     $('run-box').classList.add('hidden'); $('fail-box').classList.remove('hidden');
-    $('fail-text').textContent = errText(e);
+    setErr($('fail-text'), e);
   } finally {
     $('pw1').value = ''; $('pw2').value = '';
     refreshStatus(); refreshDevices();
@@ -336,7 +346,7 @@ async function tryUnlock(tg) {
     } catch (e) {
       const msg = String(e);
       openUnlock(tg);
-      if (!msg.includes('err.auto_unlock_unavailable')) $('unlock-err').textContent = errText(e);
+      if (!msg.includes('err.auto_unlock_unavailable')) setErr($('unlock-err'), e);
       return;
     }
   }
@@ -371,7 +381,7 @@ $('form-unlock').addEventListener('submit', async (ev) => {
     $('dlg-unlock').close(); refreshDevices();
     if (r.readonly) alert(t('unlock.readonly'));
   } catch (e) {
-    $('unlock-err').textContent = errText(e);
+    setErr($('unlock-err'), e);
     if (String(e).includes('err.keyfile_needed') && $('unlock-kf-row').classList.contains('hidden')) {
       $('unlock-kf-row').classList.remove('hidden'); $('unlock-err').textContent = '';
     } else if (String(e).includes('err.keyfile_invalid')) $('unlock-kf-row').classList.remove('hidden');
@@ -396,7 +406,7 @@ $('unlock-fido-go').onclick = async () => {
     if (r.readonly) readonlyUnlocked.add(dlgTarget.path); else readonlyUnlocked.delete(dlgTarget.path);
     $('dlg-unlock').close(); refreshDevices();
     if (r.readonly) alert(t('unlock.readonly'));
-  } catch (e) { $('unlock-err').textContent = errText(e); fidoStatusEl.textContent = ''; }
+  } catch (e) { setErr($('unlock-err'), e); fidoStatusEl.textContent = ''; }
   finally { $('unlock-pin').value = ''; b.disabled = false; $('unlock-go').disabled = false; fidoStatusEl = null; }
 };
 
@@ -423,7 +433,7 @@ async function fidoCheckDevice() {
 async function fidoRefresh() {
   const list = $('fido-list'); list.replaceChildren();
   let r;
-  try { r = await invoke('probe', { target: dlgTarget.path }); } catch (e) { $('fido-err').textContent = errText(e); return; }
+  try { r = await invoke('probe', { target: dlgTarget.path }); } catch (e) { setErr($('fido-err'), e); return; }
   if (!r.kripta) { $('fido-err').textContent = t('rec.not_kripta'); return; }
   $('fido-policy').classList.toggle('hidden', !!r.fido_allowed);
   $('fido-add').classList.toggle('hidden', !r.fido_allowed || r.auto_unlock);
@@ -441,7 +451,7 @@ async function fidoRefresh() {
       if (!confirm(t('fido.remove_confirm', k.label || k.id))) return;
       rm.disabled = true; $('fido-err').textContent = ''; $('fido-ok').textContent = '';
       try { await invoke('fido_remove', { target: dlgTarget.path, id: k.id }); $('fido-ok').textContent = t('fido.removed'); }
-      catch (e) { $('fido-err').textContent = errText(e); }
+      catch (e) { setErr($('fido-err'), e); }
       fidoRefresh();
     };
     row.append(info, rm);
@@ -473,7 +483,7 @@ $('form-fido').addEventListener('submit', async (ev) => {
     $('fido-ok').textContent = t('fido.added', r.label);
     ['fido-pw', 'fido-pin', 'fido-label'].forEach((i) => { $(i).value = ''; });
   } catch (e) {
-    $('fido-err').textContent = errText(e);
+    setErr($('fido-err'), e);
     if (String(e).includes('err.keyfile_needed')) $('fido-kf-row').classList.remove('hidden');
   } finally { fidoStatusEl.textContent = ''; fidoStatusEl = null; $('fido-go').disabled = false; }
   fidoRefresh();
@@ -502,7 +512,7 @@ function setRecAuto(on) {
 }
 $('rec-probe').onclick = async () => {
   try { const r = await invoke('probe', { target: dlgTarget.path }); $('rec-id').textContent = r.kripta ? r.volume_id : t('rec.not_kripta'); }
-  catch (e) { $('rec-err').textContent = errText(e); }
+  catch (e) { setErr($('rec-err'), e); }
 };
 $('rec-key').addEventListener('input', (e) => {
   const d = e.target.value.replace(/\D/g, '').slice(0, 48);
@@ -531,7 +541,7 @@ $('form-recover').addEventListener('submit', async (ev) => {
     }
     if (r.fido_cleared) $('rec-ok').textContent += ' ' + t('chg.fido_cleared', r.fido_cleared);
     if (r.keyfile && r.personal) $('rec-newkey').append(keyfileBox(r.volume_id));
-  } catch (e) { $('rec-err').textContent = errText(e); $('rec-go').disabled = false; }
+  } catch (e) { setErr($('rec-err'), e); $('rec-go').disabled = false; }
   refreshStatus();
 });
 
@@ -553,7 +563,7 @@ $('form-change').addEventListener('submit', async (ev) => {
     const r = await invoke('change_password', { target: dlgTarget.path, oldPassword: $('chg-old').value, newPassword: p1 });
     $('chg-ok').textContent = t('chg.ok') + (r && r.fido_cleared ? ' ' + t('chg.fido_cleared', r.fido_cleared) : '');
     ['chg-old', 'chg-pw1', 'chg-pw2'].forEach((i) => { $(i).value = ''; });
-  } catch (e) { $('chg-err').textContent = errText(e); $('chg-go').disabled = false; }
+  } catch (e) { setErr($('chg-err'), e); $('chg-go').disabled = false; }
 });
 
 document.querySelectorAll('[data-close]').forEach((b) => { b.addEventListener('click', () => b.closest('dialog').close()); });

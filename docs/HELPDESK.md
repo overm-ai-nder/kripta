@@ -124,8 +124,8 @@ Il file `.kripta-config` viene importato durante l'installazione e poi **cancell
 
 * **Windows:** mettere il file nella stessa cartella dell'installer e avviarlo, oppure scegliere il file quando l'installer lo chiede.
   L'installer mostra organizzazione, server e impronta del firmatario da confermare. Installazione silenziosa:
-  `Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
-* **macOS:** mettere il file nella stessa cartella di `Kripta-2.1.1.pkg` (anche via MDM) e installare il pacchetto.
+  `Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
+* **macOS:** mettere il file nella stessa cartella di `Kripta-2.1.2.pkg` (anche via MDM) e installare il pacchetto.
   Registro: `/Library/Logs/Kripta/install.log`.
 * **Linux:** installare il pacchetto, poi `sudo kripta setup --role client --mode enterprise --config acme.kripta-config`
   (chiede conferma dell'impronta; `--fingerprint "…"` o `--yes` per gli script).

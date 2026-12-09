@@ -420,6 +420,8 @@
   <string id="err.tool_failed">{1} fehlgeschlagen: {2}</string>
   <string id="err.device_not_found">Gerät {1} nicht gefunden oder nicht zulässig (Systemlaufwerk?).</string>
   <string id="err.open_device">{1} kann nicht geöffnet werden.</string>
+  <string id="err.macos_disk_access">macOS hat den Zugriff auf {1} verweigert. Öffne Systemeinstellungen → Datenschutz &amp; Sicherheit → Festplattenvollzugriff, aktiviere Kripta (falls es schon aufgeführt ist, entferne es mit „−“ und füge es nach jedem Update erneut hinzu), beende Kripta, öffne es erneut und versuche es noch einmal. Das Laufwerk wurde nicht verändert.</string>
+  <string id="err.macos_disk_access_open">Datenschutz-Einstellungen öffnen</string>
   <string id="err.lock_volume_busy">Das Volume kann nicht gesperrt werden: Schließen Sie die Fenster und Programme, die das Laufwerk verwenden, und versuchen Sie es erneut.</string>
   <string id="err.vc_start">VeraCrypt kann nicht gestartet werden.</string>
   <string id="err.no_drive_letter">Kein freier Laufwerksbuchstabe.</string>

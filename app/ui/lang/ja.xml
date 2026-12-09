@@ -420,6 +420,8 @@
   <string id="err.tool_failed">{1} に失敗しました：{2}</string>
   <string id="err.device_not_found">デバイス {1} が見つからないか、許可されていません（システムディスク？）。</string>
   <string id="err.open_device">{1} を開けません。</string>
+  <string id="err.macos_disk_access">macOS が {1} へのアクセスを拒否しました。システム設定 → プライバシーとセキュリティ → フルディスクアクセス を開き、Kripta をオンにしてください（すでに一覧にある場合は「−」で削除し、アップデートのたびに追加し直してください）。その後 Kripta を終了して再度開き、もう一度お試しください。ドライブは変更されていません。</string>
+  <string id="err.macos_disk_access_open">プライバシー設定を開く</string>
   <string id="err.lock_volume_busy">ボリュームをロックできません。ドライブを使用しているウィンドウやプログラムを閉じてから再試行してください。</string>
   <string id="err.vc_start">VeraCrypt を起動できません。</string>
   <string id="err.no_drive_letter">空いているドライブ文字がありません。</string>

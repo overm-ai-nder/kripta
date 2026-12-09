@@ -344,6 +344,7 @@
       <tr><td>لم يكتشف النظام الأقسام الجديدة</td><td>افصل المحرك ثم صِله مجددًا.</td></tr>
       <tr><td>ملف اللغة ليس XML صالحًا / عنصر غير مسموح</td><td>صحّح الملف المذكور في الرسالة: يُسمح فقط بعناصر <code>&lt;string&gt;</code> ذات نص عادي.</td></tr>
       <tr><td>لا تظهر نافذة فتح القفل عند الوصل</td><td>تحقق من أن Kripta يعمل (الأيقونة في الشريط) واستخدم <span class="ui">فتح القفل</span> من النافذة الرئيسية.</td></tr>
+      <tr><td>رفض macOS الوصول إلى الوحدة (Mac)</td><td>اضغط <span class="ui">فتح إعدادات الخصوصية</span> (أو افتح <span class="ui">إعدادات النظام</span> › <span class="ui">الخصوصية والأمن</span> › <span class="ui">الوصول الكامل إلى القرص</span>)، وفعّل <b>Kripta</b>، ثم أغلق Kripta وأعد فتحه وحاول مرة أخرى. إذا كان Kripta مدرجًا بالفعل واستمر الخطأ، فاحذفه بالزر <b>−</b> وأضفه من جديد (<code>/Applications/Kripta.app</code>). لم يتم تغيير الوحدة.</td></tr>
     </tbody>
   </table>
 </section>
@@ -428,6 +429,8 @@
   <h3>Mac: أقراص Time Machine</h3>
   <p>على Mac يتعرف Kripta على أقراص النسخ الاحتياطي لـ Time Machine (حتى المشفرة) و<b>يتجاهلها</b>: لا طلب لكلمة المرور ولا فحص بمضاد الفيروسات ولا وضع القراءة فقط، فيبدأ النسخ الاحتياطي فوراً. في قائمة التشفير يحمل القرص التسمية <span class="ui">Time Machine</span> ولا يمكن اختياره. على حواسيب الشركة يقرر فريق الدعم تجاهلها دائماً أو عندما تكون مشفرة فقط أو معاملتها كباقي وحدات USB.</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>قرص Time Machine ظاهر لكن لا يمكن اختياره.</figcaption></figure>
+  <h3>Mac: الوصول الكامل إلى القرص (2.1.2)</h3>
+  <p>تحمي الإصدارات الحديثة من macOS الأقراص حتى من المسؤولين: للقراءة والكتابة مباشرة على وحدة USB يحتاج Kripta إلى <b>الوصول الكامل إلى القرص</b>. افتح <span class="ui">إعدادات النظام</span> › <span class="ui">الخصوصية والأمن</span> › <span class="ui">الوصول الكامل إلى القرص</span> وفعّل <b>Kripta</b>، ثم أغلق Kripta وأعد فتحه. إذا لم يكن الإذن موجودًا، ينبهك Kripta عند المحاولة الأولى بالزر <span class="ui">فتح إعدادات الخصوصية</span>، <b>قبل</b> فصل الوحدة أو تعديلها. بعد كل تحديث لـ Kripta قد يلزم حذفه من القائمة بالزر <b>−</b> وإضافته من جديد. يسري الإذن أيضًا على VeraCrypt عندما يستخدمه Kripta. على أجهزة Mac الخاصة بالشركة يمكن لقسم تقنية المعلومات منحه لجميع الأجهزة عبر ملف تعريف MDM (PPPC، الخدمة <code>SystemPolicyAllFiles</code>، الحزمة <code>com.kripta.desktop</code>).</p>
 </section>
 
 <section class="chapter">
@@ -436,11 +439,11 @@
   <table>
     <thead><tr><th style="width:22%">النظام</th><th style="width:38%">الحزمة</th><th>ملاحظات</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>تحتوي على ملفات MSI الرسمية لـ VeraCrypt (x64 وARM64). يبدأ التطبيق بصلاحيات المسؤول.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>تحتوي على VeraCrypt (إصدارا FUSE-T وmacFUSE) وFUSE-T الذي لا يحتاج إلى امتدادات للنواة.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>تحتوي على VeraCrypt لـ Ubuntu 22.04/24.04 وDebian 12/13؛ للإصدارات الأخرى ينزّل Kripta الحزمة الموثّقة.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>تحتوي على VeraCrypt لـ Fedora 44؛ ثبّت أيضًا <code>exfatprogs</code>.</td></tr>
-      <tr><td>توزيعات أخرى</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>ملف تنفيذي محمول.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>تحتوي على ملفات MSI الرسمية لـ VeraCrypt (x64 وARM64). يبدأ التطبيق بصلاحيات المسؤول.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>تحتوي على VeraCrypt (إصدارا FUSE-T وmacFUSE) وFUSE-T الذي لا يحتاج إلى امتدادات للنواة.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>تحتوي على VeraCrypt لـ Ubuntu 22.04/24.04 وDebian 12/13؛ للإصدارات الأخرى ينزّل Kripta الحزمة الموثّقة.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>تحتوي على VeraCrypt لـ Fedora 44؛ ثبّت أيضًا <code>exfatprogs</code>.</td></tr>
+      <tr><td>توزيعات أخرى</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>ملف تنفيذي محمول.</td></tr>
     </tbody>
   </table>
   <h3>الإعدادات الموقّعة</h3>
@@ -557,8 +560,8 @@
   </ol>
   <p>التثبيت على محطات العمل (يُستورد الملف ثم يُحذف):</p>
   <ul>
-    <li><b>Windows:</b> الملف في مجلد المثبّت نفسه، أو بصمت: <code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> الملف في مجلد <code>Kripta-2.1.1.pkg</code> نفسه (أيضًا عبر MDM). السجل: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> الملف في مجلد المثبّت نفسه، أو بصمت: <code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> الملف في مجلد <code>Kripta-2.1.2.pkg</code> نفسه (أيضًا عبر MDM). السجل: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> أو <code>--yes</code> في السكربتات).</li>
     <li><b>بدون ملف عند التثبيت:</b> عند التشغيل الأول يختار المستخدم <span class="ui">الشركة</span> ويحدد الملف.</li>
   </ul>

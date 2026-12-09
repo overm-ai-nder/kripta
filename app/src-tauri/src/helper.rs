@@ -207,15 +207,80 @@ pub mod unix {
     }
 
     /// Helper elevato su richiesta: si collega all'interfaccia ed esegue una richiesta.
-    pub fn helper_connect(sock: &str, token: &str) -> Result<()> {
+    /// `disclaimed`: già rilanciato come responsabile di sé stesso (macOS).
+    pub fn helper_connect(sock: &str, token: &str, disclaimed: bool) -> Result<()> {
         if !crate::util::is_elevated() {
             bail!("l'helper deve essere eseguito come root");
         }
+        // macOS: lanciato dalla finestra di autorizzazione, il processo ha come «responsabile»
+        // `authtrampoline` di sistema, e la protezione della privacy (TCC) gli nega l'accesso ai
+        // dischi anche se Kripta ha l'«Accesso completo al disco». Rilanciandosi come responsabile
+        // di sé stesso, macOS applica i permessi di Kripta (ereditati anche da VeraCrypt).
+        #[cfg(target_os = "macos")]
+        if !disclaimed {
+            match respawn_disclaimed(sock, token) {
+                Ok(code) => std::process::exit(code),
+                Err(e) => eprintln!("rilancio dell'helper non riuscito, continuo: {e:#}"),
+            }
+        }
+        let _ = disclaimed;
         // anche senza servizio installato: file con il token resi privati al primo uso elevato
         let _ = crate::config::protect_installed();
         let mut s = UnixStream::connect(sock)?;
         s.write_all(format!("{token}\n").as_bytes())?;
         serve_stream(s, None)
+    }
+
+    /// Rilancia l'helper con `responsibility_spawnattrs_setdisclaim` e ne attende la fine.
+    #[cfg(target_os = "macos")]
+    fn respawn_disclaimed(sock: &str, token: &str) -> Result<i32> {
+        use std::ffi::CString;
+        use std::os::unix::ffi::OsStrExt;
+        extern "C" {
+            // libsystem (macOS 10.14+): il processo creato diventa responsabile di sé stesso.
+            fn responsibility_spawnattrs_setdisclaim(attrs: *mut libc::posix_spawnattr_t, disclaim: libc::c_int) -> libc::c_int;
+        }
+        let exe = CString::new(std::env::current_exe()?.as_os_str().as_bytes())?;
+        let args = [exe.clone(), CString::new("--helper-connect")?, CString::new(sock)?, CString::new(token)?, CString::new("--disclaimed")?];
+        let mut argv: Vec<*mut libc::c_char> = args.iter().map(|a| a.as_ptr() as *mut _).collect();
+        argv.push(std::ptr::null_mut());
+        let env: Vec<CString> = std::env::vars_os()
+            .filter_map(|(k, v)| {
+                let mut b = k.as_bytes().to_vec();
+                b.push(b'=');
+                b.extend_from_slice(v.as_bytes());
+                CString::new(b).ok()
+            })
+            .collect();
+        let mut envp: Vec<*mut libc::c_char> = env.iter().map(|a| a.as_ptr() as *mut _).collect();
+        envp.push(std::ptr::null_mut());
+        unsafe {
+            let mut attr: libc::posix_spawnattr_t = std::ptr::null_mut();
+            if libc::posix_spawnattr_init(&mut attr) != 0 {
+                bail!("posix_spawnattr_init");
+            }
+            let r = responsibility_spawnattrs_setdisclaim(&mut attr, 1);
+            if r != 0 {
+                libc::posix_spawnattr_destroy(&mut attr);
+                bail!("responsibility_spawnattrs_setdisclaim: {r}");
+            }
+            let mut pid: libc::pid_t = 0;
+            let r = libc::posix_spawn(&mut pid, exe.as_ptr(), std::ptr::null(), &attr, argv.as_ptr(), envp.as_ptr());
+            libc::posix_spawnattr_destroy(&mut attr);
+            if r != 0 {
+                bail!("posix_spawn: {}", std::io::Error::from_raw_os_error(r));
+            }
+            let mut status = 0;
+            loop {
+                if libc::waitpid(pid, &mut status, 0) == pid {
+                    break;
+                }
+                if std::io::Error::last_os_error().raw_os_error() != Some(libc::EINTR) {
+                    bail!("waitpid: {}", std::io::Error::last_os_error());
+                }
+            }
+            Ok(if libc::WIFEXITED(status) { libc::WEXITSTATUS(status) } else { 1 })
+        }
     }
 
     fn peer_cred(s: &UnixStream) -> Option<(u32, u32)> {

@@ -335,6 +335,7 @@
       <tr><td>システムが新しいパーティションを検出しませんでした</td><td>ドライブを取り外して接続し直してください。</td></tr>
       <tr><td>言語ファイルが有効な XML ではない / 使用できない要素があります</td><td>メッセージに示されたファイルを修正してください。プレーンテキストの <code>&lt;string&gt;</code> 要素のみ使用できます。</td></tr>
       <tr><td>接続してもロック解除の画面が表示されません</td><td>Kripta が起動していること（バーのアイコン）を確認し、メインウィンドウの<span class="ui">ロック解除</span>を使ってください。</td></tr>
+      <tr><td>macOS がドライブへのアクセスを拒否しました（Mac）</td><td><span class="ui">プライバシー設定を開く</span> を押し（または <span class="ui">システム設定</span> › <span class="ui">プライバシーとセキュリティ</span> › <span class="ui">フルディスクアクセス</span> を開き）、<b>Kripta</b> をオンにして、Kripta を終了してから再度開き、もう一度お試しください。Kripta がすでに一覧にあるのにエラーが続く場合は、<b>−</b> で削除してから追加し直してください（<code>/アプリケーション/Kripta.app</code>）。ドライブは変更されていません。</td></tr>
     </tbody>
   </table>
 </section>
@@ -419,6 +420,8 @@
   <h3>Mac：Time Machine ディスク</h3>
   <p>Mac では、Kripta は Time Machine のバックアップディスク（暗号化されたものも）を認識して<b>無視</b>します。パスワードの要求、ウイルスチェック、読み取り専用化を行わないため、バックアップはすぐに始まります。暗号化の一覧ではディスクに <span class="ui">Time Machine</span> のラベルが付き、選択できません。会社のコンピューターでは、常に無視する、暗号化されている場合のみ無視する、他の USB ドライブと同様に扱う、のいずれかをヘルプデスクが決めます。</p>
   <figure><img src="img/{L}/wiz1.png" alt=""><figcaption>Time Machine ディスクは表示されますが選択できません。</figcaption></figure>
+  <h3>Mac：フルディスクアクセス（2.1.2）</h3>
+  <p>最近の macOS は管理者からもディスクを保護します。USB ドライブに直接読み書きするには、Kripta に<b>フルディスクアクセス</b>が必要です。<span class="ui">システム設定</span> › <span class="ui">プライバシーとセキュリティ</span> › <span class="ui">フルディスクアクセス</span> を開いて <b>Kripta</b> をオンにし、Kripta を終了してから再度開いてください。許可がない場合、Kripta はドライブをアンマウントしたり変更したりする<b>前に</b>、最初の試行時に <span class="ui">プライバシー設定を開く</span> ボタンでお知らせします。Kripta をアップデートするたびに、<b>−</b> で一覧から削除して追加し直す必要がある場合があります。この許可は、Kripta が VeraCrypt を使うときにも適用されます。会社の Mac では、IT 部門が MDM プロファイル（PPPC、サービス <code>SystemPolicyAllFiles</code>、バンドル <code>com.kripta.desktop</code>）ですべての端末に許可できます。</p>
 </section>
 
 <section class="chapter">
@@ -427,11 +430,11 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.1.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -547,8 +550,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.1.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.1.1.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.1.2.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>

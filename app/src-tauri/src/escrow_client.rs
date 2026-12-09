@@ -149,7 +149,7 @@ async fn server_error(r: reqwest::Response) -> anyhow::Error {
     let body = r.text().await.unwrap_or_default();
     let v: serde_json::Value = serde_json::from_str(&body).unwrap_or_default();
     match v.get("code").and_then(|c| c.as_str()) {
-        Some(code @ ("token_invalid" | "token_expired" | "token_exhausted" | "device_revoked" | "device_conflict" | "device_unknown")) => {
+        Some(code @ ("token_invalid" | "token_expired" | "token_exhausted" | "device_revoked" | "device_conflict" | "device_unknown" | "server_migrating")) => {
             anyhow::anyhow!(crate::i18n::marker(&format!("err.srv_{code}"), &[]))
         }
         _ => anyhow::anyhow!(m!("err.server_rejected", v.get("error").and_then(|e| e.as_str()).map(str::to_string).unwrap_or(format!("HTTP {status}")))),

@@ -690,4 +690,22 @@
   <string id="err.auto_unlock_mismatch">Le mot de passe fourni par le serveur n'ouvre pas le support : contactez le Help Desk.</string>
   <string id="err.auto_unlock_no_password">Ce support se déverrouille automatiquement et n'a pas de mot de passe à modifier.</string>
   <string id="err.unlock_offline">Serveur injoignable et aucune autorisation valide en cache pour ce support ({1}).</string>
+  <string id="un.title">Désinstaller Kripta</string>
+  <string id="un.hint">Supprime Kripta et toute sa configuration de cet ordinateur : réglages, configuration d'entreprise, identité du poste, fichiers clés conservés, règles USB et services. Une nouvelle installation repartira de zéro. Les supports chiffrés ne sont pas modifiés.</string>
+  <string id="un.open">Désinstaller Kripta…</string>
+  <string id="un.checking">Vérification…</string>
+  <string id="un.blocked_title">Désinstallation impossible pour le moment</string>
+  <string id="un.blocked_kf">Cet ordinateur contient des fichiers clés de supports personnels (profil Maximum) dont vous n'avez jamais enregistré de copie : sans eux, ces supports ne s'ouvriraient qu'avec la clé de récupération. Enregistrez ci-dessous une copie de chacun en lieu sûr, pas sur le support lui-même.</string>
+  <string id="un.blocked_esc">{1} clés de récupération n'ont pas encore été transmises au serveur du support. Connectez l'ordinateur au réseau de l'entreprise, attendez l'envoi et réessayez.</string>
+  <string id="un.warn_title">Tout ce que Kripta a enregistré sur cet ordinateur sera effacé.</string>
+  <string id="un.warn_text">Configuration, identité du poste, fichiers clés, cache du déverrouillage automatique, règles USB, services et réglages de tous les utilisateurs. Les supports chiffrés restent chiffrés : pour les ouvrir, il faut le mot de passe ou la clé de récupération. VeraCrypt reste installé.</string>
+  <string id="un.server_title">Cet ordinateur héberge Kripta Server.</string>
+  <string id="un.server_text">Seront aussi effacés l'archive des clés de récupération de tous les postes, les clés du serveur et les sauvegardes du dossier par défaut. Faites d'abord une sauvegarde vers une autre destination ou déplacez le serveur sur une autre machine (console › Serveur).</string>
+  <string id="un.server_confirm">J'ai compris : effacer définitivement les données du serveur</string>
+  <string id="un.confirm">Je confirme la désinstallation complète</string>
+  <string id="un.go">Désinstaller</string>
+  <string id="un.started">Désinstallation lancée : Kripta va se fermer dans un instant.</string>
+  <string id="err.uninstall_blocked">Désinstallation bloquée : des fichiers clés n'ont jamais été exportés ou des clés de récupération n'ont pas encore été transmises au serveur.</string>
+  <string id="err.uninstall_server">Cet ordinateur héberge Kripta Server : confirmez explicitement l'effacement des données du serveur.</string>
+  <string id="err.srv_server_migrating">Le serveur est en cours de transfert vers une autre machine : Kripta réessaiera dans quelques minutes.</string>
 </kripta-language>

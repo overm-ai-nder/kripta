@@ -26,7 +26,7 @@ SHOTS = {  # nome: altezza della finestra
     'part1': 760, 'part2': 760, 'part3': 760, 'pdone': 760,
     'unlock': 760, 'recover': 860, 'change': 760,
     'settings': 1330, 'settings-lang': 760, 'cfgimport': 760,
-    'firstrun': 760, 'mode': 760, 'personal': 760, 'srvsetup': 1250, 'server': 1150, 'protect': 1350, 'protect-ent': 1350, 'scanthreat': 760, 'keydone': 1000, 'wizauto': 760, 'unlockkf': 760, 'unlockfido': 760, 'fido': 1000,
+    'firstrun': 760, 'mode': 760, 'personal': 760, 'srvsetup': 1250, 'server': 1150, 'protect': 1350, 'protect-ent': 1350, 'scanthreat': 760, 'keydone': 1000, 'wizauto': 760, 'unlockkf': 760, 'unlockfido': 760, 'fido': 1000, 'uninstall': 900,
 }
 
 

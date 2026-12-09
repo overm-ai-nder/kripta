@@ -98,6 +98,30 @@ pub fn uninstall() -> Result<()> {
     Ok(())
 }
 
+/// Rimozione dall'interno del servizio stesso (server migrato): il processo non deve attendere
+/// l'arresto del proprio servizio, che aspetterebbe a sua volta la fine del processo.
+pub fn remove_self() {
+    #[cfg(target_os = "linux")]
+    {
+        // Senza --now: il processo termina da solo con esito 0 e systemd non lo riavvia.
+        let _ = run("systemctl", &["disable", "kripta-server.service"]);
+        let _ = std::fs::remove_file(UNIT);
+        let _ = run("systemctl", &["daemon-reload"]);
+    }
+    #[cfg(target_os = "macos")]
+    {
+        // KeepAlive riavvierebbe il processo: si rimuove il job, che termina anche questo processo.
+        if std::fs::remove_file(PLIST).is_ok() {
+            let _ = Command::new("launchctl").args(["bootout", "system/com.kripta.server"]).spawn();
+            std::thread::sleep(std::time::Duration::from_secs(30));
+        }
+    }
+    #[cfg(windows)]
+    {
+        let _ = windows::uninstall();
+    }
+}
+
 /// Il servizio è installato?
 pub fn is_installed() -> bool {
     #[cfg(target_os = "linux")]
@@ -245,10 +269,15 @@ pub mod windows {
         let result = (|| {
             let cfg = crate::load_config(CONFIG.get().expect("config"))?;
             let rt = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
-            rt.block_on(crate::web::serve(cfg, async {
+            let r = rt.block_on(crate::web::serve(cfg, async {
                 let _ = rx.await;
-            }))
+            }));
+            drop(rt);
+            r
         })();
+        // Server migrato: cartella cancellata e servizio contrassegnato per la rimozione (Gestione
+        // servizi lo elimina appena risulta arrestato, qui sotto).
+        crate::migrate::post_exit_cleanup();
         let code = if result.is_ok() { 0 } else { 1 };
         handle.set_service_status(status(ServiceState::Stopped, ServiceControlAccept::empty(), code))?;
         result

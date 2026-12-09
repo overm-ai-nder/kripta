@@ -3,7 +3,8 @@
 //!
 //! | sistema | archivio                                                                         |
 //! |---------|----------------------------------------------------------------------------------|
-//! | macOS   | **Portachiavi di Sistema** (`/Library/Keychains/System.keychain`), solo root     |
+//! | macOS   | file 0600 in `/Library/Application Support/Kripta/secrets` (0700, root)          |
+//! |         | (fino alla 2.1.2 Portachiavi di Sistema: migrato al primo uso, vedi `keychain`)  |
 //! | Windows | **DPAPI** con ambito macchina + file in `%ProgramData%\Kripta\secrets` con ACL    |
 //! |         | ristretta a SYSTEM e Administrators                                              |
 //! | Linux   | **systemd-creds** (cifrato con il TPM2 se presente, altrimenti con la chiave     |
@@ -42,10 +43,6 @@ fn valid(name: &str) -> Result<()> {
 
 /// Archivio effettivamente in uso su questa postazione (per le Impostazioni e la documentazione).
 pub fn backend() -> &'static str {
-    #[cfg(target_os = "macos")]
-    if keychain::usable() {
-        return "keychain";
-    }
     #[cfg(windows)]
     return "dpapi";
     #[cfg(target_os = "linux")]
@@ -58,11 +55,16 @@ pub fn backend() -> &'static str {
 
 pub fn put(name: &str, data: &[u8]) -> Result<()> {
     valid(name)?;
-    #[cfg(target_os = "macos")]
-    if keychain::usable() {
-        return keychain::put(name, data);
-    }
     let d = ensure_dir()?;
+    #[cfg(target_os = "macos")]
+    {
+        write_file(&d.join(format!("{name}.secret")), data)?;
+        // Un eventuale elemento del vecchio portachiavi non deve più prevalere sul file.
+        if keychain::usable() {
+            keychain::delete(name);
+        }
+        return Ok(());
+    }
     #[cfg(windows)]
     return write_file(&d.join(format!("{name}.dpapi")), &win::protect(data)?);
     #[cfg(target_os = "linux")]
@@ -75,11 +77,22 @@ pub fn put(name: &str, data: &[u8]) -> Result<()> {
 
 pub fn get(name: &str) -> Option<Zeroizing<Vec<u8>>> {
     valid(name).ok()?;
-    #[cfg(target_os = "macos")]
-    if keychain::usable() {
-        return keychain::get(name);
-    }
     let d = dir();
+    #[cfg(target_os = "macos")]
+    {
+        if let Ok(v) = std::fs::read(d.join(format!("{name}.secret"))) {
+            return Some(Zeroizing::new(v));
+        }
+        // Migrazione dal Portachiavi di Sistema (fino alla 2.1.2), finché l'elemento è leggibile.
+        if keychain::usable() {
+            let v = keychain::get(name)?;
+            if put(name, &v).is_ok() {
+                keychain::delete(name);
+            }
+            return Some(v);
+        }
+        return None;
+    }
     #[cfg(windows)]
     return win::unprotect(&std::fs::read(d.join(format!("{name}.dpapi"))).ok()?).ok();
     #[cfg(target_os = "linux")]
@@ -99,7 +112,6 @@ pub fn delete(name: &str) {
     #[cfg(target_os = "macos")]
     if keychain::usable() {
         keychain::delete(name);
-        return;
     }
     let d = dir();
     for ext in ["secret", "dpapi", "cred"] {
@@ -108,6 +120,24 @@ pub fn delete(name: &str) {
             let _ = crate::util::secure_delete(&p);
         }
     }
+}
+
+/// Nomi dei segreti presenti (per la disinstallazione: keyfile da mettere al sicuro).
+pub fn list() -> Vec<String> {
+    let mut out: Vec<String> = std::fs::read_dir(dir())
+        .map(|r| {
+            r.filter_map(|e| e.ok())
+                .filter_map(|e| {
+                    let p = e.path();
+                    let ext = p.extension()?.to_str()?;
+                    matches!(ext, "secret" | "dpapi" | "cred").then(|| p.file_stem()?.to_str().map(str::to_string)).flatten()
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    out.sort();
+    out.dedup();
+    out
 }
 
 /// File temporaneo nella cartella dei segreti (per passare un keyfile a VeraCrypt), cancellato in
@@ -147,7 +177,12 @@ fn write_file(p: &std::path::Path, data: &[u8]) -> Result<()> {
 
 #[cfg(target_os = "macos")]
 mod keychain {
-    //! Portachiavi di Sistema: leggibile e scrivibile solo da root senza interazione.
+    //! Portachiavi di Sistema, usato fino alla 2.1.2: ora serve solo a migrare i segreti nei file.
+    //!
+    //! Abbandonato perché l'ACL di ogni elemento autorizza solo l'eseguibile che l'ha creato,
+    //! identificato dal cdhash: Kripta ha una firma ad hoc, quindi ogni aggiornamento cambia il
+    //! cdhash e i segreti salvati dalla versione precedente diventano illeggibili (e non si possono
+    //! nemmeno sostituire: "The specified item already exists in the keychain").
     use super::*;
     use security_framework::os::macos::keychain::SecKeychain;
 
@@ -168,9 +203,6 @@ mod keychain {
         Ok(SecKeychain::open(PATH)?)
     }
 
-    pub fn put(name: &str, data: &[u8]) -> Result<()> {
-        put_in(&open()?, name, data)
-    }
     pub fn get(name: &str) -> Option<Zeroizing<Vec<u8>>> {
         get_in(&open().ok()?, name)
     }
@@ -180,6 +212,7 @@ mod keychain {
         }
     }
 
+    #[cfg_attr(not(test), allow(dead_code))] // solo nel test: oggi si scrive nei file
     pub(super) fn put_in(k: &SecKeychain, name: &str, data: &[u8]) -> Result<()> {
         delete_in(k, name);
         k.set_generic_password(&service(name), ACCOUNT, data).context("Portachiavi di Sistema")?;

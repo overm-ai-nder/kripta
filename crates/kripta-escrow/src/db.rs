@@ -1315,6 +1315,45 @@ impl Db {
     }
 }
 
+impl Db {
+    /// Svuota tutte le tabelle dei dati (dopo una migrazione verso un altro server riuscita).
+    pub async fn wipe_all(&self) -> Result<()> {
+        let r = async {
+            let mut t = self.lock().await?;
+            t.begin().await?;
+            let res = async {
+                // Il registro di audit è append-only: il blocco si toglie solo per questa cancellazione
+                // (il registro completo è stato trasferito al nuovo server) e torna subito dopo.
+                let (off, on) = match t.kind {
+                    Kind::Sqlite => (
+                        "DROP TRIGGER IF EXISTS audit_no_delete",
+                        "CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT, 'audit is append-only'); END",
+                    ),
+                    Kind::Postgres => ("ALTER TABLE audit DISABLE TRIGGER audit_append_only", "ALTER TABLE audit ENABLE TRIGGER audit_append_only"),
+                    Kind::Sqlserver => ("DISABLE TRIGGER audit_append_only ON audit", "ENABLE TRIGGER audit_append_only ON audit"),
+                };
+                t.batch(off).await?;
+                for (table, _) in TABLES.iter().rev() {
+                    t.exec(&format!("DELETE FROM {table}"), &[]).await?;
+                }
+                t.exec("DELETE FROM backup_runs", &[]).await?;
+                t.batch(on).await?;
+                Ok::<_, anyhow::Error>(())
+            }
+            .await;
+            match res {
+                Ok(()) => t.commit().await,
+                Err(e) => {
+                    t.rollback().await;
+                    Err(e)
+                }
+            }
+        }
+        .await;
+        self.reset_on_error(r).await
+    }
+}
+
 /// Corpo della transazione di registrazione. Il terzo valore indica se confermare le scritture.
 async fn enroll_tx(t: &mut Tx<'_>, token_sha256: &str, d: &NewDevice<'_>) -> Result<(EnrollOutcome, i64, bool)> {
     use EnrollOutcome::*;
@@ -1440,6 +1479,17 @@ pub mod tests {
     async fn sqlite_engine() {
         let db = Db::open(Path::new(":memory:")).await.unwrap();
         exercise(&db).await;
+        wipe_check(&db).await;
+    }
+
+    /// Svuotamento dopo una migrazione: tutto vuoto, e il registro torna append-only.
+    async fn wipe_check(db: &Db) {
+        assert!(!db.is_empty().await.unwrap());
+        db.wipe_all().await.unwrap();
+        assert!(db.is_empty().await.unwrap());
+        db.audit("t", "dopo", "", "", "").await.unwrap();
+        let mut t = db.lock().await.unwrap();
+        assert!(t.exec("DELETE FROM audit", &[]).await.is_err());
     }
 
     #[tokio::test]
@@ -1494,6 +1544,7 @@ pub mod tests {
         let mem = Db::open(Path::new(":memory:")).await.unwrap();
         mem.import_all(&data).await.unwrap();
         assert_eq!(mem.counts().await.unwrap(), db.counts().await.unwrap());
+        wipe_check(&db).await;
     }
 
     #[tokio::test]
@@ -1505,5 +1556,6 @@ pub mod tests {
         let mem = Db::open(Path::new(":memory:")).await.unwrap();
         mem.import_all(&data).await.unwrap();
         assert_eq!(mem.counts().await.unwrap(), db.counts().await.unwrap());
+        wipe_check(&db).await;
     }
 }

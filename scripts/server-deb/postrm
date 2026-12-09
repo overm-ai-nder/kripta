@@ -1,0 +1,23 @@
+#!/bin/sh
+# «apt remove» conserva l'archivio delle chiavi (/etc/kripta/server): cancellarlo è irreversibile e
+# richiede la conferma esplicita «apt purge kripta-server», che rimuove tutto (chiavi del server,
+# archivio, backup nella cartella predefinita, configurazione). Una nuova installazione riparte da zero.
+set -e
+case "$1" in
+  remove)
+    if [ -f /etc/kripta/server/kripta-escrow.toml ]; then
+      echo "Kripta Server rimosso. Archivio delle chiavi e chiavi del server CONSERVATI in /etc/kripta/server."
+      echo "Per cancellare definitivamente tutto: sudo apt purge kripta-server"
+    fi
+    ;;
+  purge)
+    if [ -d /etc/kripta/server ]; then
+      find /etc/kripta/server -type f -exec shred -u -z {} \; 2>/dev/null || true
+      rm -rf /etc/kripta/server
+    fi
+    rm -f /etc/kripta/server-info.json
+    rmdir /etc/kripta 2>/dev/null || true
+    if command -v systemctl >/dev/null 2>&1; then systemctl daemon-reload || true; fi
+    ;;
+esac
+exit 0

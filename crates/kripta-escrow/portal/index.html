@@ -102,6 +102,14 @@
       </form>
       <p id="port-err" class="error"></p>
       <p id="port-ok" class="ok"></p>
+      <h2 class="mt">Spostare il server su un'altra macchina</h2>
+      <p class="muted">Per esempio da un PC Windows a un Raspberry Pi. Installa Kripta Server sulla nuova macchina e, nella sua pagina di
+        configurazione, scegli <b>Importa da un server esistente</b>: indica l'indirizzo di questo server, conferma l'impronta del
+        certificato qui sopra e accedi con un amministratore. Il nuovo server riceve postazioni, chiavi di ripristino, operatori,
+        criteri, backup e lo stesso certificato; poi questo server cancella i propri dati e si ferma. Infine sposta il port forwarding
+        del router sulla nuova macchina: le postazioni non hanno bisogno di nuovi file di configurazione.</p>
+      <p id="srv-migrating" class="status warnb hidden">Migrazione in corso verso un altro server: depositi e modifiche sono sospesi
+        fino al termine (al massimo 30 minuti).</p>
     </div>
 
     <div id="tab-policy" class="card hidden">

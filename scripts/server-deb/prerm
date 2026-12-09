@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+  case "$1" in
+    remove|deconfigure)
+      systemctl disable --now kripta-server.service >/dev/null 2>&1 || true
+      ;;
+    upgrade)
+      systemctl stop kripta-server.service >/dev/null 2>&1 || true
+      ;;
+  esac
+fi
+exit 0

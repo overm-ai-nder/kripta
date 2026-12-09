@@ -475,6 +475,12 @@
     <h2 data-i18n="set.about_title">Informazioni</h2>
     <dl class="summary" id="about-info"></dl>
   </section>
+
+  <section class="card" id="set-uninstall-card">
+    <h2 data-i18n="un.title">Disinstalla Kripta</h2>
+    <p class="muted" data-i18n="un.hint">Rimuove Kripta e tutte le sue configurazioni da questo computer: impostazioni, configurazione aziendale, identità della postazione, keyfile custoditi, criteri USB e servizi. Una nuova installazione ripartirà da zero. Le unità cifrate non vengono toccate.</p>
+    <div class="set-row"><button class="btn ghost small" id="un-open" data-i18n="un.open">Disinstalla Kripta…</button></div>
+  </section>
 </main>
 
 <!-- Sblocco -->
@@ -626,6 +632,38 @@
     <p class="ok" id="setupdlg-ok"></p>
     <div class="actions">
       <button type="button" class="btn primary" id="setupdlg-close" data-close disabled data-i18n="common.close">Chiudi</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Disinstallazione completa -->
+<dialog id="dlg-uninstall">
+  <form method="dialog" id="form-uninstall">
+    <h2 data-i18n="un.title">Disinstalla Kripta</h2>
+    <p class="muted small" id="un-checking" data-i18n="un.checking">Controllo in corso…</p>
+    <div id="un-blocked" class="danger hidden">
+      <strong data-i18n="un.blocked_title">Disinstallazione non possibile per ora</strong>
+      <p id="un-blocked-kf" class="hidden" data-i18n="un.blocked_kf">Su questo computer ci sono keyfile di unità personali (profilo Massimo) di cui non hai mai salvato una copia: senza, quelle unità si aprirebbero solo con la chiave di ripristino. Salva qui sotto una copia di ciascuno in un posto sicuro, non sull'unità stessa.</p>
+      <div id="un-kf-list" class="un-kf hidden"></div>
+      <p id="un-blocked-esc" class="hidden"></p>
+    </div>
+    <div id="un-ready" class="hidden">
+      <div class="danger">
+        <strong data-i18n="un.warn_title">Tutto ciò che Kripta ha salvato su questo computer verrà cancellato.</strong>
+        <p data-i18n="un.warn_text">Configurazione, identità della postazione, keyfile, cache dello sblocco automatico, criteri USB, servizi e impostazioni di tutti gli utenti. Le unità cifrate restano cifrate: per aprirle servono la password o la chiave di ripristino. VeraCrypt resta installato.</p>
+      </div>
+      <div id="un-server" class="danger hidden">
+        <strong data-i18n="un.server_title">Questo computer ospita Kripta Server.</strong>
+        <p data-i18n="un.server_text">Verranno cancellati anche l'archivio delle chiavi di ripristino di tutte le postazioni, le chiavi del server e i backup nella cartella predefinita. Prima fai un backup su un'altra destinazione o sposta il server su un'altra macchina (console › Server).</p>
+        <label class="check"><input type="checkbox" id="un-server-ok"> <span data-i18n="un.server_confirm">Ho capito: cancella definitivamente i dati del server</span></label>
+      </div>
+      <label class="check"><input type="checkbox" id="un-ok"> <span data-i18n="un.confirm">Confermo la disinstallazione completa</span></label>
+    </div>
+    <p class="error" id="un-err"></p>
+    <p class="ok" id="un-done"></p>
+    <div class="actions">
+      <button type="button" class="btn ghost" data-close data-i18n="common.cancel">Annulla</button>
+      <button type="submit" class="btn danger-btn" id="un-go" disabled data-i18n="un.go">Disinstalla</button>
     </div>
   </form>
 </dialog>

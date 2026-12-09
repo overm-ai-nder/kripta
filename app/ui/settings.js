@@ -266,6 +266,62 @@
     if (phase === 'install') setupProgress(50 + pct * 0.5, detail);
   });
 
+  /* ------------------------------------------------------------- Disinstallazione */
+
+  let unCheck = null;
+  function unUpdate() {
+    const ready = unCheck && !(unCheck.unprotected_keyfiles.length || unCheck.pending_escrows);
+    $('un-go').disabled = !ready || !$('un-ok').checked || (unCheck.server_data && !$('un-server-ok').checked);
+  }
+  $('un-open').onclick = async () => {
+    unCheck = null;
+    clearMsgs('un-err', 'un-done');
+    for (const id of ['un-blocked', 'un-ready', 'un-server', 'un-blocked-kf', 'un-blocked-esc']) $(id).classList.add('hidden');
+    $('un-checking').classList.remove('hidden');
+    $('un-ok').checked = false; $('un-server-ok').checked = false; unUpdate();
+    if (!$('dlg-uninstall').open) $('dlg-uninstall').showModal();
+    try { unCheck = await invoke('uninstall_check'); } catch (e) { $('un-checking').classList.add('hidden'); $('un-err').textContent = errText(e); return; }
+    $('un-checking').classList.add('hidden');
+    const kf = unCheck.unprotected_keyfiles.length > 0, esc = unCheck.pending_escrows > 0;
+    if (kf || esc) {
+      $('un-blocked').classList.remove('hidden');
+      $('un-blocked-kf').classList.toggle('hidden', !kf);
+      const list = $('un-kf-list'); list.replaceChildren(); list.classList.toggle('hidden', !kf);
+      let left = unCheck.unprotected_keyfiles.length;
+      for (const vid of unCheck.unprotected_keyfiles) {
+        const row = document.createElement('div'); row.className = 'un-kf-row';
+        const name = document.createElement('code'); name.textContent = String(vid).slice(0, 8);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost small'; b.textContent = t('kf.save');
+        b.onclick = async () => {
+          try {
+            const path = await window.__TAURI__.dialog.save({ title: t('kf.save'), defaultPath: `Kripta-keyfile-${String(vid).slice(0, 8)}.key` });
+            if (!path) return;
+            await invoke('export_keyfile', { volumeId: String(vid), path });
+            b.textContent = t('kf.saved'); b.disabled = true;
+            if (--left === 0 && !esc) $('un-open').click();
+          } catch (err) { $('un-err').textContent = errText(err); }
+        };
+        row.append(name, b); list.append(row);
+      }
+      if (esc) { $('un-blocked-esc').textContent = t('un.blocked_esc', unCheck.pending_escrows); $('un-blocked-esc').classList.remove('hidden'); }
+    } else {
+      $('un-ready').classList.remove('hidden');
+      $('un-server').classList.toggle('hidden', !unCheck.server_data);
+    }
+    unUpdate();
+  };
+  $('un-ok').onchange = unUpdate;
+  $('un-server-ok').onchange = unUpdate;
+  $('form-uninstall').onsubmit = async (e) => {
+    e.preventDefault();
+    clearMsgs('un-err', 'un-done');
+    $('un-go').disabled = true;
+    try {
+      await invoke('uninstall_start', { deleteServerData: !!(unCheck && unCheck.server_data && $('un-server-ok').checked) });
+      $('un-done').textContent = t('un.started');
+    } catch (err) { $('un-err').textContent = errText(err); unUpdate(); }
+  };
+
   /* ------------------------------------------------------------- Informazioni */
 
   function renderAbout() {

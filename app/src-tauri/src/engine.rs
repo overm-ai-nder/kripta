@@ -73,6 +73,8 @@ pub fn handle(req: &Request, emit: Emit) {
         Request::SetPersonalPolicy { policy } => crate::config::set_personal_policy(policy).map(apply_effective),
         Request::ReapplyPolicy => Ok(apply_effective(crate::config::effective_policy())),
         Request::SetRole { role, mode } => set_role(role, mode).map(|r| serde_json::to_value(r).unwrap()),
+        Request::UninstallCheck => Ok(serde_json::to_value(crate::uninstall::check()).unwrap()),
+        Request::Uninstall { delete_server_data } => uninstall(*delete_server_data),
         Request::SetupServer { hosts, port, organization, admin_user, admin_password, storage } => {
             setup_server(hosts, *port, organization, admin_user, admin_password, storage.clone())
         }
@@ -271,6 +273,11 @@ fn write_headers(dev: &mut RawDevice, header: &VolumeHeader, password: &str) -> 
 
 fn keyfile_name(vid: &uuid::Uuid) -> String {
     format!("kf-{}", vid.simple())
+}
+
+/// Segnaposto: l'utente ha esportato una copia del keyfile (uso personale).
+pub fn exported_marker(vid: &uuid::Uuid) -> String {
+    format!("kfx-{}", vid.simple())
 }
 
 /// Opzioni VeraCrypt; il keyfile viene scritto in un file temporaneo protetto finché serve.
@@ -895,6 +902,19 @@ fn fido_devices() -> serde_json::Value {
     serde_json::json!({ "count": list.len(), "keys": list, "detail": detail, "allowed": fido_allowed() })
 }
 
+/// Disinstallazione richiesta dalle Impostazioni: controlli ripetuti qui (processo privilegiato).
+fn uninstall(delete_server_data: bool) -> Result<serde_json::Value> {
+    let c = crate::uninstall::check();
+    if c.blocked() {
+        bail!(m!("err.uninstall_blocked"));
+    }
+    if c.server_data && !delete_server_data {
+        bail!(m!("err.uninstall_server"));
+    }
+    crate::uninstall::spawn_detached(delete_server_data)?;
+    Ok(serde_json::json!({ "started": true }))
+}
+
 /// Uso personale: copia del keyfile custodito da questa postazione.
 fn export_keyfile(volume_id: &str) -> Result<serde_json::Value> {
     if !crate::role::load().is_some_and(|r| r.is_personal()) {
@@ -902,6 +922,8 @@ fn export_keyfile(volume_id: &str) -> Result<serde_json::Value> {
     }
     let vid: uuid::Uuid = volume_id.parse().context(m!("err.keyfile_missing"))?;
     let k = crate::secstore::get(&keyfile_name(&vid)).context(m!("err.keyfile_missing"))?;
+    // Copia consegnata all'utente: la disinstallazione non deve più fermarsi per questo keyfile.
+    let _ = crate::secstore::put(&exported_marker(&vid), b"1");
     Ok(serde_json::json!({ "keyfile": B64.encode(k.as_slice()) }))
 }
 

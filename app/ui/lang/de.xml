@@ -690,4 +690,22 @@
   <string id="err.auto_unlock_mismatch">Das vom Server gelieferte Passwort öffnet das Laufwerk nicht: Wenden Sie sich an den Helpdesk.</string>
   <string id="err.auto_unlock_no_password">Dieses Laufwerk wird automatisch entsperrt und hat kein Passwort, das man ändern könnte.</string>
   <string id="err.unlock_offline">Server nicht erreichbar und keine gültige zwischengespeicherte Freigabe für dieses Laufwerk ({1}).</string>
+  <string id="un.title">Kripta deinstallieren</string>
+  <string id="un.hint">Entfernt Kripta und seine gesamte Konfiguration von diesem Computer: Einstellungen, Firmenkonfiguration, Arbeitsplatzidentität, gespeicherte Schlüsseldateien, USB-Richtlinien und Dienste. Eine neue Installation beginnt von vorn. Verschlüsselte Laufwerke bleiben unverändert.</string>
+  <string id="un.open">Kripta deinstallieren…</string>
+  <string id="un.checking">Wird geprüft…</string>
+  <string id="un.blocked_title">Deinstallation derzeit nicht möglich</string>
+  <string id="un.blocked_kf">Auf diesem Computer liegen Schlüsseldateien persönlicher Laufwerke (Profil Maximal), von denen Sie nie eine Kopie gespeichert haben: Ohne sie ließen sich diese Laufwerke nur mit dem Wiederherstellungsschlüssel öffnen. Speichern Sie unten von jeder eine Kopie an einem sicheren Ort, nicht auf dem Laufwerk selbst.</string>
+  <string id="un.blocked_esc">{1} Wiederherstellungsschlüssel wurden noch nicht an den Helpdesk-Server übermittelt. Verbinden Sie den Computer mit dem Firmennetz, warten Sie auf die Übertragung und versuchen Sie es erneut.</string>
+  <string id="un.warn_title">Alles, was Kripta auf diesem Computer gespeichert hat, wird gelöscht.</string>
+  <string id="un.warn_text">Konfiguration, Arbeitsplatzidentität, Schlüsseldateien, Cache der automatischen Entsperrung, USB-Richtlinien, Dienste und die Einstellungen aller Benutzer. Verschlüsselte Laufwerke bleiben verschlüsselt: Zum Öffnen sind das Passwort oder der Wiederherstellungsschlüssel nötig. VeraCrypt bleibt installiert.</string>
+  <string id="un.server_title">Auf diesem Computer läuft Kripta Server.</string>
+  <string id="un.server_text">Gelöscht werden auch das Archiv der Wiederherstellungsschlüssel aller Arbeitsplätze, die Serverschlüssel und die Sicherungen im Standardordner. Erstellen Sie zuerst eine Sicherung an einem anderen Ziel oder verschieben Sie den Server auf einen anderen Rechner (Konsole › Server).</string>
+  <string id="un.server_confirm">Verstanden: Serverdaten endgültig löschen</string>
+  <string id="un.confirm">Ich bestätige die vollständige Deinstallation</string>
+  <string id="un.go">Deinstallieren</string>
+  <string id="un.started">Deinstallation gestartet: Kripta wird gleich geschlossen.</string>
+  <string id="err.uninstall_blocked">Deinstallation blockiert: Es gibt nie exportierte Schlüsseldateien oder noch nicht an den Server übermittelte Wiederherstellungsschlüssel.</string>
+  <string id="err.uninstall_server">Auf diesem Computer läuft Kripta Server: Bestätigen Sie ausdrücklich das Löschen der Serverdaten.</string>
+  <string id="err.srv_server_migrating">Der Server wird gerade auf einen anderen Rechner verschoben: Kripta versucht es in einigen Minuten erneut.</string>
 </kripta-language>

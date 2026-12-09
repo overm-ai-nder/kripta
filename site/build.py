@@ -17,7 +17,7 @@ import kripta_license as KLIC
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OUT = os.path.join(ROOT, 'site', 'out')
-VERSION = '2.1.2'
+VERSION = '2.2.0'
 LANGS = ['it', 'en', 'fr', 'es', 'de', 'ru', 'ar', 'zh', 'ja']
 NAMES = {'it': 'Italiano', 'en': 'English', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'ru': 'Русский', 'ar': 'العربية', 'zh': '中文', 'ja': '日本語'}
 RTL = {'ar'}
@@ -43,6 +43,7 @@ PACKAGES = [
     ('deb', 'linux/Kripta_{v}_amd64.deb'),
     ('rpm', 'linux/Kripta-{v}-1.x86_64.rpm'),
     ('appimage', 'linux/Kripta_{v}_amd64.AppImage'),
+    ('rpi', 'server/kripta-server_{v}_arm64.deb'),
 ]
 
 

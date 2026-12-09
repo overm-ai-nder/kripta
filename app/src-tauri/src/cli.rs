@@ -9,6 +9,7 @@
 //!              [--db postgres|sqlserver --db-host H [--db-port P] --db-name N --db-user U [--db-tls require|verify|disable]]
 //! kripta setup --reset
 //! kripta service install-helper | uninstall-helper
+//! kripta uninstall --check | --purge [--yes] [--force] [--delete-server-data] [--remove-app] [--remove-package]
 //! kripta server <comando>            (comandi del server: init, serve, service, user-add, …)
 //! ```
 //!
@@ -195,6 +196,64 @@ pub fn setup(args: &[String]) -> Result<()> {
         (Some("server"), _) => setup_server(args),
         _ => bail!("uso: kripta setup --role client --mode personal|enterprise [--config file] | --role server --host nome | --status | --reset"),
     }
+}
+
+/// `kripta uninstall --check | --purge [--yes] [--force] [--delete-server-data] [--remove-app] [--remove-package]`
+///
+/// `--check` esce con un codice che somma: 1 = dati del server, 2 = keyfile non esportati,
+/// 4 = chiavi di ripristino non consegnate (usato dal disinstallatore di Windows).
+pub fn uninstall(args: &[String]) -> Result<()> {
+    require_admin()?;
+    let c = crate::uninstall::check();
+    if flag(args, "--check") {
+        let mut code = 0;
+        if c.server_data {
+            code |= 1;
+            println!(
+                "Questo computer ospita Kripta Server{}: la disinstallazione cancella l'archivio delle chiavi di ripristino, le chiavi del server e i backup nella cartella predefinita. Fai prima un backup o sposta il server su un'altra macchina.",
+                if c.server_organization.is_empty() { String::new() } else { format!(" ({})", c.server_organization) }
+            );
+        }
+        if !c.unprotected_keyfiles.is_empty() {
+            code |= 2;
+            println!(
+                "Ci sono keyfile di unità personali di cui non è mai stata salvata una copia ({} unità). Apri Kripta, collega ogni unità e scegli «Esporta keyfile», poi riprova.",
+                c.unprotected_keyfiles.len()
+            );
+        }
+        if c.pending_escrows > 0 {
+            code |= 4;
+            println!(
+                "{} chiavi di ripristino non sono ancora state consegnate al server. Collega il computer alla rete aziendale, apri Kripta e riprova.",
+                c.pending_escrows
+            );
+        }
+        std::process::exit(code);
+    }
+    if !flag(args, "--purge") {
+        bail!("uso: kripta uninstall --check | --purge [--yes] [--force] [--delete-server-data]");
+    }
+    let o = crate::uninstall::Options {
+        delete_server_data: flag(args, "--delete-server-data"),
+        force: flag(args, "--force"),
+        remove_app: flag(args, "--remove-app"),
+        remove_package: flag(args, "--remove-package"),
+    };
+    if !flag(args, "--yes") {
+        if !std::io::stdin().is_terminal() {
+            bail!("confermare con --yes");
+        }
+        print!("Rimuovere completamente Kripta e tutte le sue configurazioni da questo computer? [s/N] ");
+        use std::io::Write;
+        std::io::stdout().flush()?;
+        let mut answer = String::new();
+        std::io::stdin().read_line(&mut answer)?;
+        if !matches!(answer.trim().to_lowercase().as_str(), "s" | "si" | "sì" | "y" | "yes") {
+            bail!("disinstallazione annullata");
+        }
+    }
+    crate::uninstall::purge(&o)?;
+    Ok(())
 }
 
 /// `kripta service …`

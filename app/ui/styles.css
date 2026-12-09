@@ -179,6 +179,7 @@ h2 { font-size: 19px; margin: 0 0 6px; }
 .summary dd { margin: 0; font-weight: 600; }
 .danger { background: #fdecea; border: 1px solid #f5c2bc; border-radius: 12px; padding: 14px 16px; color: #7d2117; }
 .danger p { margin: 6px 0 10px; }
+#un-ready > * + *, #un-blocked + #un-ready { margin-top: 12px; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; cursor: pointer; }
 .check input { margin-top: 3px; accent-color: var(--err); width: 16px; height: 16px; }
 
@@ -341,3 +342,5 @@ body.server-role #set-cfg-card,body.server-role #set-setup-card{display:none}
 .fido-item .info{flex:1;min-width:0}
 .keyqr{display:flex;gap:14px;align-items:center;margin:8px 0}
 .keyqr svg{width:150px;height:150px;flex:none;border-radius:6px;background:#fff}
+.un-kf { margin: 4px 0 10px; display: grid; gap: 6px; }
+.un-kf-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff; border-radius: 8px; padding: 6px 10px; }

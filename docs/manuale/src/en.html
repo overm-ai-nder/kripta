@@ -25,8 +25,9 @@
     <li><span class="n">12</span>Frequently asked questions</li>
     <li><span class="n">13</span>What's new in version 2.0<span class="d">roles, profiles, automatic unlock, USB protection</span></li>
     <li><span class="n">14</span>What's new in version 2.1<span class="d">security keys, QR code, Time Machine</span></li>
+    <li><span class="n">15</span>What's new in version 2.2<span class="d">complete uninstallation, server on Raspberry Pi, moving the server</span></li>
     <li><span class="n">A</span>Appendix for IT<span class="d">packages, signed configuration, languages</span></li>
-    <li><span class="n">B</span>Appendix for IT: the Help Desk server<span class="d">installation, port and network, port forwarding, console, backup</span></li>
+    <li><span class="n">B</span>Appendix for IT: the Help Desk server<span class="d">installation, Raspberry Pi, port and network, port forwarding, console, backup, moving the server</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>Conventions</b>
@@ -435,16 +436,36 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">15</span>What's new in version 2.2</h2>
+  <h3>Complete uninstallation</h3>
+  <p>Uninstalling Kripta deletes <b>all</b> its configuration from the computer: the settings of all users, company configuration, workstation identity, stored keyfiles, automatic unlock cache, USB policies, services and autostart. A new installation starts from scratch, as on a new computer. Encrypted drives are <b>not</b> touched and VeraCrypt stays installed: opening them requires the password or the recovery key.</p>
+  <p>You can uninstall from <span class="ui">Settings</span> › <span class="ui">Uninstall Kripta…</span> on every system, or in the usual way: <span class="ui">Settings › Apps</span> on Windows, <code>sudo apt remove kripta</code> or <code>sudo dnf remove kripta</code> on Linux. On the Mac use the button in Settings, which also removes the app: dragging Kripta to the Trash would leave the configuration on disk.</p>
+  <p>Before deleting anything, Kripta checks three things:</p>
+  <ul>
+    <li><b>Keyfiles never saved.</b> If there are personal drives with the Maximum profile whose keyfile exists only on this computer, uninstallation is <b>blocked</b>. The window offers <span class="ui">Save the keyfile…</span> for each one: save a copy in a safe place (not on the drive itself) and the uninstallation continues.</li>
+    <li><b>Recovery keys not delivered.</b> On a company computer with keys still queued for the Help Desk server, uninstallation is blocked until they have been sent.</li>
+    <li><b>Help Desk server.</b> If the computer hosts Kripta Server, the server data (key archive, server keys, backups in the default folder) are deleted only after an <b>explicit confirmation</b>; without it the uninstallation is cancelled. To keep them, first move the server to another machine (Appendix B).</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/uninstall.png" alt=""><figcaption>Confirming the complete uninstallation.</figcaption></figure>
+  <div class="note"><b>Silent uninstallation.</b> <code>uninstall.exe /S</code> on Windows, <code>apt remove</code> / <code>dnf remove</code> on Linux and <code>sudo kripta uninstall --purge --yes --force</code> on the command line delete everything without questions, server data included. Updates, on the other hand, always keep the configuration.</div>
+  <h3>Mac: workstation secrets</h3>
+  <p>On the Mac the workstation keys and keyfiles are no longer kept in the System Keychain but in files readable only by the administrator (<code>/Library/Application Support/Kripta/secrets</code>). This removes the error “The specified item already exists in the keychain” when importing the company configuration after an update. Existing data is moved automatically; if a workstation cannot read it, import the configuration file again and the workstation registers with the server again.</p>
+  <h3>Server on Raspberry Pi and moving the server</h3>
+  <p>For small offices and homes the Help Desk server can run on a <b>Raspberry Pi</b> with a dedicated package, and an existing server can be <b>moved</b> to another machine from the web page, with all keys and registered workstations. Details are in Appendix B.</p>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>Appendix for IT</h2>
   <h3>Packages</h3>
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Package</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
-      <tr><td>Other distributions</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>Portable executable.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.0_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.0_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.0_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.0-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
+      <tr><td>Other distributions</td><td><code>Kripta_2.2.0_amd64.AppImage</code></td><td>Portable executable.</td></tr>
+      <tr><td>Raspberry Pi (server only)</td><td><code>kripta-server_2.2.0_arm64.deb</code></td><td>Kripta Server only, without a graphical interface: Raspberry Pi 4/5 with 64-bit Raspberry Pi OS (bookworm or later) and other arm64 Debian/Ubuntu Linux. See Appendix B.</td></tr>
     </tbody>
   </table>
   <h3>Signed configuration</h3>
@@ -479,7 +500,7 @@
 
 <section class="chapter">
   <h2><span class="num">B</span>Appendix for IT: the Help Desk server</h2>
-  <p>The server keeps the recovery keys of company drives, registers workstations, distributes policies and provides the Help Desk web console. There is no separate server package: you use the same Kripta package as on the workstations. You need a computer that is always on, running Windows, macOS or Linux. Workstations on any system talk to a server on any system.</p>
+  <p>The server stores the recovery keys of company drives, registers workstations, distributes policies and provides the Help Desk web console. On Windows, macOS and Linux x64 it uses the same Kripta package as the workstations; for Raspberry Pi there is a server-only package (see “Raspberry Pi” below). It needs a computer that is always on. Workstations on any system talk to a server on any system.</p>
 
   <h3>Installation</h3>
   <p><b>With a graphical interface.</b> Install Kripta, choose <span class="ui">Server</span> at first launch and fill in the fields:</p>
@@ -561,8 +582,8 @@
   </ol>
   <p>Installation on the workstations (the file is imported and then deleted):</p>
   <ul>
-    <li><b>Windows:</b> file in the same folder as the installer, or silently: <code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> file in the same folder as <code>Kripta-2.1.2.pkg</code> (also via MDM). Log: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> file in the same folder as the installer, or silently: <code>Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> file in the same folder as <code>Kripta-2.2.0.pkg</code> (also via MDM). Log: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> or <code>--yes</code> in scripts).</li>
     <li><b>No file at installation:</b> at first launch the user chooses <span class="ui">Company</span> and selects the file.</li>
   </ul>
@@ -588,6 +609,30 @@
     <li>On an empty storage: <code>kripta server backup verify &lt;file.kbk&gt;</code>, then <code>kripta server backup restore &lt;file.kbk&gt;</code>. Restart the service.</li>
   </ol>
   <p>To move from the built-in database to PostgreSQL or SQL Server: stop the service, run <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (copies the data, compares the counts, updates the configuration; the old storage stays intact) and restart. System service: <code>kripta server service install</code> / <code>uninstall</code>.</p>
+
+  <h3>Raspberry Pi</h3>
+  <p>For a small office or a home a <b>Raspberry Pi 4 or 5</b> (2 GB of RAM or more) with <b>64-bit Raspberry Pi OS</b> (bookworm or later) is enough, preferably with a USB SSD instead of the microSD card and a fixed IP address (DHCP reservation on the router). The package <code>kripta-server_2.2.0_arm64.deb</code> contains only the server, without a graphical interface, and also works on other arm64 Debian or Ubuntu Linux.</p>
+  <pre>sudo apt install ./kripta-server_2.2.0_arm64.deb</pre>
+  <p>When it finishes, the server starts in <b>setup mode</b>. From another computer open <code>https://&lt;raspberry-address&gt;/</code> (the browser warns that the certificate is temporary: continue) and enter the <b>setup code</b> shown by the installation; you can read it again with <code>sudo cat /etc/kripta/server/setup-code</code>. Then choose:</p>
+  <ul>
+    <li><span class="ui">New server</span>: the same fields as the graphical setup (name or address, port, organization, administrator).</li>
+    <li><span class="ui">Import from an existing server</span>: moves an existing Kripta server here (see below).</li>
+  </ul>
+  <p>The service is called <code>kripta-server</code> (<code>sudo systemctl status kripta-server</code>, log with <code>journalctl -u kripta-server</code>). On the command line use <code>kripta-escrow</code> instead of <code>kripta server</code>, with the same commands, for example <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml backup now</code>. <code>sudo apt remove kripta-server</code> keeps the key archive; <code>sudo apt purge kripta-server</code> deletes everything.</p>
+
+  <h3>Moving the server to another machine</h3>
+  <p>Use this, for example, to move from a Windows 11 PC to a Raspberry Pi without touching the workstations. The new server receives <b>everything</b>: recovery key archive, registered workstations, tokens, console users, policies, audit log, server keys and certificate. Workstations keep working without new configuration files, because the certificate fingerprint and the signature stay the same. The old server must run Kripta 2.2 or later.</p>
+  <ol>
+    <li>Update the old server to 2.2 and, to be safe, make a backup (console › <span class="ui">Server</span>).</li>
+    <li>Install the new server and open its setup page (Raspberry Pi: see above). Enter the code and choose <span class="ui">Import from an existing server</span>.</li>
+    <li>Enter the address of the old server: IP or name, with the port if it is not 443 (for example <code>192.168.1.20:8443</code>).</li>
+    <li>Compare the fingerprint shown with the one in the old server's console (<span class="ui">Server</span>) and confirm.</li>
+    <li>Enter the user name and password of a console <b>administrator</b> of the old server.</li>
+    <li>The new server downloads and verifies everything. Only after the verification is complete does the old server delete its archive, keys and configuration, remove its service and stop: it stays empty and unused. The Kripta app on the old computer stays installed and can be uninstalled.</li>
+    <li>On the router, point the port forwarding to the new server. If workstations use an internal DNS name, update it with the new address.</li>
+  </ol>
+  <div class="warn">During the transfer (usually a few seconds, at most 30 minutes) the old server does not accept new registrations or new keys: workstations send them again later by themselves. If something goes wrong before the verification, the new server resets itself and the old one keeps working as before. The new server must reach the old one on its port. If the old server uses PostgreSQL or SQL Server, the data moves into the new server's built-in database; a backup destination in a folder of the old computer must be configured again (the page points this out).</div>
+  <p>On the command line, on any system: <code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code> (on Raspberry Pi: <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>).</p>
 
   <h3>Connection problems</h3>
   <table>

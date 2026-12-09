@@ -690,4 +690,22 @@
   <string id="err.auto_unlock_mismatch">サーバーから受け取ったパスワードではドライブを開けません。ヘルプデスクに連絡してください。</string>
   <string id="err.auto_unlock_no_password">このドライブは自動的にロック解除されるため、変更するパスワードはありません。</string>
   <string id="err.unlock_offline">サーバーに接続できず、このドライブの有効なキャッシュ承認もありません({1})。</string>
+  <string id="un.title">Kripta をアンインストール</string>
+  <string id="un.hint">Kripta とそのすべての構成をこのコンピューターから削除します：設定、企業構成、端末の識別情報、保管中のキーファイル、USB ポリシー、サービス。再インストールすると最初からやり直しになります。暗号化されたドライブには手を加えません。</string>
+  <string id="un.open">Kripta をアンインストール…</string>
+  <string id="un.checking">確認しています…</string>
+  <string id="un.blocked_title">現在はアンインストールできません</string>
+  <string id="un.blocked_kf">このコンピューターには、一度もコピーを保存していない個人用ドライブ（「最大」プロファイル）のキーファイルがあります。これがないと、それらのドライブは回復キーでしか開けません。下のボタンから、それぞれのコピーをドライブ以外の安全な場所に保存してください。</string>
+  <string id="un.blocked_esc">{1} 件の回復キーがまだヘルプデスクのサーバーに送信されていません。コンピューターを社内ネットワークに接続し、送信が終わってからもう一度お試しください。</string>
+  <string id="un.warn_title">Kripta がこのコンピューターに保存したものはすべて削除されます。</string>
+  <string id="un.warn_text">構成、端末の識別情報、キーファイル、自動ロック解除のキャッシュ、USB ポリシー、サービス、全ユーザーの設定。暗号化されたドライブは暗号化されたままで、開くにはパスワードまたは回復キーが必要です。VeraCrypt はインストールされたまま残ります。</string>
+  <string id="un.server_title">このコンピューターでは Kripta Server が動作しています。</string>
+  <string id="un.server_text">すべての端末の回復キーのアーカイブ、サーバーの鍵、既定フォルダー内のバックアップも削除されます。先に別の保存先へバックアップするか、サーバーを別のマシンへ移行してください（コンソール › サーバー）。</string>
+  <string id="un.server_confirm">理解しました：サーバーのデータを完全に削除する</string>
+  <string id="un.confirm">完全なアンインストールを確認します</string>
+  <string id="un.go">アンインストール</string>
+  <string id="un.started">アンインストールを開始しました。Kripta はまもなく終了します。</string>
+  <string id="err.uninstall_blocked">アンインストールが止められました：書き出していないキーファイル、またはサーバーへ未送信の回復キーがあります。</string>
+  <string id="err.uninstall_server">このコンピューターでは Kripta Server が動作しています：サーバーのデータ削除を明示的に確認してください。</string>
+  <string id="err.srv_server_migrating">サーバーを別のマシンへ移行中です。Kripta は数分後に再試行します。</string>
 </kripta-language>

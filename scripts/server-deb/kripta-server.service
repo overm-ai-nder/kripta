@@ -1,0 +1,18 @@
+[Unit]
+Description=Kripta Server (archivio delle chiavi di ripristino)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Finché il server non è configurato apre la pagina di configurazione dal browser (codice in
+# /etc/kripta/server/setup-code), poi parte normalmente nello stesso processo.
+ExecStart=/usr/bin/kripta-escrow --config /etc/kripta/server/kripta-escrow.toml serve --setup-if-missing
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/etc/kripta
+
+[Install]
+WantedBy=multi-user.target

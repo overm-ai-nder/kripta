@@ -13,6 +13,8 @@
 pub mod backup;
 pub mod custody;
 pub mod db;
+pub mod migrate;
+pub mod setup;
 pub mod service;
 pub mod tls;
 pub mod web;
@@ -263,7 +265,7 @@ pub fn fmt_date(unix: i64) -> String {
 }
 
 /// Restringe la cartella del server ai soli amministratori.
-fn secure_dir(dir: &Path) -> Result<()> {
+pub(crate) fn secure_dir(dir: &Path) -> Result<()> {
     std::fs::create_dir_all(dir)?;
     #[cfg(unix)]
     {
@@ -467,7 +469,11 @@ const USAGE: &str = "Uso: kripta-escrow [--config file] <comando>
   init --host <nome[,altro]> [--port 443] [--org nome] [--admin utente] [--dir cartella] [--service]
        [--db postgres|sqlserver --db-host H [--db-port P] --db-name N --db-user U [--db-tls require|verify|disable] [--db-ca file]]
                                   configurazione iniziale completa (password del database: KRIPTA_DB_PASSWORD o richiesta)
-  serve                           avvia il server
+  serve [--setup-if-missing [--setup-port 443]]
+                                  avvia il server; se non è configurato, prima la configurazione dal browser
+  setup-code                      codice per la configurazione dal browser (server non ancora configurato)
+  migrate-from <indirizzo[:porta]> [--user admin] [--fingerprint \"AA:BB:…\"] [--service]
+                                  importa un altro server Kripta (che poi cancella i propri dati)
   backup now|list                 backup immediato / elenco dei backup sulla destinazione
   backup verify <file.kbk>        apre e verifica un backup
   backup restore <file.kbk>       ripristina un backup nell'archivio configurato (deve essere vuoto)
@@ -608,7 +614,7 @@ pub fn run_server(config_path: &Path) -> Result<()> {
     init_tracing();
     let cfg = load_config(config_path)?;
     let rt = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
-    rt.block_on(web::serve(cfg, async {
+    let r = rt.block_on(web::serve(cfg, async {
         #[cfg(unix)]
         {
             let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).expect("SIGTERM");
@@ -618,7 +624,20 @@ pub fn run_server(config_path: &Path) -> Result<()> {
         {
             let _ = tokio::signal::ctrl_c().await;
         }
-    }))
+    }));
+    // Server migrato su un'altra macchina: chiusi i file (archivio compreso), si cancella tutto.
+    drop(rt);
+    migrate::post_exit_cleanup();
+    r
+}
+
+/// File informativo pubblico per una configurazione (quello predefinito per la cartella di sistema).
+fn info_file_for(config_path: &Path) -> PathBuf {
+    if config_path == default_config_path() {
+        default_info_file()
+    } else {
+        config_path.with_file_name("server-info.json")
+    }
 }
 
 /// Punto d'ingresso della riga di comando. `exe_prefix`: argomenti che precedono i comandi del
@@ -674,7 +693,79 @@ pub fn run_cli(mut args: Vec<String>, exe_prefix: &[&str]) -> Result<()> {
                 println!("Avvio: kripta-escrow --config \"{}\" serve  (oppure: service install)", s.config_path.display());
             }
         }
-        Some("serve") => run_server(&config_path)?,
+        Some("serve") => {
+            if take_flag(&mut args, "--setup-if-missing") && !config_path.exists() {
+                let port = take_opt(&mut args, "--setup-port")?.map(|p| p.parse()).transpose().context("porta non valida")?.unwrap_or(443);
+                setup::run(&config_path, &info_file_for(&config_path), port)?;
+            }
+            run_server(&config_path)?
+        }
+        Some("setup-code") => {
+            if config_path.exists() {
+                bail!("il server è già configurato ({})", config_path.display());
+            }
+            let dir = config_path.parent().map(Path::to_path_buf).unwrap_or_default();
+            println!("{}", setup::ensure_code(&dir)?);
+        }
+        Some("migrate-from") => {
+            let user = take_opt(&mut args, "--user")?.unwrap_or_else(|| "admin".into());
+            let given = take_opt(&mut args, "--fingerprint")?;
+            let with_service = take_flag(&mut args, "--service");
+            let address = args.get(1).context("uso: migrate-from <indirizzo[:porta]> [--user admin] [--fingerprint …]")?.clone();
+            let p = block_on({
+                let a = address.clone();
+                async move { migrate::probe(&a).await }
+            })?;
+            println!("Vecchio server: {} — {} (versione {})", p.address, if p.organization.is_empty() { "—" } else { &p.organization }, p.server_version);
+            println!("Impronta del certificato: {}", p.fingerprint);
+            let fingerprint = match given {
+                Some(f) => {
+                    if kripta_core::identity::normalize_fingerprint(&f).as_deref() != Some(p.fingerprint.as_str()) {
+                        bail!("l'impronta del vecchio server non corrisponde a quella indicata: migrazione annullata");
+                    }
+                    p.fingerprint.clone()
+                }
+                None => {
+                    use std::io::{IsTerminal, Write};
+                    if !std::io::stdin().is_terminal() {
+                        bail!("confermare l'impronta con --fingerprint \"…\"");
+                    }
+                    print!("L'impronta coincide con quella mostrata nella console del vecchio server (scheda Server)? [s/N] ");
+                    std::io::stdout().flush()?;
+                    let mut a = String::new();
+                    std::io::stdin().read_line(&mut a)?;
+                    if !matches!(a.trim().to_lowercase().as_str(), "s" | "si" | "sì" | "y" | "yes") {
+                        bail!("migrazione annullata");
+                    }
+                    p.fingerprint.clone()
+                }
+            };
+            let password = match std::env::var("KRIPTA_ESCROW_PASSWORD") {
+                Ok(p) => p,
+                Err(_) => rpassword::prompt_password(format!("Password dell'amministratore {user} del vecchio server: "))?,
+            };
+            let o = migrate::PullOptions {
+                address,
+                fingerprint,
+                username: user,
+                password,
+                dir: config_path.parent().map(Path::to_path_buf).unwrap_or_default(),
+                info_file: info_file_for(&config_path),
+            };
+            let s = block_on(async move { migrate::pull(&o, &|m| println!("  {m}")).await })?;
+            println!("Migrazione completata: {} record importati ({}).", s.records, s.organization);
+            println!("  Configurazione:        {}", s.config_path.display());
+            println!("  Indirizzo per i client: {}:{}", s.public_host, s.port);
+            println!("  Impronta certificato:  {}", s.fingerprint);
+            println!("  Vecchio server:        {}", if s.source_wiped { "dati cancellati" } else { "NON cancellato (vedi sotto)" });
+            for w in &s.warnings {
+                println!("ATTENZIONE: {w}");
+            }
+            if with_service {
+                service::install(&std::env::current_exe()?, exe_prefix, &s.config_path, s.port)?;
+                println!("Servizio di sistema installato e avviato.");
+            }
+        }
         Some("service") => match args.get(1).map(String::as_str) {
             Some("install") => {
                 let cfg = load_config(&config_path)?;

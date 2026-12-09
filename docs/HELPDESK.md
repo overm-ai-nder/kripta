@@ -9,7 +9,12 @@ Su un computer sempre acceso (Windows, macOS o Linux: i client di qualsiasi sist
   ```bash
   sudo kripta setup --role server --host kripta.azienda.local,10.0.0.5 --port 443 --org "ACME S.p.A." --admin admin
   ```
-  Si usa lo stesso pacchetto delle postazioni (`.deb`, `.rpm`, `.pkg`, `.exe`): non esiste un pacchetto server separato.
+  Si usa lo stesso pacchetto delle postazioni (`.deb`, `.rpm`, `.pkg`, `.exe`).
+* **Raspberry Pi (piccoli uffici, casa):** Raspberry Pi 4/5 con Raspberry Pi OS 64 bit (bookworm o successivo), meglio con SSD USB e
+  IP fisso. `sudo apt install ./kripta-server_2.2.0_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
+  codice di configurazione (`sudo cat /etc/kripta/server/setup-code`), quindi *Nuovo server* o *Importa da un server esistente*.
+  Servizio `kripta-server` (`journalctl -u kripta-server`); comandi con `sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml …`.
+  `apt remove` conserva l'archivio, `apt purge` cancella tutto.
 * **Subito dopo:** copiare la chiave privata del server (`private.key`, percorso indicato a fine configurazione) in un luogo sicuro
   e separato. Senza di essa le chiavi archiviate e i backup non sono recuperabili.
 * Cartella del server (solo amministratori): Windows `%ProgramData%\Kripta\Server`, macOS `/Library/Application Support/Kripta/Server`,
@@ -115,6 +120,31 @@ I backup sono sigillati con la chiave pubblica del server: si leggono solo con `
    e copiarlo nella cartella del server.
 3. Su un archivio vuoto: `kripta server backup verify <file.kbk>` e poi `kripta server backup restore <file.kbk>`. Riavviare il servizio.
 
+## Spostare il server su un'altra macchina (es. da Windows 11 a Raspberry Pi)
+Il vecchio server deve avere Kripta 2.2+. Le postazioni non vanno toccate: stesso certificato, stessa firma, stesso archivio.
+1. Backup del vecchio server (console › *Server*).
+2. Sul nuovo server: pagina di configurazione › *Importa da un server esistente* › indirizzo del vecchio (`IP` o `IP:porta`).
+3. Confrontare l'impronta con quella della console del vecchio server, poi utente e password di un **amministratore** della console.
+4. Il nuovo server scarica e verifica tutto (archivio, postazioni, token, utenti, criteri, audit, chiavi, certificato); solo dopo la
+   verifica il vecchio cancella archivio, chiavi e configurazione, rimuove il servizio e si ferma.
+5. Spostare l'inoltro della porta sul router (e l'eventuale nome DNS interno) verso il nuovo server.
+* Durante il trasferimento (max 30 minuti) il vecchio server rifiuta nuove registrazioni e chiavi (`server_migrating`): le postazioni
+  ritentano da sole. In caso di errore prima della verifica il nuovo si azzera e il vecchio riprende a funzionare.
+* PostgreSQL / SQL Server del vecchio server confluiscono nel database integrato del nuovo; destinazioni di backup su cartelle della
+  vecchia macchina vanno riconfigurate (avviso a fine importazione).
+* Riga di comando: `sudo kripta server migrate-from 192.168.1.20 --user admin --service` (Raspberry Pi: `sudo kripta-escrow --config … migrate-from …`).
+
+## Disinstallare Kripta
+La disinstallazione cancella **tutta** la configurazione della postazione (tutti gli utenti, identità, keyfile, cache, criteri USB,
+servizi, avvio automatico): una reinstallazione riparte da zero. Unità cifrate e VeraCrypt restano.
+* Da Impostazioni › *Disinstalla Kripta…* (tutti i sistemi; sul Mac rimuove anche l'app), Windows *Impostazioni › App*, Linux
+  `apt remove kripta` / `dnf remove kripta`.
+* Si blocca se ci sono keyfile di unità personali mai salvati (la finestra offre *Salva il keyfile…*) o chiavi di ripristino non
+  ancora consegnate al server. Se il computer ospita il server, i dati del server si cancellano solo con conferma esplicita.
+* Silenziosa, senza domande e dati del server compresi: `uninstall.exe /S`, `apt remove`, `sudo kripta uninstall --purge --yes --force`.
+  Controllo preventivo: `sudo kripta uninstall --check` (codice di uscita: 1 server, 2 keyfile, 4 chiavi in coda).
+* Mac: i segreti della postazione sono in `/Library/Application Support/Kripta/secrets` (non più nel Portachiavi di Sistema).
+
 ## Cambiare archivio (es. da database integrato a SQL Server)
 Arrestare il servizio, poi `kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …`: copia tutti i dati,
 confronta i conteggi e aggiorna la configurazione. Il vecchio archivio resta intatto. Riavviare il servizio.
@@ -124,8 +154,8 @@ Il file `.kripta-config` viene importato durante l'installazione e poi **cancell
 
 * **Windows:** mettere il file nella stessa cartella dell'installer e avviarlo, oppure scegliere il file quando l'installer lo chiede.
   L'installer mostra organizzazione, server e impronta del firmatario da confermare. Installazione silenziosa:
-  `Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
-* **macOS:** mettere il file nella stessa cartella di `Kripta-2.1.2.pkg` (anche via MDM) e installare il pacchetto.
+  `Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
+* **macOS:** mettere il file nella stessa cartella di `Kripta-2.2.0.pkg` (anche via MDM) e installare il pacchetto.
   Registro: `/Library/Logs/Kripta/install.log`.
 * **Linux:** installare il pacchetto, poi `sudo kripta setup --role client --mode enterprise --config acme.kripta-config`
   (chiede conferma dell'impronta; `--fingerprint "…"` o `--yes` per gli script).

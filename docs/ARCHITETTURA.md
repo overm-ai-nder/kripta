@@ -396,7 +396,9 @@ Kripta scrive solo valori propri (es. `KriptaHID`) e li rimuove disattivando il 
 
 ### 12.4 Segreti della postazione e chiamate al server (`app/src-tauri/src/secstore.rs`, `company.rs`)
 * La chiave privata mTLS della postazione, la cache dello sblocco e i keyfile sono in un **archivio leggibile solo dal servizio**:
-  Portachiavi di Sistema (macOS, root), DPAPI ambito macchina + cartella con ACL SYSTEM/Administrators (Windows),
+  file 0600 in cartella 0700 di root (macOS; fino alla 2.1.2 Portachiavi di Sistema, abbandonato perché l'ACL lega
+  ogni elemento al cdhash della build ad hoc che l'ha creato e un aggiornamento lo rende illeggibile: gli elementi
+  ancora leggibili vengono migrati nei file al primo uso), DPAPI ambito macchina + cartella con ACL SYSTEM/Administrators (Windows),
   systemd-creds con TPM2 se presente (Linux; altrimenti file 0600 in cartella 0700). La vecchia `device-key.pem` viene migrata e
   cancellata al primo uso.
 * Tutte le chiamate autenticate al server (registrazione, deposito con coda in `<cartella di sistema>/pending`, criteri, segnalazioni,
@@ -410,7 +412,7 @@ Kripta scrive solo valori propri (es. `KriptaHID`) e li rimuove disattivando il 
 * Vettori ufficiali Twofish e Serpent; ciclo Massimo + blocco organizzazione + recupero con keyfile perso su file.
 * Test end-to-end con il server reale in-process: sblocco online, unità sconosciuta non aziendale anche con blocco «falsificato»,
   blocco di un'altra unità rifiutato, audit `auto-unlock`, cache offline, revoca con cancellazione della cache.
-* Portachiavi macOS reale (portachiavi temporaneo, stesse funzioni del Portachiavi di Sistema); compilazione Windows (`cargo xwin check`).
+* Portachiavi macOS reale (portachiavi temporaneo, stesse funzioni usate per la migrazione dal Portachiavi di Sistema); compilazione Windows (`cargo xwin check`).
 
 ### 12.6 Limiti noti
 * **Da collaudare su Windows reale:** DPAPI/ACL, criterio `Deny_Write` e la sua sospensione durante le operazioni Kripta

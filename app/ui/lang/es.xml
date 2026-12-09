@@ -690,4 +690,22 @@
   <string id="err.auto_unlock_mismatch">La contraseña proporcionada por el servidor no abre la unidad: contacta con el Help Desk.</string>
   <string id="err.auto_unlock_no_password">Esta unidad se desbloquea automáticamente y no tiene contraseña que cambiar.</string>
   <string id="err.unlock_offline">Servidor inaccesible y ninguna autorización válida en caché para esta unidad ({1}).</string>
+  <string id="un.title">Desinstalar Kripta</string>
+  <string id="un.hint">Elimina Kripta y toda su configuración de este equipo: ajustes, configuración de empresa, identidad del puesto, archivos de claves guardados, directivas USB y servicios. Una nueva instalación empezará desde cero. Las unidades cifradas no se modifican.</string>
+  <string id="un.open">Desinstalar Kripta…</string>
+  <string id="un.checking">Comprobando…</string>
+  <string id="un.blocked_title">Por ahora no se puede desinstalar</string>
+  <string id="un.blocked_kf">Este equipo guarda archivos de claves de unidades personales (perfil Máximo) de los que nunca guardó una copia: sin ellos, esas unidades solo se abrirían con la clave de recuperación. Guarde abajo una copia de cada uno en un lugar seguro, no en la propia unidad.</string>
+  <string id="un.blocked_esc">{1} claves de recuperación aún no se han entregado al servidor del servicio de asistencia. Conecte el equipo a la red de la empresa, espere el envío y vuelva a intentarlo.</string>
+  <string id="un.warn_title">Se borrará todo lo que Kripta guardó en este equipo.</string>
+  <string id="un.warn_text">Configuración, identidad del puesto, archivos de claves, caché del desbloqueo automático, directivas USB, servicios y ajustes de todos los usuarios. Las unidades cifradas siguen cifradas: para abrirlas se necesita la contraseña o la clave de recuperación. VeraCrypt sigue instalado.</string>
+  <string id="un.server_title">Este equipo aloja Kripta Server.</string>
+  <string id="un.server_text">También se borrarán el archivo de claves de recuperación de todos los puestos, las claves del servidor y las copias de seguridad de la carpeta predeterminada. Antes haga una copia en otro destino o traslade el servidor a otra máquina (consola › Servidor).</string>
+  <string id="un.server_confirm">Lo entiendo: borrar definitivamente los datos del servidor</string>
+  <string id="un.confirm">Confirmo la desinstalación completa</string>
+  <string id="un.go">Desinstalar</string>
+  <string id="un.started">Desinstalación iniciada: Kripta se cerrará en un momento.</string>
+  <string id="err.uninstall_blocked">Desinstalación bloqueada: hay archivos de claves nunca exportados o claves de recuperación aún no entregadas al servidor.</string>
+  <string id="err.uninstall_server">Este equipo aloja Kripta Server: confirme expresamente el borrado de los datos del servidor.</string>
+  <string id="err.srv_server_migrating">El servidor se está trasladando a otra máquina: Kripta lo volverá a intentar dentro de unos minutos.</string>
 </kripta-language>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kripta Server — configurazione</title>
+<link rel="icon" href="/emblem.png">
+<link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+<header class="top">
+  <img src="/emblem.png" alt="" class="emblem">
+  <div class="brand">Kripta <span>Server</span></div>
+</header>
+
+<main>
+  <section class="card narrow wide" id="step-code">
+    <h1>Configurazione del server</h1>
+    <p class="muted">Questo server Kripta non è ancora configurato. Per continuare inserisci il <b>codice di configurazione</b>:
+      sul server, esegui <code>sudo cat /etc/kripta/server/setup-code</code> (oppure guarda il registro del servizio con
+      <code>sudo journalctl -u kripta-server</code>).</p>
+    <form id="code-form">
+      <label>Codice di configurazione<input id="code" required autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX"></label>
+      <div class="choice">
+        <button type="button" class="primary" id="go-new">Nuovo server</button>
+        <button type="button" class="ghost" id="go-import">Importa da un server esistente</button>
+      </div>
+      <p class="muted small"><b>Nuovo server</b>: un archivio vuoto, con un nuovo certificato e nuove chiavi; le postazioni ricevono nuovi
+        file di configurazione. <b>Importa</b>: sposta qui un server Kripta già in funzione (anche da Windows, macOS o un altro
+        Linux), con postazioni, chiavi di ripristino, operatori, criteri e certificato; il vecchio server viene svuotato.</p>
+      <p id="code-err" class="error"></p>
+    </form>
+  </section>
+
+  <section class="card narrow wide hidden" id="step-new">
+    <h1>Nuovo server</h1>
+    <form id="new-form">
+      <label>Nome o indirizzo con cui le postazioni raggiungono il server
+        <input id="n-host" required spellcheck="false" placeholder="es. kripta.azienda.it oppure 203.0.113.7"></label>
+      <p class="muted small">Più nomi separati da virgola (il primo è quello scritto nei file di configurazione). La porta è la 443.</p>
+      <label>Organizzazione<input id="n-org" placeholder="es. ACME S.r.l."></label>
+      <label>Utente amministratore<input id="n-admin" required value="admin" autocomplete="username"></label>
+      <label>Password (almeno 12 caratteri)<input id="n-pw" type="password" required minlength="12" autocomplete="new-password"></label>
+      <label>Conferma password<input id="n-pw2" type="password" required minlength="12" autocomplete="new-password"></label>
+      <div class="actions left">
+        <button type="button" class="ghost" data-back>Indietro</button>
+        <button type="submit" class="primary">Crea il server</button>
+      </div>
+      <p id="new-err" class="error"></p>
+    </form>
+  </section>
+
+  <section class="card narrow wide hidden" id="step-import">
+    <h1>Importa da un server esistente</h1>
+    <ol class="muted small">
+      <li>Aggiorna il vecchio server alla stessa versione di questo (o successiva) e lascialo acceso.</li>
+      <li>Indica qui il suo indirizzo nella rete locale: questo server si collega e ti mostra l'impronta del certificato.</li>
+      <li>Confrontala con quella nella console del vecchio server (scheda <b>Server</b>) e accedi con un <b>amministratore</b>.</li>
+      <li>Al termine il vecchio server cancella i propri dati e si ferma. Sposta il port forwarding del router su questo server:
+        le postazioni continuano a funzionare senza nuove configurazioni.</li>
+    </ol>
+    <form id="probe-form">
+      <label>Indirizzo del vecchio server (IP o nome, porta facoltativa)
+        <input id="i-addr" required spellcheck="false" placeholder="es. 192.168.1.10 oppure 192.168.1.10:8443"></label>
+      <div class="actions left">
+        <button type="button" class="ghost" data-back>Indietro</button>
+        <button type="submit" class="primary">Collegati</button>
+      </div>
+      <p id="probe-err" class="error"></p>
+    </form>
+    <form id="import-form" class="hidden">
+      <dl class="kv" id="probe-info"></dl>
+      <label class="check"><input type="checkbox" id="i-fp-ok" required> <span>L'impronta coincide con quella mostrata nella console del vecchio server</span></label>
+      <label>Utente amministratore del vecchio server<input id="i-user" required autocomplete="username"></label>
+      <label>Password<input id="i-pw" type="password" required autocomplete="current-password"></label>
+      <p class="muted small">Durante la migrazione (di solito meno di un minuto) il vecchio server sospende depositi e modifiche:
+        le postazioni riprovano da sole. Se qualcosa non va, il vecchio server riprende a funzionare e qui non resta nulla.</p>
+      <div class="actions left">
+        <button type="button" class="ghost" id="i-change">Cambia indirizzo</button>
+        <button type="submit" class="primary" id="i-go">Importa e svuota il vecchio server</button>
+      </div>
+      <p id="import-err" class="error"></p>
+    </form>
+  </section>
+
+  <section class="card narrow wide hidden" id="step-done">
+    <h1>Server configurato</h1>
+    <div id="done-info"></div>
+    <p>Il server sta ripartendo con il suo certificato definitivo. Tra qualche secondo <b>ricarica la pagina</b>: il browser mostrerà
+      di nuovo un avviso sul certificato (è autofirmato); verifica che l'impronta coincida con quella qui sotto e accedi alla console.</p>
+    <code id="done-fp" class="key"></code>
+    <div class="actions left"><button type="button" class="primary" id="reload">Ricarica</button></div>
+  </section>
+</main>
+<script src="/setup.js"></script>
+</body>
+</html>

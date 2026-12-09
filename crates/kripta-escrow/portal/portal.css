@@ -58,3 +58,6 @@ legend{font-weight:700;padding:0 6px}
   .sheet{border:none;page-break-after:always;margin:0}
 }
 #po-form label.check{align-items:flex-start;margin:12px 0}#po-form label.check input{margin-top:4px}
+.narrow.wide{max-width:620px}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+ol.small{padding-left:20px}

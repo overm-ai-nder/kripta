@@ -77,6 +77,10 @@ pub enum Request {
     },
     /// Riapplica i criteri in vigore (dopo un aggiornamento o se modificati a mano).
     ReapplyPolicy,
+    /// Situazione prima della disinstallazione (dati del server, keyfile non esportati, depositi in coda).
+    UninstallCheck,
+    /// Disinstallazione completa in un processo separato (l'interfaccia poi si chiude).
+    Uninstall { delete_server_data: bool },
     /// Primo avvio nel ruolo Server: chiavi, certificato, amministratore e servizio di sistema.
     SetupServer {
         hosts: Vec<String>,

@@ -55,6 +55,34 @@ pub struct AppState {
     backup_running: tokio::sync::Mutex<()>,
     next_backup_unix: std::sync::atomic::AtomicI64,
     policy: tokio::sync::RwLock<crate::PolicyCfg>,
+    /// Migrazione verso un altro server in corso: modifiche sospese fino alla conferma o alla scadenza.
+    migration: Mutex<Option<Migration>>,
+    /// Arresto richiesto dal server stesso (dopo una migrazione riuscita).
+    stop: tokio::sync::Notify,
+}
+
+struct Migration {
+    id: String,
+    sha256: String,
+    user: String,
+    until: i64,
+}
+
+/// Modifiche sospese per una migrazione in corso?
+fn frozen(st: &AppState) -> bool {
+    let mut m = st.migration.lock().unwrap();
+    match &*m {
+        Some(x) if x.until > now() => true,
+        Some(_) => {
+            *m = None;
+            false
+        }
+        None => false,
+    }
+}
+
+fn migrating_err() -> Response {
+    err_code(StatusCode::SERVICE_UNAVAILABLE, "server_migrating", "server in migrazione: riprovare tra qualche minuto")
 }
 
 type St = State<Arc<AppState>>;
@@ -187,6 +215,8 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
         backup_running: tokio::sync::Mutex::new(()),
         next_backup_unix: std::sync::atomic::AtomicI64::new(0),
         policy: tokio::sync::RwLock::new(cfg_policy),
+        migration: Mutex::new(None),
+        stop: tokio::sync::Notify::new(),
     });
 
     let app = Router::new()
@@ -223,6 +253,9 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
         .route("/helpdesk/api/backup/sshkey", post(backup_sshkey))
         .route("/helpdesk/api/custody", post(custody_export))
         .route("/helpdesk/api/policy", get(policy_get).post(policy_save))
+        .route("/helpdesk/api/migrate/export", post(migrate_export))
+        .route("/helpdesk/api/migrate/finish", post(migrate_finish))
+        .route("/helpdesk/api/migrate/abort", post(migrate_abort))
         .layer(axum::extract::DefaultBodyLimit::max(64 * 1024))
         .layer(axum::middleware::map_response(security_headers))
         .with_state(state.clone());
@@ -246,7 +279,10 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
     tokio::spawn(janitor(state.clone()));
     tokio::spawn(backup_scheduler(state.clone()));
 
-    shutdown.await;
+    tokio::select! {
+        _ = shutdown => {}
+        _ = state.stop.notified() => {}
+    }
     for l in state.listeners.lock().await.iter() {
         let _ = l.stop.send(true);
     }
@@ -390,6 +426,9 @@ async fn enroll(
     Json(req): Json<EnrollReq>,
 ) -> Response {
     use crate::db::EnrollOutcome::*;
+    if frozen(&st) {
+        return migrating_err();
+    }
     let ip = client_ip(&st, &headers, &addr);
     let Some(fp) = peer.0 else {
         return err_code(StatusCode::BAD_REQUEST, "no_client_cert", "certificato della postazione mancante");
@@ -445,6 +484,9 @@ async fn submit_escrow(
     headers: HeaderMap,
     Json(sub): Json<EscrowSubmission>,
 ) -> Response {
+    if frozen(&st) {
+        return migrating_err();
+    }
     let ip = client_ip(&st, &headers, &addr);
     let vol = sub.metadata.volume_id.to_string();
     // 1) Postazione registrata, riconosciuta dal certificato TLS.
@@ -517,6 +559,14 @@ fn cookie_token(headers: &HeaderMap) -> Option<String> {
 
 /// Verifica sessione e (per le richieste che modificano stato) l'header anti-CSRF.
 fn auth(st: &AppState, headers: &HeaderMap, mutating: bool) -> Result<(String, String), Response> {
+    if mutating && frozen(st) {
+        return Err(migrating_err());
+    }
+    auth_any(st, headers, mutating)
+}
+
+/// Come [`auth`], ma valida anche durante una migrazione (comandi della migrazione stessa).
+fn auth_any(st: &AppState, headers: &HeaderMap, mutating: bool) -> Result<(String, String), Response> {
     if mutating && headers.get("x-kripta-portal").map(|v| v.as_bytes()) != Some(b"1") {
         return Err(err(StatusCode::FORBIDDEN, "richiesta non consentita"));
     }
@@ -935,6 +985,7 @@ async fn server_info(State(st): St, headers: HeaderMap) -> Response {
         "fingerprint": st.fingerprint,
         "signing_fingerprint": st.signing_fingerprint,
         "can_issue_config": st.signing_key.is_some() && st.fingerprint.is_some() && !st.cfg.public_host.trim().is_empty(),
+        "migrating": frozen(&st),
     }))
     .into_response()
 }
@@ -1311,6 +1362,9 @@ async fn device_report(
     headers: HeaderMap,
     Json(req): Json<ReportReq>,
 ) -> Response {
+    if frozen(&st) {
+        return migrating_err();
+    }
     let d = match registered_device(&st, &peer).await {
         Ok(d) => d,
         Err(r) => return r,
@@ -1430,6 +1484,127 @@ async fn policy_save(
     *st.policy.write().await = p.clone();
     let _ = st.db.audit(&user, "policy-changed", "", &detail, &client_ip(&st, &headers, &addr)).await;
     Json(json!({ "policy": p.policy, "issued_unix": p.issued_unix })).into_response()
+}
+
+// ---------------------------------------------------------------- Migrazione verso un altro server
+
+#[derive(Deserialize)]
+struct MigrateExportReq {
+    password: String,
+}
+
+/// Il nuovo server chiede il pacchetto di migrazione (amministratore, password richiesta di nuovo).
+/// Da questo momento le modifiche sono sospese fino alla conferma, all'annullamento o alla scadenza.
+async fn migrate_export(
+    State(st): St,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Json(req): Json<MigrateExportReq>,
+) -> Response {
+    let (user, role) = match auth_any(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    let ip = client_ip(&st, &headers, &addr);
+    if role != "admin" {
+        return err(StatusCode::FORBIDDEN, "riservato agli amministratori");
+    }
+    let ok = match st.db.get_user(&user).await {
+        Ok(Some(u)) => verify_password(&req.password, &u.pw_hash),
+        _ => false,
+    };
+    if !ok {
+        let _ = st.db.audit(&user, "migration-denied", "", "password errata", &ip).await;
+        return err(StatusCode::UNAUTHORIZED, "password non corretta");
+    }
+    let Some(fp) = st.fingerprint.clone() else {
+        return err(StatusCode::BAD_REQUEST, "questo server non usa il TLS integrato: migrazione automatica non disponibile");
+    };
+    {
+        let mut m = st.migration.lock().unwrap();
+        if m.as_ref().is_some_and(|x| x.until > now()) {
+            return err(StatusCode::CONFLICT, "c'è già una migrazione in corso: attendere o annullarla");
+        }
+        // Sospensione prima dell'esportazione: nulla di nuovo può arrivare dopo la copia.
+        *m = Some(Migration { id: String::new(), sha256: String::new(), user: user.clone(), until: now() + crate::migrate::FREEZE_SECS });
+    }
+    let _ = st.db.audit(&user, "migration-export", &ip, "modifiche sospese fino alla conferma del nuovo server", &ip).await;
+    tracing::warn!(%user, %ip, "migrazione verso un altro server: esportazione");
+    let bundle = match crate::migrate::build_bundle(&st.cfg, &st.db, &st.public_key, &fp).await {
+        Ok(b) => b,
+        Err(e) => {
+            *st.migration.lock().unwrap() = None;
+            return err(StatusCode::INTERNAL_SERVER_ERROR, &format!("preparazione del pacchetto: {e:#}"));
+        }
+    };
+    let text = zeroize::Zeroizing::new(serde_json::to_string(&bundle).unwrap_or_default());
+    let sha = sha256_hex(text.as_bytes());
+    let id = random_hex(16);
+    if let Some(m) = st.migration.lock().unwrap().as_mut() {
+        m.id = id.clone();
+        m.sha256 = sha.clone();
+    }
+    Json(json!({ "id": id, "sha256": sha, "bundle": text.as_str() })).into_response()
+}
+
+#[derive(Deserialize)]
+struct MigrateFinishReq {
+    id: String,
+    #[serde(default)]
+    sha256: String,
+}
+
+fn current_migration(st: &AppState, user: &str, id: &str) -> bool {
+    let m = st.migration.lock().unwrap();
+    m.as_ref().is_some_and(|x| !x.id.is_empty() && ct_eq(x.id.as_bytes(), id.as_bytes()) && x.user == user && x.until > now())
+}
+
+/// Il nuovo server ha importato e verificato tutto: questo server cancella i propri dati e si ferma.
+async fn migrate_finish(
+    State(st): St,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Json(req): Json<MigrateFinishReq>,
+) -> Response {
+    let (user, _) = match auth_any(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    if !current_migration(&st, &user, &req.id) {
+        return err(StatusCode::CONFLICT, "nessuna migrazione in corso con questo identificativo (scaduta?)");
+    }
+    let sha_ok = st.migration.lock().unwrap().as_ref().is_some_and(|m| ct_eq(m.sha256.as_bytes(), req.sha256.as_bytes()));
+    if !sha_ok {
+        return err(StatusCode::BAD_REQUEST, "il pacchetto confermato non corrisponde a quello inviato");
+    }
+    let ip = client_ip(&st, &headers, &addr);
+    tracing::warn!(%user, %ip, "migrazione completata dal nuovo server: cancellazione dei dati di questo server");
+    let st2 = st.clone();
+    tokio::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_millis(800)).await;
+        crate::migrate::wipe_source(&st2.cfg, &st2.db).await;
+        st2.stop.notify_one();
+    });
+    Json(json!({ "wiped": true })).into_response()
+}
+
+#[derive(Deserialize)]
+struct MigrateAbortReq {
+    id: String,
+}
+
+/// Migrazione non riuscita sul nuovo server: si riprende a funzionare normalmente.
+async fn migrate_abort(State(st): St, ConnectInfo(addr): ConnectInfo<SocketAddr>, headers: HeaderMap, Json(req): Json<MigrateAbortReq>) -> Response {
+    let (user, _) = match auth_any(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    if !current_migration(&st, &user, &req.id) {
+        return err(StatusCode::CONFLICT, "nessuna migrazione in corso con questo identificativo");
+    }
+    *st.migration.lock().unwrap() = None;
+    let _ = st.db.audit(&user, "migration-aborted", "", "il server riprende a funzionare", &client_ip(&st, &headers, &addr)).await;
+    Json(json!({})).into_response()
 }
 
 #[cfg(test)]

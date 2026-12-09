@@ -315,10 +315,11 @@ fn ensure_device_identity() -> Result<DeviceIdentity> {
         cert_pem: ident.cert_pem,
         key_pem: ident.key_pem,
     };
-    write_atomic(&device_cert(), d.cert_pem.as_bytes())?;
-    // La chiave privata va nell'archivio protetto (Portachiavi di Sistema, DPAPI, systemd-creds):
-    // solo il servizio privilegiato la legge.
+    // La chiave privata va nell'archivio protetto (file solo root, DPAPI, systemd-creds): solo il
+    // servizio privilegiato la legge. Prima la chiave, poi certificato e descrizione: se il
+    // salvataggio fallisce non resta un certificato che non corrisponde a `device.json`.
     crate::secstore::put(DEVICE_KEY_SECRET, d.key_pem.as_bytes())?;
+    write_atomic(&device_cert(), d.cert_pem.as_bytes())?;
     write_atomic(&device_json(), &serde_json::to_vec_pretty(&d)?)?;
     Ok(d)
 }

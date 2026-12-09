@@ -41,7 +41,7 @@
     server_ok: !noConfig && !offline,
     server_error: offline ? 'error sending request: connection refused' : '',
     veracrypt: vcMissing ? { found: false, path: '', version: '' } : { found: true, path: '/Applications/VeraCrypt.app', version: update ? '1.26.24' : '1.26.31' },
-    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.1.2',
+    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.0',
     role: firstRun ? null : isServer ? { role: 'server', mode: null } : { role: 'client', mode: personal ? 'personal' : 'enterprise' },
     organization: 'ACME S.p.A.', device: noConfig ? '' : 'registered',
   };
@@ -101,6 +101,7 @@
       fido_allowed: true, fido_keys: fidoShot ? [{ id: '9c41e07a', label: 'YubiKey 5C NFC', created_unix: 1795600000 }] : [] }),
     fido_devices: () => ({ count: 1, allowed: true, keys: [{ product: 'Token2 T2F2-Bio' }],
       detail: { product: 'Token2 T2F2-Bio', hmac_secret: true, pin_set: true, builtin_uv: true, biometric: true } }),
+    uninstall_check: () => ({ server_data: true, server_organization: 'ACME S.p.A.', unprotected_keyfiles: [], pending_escrows: 0 }),
     qr_svg: () => fetch('/tools/screenshots/qr-sample.svg').then((r) => r.text()),
     auto_unlock: () => { throw '⟦err.auto_unlock_unavailable⟧'; },
     unlock: () => { throw '⟦err.keyfile_needed⟧'; },
@@ -172,6 +173,10 @@
     async recover() { openRecover(kingston); await wait(50); $('rec-probe').click(); await wait(100); type('rec-key', '482913057316940275318462907153824690173548206915'); },
     async change() { openChange(kingston); },
     async settings() { $('btn-settings').click(); },
+    async uninstall() {
+      $('btn-settings').click(); await wait(200); $('un-open').click(); await wait(200);
+      for (const id of ['un-server-ok', 'un-ok']) { $(id).checked = true; $(id).dispatchEvent(new Event('change')); }
+    },
     async 'settings-lang'() { $('btn-settings').click(); await wait(200); },
     async cfgimport() {
       $('btn-settings').click(); await wait(200);

@@ -70,11 +70,38 @@
   kripta_cfg_done:
 !macroend
 
+; Disinstallazione: rimozione completa di configurazione, segreti, criteri USB, servizi e dati di tutti
+; gli utenti, così una nuova installazione riparte da zero. Non durante un aggiornamento (/UPDATE).
+;  * interattiva: si ferma se ci sono keyfile mai esportati o chiavi di ripristino non consegnate; se il
+;    PC ospita Kripta Server chiede una conferma esplicita prima di cancellarne i dati;
+;  * silenziosa (/S, distribuzione aziendale): cancella tutto senza domande.
 !macro NSIS_HOOK_PREUNINSTALL
-  nsExec::Exec 'schtasks /Delete /TN "Kripta" /F'
-  Pop $0
-  nsExec::Exec '"$INSTDIR\kripta.exe" service uninstall-helper'
-  Pop $0
-  nsExec::Exec '"$INSTDIR\kripta.exe" server service uninstall'
-  Pop $0
+  ${If} $UpdateMode <> 1
+    ${If} ${Silent}
+      nsExec::Exec '"$INSTDIR\kripta.exe" uninstall --purge --yes --force --delete-server-data'
+      Pop $0
+    ${Else}
+      nsExec::ExecToStack '"$INSTDIR\kripta.exe" uninstall --check'
+      Pop $0
+      Pop $R5
+      IntOp $R6 $0 & 6
+      ${If} $R6 <> 0
+        MessageBox MB_ICONSTOP "Disinstallazione di Kripta interrotta.$\n$\n$R5"
+        Abort "Disinstallazione interrotta: mettere al sicuro keyfile e chiavi di ripristino, poi riprovare."
+      ${EndIf}
+      StrCpy $R7 ""
+      IntOp $R6 $0 & 1
+      ${If} $R6 <> 0
+        MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "$R5$\n$\nCancellare DEFINITIVAMENTE i dati del server insieme a Kripta?" IDYES kripta_srv_yes
+        Abort "Disinstallazione annullata: i dati del server sono stati conservati."
+        kripta_srv_yes:
+        StrCpy $R7 "--delete-server-data"
+      ${EndIf}
+      nsExec::Exec '"$INSTDIR\kripta.exe" uninstall --purge --yes --force $R7'
+      Pop $0
+    ${EndIf}
+  ${Else}
+    nsExec::Exec '"$INSTDIR\kripta.exe" service uninstall-helper'
+    Pop $0
+  ${EndIf}
 !macroend

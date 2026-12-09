@@ -25,8 +25,9 @@
     <li><span class="n">12</span>常见问题</li>
     <li><span class="n">13</span>2.0 版新功能<span class="d">角色、配置、自动解锁、USB 防护</span></li>
     <li><span class="n">14</span>2.1 版新功能<span class="d">安全密钥、二维码、时间机器</span></li>
+    <li><span class="n">15</span>2.2 版新功能<span class="d">完全卸载、在树莓派上运行服务器、迁移服务器</span></li>
     <li><span class="n">A</span>IT 附录<span class="d">安装包、签名配置、语言</span></li>
-    <li><span class="n">B</span>IT 附录：服务台服务器<span class="d">安装、端口与网络、端口转发、控制台、备份</span></li>
+    <li><span class="n">B</span>IT 附录：服务台服务器<span class="d">安装、树莓派、端口与网络、端口转发、控制台、备份、迁移服务器</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>约定</b>
@@ -418,16 +419,36 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">15</span>2.2 版新功能</h2>
+  <h3>完全卸载</h3>
+  <p>卸载 Kripta 会从电脑上删除它的<b>全部</b>配置：所有用户的设置、企业配置、工作站身份、保存的密钥文件、自动解锁缓存、USB 策略、服务和开机自启动。重新安装时将从头开始，就像在一台新电脑上一样。加密的驱动器<b>不受</b>影响，VeraCrypt 也仍保留安装：打开它们需要密码或恢复密钥。</p>
+  <p>在任何系统上都可以通过<span class="ui">设置</span> › <span class="ui">卸载 Kripta…</span>卸载，也可以使用常规方式：Windows 上的<span class="ui">设置 › 应用</span>，Linux 上的 <code>sudo apt remove kripta</code> 或 <code>sudo dnf remove kripta</code>。在 Mac 上请使用设置中的按钮，它也会删除应用本身：把 Kripta 拖到废纸篓会把配置留在磁盘上。</p>
+  <p>删除之前，Kripta 会检查三件事：</p>
+  <ul>
+    <li><b>从未保存的密钥文件。</b>如果有使用“最高”配置的个人驱动器，其密钥文件只存在于这台电脑上，卸载将被<b>阻止</b>。窗口会为每个密钥文件提供<span class="ui">保存密钥文件…</span>按钮：把副本保存到安全的位置（不要保存在驱动器本身上），卸载即可继续。</li>
+    <li><b>尚未提交的恢复密钥。</b>在企业电脑上，如果仍有密钥等待发送到服务台服务器，卸载将被阻止，直到发送完成。</li>
+    <li><b>服务台服务器。</b>如果这台电脑运行着 Kripta Server，服务器数据（密钥存档、服务器密钥、默认文件夹中的备份）只有在<b>明确确认</b>后才会删除；未确认则取消卸载。如需保留这些数据，请先将服务器迁移到另一台机器（附录 B）。</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/uninstall.png" alt=""><figcaption>确认完全卸载。</figcaption></figure>
+  <div class="note"><b>静默卸载。</b>Windows 上的 <code>uninstall.exe /S</code>、Linux 上的 <code>apt remove</code> / <code>dnf remove</code> 以及命令行 <code>sudo kripta uninstall --purge --yes --force</code> 会不经询问删除所有内容，包括服务器数据。而更新始终会保留配置。</div>
+  <h3>Mac：工作站机密数据</h3>
+  <p>在 Mac 上，工作站密钥和密钥文件不再保存在系统钥匙串中，而是保存在仅管理员可读的文件中（<code>/Library/Application Support/Kripta/secrets</code>）。这消除了更新后导入企业配置时出现的错误“The specified item already exists in the keychain”。现有数据会自动迁移；如果某台工作站无法读取，请重新导入配置文件，工作站会重新在服务器上注册。</p>
+  <h3>在树莓派上运行服务器与迁移服务器</h3>
+  <p>对于小型办公室和家庭，服务台服务器可以使用专用安装包在<b>树莓派</b>上运行；现有服务器也可以通过网页连同所有密钥和已注册的工作站一起<b>迁移</b>到另一台机器。详见附录 B。</p>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>IT 附录</h2>
   <h3>安装包</h3>
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.0_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.0_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.0_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.0-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.2.0_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.2.0_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>
@@ -460,7 +481,7 @@
 
 <section class="chapter">
   <h2><span class="num">B</span>IT 附录：服务台服务器</h2>
-  <p>服务器保管公司驱动器的恢复密钥,登记工作站,分发策略,并提供服务台网页控制台。没有单独的服务器安装包：使用与工作站相同的 Kripta 安装包。需要一台始终开机的计算机,系统可以是 Windows、macOS 或 Linux。任何系统的工作站都能与任何系统的服务器通信。</p>
+  <p>服务器保管企业驱动器的恢复密钥，注册工作站，分发策略，并提供服务台的网页控制台。在 Windows、macOS 和 Linux x64 上使用与工作站相同的 Kripta 安装包；树莓派有一个仅含服务器的安装包（见下文“树莓派”）。需要一台始终开机的电脑。任何系统的工作站都能与任何系统的服务器通信。</p>
 
   <h3>安装</h3>
   <p><b>使用图形界面。</b>安装 Kripta,首次启动时选择<span class="ui">服务器</span>并填写以下字段：</p>
@@ -542,8 +563,8 @@
   </ol>
   <p>在工作站上安装（文件导入后即被删除）：</p>
   <ul>
-    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b>将文件放在 <code>Kripta-2.1.2.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b>将文件放在 <code>Kripta-2.2.0.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（脚本中使用 <code>--fingerprint "…"</code> 或 <code>--yes</code>）。</li>
     <li><b>安装时没有文件：</b>首次启动时用户选择<span class="ui">公司</span>并指定文件。</li>
   </ul>
@@ -569,6 +590,30 @@
     <li>在空存储上：<code>kripta server backup verify &lt;文件.kbk&gt;</code>,然后 <code>kripta server backup restore &lt;文件.kbk&gt;</code>。重启服务。</li>
   </ol>
   <p>从内置数据库迁移到 PostgreSQL 或 SQL Server：停止服务,执行 <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code>（复制数据、核对数量、更新配置;旧存储保持不变）,然后重启。系统服务：<code>kripta server service install</code> / <code>uninstall</code>。</p>
+
+  <h3>树莓派</h3>
+  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.2.0_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
+  <pre>sudo apt install ./kripta-server_2.2.0_arm64.deb</pre>
+  <p>安装完成后，服务器以<b>配置模式</b>启动。在另一台电脑上打开 <code>https://&lt;树莓派地址&gt;/</code>（浏览器会提示证书是临时的：继续访问），输入安装时显示的<b>配置码</b>；可以用 <code>sudo cat /etc/kripta/server/setup-code</code> 再次查看。然后选择：</p>
+  <ul>
+    <li><span class="ui">新服务器</span>：与图形界面配置相同的字段（名称或地址、端口、组织、管理员）。</li>
+    <li><span class="ui">从现有服务器导入</span>：把正在使用的 Kripta 服务器迁移到这里（见下文）。</li>
+  </ul>
+  <p>服务名为 <code>kripta-server</code>（<code>sudo systemctl status kripta-server</code>，日志用 <code>journalctl -u kripta-server</code> 查看）。命令行使用 <code>kripta-escrow</code> 代替 <code>kripta server</code>，命令相同，例如 <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml backup now</code>。<code>sudo apt remove kripta-server</code> 会保留密钥存档；<code>sudo apt purge kripta-server</code> 会删除全部内容。</p>
+
+  <h3>将服务器迁移到另一台机器</h3>
+  <p>例如，从 Windows 11 电脑迁移到树莓派，而无需改动工作站。新服务器会接收<b>全部内容</b>：恢复密钥存档、已注册的工作站、令牌、控制台用户、策略、审计日志、服务器密钥和证书。由于证书指纹和签名保持不变，工作站无需新的配置文件即可继续工作。旧服务器必须运行 Kripta 2.2 或更高版本。</p>
+  <ol>
+    <li>将旧服务器更新到 2.2，并为安全起见做一次备份（控制台 › <span class="ui">服务器</span>）。</li>
+    <li>安装新服务器并打开其配置页面（树莓派：见上文）。输入配置码并选择<span class="ui">从现有服务器导入</span>。</li>
+    <li>输入旧服务器的地址：IP 或名称，如果端口不是 443 请一并填写（例如 <code>192.168.1.20:8443</code>）。</li>
+    <li>将显示的指纹与旧服务器控制台（<span class="ui">服务器</span>）中的指纹进行比对，然后确认。</li>
+    <li>输入旧服务器控制台中一位<b>管理员</b>的用户名和密码。</li>
+    <li>新服务器下载并验证所有内容。只有在验证完成后，旧服务器才会删除其存档、密钥和配置，移除自身服务并停止运行：它将保持为空、不再使用。旧电脑上的 Kripta 应用仍保留安装，可以卸载。</li>
+    <li>在路由器上把端口转发指向新服务器。如果工作站使用内部 DNS 名称，请将其更新为新地址。</li>
+  </ol>
+  <div class="warn">在迁移期间（通常只需几秒，最长 30 分钟），旧服务器不接受新的注册和新的密钥：工作站稍后会自动重新发送。如果在验证完成前出现问题，新服务器会自行重置，旧服务器照常工作。新服务器必须能通过旧服务器的端口访问它。如果旧服务器使用 PostgreSQL 或 SQL Server，数据会转入新服务器的内置数据库；位于旧电脑某个文件夹中的备份目标需要重新配置（页面会给出提示）。</div>
+  <p>命令行方式，适用于任何系统：<code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code>（树莓派上：<code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>）。</p>
 
   <h3>连接问题</h3>
   <table>

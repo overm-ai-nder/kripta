@@ -690,4 +690,22 @@
   <string id="err.auto_unlock_mismatch">The password provided by the server does not open the drive: contact the Help Desk.</string>
   <string id="err.auto_unlock_no_password">This drive unlocks automatically and has no password to change.</string>
   <string id="err.unlock_offline">Server unreachable and no valid cached authorization for this drive ({1}).</string>
+  <string id="un.title">Uninstall Kripta</string>
+  <string id="un.hint">Removes Kripta and all its configuration from this computer: settings, company configuration, workstation identity, stored keyfiles, USB policies and services. A new installation will start from scratch. Encrypted drives are not touched.</string>
+  <string id="un.open">Uninstall Kripta…</string>
+  <string id="un.checking">Checking…</string>
+  <string id="un.blocked_title">Uninstalling is not possible right now</string>
+  <string id="un.blocked_kf">This computer holds keyfiles of personal drives (Maximum profile) you have never saved a copy of: without them those drives could only be opened with the recovery key. Save a copy of each one below, in a safe place, not on the drive itself.</string>
+  <string id="un.blocked_esc">{1} recovery keys have not been delivered to the Help Desk server yet. Connect the computer to the company network, wait for them to be sent and try again.</string>
+  <string id="un.warn_title">Everything Kripta stored on this computer will be deleted.</string>
+  <string id="un.warn_text">Configuration, workstation identity, keyfiles, automatic unlock cache, USB policies, services and the settings of all users. Encrypted drives stay encrypted: opening them requires the password or the recovery key. VeraCrypt stays installed.</string>
+  <string id="un.server_title">This computer hosts Kripta Server.</string>
+  <string id="un.server_text">The recovery key archive of all workstations, the server keys and the backups in the default folder will be deleted too. First make a backup to another destination or move the server to another machine (console › Server).</string>
+  <string id="un.server_confirm">I understand: permanently delete the server data</string>
+  <string id="un.confirm">I confirm the complete uninstallation</string>
+  <string id="un.go">Uninstall</string>
+  <string id="un.started">Uninstallation started: Kripta will close in a moment.</string>
+  <string id="err.uninstall_blocked">Uninstallation blocked: there are keyfiles never exported or recovery keys not yet delivered to the server.</string>
+  <string id="err.uninstall_server">This computer hosts Kripta Server: explicitly confirm the deletion of the server data.</string>
+  <string id="err.srv_server_migrating">The server is being moved to another machine: Kripta will try again in a few minutes.</string>
 </kripta-language>

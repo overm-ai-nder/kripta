@@ -21,6 +21,7 @@ mod role;
 mod scan;
 mod secstore;
 mod servicectl;
+mod uninstall;
 mod util;
 mod vcsetup;
 mod veracrypt;
@@ -39,12 +40,13 @@ fn main() {
     let _ = rustls::crypto::ring::default_provider().install_default();
     let args: Vec<String> = std::env::args().collect();
     // Riga di comando (Help Desk, installer, server senza interfaccia).
-    if let Some(cmd @ ("setup" | "service" | "server")) = args.get(1).map(String::as_str) {
+    if let Some(cmd @ ("setup" | "service" | "server" | "uninstall")) = args.get(1).map(String::as_str) {
         cli::attach_console();
         let rest = args[2..].to_vec();
         let r = match cmd {
             "setup" => cli::setup(&rest),
             "service" => cli::service(&rest),
+            "uninstall" => cli::uninstall(&rest),
             _ => kripta_escrow::run_cli(rest, &["server"]),
         };
         if let Err(e) = r {
@@ -296,6 +298,8 @@ fn run_gui(start_hidden: bool) {
             commands::inspect_config,
             commands::import_config,
             commands::setup_status,
+            commands::uninstall_check,
+            commands::uninstall_start,
             commands::check_updates,
             commands::install_veracrypt,
             commands::set_role,

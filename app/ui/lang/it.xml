@@ -690,4 +690,22 @@
   <string id="err.auto_unlock_mismatch">La password fornita dal server non apre l'unità: contatta l'Help Desk.</string>
   <string id="err.auto_unlock_no_password">Questa unità si sblocca automaticamente e non ha una password da cambiare.</string>
   <string id="err.unlock_offline">Server non raggiungibile e nessuna autorizzazione valida in cache per questa unità ({1}).</string>
+  <string id="un.title">Disinstalla Kripta</string>
+  <string id="un.hint">Rimuove Kripta e tutte le sue configurazioni da questo computer: impostazioni, configurazione aziendale, identità della postazione, keyfile custoditi, criteri USB e servizi. Una nuova installazione ripartirà da zero. Le unità cifrate non vengono toccate.</string>
+  <string id="un.open">Disinstalla Kripta…</string>
+  <string id="un.checking">Controllo in corso…</string>
+  <string id="un.blocked_title">Disinstallazione non possibile per ora</string>
+  <string id="un.blocked_kf">Su questo computer ci sono keyfile di unità personali (profilo Massimo) di cui non hai mai salvato una copia: senza, quelle unità si aprirebbero solo con la chiave di ripristino. Salva qui sotto una copia di ciascuno in un posto sicuro, non sull'unità stessa.</string>
+  <string id="un.blocked_esc">{1} chiavi di ripristino non sono ancora state consegnate al server dell'Help Desk. Collega il computer alla rete aziendale, attendi l'invio e riprova.</string>
+  <string id="un.warn_title">Tutto ciò che Kripta ha salvato su questo computer verrà cancellato.</string>
+  <string id="un.warn_text">Configurazione, identità della postazione, keyfile, cache dello sblocco automatico, criteri USB, servizi e impostazioni di tutti gli utenti. Le unità cifrate restano cifrate: per aprirle servono la password o la chiave di ripristino. VeraCrypt resta installato.</string>
+  <string id="un.server_title">Questo computer ospita Kripta Server.</string>
+  <string id="un.server_text">Verranno cancellati anche l'archivio delle chiavi di ripristino di tutte le postazioni, le chiavi del server e i backup nella cartella predefinita. Prima fai un backup su un'altra destinazione o sposta il server su un'altra macchina (console › Server).</string>
+  <string id="un.server_confirm">Ho capito: cancella definitivamente i dati del server</string>
+  <string id="un.confirm">Confermo la disinstallazione completa</string>
+  <string id="un.go">Disinstalla</string>
+  <string id="un.started">Disinstallazione avviata: Kripta si chiude tra qualche istante.</string>
+  <string id="err.uninstall_blocked">Disinstallazione bloccata: ci sono keyfile mai esportati o chiavi di ripristino non ancora consegnate al server.</string>
+  <string id="err.uninstall_server">Questo computer ospita Kripta Server: conferma esplicitamente la cancellazione dei dati del server.</string>
+  <string id="err.srv_server_migrating">Il server è in fase di migrazione su un'altra macchina: Kripta riproverà tra qualche minuto.</string>
 </kripta-language>

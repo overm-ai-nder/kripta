@@ -184,6 +184,7 @@ async function loadServer() {
   kv('Canale', s.tls ? 'TLS integrato (certificato verificato tramite impronta)' : 'HTTP — solo dietro reverse proxy TLS');
   kv('Impronta del certificato', s.fingerprint || '—');
   kv('Impronta della firma', s.signing_fingerprint || '—');
+  $('srv-migrating').classList.toggle('hidden', !s.migrating);
   $('pp').value = '';
 }
 $('port-form').addEventListener('submit', async (e) => {

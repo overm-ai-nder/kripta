@@ -578,6 +578,24 @@ pub async fn set_role(app: AppHandle, state: State<'_, AppState>, role: String, 
     privileged(&app, Request::SetRole { role, mode }).await
 }
 
+/// Disinstallazione: situazione (dati del server, keyfile non esportati, chiavi non consegnate).
+#[tauri::command]
+pub async fn uninstall_check(app: AppHandle) -> CmdResult<Value> {
+    privileged(&app, Request::UninstallCheck).await
+}
+
+/// Disinstallazione completa: parte in un processo separato, poi l'interfaccia si chiude.
+#[tauri::command]
+pub async fn uninstall_start(app: AppHandle, delete_server_data: bool) -> CmdResult<()> {
+    privileged(&app, Request::Uninstall { delete_server_data }).await?;
+    let app2 = app.clone();
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_millis(1500)).await;
+        app2.exit(0);
+    });
+    Ok(())
+}
+
 #[tauri::command]
 pub async fn setup_server(
     app: AppHandle,

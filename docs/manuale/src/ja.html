@@ -25,8 +25,9 @@
     <li><span class="n">12</span>よくある質問</li>
     <li><span class="n">13</span>バージョン 2.0 の新機能<span class="d">役割、プロファイル、自動ロック解除、USB 保護</span></li>
     <li><span class="n">14</span>バージョン 2.1 の新機能<span class="d">セキュリティキー、QR コード、Time Machine</span></li>
+    <li><span class="n">15</span>バージョン 2.2 の新機能<span class="d">完全なアンインストール、Raspberry Pi でのサーバー、サーバーの移行</span></li>
     <li><span class="n">A</span>IT 部門向け付録<span class="d">パッケージ、署名付き構成、言語</span></li>
-    <li><span class="n">B</span>IT 部門向け付録：ヘルプデスクサーバー<span class="d">インストール、ポートとネットワーク、ポート転送、コンソール、バックアップ</span></li>
+    <li><span class="n">B</span>IT 部門向け付録：ヘルプデスクサーバー<span class="d">インストール、Raspberry Pi、ポートとネットワーク、ポートフォワーディング、コンソール、バックアップ、サーバーの移行</span></li>
   </ol>
   <div class="note" style="margin-top:22pt">
     <b>表記について</b>
@@ -425,16 +426,36 @@
 </section>
 
 <section class="chapter">
+  <h2><span class="num">15</span>バージョン 2.2 の新機能</h2>
+  <h3>完全なアンインストール</h3>
+  <p>Kripta をアンインストールすると、その<b>すべて</b>の構成がコンピューターから削除されます：全ユーザーの設定、企業構成、端末の識別情報、保管中のキーファイル、自動ロック解除のキャッシュ、USB ポリシー、サービス、自動起動。再インストールすると、新しいコンピューターと同じように最初からやり直しになります。暗号化されたドライブには<b>手を加えず</b>、VeraCrypt もインストールされたまま残ります。ドライブを開くにはパスワードまたは回復キーが必要です。</p>
+  <p>どのシステムでも<span class="ui">設定</span> › <span class="ui">Kripta をアンインストール…</span>から、または通常の方法でアンインストールできます：Windows では<span class="ui">設定 › アプリ</span>、Linux では <code>sudo apt remove kripta</code> または <code>sudo dnf remove kripta</code>。Mac では設定のボタンを使ってください。アプリ本体も削除されます。Kripta をゴミ箱にドラッグするだけでは構成がディスクに残ります。</p>
+  <p>削除の前に、Kripta は次の 3 点を確認します：</p>
+  <ul>
+    <li><b>一度も保存していないキーファイル。</b>キーファイルがこのコンピューターにしかない「最大」プロファイルの個人用ドライブがある場合、アンインストールは<b>止められます</b>。画面にそれぞれの<span class="ui">キーファイルを保存…</span>ボタンが表示されるので、コピーをドライブ以外の安全な場所に保存すると、アンインストールが続行できます。</li>
+    <li><b>未送信の回復キー。</b>ヘルプデスクのサーバーへの送信を待っているキーがある企業のコンピューターでは、送信が終わるまでアンインストールは止められます。</li>
+    <li><b>ヘルプデスクのサーバー。</b>このコンピューターで Kripta Server が動作している場合、サーバーのデータ（キーのアーカイブ、サーバーの鍵、既定フォルダー内のバックアップ）は<b>明示的に確認</b>したときだけ削除されます。確認しなければアンインストールは取り消されます。データを残すには、先にサーバーを別のマシンへ移行してください（付録 B）。</li>
+  </ul>
+  <figure class="half"><img src="img/{L}/uninstall.png" alt=""><figcaption>完全なアンインストールの確認。</figcaption></figure>
+  <div class="note"><b>サイレント アンインストール。</b>Windows の <code>uninstall.exe /S</code>、Linux の <code>apt remove</code> / <code>dnf remove</code>、コマンドラインの <code>sudo kripta uninstall --purge --yes --force</code> は、サーバーのデータも含めて確認なしにすべて削除します。一方、アップデートでは常に構成が保持されます。</div>
+  <h3>Mac：端末の秘密情報</h3>
+  <p>Mac では、端末の鍵とキーファイルはシステムのキーチェーンではなく、管理者だけが読めるファイル（<code>/Library/Application Support/Kripta/secrets</code>）に保存されるようになりました。これにより、アップデート後に企業構成を読み込む際の「The specified item already exists in the keychain」というエラーが解消されます。既存のデータは自動的に移されます。端末がデータを読み取れない場合は、構成ファイルをもう一度読み込んでください。端末がサーバーに再登録されます。</p>
+  <h3>Raspberry Pi でのサーバーとサーバーの移行</h3>
+  <p>小規模オフィスや家庭では、専用パッケージでヘルプデスクのサーバーを <b>Raspberry Pi</b> 上で動かせます。また、既存のサーバーを、すべての鍵と登録済みの端末ごと Web ページから別のマシンへ<b>移行</b>できます。詳しくは付録 B を参照してください。</p>
+</section>
+
+<section class="chapter">
   <h2><span class="num">A</span>IT 部門向け付録</h2>
   <h3>パッケージ</h3>
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.1.2_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.1.2_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.1.2_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.1.2-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.1.2_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.0_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.0_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.0_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.0-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.0_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.0_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -468,7 +489,7 @@
 
 <section class="chapter">
   <h2><span class="num">B</span>IT 部門向け付録：ヘルプデスクサーバー</h2>
-  <p>サーバーは会社のドライブの回復キーを保管し、端末を登録し、ポリシーを配布し、ヘルプデスクの Web コンソールを提供します。サーバー専用のパッケージはありません。端末と同じ Kripta パッケージを使います。Windows、macOS、Linux のいずれかで常時稼働するコンピューターが必要です。どのシステムの端末も、どのシステムのサーバーとも通信できます。</p>
+  <p>サーバーは企業ドライブの回復キーを保管し、端末を登録し、ポリシーを配布し、ヘルプデスクの Web コンソールを提供します。Windows、macOS、Linux x64 では端末と同じ Kripta パッケージを使用します。Raspberry Pi 用にはサーバー専用パッケージがあります（後述の「Raspberry Pi」を参照）。常時稼働するコンピューターが必要です。どのシステムの端末も、どのシステムのサーバーとも通信できます。</p>
 
   <h3>インストール</h3>
   <p><b>グラフィカル インターフェイスを使う場合。</b>Kripta をインストールし、初回起動時に<span class="ui">サーバー</span>を選んで次の項目を入力します。</p>
@@ -550,8 +571,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.1.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.1.2.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.0_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.2.0.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>
@@ -577,6 +598,30 @@
     <li>空の保管先で：<code>kripta server backup verify &lt;ファイル.kbk&gt;</code>、続いて <code>kripta server backup restore &lt;ファイル.kbk&gt;</code>。サービスを再起動します。</li>
   </ol>
   <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
+
+  <h3>Raspberry Pi</h3>
+  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.0_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
+  <pre>sudo apt install ./kripta-server_2.2.0_arm64.deb</pre>
+  <p>インストールが終わると、サーバーは<b>セットアップ モード</b>で起動します。別のコンピューターで <code>https://&lt;raspberry-のアドレス&gt;/</code> を開き（ブラウザーが一時的な証明書について警告しますが、そのまま進みます）、インストール時に表示された<b>セットアップ コード</b>を入力します。コードは <code>sudo cat /etc/kripta/server/setup-code</code> で再確認できます。続いて次のいずれかを選びます：</p>
+  <ul>
+    <li><span class="ui">新しいサーバー</span>：グラフィカルなセットアップと同じ項目（名前またはアドレス、ポート、組織、管理者）。</li>
+    <li><span class="ui">既存のサーバーから読み込む</span>：使用中の Kripta サーバーをここへ移行します（後述）。</li>
+  </ul>
+  <p>サービス名は <code>kripta-server</code> です（<code>sudo systemctl status kripta-server</code>、ログは <code>journalctl -u kripta-server</code>）。コマンドラインでは <code>kripta server</code> の代わりに <code>kripta-escrow</code> を同じコマンドで使います。例：<code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml backup now</code>。<code>sudo apt remove kripta-server</code> はキーのアーカイブを残し、<code>sudo apt purge kripta-server</code> はすべてを削除します。</p>
+
+  <h3>サーバーを別のマシンへ移行する</h3>
+  <p>たとえば Windows 11 の PC から Raspberry Pi へ、端末に手を加えずに移るときに使います。新しいサーバーは<b>すべて</b>を受け取ります：回復キーのアーカイブ、登録済みの端末、トークン、コンソールのユーザー、ポリシー、監査ログ、サーバーの鍵と証明書。証明書のフィンガープリントと署名が変わらないため、端末は新しい構成ファイルなしでそのまま動作します。旧サーバーでは Kripta 2.2 以降が動作している必要があります。</p>
+  <ol>
+    <li>旧サーバーを 2.2 にアップデートし、念のためバックアップを取ります（コンソール › <span class="ui">サーバー</span>）。</li>
+    <li>新しいサーバーをインストールし、そのセットアップ ページを開きます（Raspberry Pi：上記参照）。コードを入力し、<span class="ui">既存のサーバーから読み込む</span>を選びます。</li>
+    <li>旧サーバーのアドレスを入力します：IP または名前。ポートが 443 でない場合はポートも付けます（例：<code>192.168.1.20:8443</code>）。</li>
+    <li>表示されたフィンガープリントを旧サーバーのコンソール（<span class="ui">サーバー</span>）のものと照合し、確認します。</li>
+    <li>旧サーバーのコンソールの<b>管理者</b>のユーザー名とパスワードを入力します。</li>
+    <li>新しいサーバーがすべてをダウンロードして検証します。検証が完了して初めて、旧サーバーはアーカイブ、鍵、構成を削除し、自身のサービスを取り除いて停止します。旧サーバーは空のまま使われなくなります。旧コンピューターの Kripta アプリはインストールされたまま残り、アンインストールできます。</li>
+    <li>ルーターでポートフォワーディングの転送先を新しいサーバーに変更します。端末が社内 DNS 名を使っている場合は、新しいアドレスに更新します。</li>
+  </ol>
+  <div class="warn">移行中（通常は数秒、最大 30 分）は、旧サーバーは新しい登録やキーを受け付けません。端末が後で自動的に再送します。検証の完了前に問題が起きた場合、新しいサーバーは自動的にリセットされ、旧サーバーはそれまでどおり動作します。新しいサーバーは旧サーバーのポートに接続できる必要があります。旧サーバーが PostgreSQL または SQL Server を使っている場合、データは新しいサーバーの内蔵データベースに移されます。旧コンピューターのフォルダーを使うバックアップ先は設定し直す必要があります（ページに表示されます）。</div>
+  <p>コマンドラインでは、どのシステムでも：<code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code>（Raspberry Pi では <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>）。</p>
 
   <h3>接続のトラブル</h3>
   <table>

@@ -33,7 +33,7 @@
       ],
       [
         "Server Help Desk",
-        "Canale cifrato su una sola porta, console web, archivio SQLite, PostgreSQL o SQL Server, backup sigillati."
+        "Canale cifrato su una sola porta, console web, archivio SQLite, PostgreSQL o SQL Server, backup sigillati. Anche su Raspberry Pi, e si sposta su un'altra macchina con un clic."
       ],
       [
         "Funziona ovunque",
@@ -90,6 +90,10 @@
       "macos_pkg": [
         "macOS · installazione aziendale",
         ".pkg: importa da solo il file .kripta-config posto accanto"
+      ],
+      "rpi": [
+        "Raspberry Pi · solo server",
+        ".deb arm64 per Raspberry Pi 4/5 (Raspberry Pi OS 64 bit): server dell'Help Desk configurato dal browser"
       ]
     },
     "manuals_title": "Manuali utente",
@@ -140,7 +144,7 @@
       ],
       [
         "Help Desk server",
-        "Encrypted channel on a single port, web console, SQLite, PostgreSQL or SQL Server storage, sealed backups."
+        "Encrypted channel on a single port, web console, SQLite, PostgreSQL or SQL Server storage, sealed backups. Also on Raspberry Pi, and it moves to another machine in one step."
       ],
       [
         "Works everywhere",
@@ -197,6 +201,10 @@
       "macos_pkg": [
         "macOS · company installation",
         ".pkg: automatically imports the .kripta-config file placed next to it"
+      ],
+      "rpi": [
+        "Raspberry Pi · server only",
+        "arm64 .deb for Raspberry Pi 4/5 (64-bit Raspberry Pi OS): Help Desk server set up from the browser"
       ]
     },
     "manuals_title": "User manuals",
@@ -247,7 +255,7 @@
       ],
       [
         "Serveur Help Desk",
-        "Canal chiffré sur un seul port, console web, stockage SQLite, PostgreSQL ou SQL Server, sauvegardes scellées."
+        "Canal chiffré sur un seul port, console web, stockage SQLite, PostgreSQL ou SQL Server, sauvegardes scellées. Aussi sur Raspberry Pi, et il se déplace sur une autre machine en une étape."
       ],
       [
         "Fonctionne partout",
@@ -304,6 +312,10 @@
       "macos_pkg": [
         "macOS · installation entreprise",
         ".pkg : importe tout seul le fichier .kripta-config placé à côté"
+      ],
+      "rpi": [
+        "Raspberry Pi · serveur seul",
+        ".deb arm64 pour Raspberry Pi 4/5 (Raspberry Pi OS 64 bits) : serveur du support configuré depuis le navigateur"
       ]
     },
     "manuals_title": "Manuels utilisateur",
@@ -354,7 +366,7 @@
       ],
       [
         "Servidor Help Desk",
-        "Canal cifrado en un solo puerto, consola web, almacenamiento SQLite, PostgreSQL o SQL Server, copias selladas."
+        "Canal cifrado en un solo puerto, consola web, almacenamiento SQLite, PostgreSQL o SQL Server, copias selladas. También en Raspberry Pi, y se traslada a otra máquina en un solo paso."
       ],
       [
         "Funciona en todas partes",
@@ -411,6 +423,10 @@
       "macos_pkg": [
         "macOS · instalación de empresa",
         ".pkg: importa solo el archivo .kripta-config colocado al lado"
+      ],
+      "rpi": [
+        "Raspberry Pi · solo servidor",
+        ".deb arm64 para Raspberry Pi 4/5 (Raspberry Pi OS de 64 bits): servidor del servicio de asistencia configurado desde el navegador"
       ]
     },
     "manuals_title": "Manuales de usuario",
@@ -461,7 +477,7 @@
       ],
       [
         "Helpdesk-Server",
-        "Verschlüsselter Kanal über einen Port, Webkonsole, Speicher SQLite, PostgreSQL oder SQL Server, versiegelte Backups."
+        "Verschlüsselter Kanal über einen Port, Webkonsole, Speicher SQLite, PostgreSQL oder SQL Server, versiegelte Backups. Auch auf dem Raspberry Pi, und er zieht in einem Schritt auf einen anderen Rechner um."
       ],
       [
         "Läuft überall",
@@ -518,6 +534,10 @@
       "macos_pkg": [
         "macOS · Firmeninstallation",
         ".pkg: importiert die daneben liegende .kripta-config-Datei automatisch"
+      ],
+      "rpi": [
+        "Raspberry Pi · nur Server",
+        "arm64-.deb für Raspberry Pi 4/5 (64-Bit-Raspberry-Pi-OS): Helpdesk-Server, eingerichtet im Browser"
       ]
     },
     "manuals_title": "Benutzerhandbücher",
@@ -568,7 +588,7 @@
       ],
       [
         "Сервер службы поддержки",
-        "Зашифрованный канал на одном порту, веб-консоль, хранилище SQLite, PostgreSQL или SQL Server, запечатанные резервные копии."
+        "Зашифрованный канал на одном порту, веб-консоль, хранилище SQLite, PostgreSQL или SQL Server, запечатанные резервные копии. Работает и на Raspberry Pi, а перенос на другую машину выполняется за один шаг."
       ],
       [
         "Работает везде",
@@ -625,6 +645,10 @@
       "macos_pkg": [
         "macOS · корпоративная установка",
         ".pkg: сам импортирует файл .kripta-config, лежащий рядом"
+      ],
+      "rpi": [
+        "Raspberry Pi · только сервер",
+        ".deb для arm64, Raspberry Pi 4/5 (64-битная Raspberry Pi OS): сервер службы поддержки с настройкой из браузера"
       ]
     },
     "manuals_title": "Руководства пользователя",
@@ -675,7 +699,7 @@
       ],
       [
         "خادم مكتب المساعدة",
-        "قناة مشفرة على منفذ واحد، وحدة تحكم على الويب، تخزين SQLite أو PostgreSQL أو SQL Server، نسخ احتياطية مختومة."
+        "قناة مشفرة على منفذ واحد، وحدة تحكم على الويب، تخزين SQLite أو PostgreSQL أو SQL Server، نسخ احتياطية مختومة. يعمل أيضًا على Raspberry Pi، ويُنقل إلى جهاز آخر بخطوة واحدة."
       ],
       [
         "يعمل في كل مكان",
@@ -732,6 +756,10 @@
       "macos_pkg": [
         "macOS · تثبيت المؤسسة",
         "‏.pkg: يستورد تلقائيًا ملف ‎.kripta-config الموضوع بجانبه"
+      ],
+      "rpi": [
+        "Raspberry Pi · الخادم فقط",
+        "حزمة ‎.deb لمعمارية arm64 على Raspberry Pi 4/5 (Raspberry Pi OS بنظام 64 بت): خادم الدعم الفني يُعَدّ من المتصفح"
       ]
     },
     "manuals_title": "أدلة المستخدم",
@@ -782,7 +810,7 @@
       ],
       [
         "服务台服务器",
-        "单端口加密通道、网页控制台、SQLite/PostgreSQL/SQL Server 存储、密封备份。"
+        "单端口加密通道、网页控制台、SQLite/PostgreSQL/SQL Server 存储、密封备份。也可运行在树莓派上，并可一步迁移到另一台机器。"
       ],
       [
         "随处可用",
@@ -839,6 +867,10 @@
       "macos_pkg": [
         "macOS · 企业安装",
         ".pkg:自动导入放在旁边的 .kripta-config 文件"
+      ],
+      "rpi": [
+        "树莓派 · 仅服务器",
+        "适用于树莓派 4/5（64 位 Raspberry Pi OS）的 arm64 .deb：在浏览器中配置的服务台服务器"
       ]
     },
     "manuals_title": "用户手册",
@@ -889,7 +921,7 @@
       ],
       [
         "ヘルプデスクサーバー",
-        "単一ポートの暗号化チャネル、Web コンソール、SQLite・PostgreSQL・SQL Server ストレージ、封印バックアップ。"
+        "単一ポートの暗号化チャネル、Web コンソール、SQLite・PostgreSQL・SQL Server ストレージ、封印バックアップ。 Raspberry Pi でも動作し、別のマシンへの移行も一度の操作で行えます。"
       ],
       [
         "どこでも動作",
@@ -946,6 +978,10 @@
       "macos_pkg": [
         "macOS · 企業向けインストール",
         ".pkg:隣に置いた .kripta-config ファイルを自動的にインポート"
+      ],
+      "rpi": [
+        "Raspberry Pi · サーバーのみ",
+        "Raspberry Pi 4/5（64 ビット版 Raspberry Pi OS）用 arm64 .deb：ブラウザーで設定するヘルプデスク サーバー"
       ]
     },
     "manuals_title": "ユーザーマニュアル",

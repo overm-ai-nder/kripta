@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+case "$1" in
+  configure)
+    mkdir -p /etc/kripta/server
+    chmod 700 /etc/kripta/server
+    if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+      systemctl daemon-reload
+      systemctl enable kripta-server.service >/dev/null 2>&1 || true
+      systemctl restart kripta-server.service || true
+    fi
+    if [ ! -f /etc/kripta/server/kripta-escrow.toml ]; then
+      CODE=$(/usr/bin/kripta-escrow --config /etc/kripta/server/kripta-escrow.toml setup-code 2>/dev/null || true)
+      IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+      echo ""
+      echo "Kripta Server installato. Completa la configurazione dal browser:"
+      echo "  https://${IP:-<indirizzo-di-questa-macchina>}/"
+      echo "  Codice di configurazione: ${CODE}"
+      echo "  (lo rileggi con: sudo cat /etc/kripta/server/setup-code)"
+      echo "Scegli «Nuovo server» oppure «Importa da un server esistente»."
+      echo ""
+    fi
+    ;;
+esac
+exit 0

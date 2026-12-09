@@ -458,12 +458,12 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
-      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.1_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.2_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.2_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.2_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.2-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.2_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.2_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -579,8 +579,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.2.1.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.2.2.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>
@@ -608,8 +608,8 @@
   <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>Raspberry Pi</h3>
-  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.1_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
-  <pre>sudo apt install ./kripta-server_2.2.1_arm64.deb</pre>
+  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.2_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
+  <pre>sudo apt install ./kripta-server_2.2.2_arm64.deb</pre>
   <p>インストールが終わると、サーバーは<b>セットアップ モード</b>で起動します。別のコンピューターで <code>https://&lt;raspberry-のアドレス&gt;/</code> を開き（ブラウザーが一時的な証明書について警告しますが、そのまま進みます）、インストール時に表示された<b>セットアップ コード</b>を入力します。コードは <code>sudo cat /etc/kripta/server/setup-code</code> で再確認できます。続いて次のいずれかを選びます：</p>
   <ul>
     <li><span class="ui">新しいサーバー</span>：グラフィカルなセットアップと同じ項目（名前またはアドレス、ポート、組織、管理者）。</li>

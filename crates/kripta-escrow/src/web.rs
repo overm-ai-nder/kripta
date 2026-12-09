@@ -552,9 +552,18 @@ async fn emblem() -> impl IntoResponse {
     ([(header::CONTENT_TYPE, "image/png")], &include_bytes!("../../../app/ui/assets/emblem.png")[..])
 }
 
+/// Token di sessione dal cookie. In HTTP/2 il browser può inviare ogni cookie in un'intestazione
+/// `cookie` separata (RFC 9113 §8.2.3): vanno lette tutte, non solo la prima, altrimenti un cookie
+/// di un altro servizio sullo stesso indirizzo (i cookie non distinguono le porte) nasconde quello
+/// della sessione e la console torna subito alla pagina di accesso.
 fn cookie_token(headers: &HeaderMap) -> Option<String> {
-    let raw = headers.get(header::COOKIE)?.to_str().ok()?;
-    raw.split(';').find_map(|p| p.trim().strip_prefix(&format!("{COOKIE}=")).map(str::to_string))
+    let prefix = format!("{COOKIE}=");
+    headers
+        .get_all(header::COOKIE)
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .flat_map(|raw| raw.split(';'))
+        .find_map(|p| p.trim().strip_prefix(&prefix).filter(|t| !t.is_empty()).map(str::to_string))
 }
 
 /// Verifica sessione e (per le richieste che modificano stato) l'header anti-CSRF.
@@ -1632,5 +1641,22 @@ mod tests {
         assert!(client_host("-bad.example", "srv").is_err());
         assert!(client_host("a..b", "srv").is_err());
         assert!(client_host("kripta.azienda.it/path", "srv").is_err());
+    }
+}
+
+#[cfg(test)]
+mod cookie_tests {
+    use super::*;
+
+    #[test]
+    fn session_cookie_found_in_any_cookie_header() {
+        let mut h = HeaderMap::new();
+        h.append(header::COOKIE, "altro=1".parse().unwrap());
+        h.append(header::COOKIE, format!("{COOKIE}=abc").parse().unwrap());
+        assert_eq!(cookie_token(&h).as_deref(), Some("abc"));
+        let mut h = HeaderMap::new();
+        h.append(header::COOKIE, format!("a=1; {COOKIE}=def; b=2").parse().unwrap());
+        assert_eq!(cookie_token(&h).as_deref(), Some("def"));
+        assert_eq!(cookie_token(&HeaderMap::new()), None);
     }
 }

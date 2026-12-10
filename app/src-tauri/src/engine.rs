@@ -99,6 +99,7 @@ pub fn handle_with_cancel(req: &Request, emit: Emit, cancel: &AtomicU8) {
         Request::ApplyPolicy { signed } => crate::config::install_signed_policy(signed).map(apply_effective),
         Request::SetPersonalPolicy { policy } => crate::config::set_personal_policy(policy).map(apply_effective),
         Request::ReapplyPolicy => Ok(apply_effective(crate::config::effective_policy())),
+        Request::UpdateInstall => crate::appupdate::install_privileged(&|pct| progress(emit, "download", pct, "")),
         Request::SetRole { role, mode } => set_role(role, mode).map(|r| serde_json::to_value(r).unwrap()),
         Request::UninstallCheck => Ok(serde_json::to_value(crate::uninstall::check()).unwrap()),
         Request::Uninstall { delete_server_data } => uninstall(*delete_server_data),
@@ -123,6 +124,7 @@ fn apply_effective(e: crate::config::EffectivePolicy) -> serde_json::Value {
 /// Sulle postazioni aziendali sincronizza anche con il server (registrazione, coda delle chiavi,
 /// criteri firmati): è il servizio, non l'interfaccia, a parlare con il server.
 pub fn reapply_loop() {
+    crate::appupdate::auto_loop();
     std::thread::spawn(|| loop {
         if crate::role::load().is_some_and(|r| r.is_enterprise()) {
             if let Err(e) = crate::company::sync() {

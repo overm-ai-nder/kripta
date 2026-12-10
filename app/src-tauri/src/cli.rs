@@ -11,6 +11,8 @@
 //! kripta service install-helper | uninstall-helper
 //! kripta uninstall --check | --purge [--yes] [--force] [--delete-server-data] [--remove-app] [--remove-package]
 //! kripta server <comando>            (comandi del server: init, serve, service, user-add, …)
+//! kripta update [--check] | --install [--yes]   aggiornamento di Kripta (verificato con la firma dei rilasci)
+//! kripta --version
 //! ```
 //!
 //! Il file `.kripta-config` importato viene cancellato subito dopo l'importazione riuscita

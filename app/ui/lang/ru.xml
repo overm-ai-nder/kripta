@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta: переход на другой сервер. Требуется разрешение администратора.</string>
   <string id="err.replace_fp_mismatch">Отпечаток подписавшего не совпадает с файлом: переход отменён.</string>
   <string id="err.replace_pending">Ещё {1} ключей восстановления не доставлены на текущий сервер: оставьте Kripta подключённым до их отправки, затем повторите попытку.</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">Обновления Kripta</string>
+  <string id="set.upd_hint">Kripta ежедневно проверяет, вышла ли новая версия. Устанавливается только пакет с действительной подписью выпусков Kripta; затем Kripta перезапускается сам.</string>
+  <string id="set.upd_current">Текущая версия</string>
+  <string id="set.upd_latest">Последняя версия</string>
+  <string id="set.upd_checked">проверено {1:date}</string>
+  <string id="set.upd_check_failed">Проверка не удалась: {1}</string>
+  <string id="set.upd_notes">Что нового</string>
+  <string id="set.upd_auto">Устанавливать новые версии автоматически</string>
+  <string id="set.upd_locked_auto">Обновлениями управляет ваша организация: новые версии устанавливаются автоматически.</string>
+  <string id="set.upd_locked_notify">Обновлениями управляет ваша организация: новую версию вы устанавливаете одним щелчком.</string>
+  <string id="set.upd_locked_off">Обновлениями управляет ваша организация: ими занимается ИТ-отдел.</string>
+  <string id="set.upd_server">В роли сервера автоматическая установка настраивается в консоли сервера (вкладка «Сервер»).</string>
+  <string id="set.upd_check">Проверить сейчас</string>
+  <string id="set.upd_install">Установить Kripta {1}</string>
+  <string id="set.upd_uptodate">Kripta обновлён.</string>
+  <string id="set.upd_unsupported">Эта копия Kripta не обновляется сама: скачайте пакет с kripta.bytenooks.com.</string>
+  <string id="upd.alert">Доступна Kripta {1}.</string>
+  <string id="upd.alert_manual">Доступна Kripta {1}: скачайте её с kripta.bytenooks.com.</string>
+  <string id="upd.install_now">Обновить</string>
+  <string id="upd.confirm">Установить Kripta {1} сейчас? Kripta закроется и откроется сам примерно через минуту; уже открытые диски останутся открытыми.</string>
+  <string id="upd.downloading">Загрузка обновления: {1}%</string>
+  <string id="upd.started">Установка Kripta {1} запущена: Kripta скоро перезапустится сам.</string>
+  <string id="upd.running">Идёт установка Kripta {1}…</string>
+  <string id="upd.failed">Установка Kripta {1} не завершилась. Повторите в Настройки › Обновления Kripta.</string>
+  <string id="err.upd_unreachable">Сайт обновлений недоступен.</string>
+  <string id="err.upd_signature">Недействительная подпись списка обновлений: обновление отклонено.</string>
+  <string id="err.upd_format">Недействительный список обновлений.</string>
+  <string id="err.upd_no_package">Для этой платформы пакет не опубликован.</string>
+  <string id="err.upd_corrupt">Загруженный пакет повреждён или изменён (другой отпечаток): установка отменена.</string>
+  <string id="err.upd_none">Более новой версии нет.</string>
+  <string id="err.upd_running">Установка уже выполняется.</string>
+  <string id="err.upd_unsupported">Эта копия Kripta не обновляется сама: скачайте пакет с kripta.bytenooks.com.</string>
+  <string id="err.upd_managed">Обновлениями этого компьютера управляет ИТ-отдел.</string>
 </kripta-language>

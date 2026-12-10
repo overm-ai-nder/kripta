@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta: cambio a otro servidor. Se necesita la autorización de un administrador.</string>
   <string id="err.replace_fp_mismatch">La huella del firmante no coincide con el archivo: cambio cancelado.</string>
   <string id="err.replace_pending">Aún quedan {1} claves de recuperación por entregar al servidor actual: mantenga Kripta conectado hasta que se envíen y vuelva a intentarlo.</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">Actualizaciones de Kripta</string>
+  <string id="set.upd_hint">Kripta comprueba cada día si hay una nueva versión. Solo se instala un paquete con una firma de versión de Kripta válida; después Kripta se reinicia solo.</string>
+  <string id="set.upd_current">Versión en uso</string>
+  <string id="set.upd_latest">Última versión</string>
+  <string id="set.upd_checked">comprobada el {1:date}</string>
+  <string id="set.upd_check_failed">Comprobación fallida: {1}</string>
+  <string id="set.upd_notes">Novedades</string>
+  <string id="set.upd_auto">Instalar automáticamente las nuevas versiones</string>
+  <string id="set.upd_locked_auto">Actualizaciones gestionadas por tu organización: las nuevas versiones se instalan automáticamente.</string>
+  <string id="set.upd_locked_notify">Actualizaciones gestionadas por tu organización: cuando sale una nueva versión la instalas con un clic.</string>
+  <string id="set.upd_locked_off">Actualizaciones gestionadas por tu organización: se encarga el departamento de TI.</string>
+  <string id="set.upd_server">En el rol Servidor, la instalación automática se configura en la consola del servidor (pestaña Servidor).</string>
+  <string id="set.upd_check">Comprobar ahora</string>
+  <string id="set.upd_install">Instalar Kripta {1}</string>
+  <string id="set.upd_uptodate">Kripta está actualizado.</string>
+  <string id="set.upd_unsupported">Esta copia de Kripta no se actualiza sola: descarga el paquete desde kripta.bytenooks.com.</string>
+  <string id="upd.alert">Kripta {1} está disponible.</string>
+  <string id="upd.alert_manual">Kripta {1} está disponible: descárgalo desde kripta.bytenooks.com.</string>
+  <string id="upd.install_now">Actualizar ahora</string>
+  <string id="upd.confirm">¿Instalar Kripta {1} ahora? Kripta se cierra y se vuelve a abrir solo en un minuto aproximadamente; las unidades ya abiertas siguen abiertas.</string>
+  <string id="upd.downloading">Descargando la actualización: {1} %</string>
+  <string id="upd.started">Instalación de Kripta {1} iniciada: Kripta se reiniciará solo en breve.</string>
+  <string id="upd.running">Instalando Kripta {1}…</string>
+  <string id="upd.failed">La instalación de Kripta {1} no ha terminado. Inténtalo de nuevo desde Ajustes › Actualizaciones de Kripta.</string>
+  <string id="err.upd_unreachable">No se puede acceder al sitio de actualizaciones.</string>
+  <string id="err.upd_signature">Firma de la lista de actualizaciones no válida: actualización rechazada.</string>
+  <string id="err.upd_format">Lista de actualizaciones no válida.</string>
+  <string id="err.upd_no_package">No hay ningún paquete publicado para esta plataforma.</string>
+  <string id="err.upd_corrupt">El paquete descargado está dañado o alterado (huella distinta): instalación cancelada.</string>
+  <string id="err.upd_none">No hay ninguna versión más reciente.</string>
+  <string id="err.upd_running">Ya hay una instalación en curso.</string>
+  <string id="err.upd_unsupported">Esta copia de Kripta no se actualiza sola: descarga el paquete desde kripta.bytenooks.com.</string>
+  <string id="err.upd_managed">Las actualizaciones de este equipo las gestiona el departamento de TI.</string>
 </kripta-language>

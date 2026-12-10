@@ -17,3 +17,7 @@
 
 /manuale/*
   Cache-Control: public, max-age=3600
+
+/update/*
+  Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex

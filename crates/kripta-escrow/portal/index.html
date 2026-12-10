@@ -91,6 +91,24 @@
     <div id="tab-server" class="card hidden">
       <h2>Server</h2>
       <dl class="kv" id="srv-info"></dl>
+      <h2 class="mt">Aggiornamenti di Kripta</h2>
+      <p class="muted">Il server controlla ogni giorno se è disponibile una nuova versione sul sito di Kripta. Il pacchetto viene
+        installato solo se la firma dei rilasci di Kripta e l'impronta SHA-256 corrispondono; durante l'installazione il servizio del
+        server si ferma per circa un minuto (le postazioni riprovano da sole).</p>
+      <dl class="kv" id="upd-info"></dl>
+      <p id="upd-status" class="status hidden"></p>
+      <div class="actions left">
+        <button type="button" id="upd-check">Controlla ora</button>
+        <button type="button" class="primary hidden" id="upd-install">Installa ora</button>
+      </div>
+      <form id="upd-form" class="inline">
+        <label class="check"><input type="checkbox" id="upd-auto"> <span>Installa automaticamente le nuove versioni</span></label>
+        <label>alle ore<input id="upd-hour" type="number" min="0" max="23" value="3" required></label>
+        <button type="submit">Salva</button>
+      </form>
+      <p class="muted small">Gli aggiornamenti delle postazioni si decidono nella scheda <b>Criteri</b>.</p>
+      <p id="upd-err" class="error"></p>
+      <p id="upd-ok" class="ok"></p>
       <h2 class="mt">Porta di rete</h2>
       <p class="muted">Se la porta è occupata da un altro servizio, scegline un'altra. La nuova porta si apre subito; la precedente resta
         attiva per il periodo di transizione, così le postazioni scoprono da sole la nuova porta al primo contatto. Le postazioni rimaste
@@ -149,6 +167,17 @@
             <option value="control">Trattati come le altre unità USB (sola lettura e controllo antivirus)</option>
           </select>
         </label>
+        <h3>Aggiornamenti di Kripta sulle postazioni</h3>
+        <label>Quando esce una nuova versione di Kripta
+          <select id="po-updates">
+            <option value="notify">Avvisa l'utente, che installa con un clic (predefinito)</option>
+            <option value="auto">Installa automaticamente (il servizio della postazione scarica, verifica e installa)</option>
+            <option value="off">Nessun avviso e nessuna installazione dall'app: aggiorna l'IT</option>
+          </select>
+        </label>
+        <p class="muted small">I pacchetti arrivano dal sito di Kripta e si installano solo con la firma dei rilasci valida. Con «Nessun
+          avviso» l'IT aggiorna con la propria distribuzione software o da riga di comando (<code>kripta update --install</code> come
+          amministratore).</p>
         <h3>Protezione USB</h3>
         <label class="check"><input type="checkbox" id="po-autorun"> <span><b>Blocca l'esecuzione automatica</b> (AutoRun/AutoPlay su Windows,
           apertura automatica dei supporti su Linux; su macOS non esiste)</span></label>

@@ -292,6 +292,11 @@
   <h3>组件</h3>
   <p>显示已安装的 VeraCrypt 版本、Kripta 内置版本和最新可用版本。<span class="ui">立即检查</span>会立刻检查，
   <span class="ui">安装</span> / <span class="ui">更新 VeraCrypt</span>开始安装。<span class="ui">每次启动时检查…</span>复选框用于开启或关闭自动检查。</p>
+  <h3>Kripta 更新</h3>
+  <p>Kripta 每天检查是否发布了新版本。有新版本时，主窗口会显示 <span class="ui">Kripta … 已发布</span> 和 <span class="ui">立即更新</span> 按钮；设置中的同一部分显示当前版本、最新版本和新功能。Kripta 会下载软件包、安装并在约一分钟后自动重新启动；已打开的驱动器保持打开。</p>
+  <p>只会安装带有有效 <b>Kripta 发布签名</b> 且 SHA-256 指纹与签名列表一致的软件包：损坏或被篡改的软件包会被丢弃。Kripta 从不回退到旧版本。</p>
+  <p>个人使用时，勾选 <span class="ui">自动安装新版本</span> 即可不经询问安装更新。在公司计算机上由组织决定（通知、自动安装或由 IT 管理更新），该部分会加以说明。</p>
+  <figure class="half"><img src="img/{L}/settings-update.png" alt=""><figcaption>设置 › Kripta 更新：有新版本可用。</figcaption></figure>
   <h3>自动启动</h3>
   <p><span class="ui">登录时自动启动 Kripta</span>复选框默认开启。其下方显示自动启动是否已在系统中注册。如果关闭，在您打开 Kripta 之前它不会检测加密驱动器。</p>
 </section>
@@ -446,6 +451,9 @@
   <p>在 Mac 上，工作站密钥和密钥文件不再保存在系统钥匙串中，而是保存在仅管理员可读的文件中（<code>/Library/Application Support/Kripta/secrets</code>）。这消除了更新后导入企业配置时出现的错误“The specified item already exists in the keychain”。现有数据会自动迁移；如果某台工作站无法读取，请重新导入配置文件，工作站会重新在服务器上注册。</p>
   <h3>在树莓派上运行服务器与迁移服务器</h3>
   <p>对于小型办公室和家庭，服务台服务器可以使用专用安装包在<b>树莓派</b>上运行；现有服务器也可以通过网页连同所有密钥和已注册的工作站一起<b>迁移</b>到另一台机器。详见附录 B。</p>
+  <h3>自动更新（2.2.4）</h3>
+  <p>从 2.2.4 版起，Kripta 可以自动更新：客户端和服务器，可通过应用、服务器控制台和命令行进行（第 9 章、附录 A 和 B）。之前的版本需要最后一次手动更新。在 Mac 上，菜单栏图标和服务器服务在更新后现在可以正确重新启动。</p>
+  <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>主窗口中的新版本通知。</figcaption></figure>
 </section>
 
 <section class="chapter">
@@ -454,12 +462,12 @@
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.3_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.3_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.3_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.3-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.2.3_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
-      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.2.3_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.4_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.4_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.4_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.4-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.2.4_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.2.4_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>
@@ -485,6 +493,14 @@
   <ul>
     <li><b>登录时启动</b>到菜单栏 / 通知区域（<code>kripta --background</code>）：<b>自动</b>。Kripta 每次启动时都会注册（macOS：<code>~/Library/LaunchAgents/com.kripta.agent.plist</code>，异常终止时自动重启；Windows：登录时以最高权限运行的计划任务“Kripta”，安装程序也会创建，卸载时删除；Linux：.deb/.rpm 包提供 <code>/etc/xdg/autostart/kripta.desktop</code>，AppImage 使用 <code>~/.config/autostart/kripta.desktop</code>）。可在设置中关闭。</li>
     <li><b>特权助手</b>作为服务运行（不再请求密码）：<code>deploy/macos/com.kripta.helper.plist</code>、<code>deploy/linux/kripta-helper.service</code>。</li>
+  </ul>
+  <h3>Kripta 更新</h3>
+  <ul>
+    <li>网站发布 <code>https://kripta.bytenooks.com/update/kripta.json</code>（版本、新功能以及每个软件包的名称、大小和 SHA-256），其 Ed25519 发布签名位于 <code>kripta.json.sig</code>。公钥内置于 Kripta：特权服务只安装签名列表中比当前版本更新且哈希正确的软件包。</li>
+    <li>安装方式：Windows <code>setup.exe /S /UPDATE</code>（停止并重新启动 KriptaHelper 和 KriptaServer 服务，重新打开托盘图标）；macOS 在独立的 launchd 任务中运行 <code>installer -pkg</code>；Linux 在临时 systemd 单元中运行 <code>apt-get install</code> / <code>dnf install</code>；AppImage 由用户自行替换。便携版和自行编译的版本不会自动更新。</li>
+    <li>公司计算机：服务器控制台 › <span class="ui">策略</span> › <span class="ui">工作站上的 Kripta 更新</span>：<b>通知</b>（默认：用户一键安装）、<b>自动</b>（工作站服务自行安装，每天最多检查一次）或 <b>关闭</b>（不通知，应用拒绝安装）。</li>
+    <li>命令行（以管理员身份）：<code>kripta update</code> 检查，<code>kripta update --install [--yes]</code> 安装。即使策略关闭了更新也可使用。下载内容保存在系统配置旁的 <code>updates/</code> 中。</li>
+    <li>检查仅通过 HTTPS 访问 kripta.bytenooks.com，不发送任何工作站标识。</li>
   </ul>
   <h3 id="licenza">软件许可</h3>
   <p>从网站 kripta.bytenooks.com下载的 Kripta 应用免费提供，任何人均可将其用于任何用途，包括专业或商业用途。只能在不作修改并注明网站 kripta.bytenooks.com为来源的前提下免费再分发，不得出售。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">源代码</a>以 <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> 许可证公开，供查验之用：可以阅读、编译并用于非商业目的，但不得修改或再分发。本软件按“原样”提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性和不侵权的保证。在任何情况下，作者均不对因使用本软件而产生的损害承担责任。 安装包未经修改地包含 VeraCrypt（IDRIX，Apache 2.0 许可证和 TrueCrypt License 3.0）和 FUSE-T 的官方安装程序，它们各自受其许可证约束。</p>
@@ -574,8 +590,8 @@
   </ol>
   <p>在工作站上安装（文件导入后即被删除）：</p>
   <ul>
-    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.2.3_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b>将文件放在 <code>Kripta-2.2.3.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b>将文件放在 <code>Kripta-2.2.4.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（脚本中使用 <code>--fingerprint "…"</code> 或 <code>--yes</code>）。</li>
     <li><b>安装时没有文件：</b>首次启动时用户选择<span class="ui">公司</span>并指定文件。</li>
   </ul>
@@ -603,8 +619,8 @@
   <p>从内置数据库迁移到 PostgreSQL 或 SQL Server：停止服务,执行 <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code>（复制数据、核对数量、更新配置;旧存储保持不变）,然后重启。系统服务：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>树莓派</h3>
-  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.2.3_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
-  <pre>sudo apt install ./kripta-server_2.2.3_arm64.deb</pre>
+  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.2.4_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
+  <pre>sudo apt install ./kripta-server_2.2.4_arm64.deb</pre>
   <p>安装完成后，服务器以<b>配置模式</b>启动。在另一台电脑上打开 <code>https://&lt;树莓派地址&gt;/</code>（浏览器会提示证书是临时的：继续访问），输入安装时显示的<b>配置码</b>；可以用 <code>sudo cat /etc/kripta/server/setup-code</code> 再次查看。然后选择：</p>
   <ul>
     <li><span class="ui">新服务器</span>：与图形界面配置相同的字段（名称或地址、端口、组织、管理员）。</li>
@@ -627,6 +643,9 @@
   <p>命令行方式，适用于任何系统：<code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code>（树莓派上：<code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>）。</p>
   <div class="note"><b>新建服务器而非迁移</b>如果用 <span class="ui">新服务器</span> 创建服务器而不是导入现有服务器，已配置的电脑在您指向新服务器之前不会连接：在每台电脑上，设置 › <span class="ui">切换到其他服务器…</span>，使用新服务器生成的配置文件（控制台 › 新令牌），或在命令行运行 <code>sudo kripta setup --replace-config 文件.kripta-config --fingerprint "&lt;签名指纹&gt;"</code>。</div>
 
+  <h3>更新服务器</h3>
+  <p>控制台 › <span class="ui">服务器</span> › <span class="ui">Kripta 更新</span>：当前版本、最新可用版本（每天检查）、<span class="ui">立即检查</span> 和 <span class="ui">立即安装</span>。勾选 <span class="ui">自动安装新版本</span> 并选择时间（默认 03:00），即可在夜间自动安装。安装期间服务器服务会停止约一分钟：工作站会自动重试。每次安装都会记录在审计日志中（<code>update-install</code>）。</p>
+  <p>命令行：<code>sudo kripta server update --install</code>（服务器角色的 Kripta 应用），或在 Raspberry Pi 上 <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml update --install</code>；<code>update --auto on --hour 3</code> 启用自动安装。如果 Raspberry Pi 服务器是手动复制而非通过软件包安装的，Kripta 只替换可执行文件并重新启动 <code>kripta-server.service</code>。</p>
   <h3>连接问题</h3>
   <table>
     <thead><tr><th style="width:34%">现象</th><th>检查项</th></tr></thead>

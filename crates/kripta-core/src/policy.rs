@@ -51,6 +51,25 @@ impl TimeMachine {
     }
 }
 
+/// Aggiornamenti di Kripta sulle postazioni aziendali (decisi dal server).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum ClientUpdates {
+    /// Avviso nell'app; l'utente installa con un clic.
+    #[default]
+    Notify,
+    /// Scaricati e installati da soli dal servizio privilegiato.
+    Auto,
+    /// Nessun avviso e nessuna installazione dall'app: aggiorna l'IT.
+    Off,
+}
+
+impl ClientUpdates {
+    pub fn is_default(&self) -> bool {
+        *self == ClientUpdates::Notify
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Policy {
     /// Blocca AutoRun/AutoPlay e l'apertura automatica dei supporti.
@@ -88,6 +107,9 @@ pub struct Policy {
     /// (compatibilità della firma con i client precedenti).
     #[serde(default, skip_serializing_if = "is_false")]
     pub allow_security_keys: bool,
+    /// Aggiornamenti di Kripta sulle postazioni. Omesso se «avviso» (compatibilità della firma).
+    #[serde(default, skip_serializing_if = "ClientUpdates::is_default")]
+    pub client_updates: ClientUpdates,
 }
 
 fn is_false(b: &bool) -> bool {
@@ -114,6 +136,7 @@ impl Default for Policy {
             company_usb_only: false,
             time_machine: TimeMachine::Ignore,
             allow_security_keys: false,
+            client_updates: ClientUpdates::Notify,
         }
     }
 }
@@ -207,7 +230,7 @@ mod tests {
     fn time_machine_compat() {
         // Il valore predefinito non compare nel JSON firmato: i client 2.0.1 verificano ancora la firma.
         let j = serde_json::to_string(&Policy::default()).unwrap();
-        assert!(!j.contains("time_machine") && !j.contains("allow_security_keys"));
+        assert!(!j.contains("time_machine") && !j.contains("allow_security_keys") && !j.contains("client_updates"));
         let (sk, _) = crate::provision::generate_signing_keypair();
         let p = Policy { time_machine: TimeMachine::IgnoreEncrypted, ..Default::default() };
         let s = sign(&p, "ACME", 1, &sk).unwrap();
@@ -220,5 +243,10 @@ mod tests {
         assert!(t.verify().is_err());
         assert!(TimeMachine::Ignore.ignores(false) && TimeMachine::IgnoreEncrypted.ignores(true));
         assert!(!TimeMachine::IgnoreEncrypted.ignores(false) && !TimeMachine::Control.ignores(true));
+        let p = Policy { client_updates: ClientUpdates::Off, ..Default::default() };
+        let s = sign(&p, "ACME", 2, &sk).unwrap();
+        let back: SignedPolicy = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
+        back.verify().unwrap();
+        assert_eq!(back.policy.client_updates, ClientUpdates::Off);
     }
 }

@@ -27,7 +27,7 @@
   ];
 
   const firstRun = ['firstrun', 'mode', 'srvsetup'].includes(SHOT);
-  const personal = ['personal', 'keydone', 'protect', 'unlockkf', 'unlockfido', 'fido'].includes(SHOT);
+  const personal = ['personal', 'keydone', 'protect', 'unlockkf', 'unlockfido', 'fido', 'settings-update'].includes(SHOT);
   const fidoShot = ['unlockfido', 'fido'].includes(SHOT);
   const isServer = SHOT === 'server';
   const noConfig = SHOT === 'noconfig' || SHOT === 'setup' || firstRun || personal || isServer;
@@ -41,7 +41,7 @@
     server_ok: !noConfig && !offline,
     server_error: offline ? 'error sending request: connection refused' : '',
     veracrypt: vcMissing ? { found: false, path: '', version: '' } : { found: true, path: '/Applications/VeraCrypt.app', version: update ? '1.26.24' : '1.26.31' },
-    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.3',
+    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.2.4',
     role: firstRun ? null : isServer ? { role: 'server', mode: null } : { role: 'client', mode: personal ? 'personal' : 'enterprise' },
     organization: 'ACME S.p.A.', device: noConfig ? '' : 'registered',
   };
@@ -67,10 +67,17 @@
       xml: '<kripta-language format="1" code="pt-BR" name="Português (Brasil)" dir="ltr"><string id="home.title">Proteja seus dados</string></kripta-language>' });
   }
 
+  const upAvail = SHOT === 'appupdate' || SHOT === 'settings-update';
   const handlers = {
     status: () => status,
     setup_status: () => setup,
     check_updates: () => setup,
+    app_update_status: () => ({
+      check: { current: '2.2.4', latest: upAvail ? '2.2.5' : '2.2.4', date: '2026-12-20', available: upAvail, supported: true,
+        kind: 'macos-pkg', size: 90000000, checked_unix: 1797300000, error: '',
+        notes: upAvail ? ({ it: 'Correzioni e miglioramenti.', en: 'Fixes and improvements.' }[LANG] || 'Fixes and improvements.') : '' },
+      mode: personal ? 'notify' : 'notify', locked: !personal && !isServer && !firstRun, server: isServer, appimage: false,
+      installing: { version: '', status: '', started_unix: 0 } }),
     list_devices: () => disks,
     unlocked: () => unlocked,
     check_password: ({ password }) => (password.length >= 12 ? null : '⟦err.pw_short⟧'),
@@ -195,6 +202,10 @@
       $('repl-chk').checked = true; $('repl-chk').dispatchEvent(new Event('change'));
     },
     async firstrun() {},
+    async 'settings-update'() {
+      $('btn-settings').click(); await wait(300);
+      for (const id of ['set-lang-card', 'set-cfg-card', 'set-prot-card', 'set-enc-card', 'set-startup-card']) $(id).style.display = 'none';
+    },
     async protect() { $('btn-settings').click(); await wait(300); $('set-lang-card').style.display = 'none'; $('set-cfg-card').style.display = 'none'; },
     async 'protect-ent'() { $('btn-settings').click(); await wait(300); $('set-lang-card').style.display = 'none'; $('set-cfg-card').style.display = 'none'; },
     async scanthreat() {

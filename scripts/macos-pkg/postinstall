@@ -1,12 +1,51 @@
 #!/bin/sh
 # Kripta — script post-installazione del pacchetto macOS (eseguito come root).
 #  1. servizio privilegiato (LaunchDaemon com.kripta.helper);
-#  2. se nella stessa cartella del .pkg c'è un file *.kripta-config, lo importa (configurazione
+#  2. servizio del server (com.kripta.server, ruolo Server) e icona nella barra dei menu degli utenti
+#     collegati (LaunchAgent com.kripta.agent): ricaricati, perché launchd fissa l'impronta (cdhash)
+#     dell'eseguibile al caricamento e, con la firma ad hoc, ogni versione ne ha una diversa: senza
+#     ricaricarli non ripartirebbero più (OS_REASON_CODESIGNING);
+#  3. se nella stessa cartella del .pkg c'è un file *.kripta-config, lo importa (configurazione
 #     aziendale) e lo cancella. Registro: /Library/Logs/Kripta/install.log
 APP="/Applications/Kripta.app/Contents/MacOS/kripta"
 LOG="/Library/Logs/Kripta/install.log"
 mkdir -p /Library/Logs/Kripta
+echo "--- $(date) installazione di Kripta" >>"$LOG"
 "$APP" service install-helper >>"$LOG" 2>&1 || true
+
+SRV=/Library/LaunchDaemons/com.kripta.server.plist
+if [ -f "$SRV" ]; then
+  launchctl bootout system/com.kripta.server >/dev/null 2>&1 || true
+  launchctl bootstrap system "$SRV" >>"$LOG" 2>&1 || true
+fi
+
+# Copie dell'interfaccia ancora aperte con la versione precedente (anche avviate a mano): si chiudono,
+# altrimenti la nuova copia avviata dall'agente le troverebbe attive e si chiuderebbe (istanza unica).
+RUNNING_UIDS=""
+for P in $(pgrep -f "^/Applications/Kripta.app/Contents/MacOS/kripta" 2>/dev/null); do
+  ARGS=$(ps -o args= -p "$P" 2>/dev/null)
+  case "$ARGS" in *" --service"*|*" server "*|*" --helper-connect"*|*" setup"*|*" update"*|*" uninstall"*|*" service "*) continue ;; esac
+  RUNNING_UIDS="$RUNNING_UIDS $(ps -o uid= -p "$P" | tr -d ' ')"
+  kill "$P" 2>/dev/null || true
+done
+[ -n "$RUNNING_UIDS" ] && sleep 2
+
+for HOMEDIR in /Users/*; do
+  U=$(basename "$HOMEDIR")
+  UIDN=$(id -u "$U" 2>/dev/null) || continue
+  # Solo gli utenti con una sessione attiva: gli altri lo caricano al prossimo accesso.
+  launchctl print "gui/$UIDN" >/dev/null 2>&1 || continue
+  AGENT="$HOMEDIR/Library/LaunchAgents/com.kripta.agent.plist"
+  if [ -f "$AGENT" ]; then
+    launchctl bootout "gui/$UIDN/com.kripta.agent" >/dev/null 2>&1 || true
+    launchctl bootstrap "gui/$UIDN" "$AGENT" >>"$LOG" 2>&1 || true
+  else
+    case " $RUNNING_UIDS " in *" $UIDN "*)
+      launchctl asuser "$UIDN" sudo -u "$U" /usr/bin/open -g -a /Applications/Kripta.app --args --background >>"$LOG" 2>&1 || true ;;
+    esac
+  fi
+done
+
 DIR="$(dirname "$PACKAGE_PATH")"
 for CFG in "$DIR"/*.kripta-config; do
   [ -f "$CFG" ] || continue

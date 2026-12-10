@@ -86,6 +86,8 @@ pub enum Request {
     },
     /// Riapplica i criteri in vigore (dopo un aggiornamento o se modificati a mano).
     ReapplyPolicy,
+    /// Scarica, verifica e avvia l'installazione dell'ultima versione di Kripta.
+    UpdateInstall,
     /// Situazione prima della disinstallazione (dati del server, keyfile non esportati, depositi in coda).
     UninstallCheck,
     /// Disinstallazione completa in un processo separato (l'interfaccia poi si chiude).

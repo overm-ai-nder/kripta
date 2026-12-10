@@ -299,6 +299,11 @@
   <h3>コンポーネント</h3>
   <p>インストール済みの VeraCrypt、Kripta に同梱のバージョン、最新のバージョンを表示します。<span class="ui">今すぐ確認</span>ですぐに確認し、
   <span class="ui">インストール</span> / <span class="ui">VeraCrypt を更新</span>でインストールを開始します。<span class="ui">起動するたびに…確認する</span>のチェックで自動確認をオン・オフできます。</p>
+  <h3>Kripta のアップデート</h3>
+  <p>Kripta は新しいバージョンが出ているか毎日確認します。新しいバージョンがあると、メインウィンドウに <span class="ui">Kripta … が利用可能です</span> と <span class="ui">今すぐアップデート</span> ボタンが表示されます。設定の同じセクションには、使用中のバージョン、最新バージョン、新機能が表示されます。Kripta はパッケージをダウンロードしてインストールし、約 1 分後に自動的に再起動します。開いているドライブは開いたままです。</p>
+  <p>インストールされるのは、有効な <b>Kripta リリース署名</b> があり、署名付き一覧の SHA-256 指紋と一致するパッケージだけです。破損または改ざんされたパッケージは破棄されます。古いバージョンに戻ることはありません。</p>
+  <p>個人利用では、<span class="ui">新しいバージョンを自動的にインストールする</span> にチェックを入れると確認なしでアップデートされます。会社のコンピューターでは組織が決定し（通知、自動インストール、または IT による管理）、このセクションにその旨が表示されます。</p>
+  <figure class="half"><img src="img/{L}/settings-update.png" alt=""><figcaption>設定 › Kripta のアップデート（新しいバージョンが利用可能）。</figcaption></figure>
   <h3>自動起動</h3>
   <p><span class="ui">サインイン時に Kripta を自動的に起動する</span>チェックボックスは既定でオンです。その下に、自動起動がシステムに登録されているかが表示されます。オフにすると、Kripta を開くまで暗号化ドライブは検出されません。</p>
 </section>
@@ -453,6 +458,9 @@
   <p>Mac では、端末の鍵とキーファイルはシステムのキーチェーンではなく、管理者だけが読めるファイル（<code>/Library/Application Support/Kripta/secrets</code>）に保存されるようになりました。これにより、アップデート後に企業構成を読み込む際の「The specified item already exists in the keychain」というエラーが解消されます。既存のデータは自動的に移されます。端末がデータを読み取れない場合は、構成ファイルをもう一度読み込んでください。端末がサーバーに再登録されます。</p>
   <h3>Raspberry Pi でのサーバーとサーバーの移行</h3>
   <p>小規模オフィスや家庭では、専用パッケージでヘルプデスクのサーバーを <b>Raspberry Pi</b> 上で動かせます。また、既存のサーバーを、すべての鍵と登録済みの端末ごと Web ページから別のマシンへ<b>移行</b>できます。詳しくは付録 B を参照してください。</p>
+  <h3>自動アップデート（2.2.4）</h3>
+  <p>バージョン 2.2.4 から Kripta は自動的にアップデートされます。クライアントとサーバーの両方で、アプリ、サーバーコンソール、コマンドラインから実行できます（第 9 章、付録 A・B）。以前のバージョンは最後にもう一度手動でアップデートしてください。Mac では、アップデート後にメニューバーのアイコンとサーバーサービスが正しく再起動するようになりました。</p>
+  <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>メインウィンドウの新しいバージョンの通知。</figcaption></figure>
 </section>
 
 <section class="chapter">
@@ -461,12 +469,12 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.3_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.3_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.3_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.3-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.3_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
-      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.3_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.4_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.4_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.4_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.4-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.4_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.4_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -493,6 +501,14 @@
   <ul>
     <li>メニューバー / 通知領域での<b>サインイン時の起動</b>（<code>kripta --background</code>）：<b>自動</b>。Kripta は起動のたびに登録します（macOS：<code>~/Library/LaunchAgents/com.kripta.agent.plist</code>、異常終了時は再起動；Windows：サインイン時に最上位の特権で実行するタスク「Kripta」、インストーラーでも作成され、アンインストール時に削除；Linux：.deb/.rpm パッケージの <code>/etc/xdg/autostart/kripta.desktop</code>、AppImage は <code>~/.config/autostart/kripta.desktop</code>）。設定でオフにできます。</li>
     <li>サービスとしての<b>特権ヘルパー</b>（パスワードの要求なし）：<code>deploy/macos/com.kripta.helper.plist</code>、<code>deploy/linux/kripta-helper.service</code>。</li>
+  </ul>
+  <h3>Kripta のアップデート</h3>
+  <ul>
+    <li>サイトは <code>https://kripta.bytenooks.com/update/kripta.json</code>（バージョン、新機能、各パッケージの名前・サイズ・SHA-256）と、Ed25519 リリース署名 <code>kripta.json.sig</code> を公開しています。公開鍵は Kripta に組み込まれており、特権サービスは署名付き一覧にあり、使用中より新しく、ハッシュが正しいパッケージだけをインストールします。</li>
+    <li>インストール方法: Windows は <code>setup.exe /S /UPDATE</code>（KriptaHelper と KriptaServer サービスを停止・再起動し、アイコンを再表示）、macOS は別の launchd ジョブで <code>installer -pkg</code>、Linux は一時的な systemd ユニットで <code>apt-get install</code> / <code>dnf install</code>、AppImage はユーザー自身が置き換えます。ポータブル版と自分でビルドしたものは自動アップデートされません。</li>
+    <li>会社のコンピューター: サーバーコンソール › <span class="ui">ポリシー</span> › <span class="ui">ワークステーションの Kripta アップデート</span>: <b>通知</b>（既定: ユーザーがワンクリックでインストール）、<b>自動</b>（ワークステーションのサービスが自動インストール、確認は 1 日 1 回まで）、<b>オフ</b>（通知なし、アプリはインストールを拒否）。</li>
+    <li>コマンドライン（管理者として）: <code>kripta update</code> で確認、<code>kripta update --install [--yes]</code> でインストール。ポリシーでアップデートがオフでも使用できます。ダウンロードはシステム設定の隣の <code>updates/</code> に保存されます。</li>
+    <li>確認は kripta.bytenooks.com への HTTPS のみを使用し、ワークステーションの識別情報は送信しません。</li>
   </ul>
   <h3 id="licenza">ソフトウェアのライセンス</h3>
   <p>kripta.bytenooks.comからダウンロードした Kripta アプリケーションは無料で、誰でも、業務や商用を含むあらゆる目的に使用できます。再配布は無償で、改変せず、kripta.bytenooks.comを入手元として明記する場合に限り認められ、販売はできません。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">ソースコード</a>は検証のために <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> ライセンスで公開されています。読む、ビルドする、非商用目的で使用することはできますが、改変や再配布はできません。ソフトウェアは「現状のまま」提供され、商品性、特定目的への適合性、権利非侵害の保証を含め、明示または黙示を問わずいかなる保証もありません。作者はいかなる場合も、ソフトウェアの使用から生じた損害について責任を負いません。 パッケージには、VeraCrypt（IDRIX、Apache License 2.0 および TrueCrypt License 3.0）と FUSE-T の公式インストーラーが改変なしで含まれており、それぞれ固有のライセンスに従います。</p>
@@ -582,8 +598,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.3_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.2.3.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.2.4.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>
@@ -611,8 +627,8 @@
   <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>Raspberry Pi</h3>
-  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.3_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
-  <pre>sudo apt install ./kripta-server_2.2.3_arm64.deb</pre>
+  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.4_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
+  <pre>sudo apt install ./kripta-server_2.2.4_arm64.deb</pre>
   <p>インストールが終わると、サーバーは<b>セットアップ モード</b>で起動します。別のコンピューターで <code>https://&lt;raspberry-のアドレス&gt;/</code> を開き（ブラウザーが一時的な証明書について警告しますが、そのまま進みます）、インストール時に表示された<b>セットアップ コード</b>を入力します。コードは <code>sudo cat /etc/kripta/server/setup-code</code> で再確認できます。続いて次のいずれかを選びます：</p>
   <ul>
     <li><span class="ui">新しいサーバー</span>：グラフィカルなセットアップと同じ項目（名前またはアドレス、ポート、組織、管理者）。</li>
@@ -635,6 +651,9 @@
   <p>コマンドラインでは、どのシステムでも：<code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code>（Raspberry Pi では <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>）。</p>
   <div class="note"><b>移行ではなく新しいサーバー</b>既存のサーバーをインポートせずに <span class="ui">新しいサーバー</span> で作成した場合、設定済みのコンピューターは切り替えるまで接続しません。各コンピューターで 設定 › <span class="ui">別のサーバーに切り替え…</span> を使い、新しいサーバーで作成した構成ファイル（コンソール › 新しいトークン）を指定するか、コマンドラインで <code>sudo kripta setup --replace-config ファイル.kripta-config --fingerprint "&lt;署名のフィンガープリント&gt;"</code> を実行します。</div>
 
+  <h3>サーバーのアップデート</h3>
+  <p>コンソール › <span class="ui">サーバー</span> › <span class="ui">Kripta のアップデート</span>: 使用中のバージョン、最新バージョン（毎日確認）、<span class="ui">今すぐ確認</span>、<span class="ui">今すぐインストール</span>。<span class="ui">新しいバージョンを自動的にインストールする</span> と時刻（既定 03:00）を設定すると、夜間に自動インストールされます。インストール中はサーバーサービスが約 1 分停止しますが、ワークステーションは自動的に再試行します。各インストールは監査ログ（<code>update-install</code>）に記録されます。</p>
+  <p>コマンドライン: <code>sudo kripta server update --install</code>（サーバーの役割の Kripta アプリ）、Raspberry Pi では <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml update --install</code>。<code>update --auto on --hour 3</code> で自動インストールを有効にします。Raspberry Pi サーバーをパッケージではなく手動でコピーした場合、Kripta は実行ファイルだけを置き換えて <code>kripta-server.service</code> を再起動します。</p>
   <h3>接続のトラブル</h3>
   <table>
     <thead><tr><th style="width:34%">症状</th><th>確認すること</th></tr></thead>

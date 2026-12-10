@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta: switching to another server. Administrator authorization is required.</string>
   <string id="err.replace_fp_mismatch">The signer fingerprint does not match the file: switch cancelled.</string>
   <string id="err.replace_pending">{1} recovery keys still have to be delivered to the current server: keep Kripta connected until they are sent, then try again.</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">Kripta updates</string>
+  <string id="set.upd_hint">Kripta checks every day whether a new version is available. Only a package carrying a valid Kripta release signature is installed; Kripta then restarts by itself.</string>
+  <string id="set.upd_current">Version in use</string>
+  <string id="set.upd_latest">Latest version</string>
+  <string id="set.upd_checked">checked on {1:date}</string>
+  <string id="set.upd_check_failed">Check failed: {1}</string>
+  <string id="set.upd_notes">What's new</string>
+  <string id="set.upd_auto">Install new versions automatically</string>
+  <string id="set.upd_locked_auto">Updates are managed by your organization: new versions are installed automatically.</string>
+  <string id="set.upd_locked_notify">Updates are managed by your organization: when a new version is out you install it with one click.</string>
+  <string id="set.upd_locked_off">Updates are managed by your organization: IT takes care of them.</string>
+  <string id="set.upd_server">In the Server role, automatic installation is set in the server console (Server tab).</string>
+  <string id="set.upd_check">Check now</string>
+  <string id="set.upd_install">Install Kripta {1}</string>
+  <string id="set.upd_uptodate">Kripta is up to date.</string>
+  <string id="set.upd_unsupported">This copy of Kripta cannot update itself: download the package from kripta.bytenooks.com.</string>
+  <string id="upd.alert">Kripta {1} is available.</string>
+  <string id="upd.alert_manual">Kripta {1} is available: download it from kripta.bytenooks.com.</string>
+  <string id="upd.install_now">Update now</string>
+  <string id="upd.confirm">Install Kripta {1} now? Kripta closes and reopens by itself in about a minute; drives already open stay open.</string>
+  <string id="upd.downloading">Downloading the update: {1}%</string>
+  <string id="upd.started">Installation of Kripta {1} started: Kripta will restart by itself shortly.</string>
+  <string id="upd.running">Installing Kripta {1}…</string>
+  <string id="upd.failed">The installation of Kripta {1} did not complete. Try again from Settings › Kripta updates.</string>
+  <string id="err.upd_unreachable">The update site cannot be reached.</string>
+  <string id="err.upd_signature">Invalid signature on the update list: update refused.</string>
+  <string id="err.upd_format">Invalid update list.</string>
+  <string id="err.upd_no_package">No package is published for this platform.</string>
+  <string id="err.upd_corrupt">The downloaded package is damaged or tampered with (different fingerprint): installation cancelled.</string>
+  <string id="err.upd_none">No newer version is available.</string>
+  <string id="err.upd_running">An installation is already in progress.</string>
+  <string id="err.upd_unsupported">This copy of Kripta cannot update itself: download the package from kripta.bytenooks.com.</string>
+  <string id="err.upd_managed">Updates on this computer are managed by IT.</string>
 </kripta-language>

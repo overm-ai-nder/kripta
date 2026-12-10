@@ -27,6 +27,8 @@ pub struct AppState {
     pub latest: Mutex<LatestCheck>,
     /// Voci del menu dell'icona, per tradurle quando cambia la lingua.
     pub tray_items: Mutex<Vec<(String, tauri::menu::MenuItem<tauri::Wry>)>>,
+    /// Ultimo controllo degli aggiornamenti di Kripta.
+    pub app_update: Mutex<Option<kripta_escrow::update::Check>>,
 }
 
 #[derive(Default, Clone, Serialize)]
@@ -880,6 +882,87 @@ pub async fn install_veracrypt(app: AppHandle, state: State<'_, AppState>, sourc
         let _ = std::fs::remove_file(&installer);
     }
     let _ = app.emit("setup-changed", ());
+    r
+}
+
+// ------------------------------------------------------------------ aggiornamenti di Kripta
+
+/// Stato degli aggiornamenti per l'interfaccia. `force`: nuovo controllo anche se recente.
+#[tauri::command]
+pub async fn app_update_status(state: State<'_, AppState>, force: bool, lang: String) -> CmdResult<Value> {
+    use kripta_escrow::update as up;
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
+    let cached = state.app_update.lock().unwrap().clone();
+    let c = match cached {
+        Some(c) if !force && c.error.is_empty() && now - c.checked_unix < 6 * 3600 => c,
+        _ => {
+            let c = up::check(&lang).await;
+            *state.app_update.lock().unwrap() = Some(c.clone());
+            c
+        }
+    };
+    let (mode, enterprise, server, inst, appimage) = tauri::async_runtime::spawn_blocking(|| {
+        let (m, ent) = crate::appupdate::mode();
+        let server = crate::role::load().is_some_and(|r| r.role == crate::role::Role::Server);
+        let inst = up::InstallState::load(&crate::appupdate::dir()).unwrap_or_default();
+        let appimage = matches!(up::detect(), Some(up::Method::AppImage(_)));
+        (m, ent, server, inst, appimage)
+    })
+    .await
+    .map_err(e)?;
+    Ok(json!({
+        "check": c,
+        "mode": mode,
+        "locked": enterprise,
+        "server": server,
+        "appimage": appimage,
+        "installing": { "version": inst.version, "status": inst.status(), "started_unix": inst.started_unix },
+    }))
+}
+
+/// Scarica, verifica e installa l'ultima versione; poi Kripta si riavvia.
+#[tauri::command]
+pub async fn app_update_install(app: AppHandle, state: State<'_, AppState>) -> CmdResult<Value> {
+    use kripta_escrow::update as up;
+    let _g = acquire(&state)?;
+    if let Some(method @ up::Method::AppImage(_)) = up::detect() {
+        // AppImage dell'utente: nessun privilegio, il file viene sostituito direttamente.
+        let dir = crate::appupdate::dirs_user().ok_or_else(|| "HOME".to_string())?;
+        let app2 = app.clone();
+        let v = up::install(&method, &dir, &move |got, total| {
+            let pct = if total > 0 { got as f64 * 100.0 / total as f64 } else { 0.0 };
+            let _ = app2.emit("op-progress", json!({ "phase": "download", "pct": pct, "detail": "" }));
+        })
+        .await
+        .map_err(e)?;
+        if let up::Method::AppImage(path) = method {
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_secs(2));
+                let _ = crate::util::command(&path.to_string_lossy()).args(["--after-update", &std::process::id().to_string()]).spawn();
+                std::process::exit(0);
+            });
+        }
+        return Ok(json!({ "version": v }));
+    }
+    let r = privileged(&app, Request::UpdateInstall).await?;
+    if let Some(v) = r.get("version").and_then(|v| v.as_str()) {
+        crate::appupdate::relaunch_when_installed(v.to_string());
+    }
+    Ok(r)
+}
+
+/// Uso personale: installazione automatica sì/no (criteri personali, applicati dal servizio).
+#[tauri::command]
+pub async fn app_update_set_auto(app: AppHandle, state: State<'_, AppState>, on: bool) -> CmdResult<Value> {
+    use kripta_core::policy::ClientUpdates;
+    let _g = acquire(&state)?;
+    let mut p = tauri::async_runtime::spawn_blocking(crate::config::effective_policy).await.map_err(e)?;
+    if p.locked {
+        return Err(m!("err.upd_managed"));
+    }
+    p.policy.client_updates = if on { ClientUpdates::Auto } else { ClientUpdates::Notify };
+    let r = privileged(&app, Request::SetPersonalPolicy { policy: p.policy }).await;
+    let _ = app.emit("policy-changed", ());
     r
 }
 

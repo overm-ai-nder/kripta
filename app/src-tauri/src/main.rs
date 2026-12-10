@@ -2,6 +2,7 @@
 
 #[macro_use]
 mod i18n;
+mod appupdate;
 mod autostart;
 mod cli;
 mod commands;
@@ -39,14 +40,20 @@ fn main() {
     // Più librerie usano rustls: ring come fornitore crittografico unico del processo.
     let _ = rustls::crypto::ring::default_provider().install_default();
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("--version") {
+        cli::attach_console();
+        println!("{}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
     // Riga di comando (Help Desk, installer, server senza interfaccia).
-    if let Some(cmd @ ("setup" | "service" | "server" | "uninstall")) = args.get(1).map(String::as_str) {
+    if let Some(cmd @ ("setup" | "service" | "server" | "uninstall" | "update")) = args.get(1).map(String::as_str) {
         cli::attach_console();
         let rest = args[2..].to_vec();
         let r = match cmd {
             "setup" => cli::setup(&rest),
             "service" => cli::service(&rest),
             "uninstall" => cli::uninstall(&rest),
+            "update" => appupdate::cli(&rest),
             _ => kripta_escrow::run_cli(rest, &["server"]),
         };
         if let Err(e) = r {
@@ -80,7 +87,9 @@ fn main() {
             return;
         }
     }
-    let start_hidden = args.iter().any(|a| a == "--background");
+    // Riavvio dopo un aggiornamento: la copia precedente deve prima uscire.
+    appupdate::wait_previous(&args);
+    let start_hidden = args.iter().any(|a| a == "--background") || args.iter().any(|a| a == "--after-update");
     run_gui(start_hidden);
 }
 
@@ -186,6 +195,7 @@ fn run_gui(start_hidden: bool) {
                 settings_path,
                 latest: Mutex::new(Default::default()),
                 tray_items: Mutex::new(Vec::new()),
+                app_update: Mutex::new(None),
             });
 
             // macOS: app da barra dei menu, senza icona nel Dock (come Wi-Fi, Bluetooth, ...).
@@ -304,6 +314,9 @@ fn run_gui(start_hidden: bool) {
             commands::uninstall_check,
             commands::uninstall_start,
             commands::check_updates,
+            commands::app_update_status,
+            commands::app_update_install,
+            commands::app_update_set_auto,
             commands::install_veracrypt,
             commands::set_role,
             commands::setup_server,

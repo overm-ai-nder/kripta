@@ -17,6 +17,7 @@ pub mod migrate;
 pub mod setup;
 pub mod service;
 pub mod tls;
+pub mod update;
 pub mod web;
 
 use anyhow::{bail, Context, Result};
@@ -98,9 +99,49 @@ pub struct Config {
     /// Imposta il flag Secure sui cookie (disattivare solo in sviluppo su http).
     #[serde(default = "default_true")]
     pub secure_cookies: bool,
+    /// Aggiornamenti di Kripta su questo server (console › Server).
+    #[serde(default)]
+    pub updates: UpdatesCfg,
     /// Percorso del file di configurazione (impostato al caricamento).
     #[serde(skip)]
     pub path: PathBuf,
+}
+
+/// Aggiornamenti del server: avviso sempre; installazione automatica facoltativa in una fascia oraria.
+#[derive(Debug, Deserialize, Serialize, Clone)]
+pub struct UpdatesCfg {
+    #[serde(default)]
+    pub auto_install: bool,
+    /// Ora locale (0–23) dell'installazione automatica.
+    #[serde(default = "default_update_hour")]
+    pub hour: u8,
+}
+
+impl Default for UpdatesCfg {
+    fn default() -> Self {
+        UpdatesCfg { auto_install: false, hour: default_update_hour() }
+    }
+}
+
+fn default_update_hour() -> u8 {
+    3
+}
+
+/// Scrive la sezione `[updates]`.
+pub fn save_updates(cfg_path: &Path, u: &UpdatesCfg) -> Result<()> {
+    let text = std::fs::read_to_string(cfg_path)?;
+    let mut doc: toml_edit::DocumentMut = text.parse()?;
+    let d: toml_edit::DocumentMut = toml::to_string(u)?.parse()?;
+    doc.insert("updates", toml_edit::Item::Table(d.as_table().clone()));
+    write_private(cfg_path, doc.to_string().as_bytes())
+}
+
+/// Cartella privata dei download degli aggiornamenti (accanto alla configurazione del server).
+pub fn updates_dir(config_path: &Path) -> PathBuf {
+    match config_path.parent() {
+        Some(p) if !p.as_os_str().is_empty() => p.join("updates"),
+        _ => default_dir().join("updates"),
+    }
 }
 
 fn default_listen() -> String {
@@ -485,7 +526,10 @@ const USAGE: &str = "Uso: kripta-escrow [--config file] <comando>
   user-add <utente> [admin]       crea/aggiorna un operatore Help Desk
   user-disable <utente>           disattiva un operatore
   keygen | token | keygen-sign    generazione manuale di chiavi e token (configurazioni 1.x)
-  sign-config <client.toml> <chiave_firma> [organizzazione] [uscita]";
+  sign-config <client.toml> <chiave_firma> [organizzazione] [uscita]
+  update [--check]                controlla se è disponibile una versione più recente di Kripta
+  update --install [--yes]        scarica, verifica e installa l'ultima versione (servizio riavviato)
+  update --auto on|off [--hour 3] installazione automatica nella fascia oraria indicata (ora locale)";
 
 fn take_opt(args: &mut Vec<String>, name: &str) -> Result<Option<String>> {
     if let Some(i) = args.iter().position(|a| a == name) {
@@ -987,6 +1031,44 @@ pub fn run_cli(mut args: Vec<String>, exe_prefix: &[&str]) -> Result<()> {
             }
             _ => bail!("uso: key export --html <file> | key restore --share … --share …"),
         },
+        Some("update") => {
+            if let Some(v) = take_opt(&mut args, "--auto")? {
+                let hour = take_opt(&mut args, "--hour")?;
+                let mut cfg = load_config(&config_path)?;
+                cfg.updates.auto_install = match v.as_str() {
+                    "on" | "si" | "sì" | "yes" => true,
+                    "off" | "no" => false,
+                    _ => bail!("--auto on|off"),
+                };
+                if let Some(h) = hour {
+                    cfg.updates.hour = h.parse::<u8>().ok().filter(|h| *h < 24).context("--hour: 0–23")?;
+                }
+                save_updates(&config_path, &cfg.updates)?;
+                println!(
+                    "Installazione automatica degli aggiornamenti: {}{}. Riavviare il servizio del server per applicare.",
+                    if cfg.updates.auto_install { "attiva" } else { "disattivata" },
+                    if cfg.updates.auto_install { format!(" (alle {:02}:00)", cfg.updates.hour) } else { String::new() }
+                );
+            } else {
+                update::cli(&args[1..], &updates_dir(&config_path))?;
+            }
+        }
+        // Strumenti di rilascio (non documentati): firma dell'elenco degli aggiornamenti.
+        Some("release-sign") => {
+            let key = take_opt(&mut args, "--key")?.context("--key <file della chiave dei rilasci>")?;
+            let file = args.get(1).context("release-sign --key <chiave> <kripta.json>")?;
+            let mut secret = std::fs::read_to_string(&key)?;
+            let json = std::fs::read(file)?;
+            let sig = kripta_core::update::sign(&json, &secret)?;
+            let public = kripta_core::update::public_of(&secret)?;
+            zeroize::Zeroize::zeroize(&mut secret);
+            if public != kripta_core::update::RELEASE_PUBLIC_KEY {
+                bail!("la chiave indicata non corrisponde alla chiave pubblica dei rilasci incorporata");
+            }
+            kripta_core::update::verify(&json, &sig)?;
+            std::fs::write(format!("{file}.sig"), format!("{sig}\n"))?;
+            println!("Firmato: {file}.sig");
+        }
         _ => {
             eprintln!("{USAGE}");
             std::process::exit(2);

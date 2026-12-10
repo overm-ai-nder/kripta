@@ -10,6 +10,7 @@ pub mod profile;
 pub mod provision;
 pub mod recovery;
 pub mod shamir;
+pub mod update;
 pub mod slot;
 pub mod vcheader;
 

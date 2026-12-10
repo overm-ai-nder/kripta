@@ -5,7 +5,7 @@ Segnala gli errori JavaScript trovati (righe JSERROR)."""
 import functools, http.server, os, subprocess, sys, tempfile, threading
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-TABS = {'policy': 1400, 'devices': 900, 'tokens': 700, 'server': 900, 'backup': 2100, 'custody': 1900}
+TABS = {'policy': 1400, 'devices': 900, 'tokens': 700, 'server': 1500, 'backup': 2100, 'custody': 1900}
 portal = os.path.join(ROOT, 'crates/kripta-escrow/portal')
 src = open(os.path.join(portal, 'index.html'), encoding='utf-8').read()
 page = (src.replace('href="/portal.css"', 'href="/crates/kripta-escrow/portal/portal.css"')

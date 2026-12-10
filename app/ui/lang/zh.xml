@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta：切换到其他服务器，需要管理员授权。</string>
   <string id="err.replace_fp_mismatch">签名者指纹与文件不符：已取消切换。</string>
   <string id="err.replace_pending">还有 {1} 个恢复密钥尚未送达当前服务器：请保持 Kripta 连接直到发送完成，然后重试。</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">Kripta 更新</string>
+  <string id="set.upd_hint">Kripta 每天检查是否有新版本。只会安装带有有效 Kripta 发布签名的软件包；之后 Kripta 会自动重新启动。</string>
+  <string id="set.upd_current">当前版本</string>
+  <string id="set.upd_latest">最新版本</string>
+  <string id="set.upd_checked">检查于 {1:date}</string>
+  <string id="set.upd_check_failed">检查失败：{1}</string>
+  <string id="set.upd_notes">新功能</string>
+  <string id="set.upd_auto">自动安装新版本</string>
+  <string id="set.upd_locked_auto">更新由您的组织管理：新版本会自动安装。</string>
+  <string id="set.upd_locked_notify">更新由您的组织管理：有新版本时，您只需点击一下即可安装。</string>
+  <string id="set.upd_locked_off">更新由您的组织管理：由 IT 部门负责。</string>
+  <string id="set.upd_server">在服务器角色中，自动安装在服务器控制台中设置（“服务器”选项卡）。</string>
+  <string id="set.upd_check">立即检查</string>
+  <string id="set.upd_install">安装 Kripta {1}</string>
+  <string id="set.upd_uptodate">Kripta 已是最新版本。</string>
+  <string id="set.upd_unsupported">此 Kripta 副本无法自动更新：请从 kripta.bytenooks.com 下载软件包。</string>
+  <string id="upd.alert">Kripta {1} 已发布。</string>
+  <string id="upd.alert_manual">Kripta {1} 已发布：请从 kripta.bytenooks.com 下载。</string>
+  <string id="upd.install_now">立即更新</string>
+  <string id="upd.confirm">现在安装 Kripta {1}？Kripta 将关闭并在约一分钟后自动重新打开；已打开的驱动器保持打开。</string>
+  <string id="upd.downloading">正在下载更新：{1}%</string>
+  <string id="upd.started">Kripta {1} 的安装已开始：Kripta 很快会自动重新启动。</string>
+  <string id="upd.running">正在安装 Kripta {1}…</string>
+  <string id="upd.failed">Kripta {1} 的安装未完成。请在 设置 › Kripta 更新 中重试。</string>
+  <string id="err.upd_unreachable">无法访问更新网站。</string>
+  <string id="err.upd_signature">更新列表签名无效：已拒绝更新。</string>
+  <string id="err.upd_format">更新列表无效。</string>
+  <string id="err.upd_no_package">没有为此平台发布软件包。</string>
+  <string id="err.upd_corrupt">下载的软件包已损坏或被篡改（指纹不同）：已取消安装。</string>
+  <string id="err.upd_none">没有更新的版本。</string>
+  <string id="err.upd_running">已有安装正在进行。</string>
+  <string id="err.upd_unsupported">此 Kripta 副本无法自动更新：请从 kripta.bytenooks.com 下载软件包。</string>
+  <string id="err.upd_managed">此计算机的更新由 IT 部门管理。</string>
 </kripta-language>

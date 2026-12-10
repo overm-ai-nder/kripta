@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta: Wechsel zu einem anderen Server. Administratorberechtigung erforderlich.</string>
   <string id="err.replace_fp_mismatch">Der Fingerabdruck des Unterzeichners stimmt nicht mit der Datei überein: Wechsel abgebrochen.</string>
   <string id="err.replace_pending">{1} Wiederherstellungsschlüssel müssen noch an den aktuellen Server übermittelt werden: Lassen Sie Kripta verbunden, bis sie gesendet sind, und versuchen Sie es dann erneut.</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">Kripta-Updates</string>
+  <string id="set.upd_hint">Kripta prüft täglich, ob eine neue Version verfügbar ist. Installiert wird nur ein Paket mit gültiger Kripta-Release-Signatur; danach startet Kripta von selbst neu.</string>
+  <string id="set.upd_current">Verwendete Version</string>
+  <string id="set.upd_latest">Neueste Version</string>
+  <string id="set.upd_checked">geprüft am {1:date}</string>
+  <string id="set.upd_check_failed">Prüfung fehlgeschlagen: {1}</string>
+  <string id="set.upd_notes">Neuerungen</string>
+  <string id="set.upd_auto">Neue Versionen automatisch installieren</string>
+  <string id="set.upd_locked_auto">Updates werden von Ihrer Organisation verwaltet: neue Versionen werden automatisch installiert.</string>
+  <string id="set.upd_locked_notify">Updates werden von Ihrer Organisation verwaltet: eine neue Version installieren Sie mit einem Klick.</string>
+  <string id="set.upd_locked_off">Updates werden von Ihrer Organisation verwaltet: die IT kümmert sich darum.</string>
+  <string id="set.upd_server">In der Rolle Server wird die automatische Installation in der Server-Konsole eingestellt (Registerkarte Server).</string>
+  <string id="set.upd_check">Jetzt prüfen</string>
+  <string id="set.upd_install">Kripta {1} installieren</string>
+  <string id="set.upd_uptodate">Kripta ist auf dem neuesten Stand.</string>
+  <string id="set.upd_unsupported">Diese Kripta-Kopie kann sich nicht selbst aktualisieren: Paket von kripta.bytenooks.com herunterladen.</string>
+  <string id="upd.alert">Kripta {1} ist verfügbar.</string>
+  <string id="upd.alert_manual">Kripta {1} ist verfügbar: Download unter kripta.bytenooks.com.</string>
+  <string id="upd.install_now">Jetzt aktualisieren</string>
+  <string id="upd.confirm">Kripta {1} jetzt installieren? Kripta schließt sich und öffnet sich nach etwa einer Minute von selbst wieder; bereits geöffnete Laufwerke bleiben geöffnet.</string>
+  <string id="upd.downloading">Update wird heruntergeladen: {1} %</string>
+  <string id="upd.started">Installation von Kripta {1} gestartet: Kripta startet gleich von selbst neu.</string>
+  <string id="upd.running">Kripta {1} wird installiert…</string>
+  <string id="upd.failed">Die Installation von Kripta {1} wurde nicht abgeschlossen. Erneut versuchen unter Einstellungen › Kripta-Updates.</string>
+  <string id="err.upd_unreachable">Die Update-Website ist nicht erreichbar.</string>
+  <string id="err.upd_signature">Ungültige Signatur der Update-Liste: Update abgelehnt.</string>
+  <string id="err.upd_format">Ungültige Update-Liste.</string>
+  <string id="err.upd_no_package">Für diese Plattform ist kein Paket veröffentlicht.</string>
+  <string id="err.upd_corrupt">Das heruntergeladene Paket ist beschädigt oder manipuliert (abweichender Fingerabdruck): Installation abgebrochen.</string>
+  <string id="err.upd_none">Keine neuere Version verfügbar.</string>
+  <string id="err.upd_running">Es läuft bereits eine Installation.</string>
+  <string id="err.upd_unsupported">Diese Kripta-Kopie kann sich nicht selbst aktualisieren: Paket von kripta.bytenooks.com herunterladen.</string>
+  <string id="err.upd_managed">Die Updates dieses Computers werden von der IT verwaltet.</string>
 </kripta-language>

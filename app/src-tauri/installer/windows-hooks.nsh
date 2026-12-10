@@ -15,11 +15,40 @@
 !include FileFunc.nsh
 !include LogicLib.nsh
 
-!macro NSIS_HOOK_POSTINSTALL
-  nsExec::Exec 'schtasks /Create /F /TN "Kripta" /TR "\"$INSTDIR\kripta.exe\" --background" /SC ONLOGON /RL HIGHEST /IT'
+; 0 se il servizio del server (ruolo Server) era installato prima dell'installazione.
+Var KriptaServerSvc
+
+; Prima di copiare i file (anche negli aggiornamenti automatici, /S /UPDATE): i servizi di Kripta
+; usano kripta.exe e vanno fermati, altrimenti il file non si può sostituire.
+!macro NSIS_HOOK_PREINSTALL
+  nsExec::Exec 'sc query KriptaServer'
+  Pop $KriptaServerSvc
+  ${If} $KriptaServerSvc = 0
+    nsExec::Exec 'net stop KriptaServer'
+    Pop $0
+  ${EndIf}
+  nsExec::Exec 'net stop KriptaHelper'
   Pop $0
+!macroend
+
+!macro NSIS_HOOK_POSTINSTALL
+  ; Aggiornamento automatico: l'installer gira come SYSTEM, l'attività esistente (dell'utente) resta.
+  ${If} $UpdateMode <> 1
+    nsExec::Exec 'schtasks /Create /F /TN "Kripta" /TR "\"$INSTDIR\kripta.exe\" --background" /SC ONLOGON /RL HIGHEST /IT'
+    Pop $0
+  ${EndIf}
   nsExec::Exec '"$INSTDIR\kripta.exe" service install-helper'
   Pop $0
+  ${If} $KriptaServerSvc = 0
+    nsExec::Exec 'net start KriptaServer'
+    Pop $0
+  ${EndIf}
+  ${If} $UpdateMode = 1
+    ; Riapre Kripta nell'area di notifica dell'utente collegato (chiuso per sostituire i file).
+    nsExec::Exec 'schtasks /Run /TN "Kripta"'
+    Pop $0
+    Goto kripta_cfg_done
+  ${EndIf}
 
   ${GetParameters} $R0
   ClearErrors

@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta: الانتقال إلى خادم آخر. يلزم تفويض المسؤول.</string>
   <string id="err.replace_fp_mismatch">بصمة الموقّع لا تطابق الملف: أُلغي الانتقال.</string>
   <string id="err.replace_pending">لا يزال هناك {1} من مفاتيح الاسترداد يجب تسليمها إلى الخادم الحالي: اترك Kripta متصلًا حتى يتم إرسالها، ثم أعد المحاولة.</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">تحديثات Kripta</string>
+  <string id="set.upd_hint">يتحقق Kripta يوميًا من توفر إصدار جديد. لا يُثبَّت إلا حزمة تحمل توقيع إصدارات Kripta صالحًا، ثم يُعيد Kripta تشغيل نفسه تلقائيًا.</string>
+  <string id="set.upd_current">الإصدار المستخدم</string>
+  <string id="set.upd_latest">أحدث إصدار</string>
+  <string id="set.upd_checked">تم التحقق في {1:date}</string>
+  <string id="set.upd_check_failed">فشل التحقق: {1}</string>
+  <string id="set.upd_notes">الجديد</string>
+  <string id="set.upd_auto">تثبيت الإصدارات الجديدة تلقائيًا</string>
+  <string id="set.upd_locked_auto">التحديثات تديرها مؤسستك: تُثبَّت الإصدارات الجديدة تلقائيًا.</string>
+  <string id="set.upd_locked_notify">التحديثات تديرها مؤسستك: عند صدور إصدار جديد تثبّته بنقرة واحدة.</string>
+  <string id="set.upd_locked_off">التحديثات تديرها مؤسستك: يتولاها قسم تقنية المعلومات.</string>
+  <string id="set.upd_server">في دور الخادم يُضبط التثبيت التلقائي من وحدة تحكم الخادم (تبويب الخادم).</string>
+  <string id="set.upd_check">تحقق الآن</string>
+  <string id="set.upd_install">تثبيت Kripta {1}</string>
+  <string id="set.upd_uptodate">Kripta محدّث.</string>
+  <string id="set.upd_unsupported">هذه النسخة من Kripta لا تحدّث نفسها: نزّل الحزمة من kripta.bytenooks.com.</string>
+  <string id="upd.alert">يتوفر Kripta {1}.</string>
+  <string id="upd.alert_manual">يتوفر Kripta {1}: نزّله من kripta.bytenooks.com.</string>
+  <string id="upd.install_now">حدّث الآن</string>
+  <string id="upd.confirm">تثبيت Kripta {1} الآن؟ سيُغلق Kripta ويُعاد فتحه تلقائيًا خلال دقيقة تقريبًا؛ تبقى الوحدات المفتوحة مفتوحة.</string>
+  <string id="upd.downloading">تنزيل التحديث: {1}%</string>
+  <string id="upd.started">بدأ تثبيت Kripta {1}: سيُعيد Kripta تشغيل نفسه قريبًا.</string>
+  <string id="upd.running">جارٍ تثبيت Kripta {1}…</string>
+  <string id="upd.failed">لم يكتمل تثبيت Kripta {1}. أعد المحاولة من الإعدادات › تحديثات Kripta.</string>
+  <string id="err.upd_unreachable">تعذّر الوصول إلى موقع التحديثات.</string>
+  <string id="err.upd_signature">توقيع قائمة التحديثات غير صالح: رُفض التحديث.</string>
+  <string id="err.upd_format">قائمة التحديثات غير صالحة.</string>
+  <string id="err.upd_no_package">لا توجد حزمة منشورة لهذه المنصة.</string>
+  <string id="err.upd_corrupt">الحزمة المنزّلة تالفة أو معدّلة (بصمة مختلفة): أُلغي التثبيت.</string>
+  <string id="err.upd_none">لا يتوفر إصدار أحدث.</string>
+  <string id="err.upd_running">يوجد تثبيت قيد التنفيذ بالفعل.</string>
+  <string id="err.upd_unsupported">هذه النسخة من Kripta لا تحدّث نفسها: نزّل الحزمة من kripta.bytenooks.com.</string>
+  <string id="err.upd_managed">تحديثات هذا الجهاز يديرها قسم تقنية المعلومات.</string>
 </kripta-language>

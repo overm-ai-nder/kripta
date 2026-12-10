@@ -186,7 +186,55 @@ async function loadServer() {
   kv('Impronta della firma', s.signing_fingerprint || '—');
   $('srv-migrating').classList.toggle('hidden', !s.migrating);
   $('pp').value = '';
+  loadUpdate();
 }
+
+/* Aggiornamenti di Kripta su questo server. */
+function renderUpdate(u) {
+  const c = u.check || {};
+  const dl = $('upd-info'); dl.replaceChildren();
+  const kv = (k, v) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); };
+  kv('Versione in uso', c.current || '—');
+  kv('Ultima versione', c.error ? `controllo non riuscito: ${c.error}` : c.latest ? `${c.latest} (${c.date})` : '—');
+  if (c.checked_unix) kv('Ultimo controllo', fmtDate(c.checked_unix));
+  if (c.available && c.notes) kv('Novità', c.notes);
+  const st = $('upd-status'); st.className = 'status hidden';
+  const say = (cls, text) => { st.className = 'status ' + cls; st.textContent = text; };
+  const inst = u.installing || {};
+  if (inst.status === 'running') say('warnb', `Installazione di Kripta ${inst.version} in corso (avviata ${fmtDate(inst.started_unix)}): il server si riavvia da solo.`);
+  else if (inst.status === 'failed') say('errb', `L'installazione di Kripta ${inst.version} avviata ${fmtDate(inst.started_unix)} non si è conclusa. Riprova o installa il pacchetto a mano.`);
+  else if (c.available && !c.supported) say('warnb', `È disponibile Kripta ${c.latest}. Questa installazione non si aggiorna da sola: scarica il pacchetto da kripta.bytenooks.com.`);
+  else if (c.available) say('warnb', `È disponibile Kripta ${c.latest}.`);
+  else if (c.latest && !c.error) say('okb', 'Kripta è aggiornato.');
+  $('upd-install').classList.toggle('hidden', !(c.available && c.supported && inst.status !== 'running'));
+  $('upd-auto').checked = !!u.auto_install; $('upd-hour').value = u.hour ?? 3;
+}
+async function loadUpdate() {
+  try { renderUpdate(await api('/helpdesk/api/update')); } catch (e) { $('upd-err').textContent = e.message; }
+}
+$('upd-check').addEventListener('click', async () => {
+  $('upd-err').textContent = ''; $('upd-ok').textContent = ''; $('upd-check').disabled = true;
+  try { renderUpdate(await api('/helpdesk/api/update/check', { method: 'POST' })); } catch (e) { $('upd-err').textContent = e.message; }
+  $('upd-check').disabled = false;
+});
+$('upd-install').addEventListener('click', async () => {
+  $('upd-err').textContent = ''; $('upd-ok').textContent = '';
+  if (!confirm('Installare ora la nuova versione di Kripta?\nIl server si ferma per circa un minuto e poi riparte da solo.')) return;
+  $('upd-install').disabled = true; $('upd-ok').textContent = 'Download e verifica del pacchetto in corso…';
+  try {
+    const r = await api('/helpdesk/api/update/install', { method: 'POST' });
+    $('upd-ok').textContent = `Installazione di Kripta ${r.version} avviata: il server si riavvia da solo. Ricarica la pagina tra un paio di minuti.`;
+    loadUpdate();
+  } catch (e) { $('upd-ok').textContent = ''; $('upd-err').textContent = e.message; }
+  $('upd-install').disabled = false;
+});
+$('upd-form').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('upd-err').textContent = ''; $('upd-ok').textContent = '';
+  try {
+    renderUpdate(await api('/helpdesk/api/update/config', { method: 'POST', body: JSON.stringify({ auto_install: $('upd-auto').checked, hour: Math.max(0, Math.min(23, parseInt($('upd-hour').value, 10) || 0)) }) }));
+    $('upd-ok').textContent = 'Impostazioni degli aggiornamenti salvate.';
+  } catch (err) { $('upd-err').textContent = err.message; }
+});
 $('port-form').addEventListener('submit', async (e) => {
   e.preventDefault(); $('port-err').textContent = ''; $('port-ok').textContent = '';
   const port = +$('pp').value, days = +$('pd').value;
@@ -323,6 +371,7 @@ async function loadPolicy() {
     $('po-profile').value = r.policy.encryption_profile || 'standard'; $('po-auto').checked = !!r.policy.auto_unlock;
     $('po-cache').value = r.policy.unlock_cache_days ?? 7; $('po-company').checked = !!r.policy.company_usb_only;
     $('po-tm').value = r.policy.time_machine || 'ignore'; $('po-fido').checked = !!r.policy.allow_security_keys;
+    $('po-updates').value = r.policy.client_updates || 'notify';
     $('po-ok').textContent = r.issued_unix ? `Ultima modifica: ${fmtDate(r.issued_unix)}` : 'Criteri predefiniti (mai modificati).';
   } catch (e) { $('po-err').textContent = e.message; }
 }
@@ -333,7 +382,7 @@ $('po-form').addEventListener('submit', async (e) => {
       block_autorun: $('po-autorun').checked, block_new_hid: $('po-hid').checked, av_scan: $('po-av').checked, av_action: $('po-action').value,
       encryption_profile: $('po-profile').value, auto_unlock: $('po-auto').checked,
       unlock_cache_days: Math.max(0, Math.min(90, parseInt($('po-cache').value, 10) || 0)), company_usb_only: $('po-company').checked,
-      time_machine: $('po-tm').value, allow_security_keys: $('po-fido').checked }) });
+      time_machine: $('po-tm').value, allow_security_keys: $('po-fido').checked, client_updates: $('po-updates').value }) });
     $('po-ok').textContent = `Criteri salvati (${fmtDate(r.issued_unix)}): le postazioni li applicano al prossimo contatto con il server.`;
   } catch (err) { $('po-err').textContent = err.message; }
 });

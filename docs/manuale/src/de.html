@@ -307,6 +307,11 @@
   <p>Zeigt die installierte VeraCrypt-Version, die in Kripta enthaltene und die neueste verfügbare. <span class="ui">Jetzt prüfen</span> prüft sofort,
   <span class="ui">Installieren</span> / <span class="ui">VeraCrypt aktualisieren</span> startet die Installation. Das Kästchen
   <span class="ui">Bei jedem Start prüfen…</span> schaltet die automatische Prüfung ein oder aus.</p>
+  <h3>Kripta-Updates</h3>
+  <p>Kripta prüft täglich, ob eine neue Version erschienen ist. Ist das der Fall, zeigt das Hauptfenster <span class="ui">Kripta … ist verfügbar</span> mit der Schaltfläche <span class="ui">Jetzt aktualisieren</span>; derselbe Abschnitt der Einstellungen zeigt die verwendete Version, die neueste Version und die Neuerungen. Kripta lädt das Paket herunter, installiert es und startet nach etwa einer Minute von selbst neu; bereits geöffnete Laufwerke bleiben geöffnet.</p>
+  <p>Installiert wird nur ein Paket mit gültiger <b>Kripta-Release-Signatur</b> und dem SHA-256-Fingerabdruck aus der signierten Liste: ein beschädigtes oder manipuliertes Paket wird verworfen. Kripta kehrt nie zu einer älteren Version zurück.</p>
+  <p>Bei privater Nutzung installiert das Kästchen <span class="ui">Neue Versionen automatisch installieren</span> Updates ohne Rückfrage. Auf Firmencomputern entscheidet die Organisation (Hinweis, automatische Installation oder Updates durch die IT), und der Abschnitt zeigt dies an.</p>
+  <figure class="half"><img src="img/{L}/settings-update.png" alt=""><figcaption>Einstellungen › Kripta-Updates mit einer neuen verfügbaren Version.</figcaption></figure>
   <h3>Automatischer Start</h3>
   <p>Das Kästchen <span class="ui">Kripta bei der Anmeldung automatisch starten</span> ist standardmäßig aktiviert. Darunter wird angezeigt, ob der automatische Start im System registriert ist. Wenn Sie es deaktivieren, erkennt Kripta verschlüsselte Laufwerke erst, wenn Sie es öffnen.</p>
 </section>
@@ -461,6 +466,9 @@
   <p>Auf dem Mac liegen die Arbeitsplatzschlüssel und Schlüsseldateien nicht mehr im System-Schlüsselbund, sondern in Dateien, die nur der Administrator lesen kann (<code>/Library/Application Support/Kripta/secrets</code>). Damit entfällt der Fehler „The specified item already exists in the keychain“ beim Import der Firmenkonfiguration nach einem Update. Vorhandene Daten werden automatisch übernommen; kann ein Arbeitsplatz sie nicht lesen, importieren Sie die Konfigurationsdatei erneut, und der Arbeitsplatz registriert sich neu beim Server.</p>
   <h3>Server auf Raspberry Pi und Serverumzug</h3>
   <p>Für kleine Büros und zu Hause kann der Helpdesk-Server mit einem eigenen Paket auf einem <b>Raspberry Pi</b> laufen, und ein bestehender Server lässt sich über die Webseite mit allen Schlüsseln und registrierten Arbeitsplätzen auf einen anderen Rechner <b>umziehen</b>. Einzelheiten in Anhang B.</p>
+  <h3>Automatische Updates (2.2.4)</h3>
+  <p>Ab Version 2.2.4 aktualisiert sich Kripta selbst: Client und Server, aus der App, der Server-Konsole und der Befehlszeile (Kapitel 9, Anhänge A und B). Frühere Versionen müssen ein letztes Mal von Hand aktualisiert werden. Auf dem Mac starten das Menüleistensymbol und der Serverdienst nach einem Update jetzt korrekt neu.</p>
+  <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>Der Hinweis auf eine neue Version im Hauptfenster.</figcaption></figure>
 </section>
 
 <section class="chapter">
@@ -469,12 +477,12 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.3_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.3_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.3_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.3-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.2.3_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
-      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.2.3_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.4_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.2.4_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.4_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.4-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.2.4_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.2.4_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
@@ -502,6 +510,14 @@
   <ul>
     <li><b>Start bei der Anmeldung</b> in Menüleiste / Infobereich (<code>kripta --background</code>): <b>automatisch</b>. Kripta registriert ihn bei jedem Start (macOS: <code>~/Library/LaunchAgents/com.kripta.agent.plist</code>, Neustart bei abnormalem Ende; Windows: geplante Aufgabe „Kripta“ bei Anmeldung mit höchsten Rechten, auch vom Installer angelegt und bei der Deinstallation entfernt; Linux: <code>/etc/xdg/autostart/kripta.desktop</code> aus den .deb/.rpm-Paketen, <code>~/.config/autostart/kripta.desktop</code> für das AppImage). Abschaltbar in den Einstellungen.</li>
     <li><b>Privilegierter Helfer</b> als Dienst (keine Passwortabfragen): <code>deploy/macos/com.kripta.helper.plist</code>, <code>deploy/linux/kripta-helper.service</code>.</li>
+  </ul>
+  <h3>Kripta-Updates</h3>
+  <ul>
+    <li>Die Website veröffentlicht <code>https://kripta.bytenooks.com/update/kripta.json</code> (Version, Neuerungen, Name, Größe und SHA-256 jedes Pakets) mit der Ed25519-Release-Signatur in <code>kripta.json.sig</code>. Der öffentliche Schlüssel ist in Kripta eingebaut: der privilegierte Dienst installiert nur Pakete aus der signierten Liste, die neuer als die verwendete Version sind und den richtigen Hash haben.</li>
+    <li>Installation: Windows <code>setup.exe /S /UPDATE</code> (die Dienste KriptaHelper und KriptaServer werden angehalten und neu gestartet, das Symbol wieder geöffnet); macOS <code>installer -pkg</code> in einem separaten launchd-Job; Linux <code>apt-get install</code> / <code>dnf install</code> in einer transienten systemd-Unit; das AppImage ersetzt der Benutzer selbst. Die portable Kopie und selbst kompilierte Builds aktualisieren sich nicht selbst.</li>
+    <li>Firmencomputer: Server-Konsole › <span class="ui">Richtlinien</span> › <span class="ui">Kripta-Updates auf den Arbeitsplätzen</span>: <b>Hinweis</b> (Standard: der Benutzer installiert mit einem Klick), <b>automatisch</b> (der Dienst des Arbeitsplatzes installiert selbst, höchstens eine Prüfung pro Tag) oder <b>aus</b> (kein Hinweis, die App verweigert die Installation).</li>
+    <li>Befehlszeile (als Administrator): <code>kripta update</code> prüft, <code>kripta update --install [--yes]</code> installiert. Das funktioniert auch, wenn Updates per Richtlinie ausgeschaltet sind. Downloads liegen in <code>updates/</code> neben der Systemkonfiguration.</li>
+    <li>Die Prüfung nutzt nur HTTPS zu kripta.bytenooks.com und sendet keine Kennungen des Arbeitsplatzes.</li>
   </ul>
   <h3 id="licenza">Softwarelizenz</h3>
   <p>Die von kripta.bytenooks.com heruntergeladene Anwendung Kripta ist kostenlos und darf von allen für jeden Zweck genutzt werden, auch beruflich oder kommerziell. Sie darf nur unverändert und unter Angabe von kripta.bytenooks.com als Quelle kostenlos weitergegeben werden; ein Verkauf ist nicht erlaubt. Der <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">Quellcode</a> wird zur Überprüfung unter der Lizenz <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> veröffentlicht: Er darf gelesen, kompiliert und für nicht kommerzielle Zwecke genutzt, aber nicht geändert oder weitergegeben werden. Die Software wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung jeglicher Art, einschließlich der Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten. Die Autoren haften in keinem Fall für Schäden, die aus der Nutzung der Software entstehen. Die Pakete enthalten unverändert die offiziellen Installationsprogramme von VeraCrypt (IDRIX, Apache License 2.0 und TrueCrypt License 3.0) und FUSE-T, die jeweils ihrer eigenen Lizenz unterliegen.</p>
@@ -591,8 +607,8 @@
   </ol>
   <p>Installation auf den Arbeitsplätzen (die Datei wird importiert und anschließend gelöscht):</p>
   <ul>
-    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.2.3_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.2.3.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.2.4.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> oder <code>--yes</code> in Skripten).</li>
     <li><b>Ohne Datei bei der Installation:</b> Beim ersten Start wählt der Benutzer <span class="ui">Unternehmen</span> und gibt die Datei an.</li>
   </ul>
@@ -620,8 +636,8 @@
   <p>Wechsel von der integrierten Datenbank zu PostgreSQL oder SQL Server: Dienst anhalten, <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> ausführen (kopiert die Daten, vergleicht die Zählungen, aktualisiert die Konfiguration; der alte Speicher bleibt unverändert) und neu starten. Systemdienst: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.2.3_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.2.3_arm64.deb</pre>
+  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.2.4_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.2.4_arm64.deb</pre>
   <p>Danach startet der Server im <b>Einrichtungsmodus</b>. Öffnen Sie auf einem anderen Computer <code>https://&lt;adresse-des-raspberry&gt;/</code> (der Browser warnt vor dem vorläufigen Zertifikat: fortfahren) und geben Sie den <b>Einrichtungscode</b> ein, den die Installation anzeigt; Sie lesen ihn erneut mit <code>sudo cat /etc/kripta/server/setup-code</code>. Wählen Sie dann:</p>
   <ul>
     <li><span class="ui">Neuer Server</span>: dieselben Felder wie bei der grafischen Einrichtung (Name oder Adresse, Port, Organisation, Administrator).</li>
@@ -644,6 +660,9 @@
   <p>Auf der Kommandozeile, auf jedem System: <code>sudo kripta server migrate-from 192.168.1.20 --user admin --service</code> (auf dem Raspberry Pi: <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml migrate-from …</code>).</p>
   <div class="note"><b>Neuer Server statt Umzug</b>Wenn Sie mit <span class="ui">Neuer Server</span> einen Server erstellen, statt den bestehenden zu importieren, verbinden sich bereits eingerichtete Computer erst, wenn Sie sie darauf umstellen: auf jedem Computer Einstellungen › <span class="ui">Zu einem anderen Server wechseln…</span> mit einer vom neuen Server erstellten Konfigurationsdatei (Konsole › Neues Token) oder auf der Kommandozeile <code>sudo kripta setup --replace-config datei.kripta-config --fingerprint "&lt;Fingerabdruck der Signatur&gt;"</code>.</div>
 
+  <h3>Den Server aktualisieren</h3>
+  <p>Konsole › <span class="ui">Server</span> › <span class="ui">Kripta-Updates</span>: verwendete Version, neueste verfügbare (täglich geprüft), <span class="ui">Jetzt prüfen</span> und <span class="ui">Jetzt installieren</span>. Das Kästchen <span class="ui">Neue Versionen automatisch installieren</span> mit der gewählten Uhrzeit (standardmäßig 03:00) installiert nachts von selbst. Während der Installation hält der Serverdienst etwa eine Minute an: die Arbeitsplätze versuchen es von selbst erneut. Jede Installation erscheint im Audit-Protokoll (<code>update-install</code>).</p>
+  <p>Befehlszeile: <code>sudo kripta server update --install</code> (Kripta-App in der Rolle Server) oder auf dem Raspberry Pi <code>sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml update --install</code>; <code>update --auto on --hour 3</code> schaltet die automatische Installation ein. Wurde der Raspberry-Pi-Server von Hand kopiert statt mit dem Paket installiert, ersetzt Kripta nur die ausführbare Datei und startet <code>kripta-server.service</code> neu.</p>
   <h3>Verbindungsprobleme</h3>
   <table>
     <thead><tr><th style="width:34%">Symptom</th><th>Was prüfen</th></tr></thead>

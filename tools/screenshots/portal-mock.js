@@ -16,6 +16,8 @@
     'GET /helpdesk/api/tokens': [{ id: 1, name: 'Amministrazione', created_unix: now - 86400 * 10, created_by: 'admin', expires_unix: now + 86400 * 20, max_uses: 25, uses: 7, revoked: false }],
     'GET /helpdesk/api/server': { organization: 'ACME S.p.A.', public_host: 'kripta.acme.local', port: 443, legacy: [], tls: true,
       fingerprint: '78:88:73:AC:D1:5C:67:76:82:B3:19:7F:3B:45:C8:E4:BB:2F:CE:A1:52:74:00:63:7E:32:91:CD:50:9D:76:B9', signing_fingerprint: '348E 1CBD 759E 13AF B733 DB51 B151 B623', can_issue_config: true },
+    'GET /helpdesk/api/update': { check: { current: '2.2.4', latest: '2.2.5', date: '2026-12-20', notes: 'Correzioni e miglioramenti.', available: true, supported: true,
+      kind: 'server-deb-arm64', size: 4400000, checked_unix: now - 3600, error: '' }, auto_install: true, hour: 3, installing: { version: '', status: '', started_unix: 0 } },
     'GET /helpdesk/api/backup': {
       backup: { enabled: true, time: '02:00', destination: 's3', folder: '/Library/Application Support/Kripta/Server/backups', keep_daily: 7, keep_weekly: 4, keep_monthly: 12,
         s3: { endpoint: 'https://s3.eu-south-1.amazonaws.com', region: 'eu-south-1', bucket: 'acme-kripta-backup', prefix: 'kripta/', access_key: 'AKIAEXAMPLE', secret_key: '', path_style: false },

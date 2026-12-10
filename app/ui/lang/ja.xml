@@ -732,4 +732,39 @@
   <string id="auth.replace">Kripta：別のサーバーへの切り替えには管理者の承認が必要です。</string>
   <string id="err.replace_fp_mismatch">署名者のフィンガープリントがファイルと一致しません。切り替えを中止しました。</string>
   <string id="err.replace_pending">現在のサーバーにまだ {1} 件の回復キーを送信する必要があります。送信が終わるまで Kripta を接続したままにして、もう一度お試しください。</string>
+
+  <!-- Aggiornamenti di Kripta (2.2.4) -->
+  <string id="set.upd_title">Kripta のアップデート</string>
+  <string id="set.upd_hint">Kripta は新しいバージョンがあるか毎日確認します。有効な Kripta リリース署名のあるパッケージだけがインストールされ、その後 Kripta は自動的に再起動します。</string>
+  <string id="set.upd_current">使用中のバージョン</string>
+  <string id="set.upd_latest">最新バージョン</string>
+  <string id="set.upd_checked">{1:date} に確認</string>
+  <string id="set.upd_check_failed">確認に失敗しました: {1}</string>
+  <string id="set.upd_notes">新機能</string>
+  <string id="set.upd_auto">新しいバージョンを自動的にインストールする</string>
+  <string id="set.upd_locked_auto">アップデートは組織が管理しています: 新しいバージョンは自動的にインストールされます。</string>
+  <string id="set.upd_locked_notify">アップデートは組織が管理しています: 新しいバージョンはワンクリックでインストールできます。</string>
+  <string id="set.upd_locked_off">アップデートは組織が管理しています: IT 部門が対応します。</string>
+  <string id="set.upd_server">サーバーの役割では、自動インストールはサーバーコンソール（「サーバー」タブ）で設定します。</string>
+  <string id="set.upd_check">今すぐ確認</string>
+  <string id="set.upd_install">Kripta {1} をインストール</string>
+  <string id="set.upd_uptodate">Kripta は最新です。</string>
+  <string id="set.upd_unsupported">この Kripta は自動アップデートできません: kripta.bytenooks.com からパッケージをダウンロードしてください。</string>
+  <string id="upd.alert">Kripta {1} が利用可能です。</string>
+  <string id="upd.alert_manual">Kripta {1} が利用可能です: kripta.bytenooks.com からダウンロードしてください。</string>
+  <string id="upd.install_now">今すぐアップデート</string>
+  <string id="upd.confirm">Kripta {1} を今すぐインストールしますか? Kripta は終了し、約 1 分後に自動的に再起動します。開いているドライブは開いたままです。</string>
+  <string id="upd.downloading">アップデートをダウンロード中: {1}%</string>
+  <string id="upd.started">Kripta {1} のインストールを開始しました: まもなく Kripta が自動的に再起動します。</string>
+  <string id="upd.running">Kripta {1} をインストール中…</string>
+  <string id="upd.failed">Kripta {1} のインストールが完了しませんでした。設定 › Kripta のアップデート から再試行してください。</string>
+  <string id="err.upd_unreachable">アップデートサイトに接続できません。</string>
+  <string id="err.upd_signature">アップデート一覧の署名が無効です: アップデートを拒否しました。</string>
+  <string id="err.upd_format">アップデート一覧が無効です。</string>
+  <string id="err.upd_no_package">このプラットフォーム用のパッケージは公開されていません。</string>
+  <string id="err.upd_corrupt">ダウンロードしたパッケージが破損しているか改ざんされています（指紋が異なります）: インストールを中止しました。</string>
+  <string id="err.upd_none">新しいバージョンはありません。</string>
+  <string id="err.upd_running">インストールは既に実行中です。</string>
+  <string id="err.upd_unsupported">この Kripta は自動アップデートできません: kripta.bytenooks.com からパッケージをダウンロードしてください。</string>
+  <string id="err.upd_managed">このコンピューターのアップデートは IT 部門が管理しています。</string>
 </kripta-language>

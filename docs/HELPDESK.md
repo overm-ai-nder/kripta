@@ -11,7 +11,7 @@ Su un computer sempre acceso (Windows, macOS o Linux: i client di qualsiasi sist
   ```
   Si usa lo stesso pacchetto delle postazioni (`.deb`, `.rpm`, `.pkg`, `.exe`).
 * **Raspberry Pi (piccoli uffici, casa):** Raspberry Pi 4/5 con Raspberry Pi OS 64 bit (bookworm o successivo), meglio con SSD USB e
-  IP fisso. `sudo apt install ./kripta-server_2.2.3_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
+  IP fisso. `sudo apt install ./kripta-server_2.2.4_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
   codice di configurazione (`sudo cat /etc/kripta/server/setup-code`), quindi *Nuovo server* o *Importa da un server esistente*.
   Servizio `kripta-server` (`journalctl -u kripta-server`); comandi con `sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml …`.
   `apt remove` conserva l'archivio, `apt purge` cancella tutto.
@@ -139,6 +139,19 @@ Il vecchio server deve avere Kripta 2.2+. Le postazioni non vanno toccate: stess
   Le unità cifrate prima restano con la chiave di ripristino sul vecchio server: se non esiste più, vanno cifrate di nuovo.
 * Riga di comando: `sudo kripta server migrate-from 192.168.1.20 --user admin --service` (Raspberry Pi: `sudo kripta-escrow --config … migrate-from …`).
 
+## Aggiornamenti di Kripta (dalla 2.2.4)
+
+* **Server:** console › **Server** › *Aggiornamenti di Kripta*: controllo giornaliero, **Installa ora**, oppure installazione
+  automatica in un'ora a scelta (predefinita le 03:00). Il servizio si ferma per circa un minuto; ogni installazione finisce nel
+  registro di audit (`update-install`). Da riga di comando: `sudo kripta server update --install`; Raspberry Pi:
+  `sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml update --install` (`update --auto on --hour 3`).
+* **Postazioni:** console › **Criteri** › *Aggiornamenti di Kripta sulle postazioni*: avviso (predefinito, l'utente installa con un
+  clic), automatico (il servizio della postazione installa da solo) o disattivato (nessun avviso; l'IT aggiorna con
+  `kripta update --install` come amministratore o con la propria distribuzione software).
+* Si installano solo pacchetti dell'elenco `https://kripta.bytenooks.com/update/kripta.json` firmato con la chiave dei rilasci
+  di Kripta, più recenti della versione in uso e con lo SHA-256 dell'elenco. Le postazioni ancora alla 2.2.3 o precedenti vanno
+  aggiornate a mano un'ultima volta.
+
 ## Disinstallare Kripta
 La disinstallazione cancella **tutta** la configurazione della postazione (tutti gli utenti, identità, keyfile, cache, criteri USB,
 servizi, avvio automatico): una reinstallazione riparte da zero. Unità cifrate e VeraCrypt restano.
@@ -159,8 +172,8 @@ Il file `.kripta-config` viene importato durante l'installazione e poi **cancell
 
 * **Windows:** mettere il file nella stessa cartella dell'installer e avviarlo, oppure scegliere il file quando l'installer lo chiede.
   L'installer mostra organizzazione, server e impronta del firmatario da confermare. Installazione silenziosa:
-  `Kripta_2.2.3_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
-* **macOS:** mettere il file nella stessa cartella di `Kripta-2.2.3.pkg` (anche via MDM) e installare il pacchetto.
+  `Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
+* **macOS:** mettere il file nella stessa cartella di `Kripta-2.2.4.pkg` (anche via MDM) e installare il pacchetto.
   Registro: `/Library/Logs/Kripta/install.log`.
 * **Linux:** installare il pacchetto, poi `sudo kripta setup --role client --mode enterprise --config acme.kripta-config`
   (chiede conferma dell'impronta; `--fingerprint "…"` o `--yes` per gli script).

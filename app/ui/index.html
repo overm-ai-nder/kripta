@@ -475,6 +475,20 @@
     <p class="error" id="startup-err"></p>
   </section>
 
+  <section class="card" id="set-update-card">
+    <h2 data-i18n="set.upd_title">Aggiornamenti di Kripta</h2>
+    <p class="muted" data-i18n="set.upd_hint">Kripta controlla ogni giorno se è disponibile una nuova versione. Viene installato solo un pacchetto con la firma dei rilasci di Kripta valida; poi Kripta si riavvia da solo.</p>
+    <dl class="summary" id="upd-info"></dl>
+    <label class="check" id="upd-auto-row"><input type="checkbox" id="upd-auto"> <span data-i18n="set.upd_auto">Installa automaticamente le nuove versioni</span></label>
+    <p class="alert info hidden" id="upd-note"></p>
+    <div class="set-row">
+      <button class="btn ghost small" id="upd-check" data-i18n="set.upd_check">Controlla ora</button>
+      <button class="btn primary small hidden" id="upd-go"></button>
+    </div>
+    <p class="error" id="upd-err"></p>
+    <p class="ok" id="upd-ok"></p>
+  </section>
+
   <section class="card" id="set-setup-card">
     <h2 data-i18n="set.setup_title">Componenti</h2>
     <p class="muted" data-i18n="set.setup_hint">Kripta usa VeraCrypt per montare le unità cifrate. Se manca o è disponibile una versione più recente, Kripta può installarla per te.</p>
@@ -708,5 +722,6 @@
 <script src="partition.js"></script>
 <script src="settings.js"></script>
 <script src="protect.js"></script>
+<script src="update.js"></script>
 </body>
 </html>

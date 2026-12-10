@@ -90,6 +90,12 @@ Procedura completa: [docs/HELPDESK.md](docs/HELPDESK.md).
    `POST /api/contact`, inoltro via Resend (`RESEND_API_KEY` nell'ambiente). Piè di pagina, banner cookie e pagine
    Privacy / Cookie / Note legali vengono da `site/site_legal.py` e `site/contact_form.py`, gli stessi moduli degli altri siti bytenooks.
 
+### Aggiornamenti automatici
+`site/build.py` scrive `update/kripta.json` (versione, note, dimensione e SHA-256 dei pacchetti) e lo firma con
+`kripta-escrow release-sign --key ~/.kripta-release/release.key` (chiave privata dei rilasci, **mai** nel repository; la
+chiave pubblica è in `crates/kripta-core/src/update.rs`). Senza la chiave l'elenco non viene pubblicato. Le copie installate
+controllano l'elenco ogni giorno (`crates/kripta-escrow/src/update.rs`, `app/src-tauri/src/appupdate.rs`).
+
 ### Sito pubblico (Cloudflare Pages)
 `https://kripta.bytenooks.com` (progetto Pages `kripta`, anche `kripta.pages.dev`). Pubblicare: `sh site/cloudflare/deploy-cf.sh`
 (rigenera il sito, carica su R2 `kripta-downloads` i file oltre 25 MiB, pubblica pagine e Functions).

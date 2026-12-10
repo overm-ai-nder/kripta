@@ -471,3 +471,22 @@ Kripta scrive solo valori propri (es. `KriptaHID`) e li rimuove disattivando il 
 * Con più chiavette collegate insieme Kripta chiede di lasciarne una sola.
 * Il PIN viaggia verso il processo privilegiato come la password (socket locale / servizio): mai salvato.
 
+
+## 14. Versione 2.2.4 — aggiornamenti automatici
+
+* **Elenco firmato:** `update/kripta.json` sul sito, firmato Ed25519 (`kripta.json.sig`) con la chiave dei rilasci, la cui parte
+  pubblica è incorporata (`kripta_core::update::RELEASE_PUBLIC_KEY`). Si installa solo una versione più recente di quella in uso,
+  con dimensione e SHA-256 dell'elenco; nomi di file con percorsi e URL non HTTPS sono rifiutati anche se firmati.
+* **Chi installa:** il servizio privilegiato della postazione (`Request::UpdateInstall`) o il servizio del server; download in una
+  cartella modificabile solo da root/SYSTEM (su Windows ACL ristrette con icacls, svuotata a ogni download), poi l'installer in un
+  processo **separato** dal servizio chiamante, che l'installazione riavvia: job launchd temporaneo (macOS), unità systemd
+  transitoria (Linux, fuori dalla sandbox del server), processo staccato `setup.exe /S /UPDATE` (Windows). AppImage: sostituita
+  dall'utente stesso. Raspberry Pi installato a mano: si sostituisce solo l'eseguibile.
+* **Decisioni:** personale = avviso + un clic, automatico dalle Impostazioni (`client_updates` dei criteri personali); aziendale =
+  criterio firmato del server (`notify` / `auto` / `off`, omesso dal JSON se `notify` per la compatibilità della firma); server =
+  avviso in console, installazione automatica facoltativa in un'ora scelta (`[updates]` in `kripta-escrow.toml`).
+* **macOS:** launchd fissa il cdhash dell'eseguibile al caricamento dei job; con la firma ad hoc ogni versione ha un cdhash diverso,
+  quindi lo script postinstall ricarica anche `com.kripta.server` e l'agente `com.kripta.agent` degli utenti collegati.
+* **Limiti:** le installazioni su Windows (servizi fermati e riavviati dall'hook NSIS, attività pianificata riavviata) e su Linux
+  rpm non sono state provate su sistemi reali; se la chiave dei rilasci va persa le copie installate non accettano più
+  aggiornamenti automatici (serve una copia di sicurezza della chiave).

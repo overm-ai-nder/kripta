@@ -17,7 +17,7 @@ import kripta_license as KLIC
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OUT = os.path.join(ROOT, 'site', 'out')
-VERSION = '2.2.3'
+VERSION = '2.2.4'
 LANGS = ['it', 'en', 'fr', 'es', 'de', 'ru', 'ar', 'zh', 'ja']
 NAMES = {'it': 'Italiano', 'en': 'English', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'ru': 'Русский', 'ar': 'العربية', 'zh': '中文', 'ja': '日本語'}
 RTL = {'ar'}
@@ -251,6 +251,47 @@ def index():
 '''
 
 
+# Aggiornamenti automatici: chiave del pacchetto in kripta_core::update::kind per ogni voce di PACKAGES.
+UPDATE_KINDS = {'windows': 'windows-nsis', 'macos_pkg': 'macos-pkg', 'deb': 'linux-deb-amd64', 'rpm': 'linux-rpm-x86_64',
+                'appimage': 'linux-appimage-amd64', 'rpi': 'server-deb-arm64'}
+SITE_URL = 'https://kripta.bytenooks.com'
+RELEASE_KEY = os.path.expanduser('~/.kripta-release/release.key')
+# Note di rilascio mostrate nell'avviso di aggiornamento (le altre lingue ricevono l'inglese).
+RELEASE_NOTES = {
+    'it': 'Aggiornamenti automatici di Kripta (client e server, app e riga di comando). Su macOS l\'icona nella barra dei menu e il servizio del server ripartono correttamente dopo un aggiornamento.',
+    'en': 'Automatic Kripta updates (client and server, app and command line). On macOS the menu bar icon and the server service now restart correctly after an update.',
+    'fr': 'Mises à jour automatiques de Kripta (client et serveur, application et ligne de commande). Sur macOS, l\'icône de la barre des menus et le service du serveur redémarrent correctement après une mise à jour.',
+    'es': 'Actualizaciones automáticas de Kripta (cliente y servidor, app y línea de comandos). En macOS el icono de la barra de menús y el servicio del servidor se reinician correctamente tras una actualización.',
+    'de': 'Automatische Kripta-Updates (Client und Server, App und Befehlszeile). Unter macOS starten das Menüleistensymbol und der Serverdienst nach einem Update jetzt korrekt neu.',
+}
+
+
+def update_manifest(files):
+    """Scrive update/kripta.json (elenco dei pacchetti con dimensione e SHA-256) e lo firma con la
+    chiave dei rilasci (strumento `kripta-escrow release-sign`). Senza la chiave l'elenco non viene
+    pubblicato e le copie installate non vedono l'aggiornamento."""
+    pk = {}
+    for key, rel, sz, digest in files['packages']:
+        kind = UPDATE_KINDS.get(key)
+        if kind:
+            name = os.path.basename(rel)
+            pk[kind] = {'file': name, 'url': f'{SITE_URL}/{rel}', 'size': sz, 'sha256': digest}
+    import datetime
+    m = {'format': 'kripta-update/1', 'version': VERSION, 'date': datetime.date.today().isoformat(), 'notes': RELEASE_NOTES, 'packages': pk}
+    d = os.path.join(OUT, 'update')
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, 'kripta.json')
+    open(path, 'w', encoding='utf-8').write(json.dumps(m, indent=1, ensure_ascii=False) + '\n')
+    tool = next((os.path.join(ROOT, 'target', b, 'kripta-escrow') for b in ('release', 'debug') if os.path.exists(os.path.join(ROOT, 'target', b, 'kripta-escrow'))), None)
+    if not os.path.exists(RELEASE_KEY) or not tool:
+        os.remove(path)
+        print('ATTENZIONE: chiave dei rilasci o kripta-escrow mancanti: elenco degli aggiornamenti NON pubblicato')
+        return
+    import subprocess
+    subprocess.run([tool, 'release-sign', '--key', RELEASE_KEY, path], check=True)
+    print('Aggiornamenti: update/kripta.json firmato,', len(pk), 'pacchetti')
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -258,6 +299,7 @@ def main():
     assets()
     open(os.path.join(OUT, 'assets', 'lang-redirect.js'), 'w', encoding='utf-8').write(lang_redirect_js())
     files = collect()
+    update_manifest(files)
     for c in LANGS:
         os.makedirs(os.path.join(OUT, c), exist_ok=True)
         open(os.path.join(OUT, c, 'index.html'), 'w', encoding='utf-8').write(page(c, files))

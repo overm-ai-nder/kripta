@@ -59,6 +59,10 @@ pub struct AppState {
     migration: Mutex<Option<Migration>>,
     /// Arresto richiesto dal server stesso (dopo una migrazione riuscita).
     stop: tokio::sync::Notify,
+    /// Aggiornamenti di Kripta: impostazioni, ultimo controllo, installazione in corso.
+    updates: tokio::sync::RwLock<crate::UpdatesCfg>,
+    update_check: tokio::sync::RwLock<crate::update::Check>,
+    update_busy: tokio::sync::Mutex<()>,
 }
 
 struct Migration {
@@ -196,6 +200,7 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
 
     let (cfg_backup, cfg_alerts) = (cfg.backup.clone(), cfg.alerts.clone());
     let cfg_policy = cfg.policy.clone();
+    let cfg_updates = cfg.updates.clone();
     let state = Arc::new(AppState {
         token_hashes: cfg.enrollment_token_sha256.iter().map(|s| s.to_lowercase()).collect(),
         cfg,
@@ -217,6 +222,9 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
         policy: tokio::sync::RwLock::new(cfg_policy),
         migration: Mutex::new(None),
         stop: tokio::sync::Notify::new(),
+        updates: tokio::sync::RwLock::new(cfg_updates),
+        update_check: tokio::sync::RwLock::new(Default::default()),
+        update_busy: tokio::sync::Mutex::new(()),
     });
 
     let app = Router::new()
@@ -253,6 +261,10 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
         .route("/helpdesk/api/backup/sshkey", post(backup_sshkey))
         .route("/helpdesk/api/custody", post(custody_export))
         .route("/helpdesk/api/policy", get(policy_get).post(policy_save))
+        .route("/helpdesk/api/update", get(update_get))
+        .route("/helpdesk/api/update/check", post(update_check_now))
+        .route("/helpdesk/api/update/install", post(update_install))
+        .route("/helpdesk/api/update/config", post(update_config))
         .route("/helpdesk/api/migrate/export", post(migrate_export))
         .route("/helpdesk/api/migrate/finish", post(migrate_finish))
         .route("/helpdesk/api/migrate/abort", post(migrate_abort))
@@ -278,6 +290,7 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
     persist_network(&state).await;
     tokio::spawn(janitor(state.clone()));
     tokio::spawn(backup_scheduler(state.clone()));
+    tokio::spawn(update_scheduler(state.clone()));
 
     tokio::select! {
         _ = shutdown => {}
@@ -1493,6 +1506,132 @@ async fn policy_save(
     *st.policy.write().await = p.clone();
     let _ = st.db.audit(&user, "policy-changed", "", &detail, &client_ip(&st, &headers, &addr)).await;
     Json(json!({ "policy": p.policy, "issued_unix": p.issued_unix })).into_response()
+}
+
+// ---------------------------------------------------------------- Aggiornamenti di Kripta
+
+fn update_dir(st: &AppState) -> std::path::PathBuf {
+    crate::updates_dir(&st.cfg.path)
+}
+
+async fn update_refresh(st: &AppState) -> crate::update::Check {
+    let mut c = crate::update::check("it").await;
+    c.error = crate::update::plain(&c.error);
+    if !c.error.is_empty() {
+        tracing::warn!("controllo degli aggiornamenti: {}", c.error);
+    } else if c.available {
+        tracing::info!("aggiornamento disponibile: Kripta {} (in uso {})", c.latest, c.current);
+    }
+    *st.update_check.write().await = c.clone();
+    c
+}
+
+/// Avvia l'installazione (download e verifica qui, installer in un processo separato).
+async fn update_start(st: &Arc<AppState>, user: &str, ip: &str) -> Result<String> {
+    let _busy = st.update_busy.try_lock().map_err(|_| anyhow::anyhow!("installazione già in corso"))?;
+    let method = crate::update::detect().ok_or_else(|| anyhow::anyhow!("questa installazione di Kripta non si aggiorna da sola: scaricare il pacchetto dal sito"))?;
+    let v = crate::update::install(&method, &update_dir(st), &|_, _| {}).await.map_err(|e| anyhow::anyhow!(crate::update::plain(&format!("{e:#}"))))?;
+    let _ = st.db.audit(user, "update-install", "", &format!("{} → {v}", crate::update::CURRENT), ip).await;
+    tracing::info!("installazione di Kripta {v} avviata da {user}");
+    Ok(v)
+}
+
+/// Controllo un minuto dopo l'avvio e poi ogni 24 ore; installazione automatica (se attiva)
+/// nell'ora scelta.
+async fn update_scheduler(st: Arc<AppState>) {
+    tokio::time::sleep(std::time::Duration::from_secs(60)).await;
+    let mut last_check = 0i64;
+    loop {
+        if now() - last_check >= crate::update::CHECK_EVERY_SECS {
+            update_refresh(&st).await;
+            last_check = now();
+        }
+        let u = st.updates.read().await.clone();
+        let c = st.update_check.read().await.clone();
+        let hour = chrono::Timelike::hour(&chrono::Local::now()) as u8;
+        if u.auto_install && c.available && c.supported && hour == u.hour && !frozen(&st) {
+            // Controllo fresco subito prima dell'installazione.
+            let c = update_refresh(&st).await;
+            if c.available && c.supported {
+                if let Err(e) = update_start(&st, "automatico", "").await {
+                    tracing::warn!("installazione automatica non riuscita: {e:#}");
+                }
+            }
+        }
+        tokio::time::sleep(std::time::Duration::from_secs(15 * 60)).await;
+    }
+}
+
+fn update_json(c: &crate::update::Check, u: &crate::UpdatesCfg, dir: &std::path::Path) -> serde_json::Value {
+    let inst = crate::update::InstallState::load(dir).unwrap_or_default();
+    json!({
+        "check": c,
+        "auto_install": u.auto_install,
+        "hour": u.hour,
+        "installing": { "version": inst.version, "status": inst.status(), "started_unix": inst.started_unix },
+    })
+}
+
+async fn update_get(State(st): St, headers: HeaderMap) -> Response {
+    if let Err(r) = require_admin(&st, &headers, false) {
+        return r;
+    }
+    let mut c = st.update_check.read().await.clone();
+    if c.checked_unix == 0 {
+        c = update_refresh(&st).await;
+    }
+    let u = st.updates.read().await.clone();
+    Json(update_json(&c, &u, &update_dir(&st))).into_response()
+}
+
+async fn update_check_now(State(st): St, headers: HeaderMap) -> Response {
+    if let Err(r) = require_admin(&st, &headers, false) {
+        return r;
+    }
+    let c = update_refresh(&st).await;
+    let u = st.updates.read().await.clone();
+    Json(update_json(&c, &u, &update_dir(&st))).into_response()
+}
+
+async fn update_install(State(st): St, ConnectInfo(addr): ConnectInfo<SocketAddr>, headers: HeaderMap) -> Response {
+    let user = match require_admin(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match update_start(&st, &user, &client_ip(&st, &headers, &addr)).await {
+        Ok(v) => Json(json!({ "version": v })).into_response(),
+        Err(e) => err(StatusCode::BAD_REQUEST, &format!("{e:#}")),
+    }
+}
+
+#[derive(Deserialize)]
+struct UpdateConfigReq {
+    auto_install: bool,
+    hour: u8,
+}
+
+async fn update_config(
+    State(st): St,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Json(req): Json<UpdateConfigReq>,
+) -> Response {
+    let user = match require_admin(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    if req.hour > 23 {
+        return err(StatusCode::BAD_REQUEST, "ora non valida (0–23)");
+    }
+    let u = crate::UpdatesCfg { auto_install: req.auto_install, hour: req.hour };
+    if let Err(e) = crate::save_updates(&st.cfg.path, &u) {
+        return err(StatusCode::INTERNAL_SERVER_ERROR, &format!("salvataggio: {e:#}"));
+    }
+    *st.updates.write().await = u.clone();
+    let detail = if u.auto_install { format!("automatico alle {:02}:00", u.hour) } else { "solo avviso".into() };
+    let _ = st.db.audit(&user, "update-settings", "", &detail, &client_ip(&st, &headers, &addr)).await;
+    let c = st.update_check.read().await.clone();
+    Json(update_json(&c, &u, &update_dir(&st))).into_response()
 }
 
 // ---------------------------------------------------------------- Migrazione verso un altro server

@@ -70,6 +70,8 @@ function renderStatus() {
   };
   const button = (text, cls, fn) => { const b = el('button', 'btn small ' + cls, text); b.onclick = fn; return b; };
   if (!status) return;
+  // Nuova versione di Kripta (anche nel ruolo Server).
+  if (status.role && window.kriptaUpdate) window.kriptaUpdate.alerts(alert, button);
   if (!status.role || isServer) return;
   if (status.device === 'revoked') alert('err', t('alert.device_revoked'));
   if (!status.config_ok) {

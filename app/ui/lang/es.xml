@@ -767,4 +767,20 @@
   <string id="err.upd_running">Ya hay una instalación en curso.</string>
   <string id="err.upd_unsupported">Esta copia de Kripta no se actualiza sola: descarga el paquete desde kripta.bytenooks.com.</string>
   <string id="err.upd_managed">Las actualizaciones de este equipo las gestiona el departamento de TI.</string>
+  <string id="wiz.kit_check">Añadir el kit de apertura para ordenadores sin Kripta (recomendado)</string>
+  <string id="wiz.kit_hint">Kripta reserva 320 MB de la memoria para una zona sin cifrar con Kripta para Windows y Mac. En un ordenador sin Kripta, abre esa zona, inicia Kripta e introduce la contraseña: la zona cifrada se abre (se necesitan permisos de administrador). El kit se descarga del sitio de Kripta: se necesita conexión a Internet.</string>
+  <string id="wiz.kit_done">Kit de apertura escrito en la zona «KRIPTA» de la memoria: en un ordenador sin Kripta, ábrela e inicia Kripta (Kripta.exe en Windows, Kripta en Mac).</string>
+  <string id="wiz.kit_failed">La memoria está cifrada, pero el kit de apertura no se ha escrito ({1}).</string>
+  <string id="kit.banner">Kripta se ha iniciado desde la memoria. Pulsa «Desbloquear» e introduce la contraseña para abrir la zona cifrada; pulsa «Bloquear» antes de retirar la memoria.</string>
+  <string id="kit.close_blocked">Bloquea las unidades abiertas antes de cerrar Kripta: retirar la memoria con la zona cifrada abierta puede dañar los archivos.</string>
+  <string id="prog.kit_download">Descargando el kit de apertura: {1} %</string>
+  <string id="prog.kit_write">Escribiendo el kit de apertura…</string>
+  <string id="err.kit_policy">Las directivas de tu organización no permiten el kit de apertura.</string>
+  <string id="err.kit_disk">El kit de apertura solo se puede añadir a una unidad extraíble de al menos 1 GB con una sola partición.</string>
+  <string id="err.kit_download">No se ha podido descargar el kit de apertura ({1}). La unidad no se ha modificado: inténtalo de nuevo o desmarca el kit.</string>
+  <string id="err.kit_unavailable">El kit de apertura no está disponible en el sitio de Kripta. La unidad no se ha modificado.</string>
+  <string id="err.kit_archive">Archivo del kit de apertura no válido.</string>
+  <string id="err.kit_write">No se puede escribir {1} en la memoria.</string>
+  <string id="err.kit_mount">No se puede abrir la zona del kit de apertura en la memoria.</string>
+  <string id="err.kit_partition">No se pueden crear las particiones del kit de apertura.</string>
 </kripta-language>

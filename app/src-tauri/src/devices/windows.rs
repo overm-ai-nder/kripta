@@ -10,7 +10,7 @@ $out = @(Get-Disk | Where-Object { -not $_.IsBoot -and -not $_.IsSystem -and -no
     [pscustomobject]@{
       Number = [int]$_.PartitionNumber; Size = [uint64]$_.Size
       Letter = ([string]$_.DriveLetter).Trim([char]0).Trim()
-      Type = [string]$_.Type; IsSystem = [bool]$_.IsSystem; IsBoot = [bool]$_.IsBoot
+      Type = [string]$_.Type; GptType = [string]$_.GptType; MbrType = [int]$_.MbrType; IsSystem = [bool]$_.IsSystem; IsBoot = [bool]$_.IsBoot
       FS = [string]$v.FileSystem; Label = [string]$v.FileSystemLabel
     }
   })
@@ -44,6 +44,10 @@ struct WPart {
     letter: Option<String>,
     #[serde(rename = "Type")]
     kind: Option<String>,
+    #[serde(default)]
+    gpt_type: Option<String>,
+    #[serde(default)]
+    mbr_type: Option<i64>,
     is_system: bool,
     is_boot: bool,
     #[serde(rename = "FS")]
@@ -52,6 +56,12 @@ struct WPart {
 }
 
 const SERVICE_TYPES: &[&str] = &["System", "Reserved", "Recovery", "Unknown"];
+
+fn is_kripta_type(p: &WPart) -> bool {
+    let guid = p.gpt_type.as_deref().unwrap_or("").trim_matches(|c| c == '{' || c == '}');
+    guid.eq_ignore_ascii_case(kripta_core::ptable::KRIPTA_GPT_TYPE)
+        || p.mbr_type == Some(i64::from(kripta_core::ptable::KRIPTA_MBR_TYPE))
+}
 
 pub fn list() -> anyhow::Result<Vec<Disk>> {
     let json = run(
@@ -73,7 +83,8 @@ pub fn list() -> anyhow::Result<Vec<Disk>> {
             .partitions
             .into_iter()
             .filter(|p| !p.is_system && !p.is_boot && p.size >= 8 * 1024 * 1024)
-            .filter(|p| !SERVICE_TYPES.contains(&p.kind.as_deref().unwrap_or("")))
+            // I volumi Kripta hanno un tipo proprio, che Windows riporta come «Unknown».
+            .filter(|p| is_kripta_type(p) || !SERVICE_TYPES.contains(&p.kind.as_deref().unwrap_or("")))
             .map(|p| {
                 let letter = p.letter.unwrap_or_default();
                 let mounts = if letter.is_empty() { vec![] } else { vec![format!("{letter}:\\")] };

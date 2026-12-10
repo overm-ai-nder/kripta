@@ -110,6 +110,11 @@ pub struct Policy {
     /// Aggiornamenti di Kripta sulle postazioni. Omesso se «avviso» (compatibilità della firma).
     #[serde(default, skip_serializing_if = "ClientUpdates::is_default")]
     pub client_updates: ClientUpdates,
+    /// Aziendale: alla cifratura si può aggiungere il «kit di apertura» (area in chiaro con Kripta
+    /// portabile) per aprire l'unità con la password anche su computer senza Kripta. Nell'uso
+    /// personale è sempre consentito. Omesso se falso (compatibilità della firma).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub open_kit: bool,
 }
 
 fn is_false(b: &bool) -> bool {
@@ -137,6 +142,7 @@ impl Default for Policy {
             time_machine: TimeMachine::Ignore,
             allow_security_keys: false,
             client_updates: ClientUpdates::Notify,
+            open_kit: false,
         }
     }
 }

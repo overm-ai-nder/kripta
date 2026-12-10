@@ -177,6 +177,7 @@
   <p>Prüfen Sie die Zusammenfassung, aktivieren Sie <span class="ui">Ich habe meine Dateien gesichert und möchte dieses Laufwerk löschen und verschlüsseln</span> und klicken Sie auf
   <span class="ui">Löschen und verschlüsseln</span>. Das System kann nach Administratorrechten fragen.</p>
   <div class="note"><b>Vollständiges sicheres Löschen (optional)</b>Wenn Sie <span class="ui">Vollständiges sicheres Löschen</span> ankreuzen, überschreibt Kripta vor der Verschlüsselung das gesamte Laufwerk mit Zufallsdaten: Alte Dateien lassen sich selbst mit Spezialwerkzeugen nicht wiederherstellen, bei großen Laufwerken kann das aber Stunden dauern. Ohne diese Option dauert die Verschlüsselung nur wenige Sekunden: Alte Dateien sind nicht mehr sichtbar, könnten aber mit Spezialwerkzeugen wiederhergestellt werden. Auf Firmenrechnern kann das Kästchen vom Help Desk bereits angekreuzt sein.</div>
+  <div class="note"><b>Öffnungs-Kit (empfohlen)</b>Bei einem Stick mit nur einer Partition bietet Kripta an, das <b>Öffnungs-Kit</b> hinzuzufügen: 320 MB des Sticks werden zu einem unverschlüsselten Bereich namens „KRIPTA“ mit Kripta für Windows und Mac und der Datei <code>LEGGIMI.html</code> (Anleitung in 9 Sprachen). So lässt sich der Stick mit dem Passwort auch auf einem Computer ohne Kripta öffnen (Kapitel 10). Das Kit wird während der Verschlüsselung von der Kripta-Website geladen: Eine Internetverbindung ist nötig. Auf Firmenarbeitsplätzen ist es nur verfügbar, wenn der Help Desk es erlaubt.</div>
   <h3>Schritt 4 — Verschlüsselung</h3>
   <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>Fortschritt mit Geschwindigkeit und Restzeit.</figcaption></figure>
   <p>Kripta bereitet das Laufwerk vor, überschreibt es vollständig mit Zufallsdaten, wenn Sie das sichere Löschen gewählt haben (die längste Phase), erstellt das verschlüsselte exFAT-Volume, erzeugt den
@@ -326,8 +327,8 @@
       <tr><td>Mit installiertem Kripta, aber <b>ohne Unternehmenskonfiguration</b> (z. B. zu Hause)</td><td>Die Passwortabfrage erscheint trotzdem
         und das Laufwerk wird entsperrt. Fehlt VeraCrypt, bietet Kripta <span class="ui">Jetzt installieren</span> an. Ohne Konfiguration können Sie keine neuen Laufwerke verschlüsseln und keine Passwörter wiederherstellen.</td></tr>
       <tr><td>Nur mit VeraCrypt</td><td>Öffnen Sie VeraCrypt, wählen Sie einen freien Slot, <b>Datenträger auswählen</b>, die Partition des Sticks, dann <b>Einbinden</b> und geben Sie das Passwort ein.</td></tr>
-      <tr><td>Ohne Kripta und VeraCrypt</td><td>Es erscheint keine Abfrage: Betriebssysteme starten keine Programme von USB-Sticks.
-        Das System schlägt eventuell vor, das Laufwerk zu <b>formatieren</b>: <b>immer ablehnen</b>. Installieren Sie Kripta (von der Unternehmenswebsite) und schließen Sie das Laufwerk erneut an.</td></tr>
+      <tr><td>Ohne Kripta, mit dem <b>Öffnungs-Kit</b> auf dem Stick</td><td>Öffnen Sie das Laufwerk <b>KRIPTA</b> und starten Sie Kripta (<code>Kripta.exe</code> unter Windows, <code>Kripta</code> auf dem Mac; Administratorrechte erlauben). Fehlt VeraCrypt, klicken Sie auf <span class="ui">Jetzt installieren</span>, dann auf <span class="ui">Entsperren</span> und geben das Passwort ein. Klicken Sie vor dem Abziehen des Sticks auf <span class="ui">Sperren</span>.</td></tr>
+      <tr><td>Ohne Kripta, ohne Kit und ohne VeraCrypt</td><td>Es erscheint keine Abfrage: Betriebssysteme starten keine Programme von USB-Sticks. Seit Version 2.3 hat die verschlüsselte Partition einen Typ, den die Systeme nicht einbinden; der Computer <b>bietet also nicht mehr an, sie zu formatieren</b>. Mit früheren Versionen verschlüsselte Laufwerke werden beim ersten Öffnen mit Kripta 2.3 korrigiert. Bietet ein Computer trotzdem an, das Laufwerk zu formatieren, <b>lehnen Sie immer ab</b>.</td></tr>
     </tbody>
   </table>
   <div class="note"><b>Administratorrechte</b>Zum Öffnen eines verschlüsselten Laufwerks sind auf jedem Computer Administratorrechte nötig,
@@ -469,6 +470,8 @@
   <h3>Automatische Updates (2.2.4)</h3>
   <p>Ab Version 2.2.4 aktualisiert sich Kripta selbst: Client und Server, aus der App, der Server-Konsole und der Befehlszeile (Kapitel 9, Anhänge A und B). Frühere Versionen müssen ein letztes Mal von Hand aktualisiert werden. Auf dem Mac starten das Menüleistensymbol und der Serverdienst nach einem Update jetzt korrekt neu.</p>
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>Der Hinweis auf eine neue Version im Hauptfenster.</figcaption></figure>
+  <h3>Öffnungs-Kit (2.3)</h3>
+  <p>Verschlüsselte Sticks können das Öffnungs-Kit enthalten, um sie auf Computern ohne Kripta zu öffnen (Kapitel 4 und 10). Die verschlüsselte Partition hat jetzt einen Typ, den Windows, macOS und Linux nicht selbst einbinden: Computer ohne Kripta bieten nicht mehr an, den Stick zu formatieren.</p>
 </section>
 
 <section class="chapter">
@@ -477,12 +480,12 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.4_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.4_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.4_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.4-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.2.4_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
-      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.2.4_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.0_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.0_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.0_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.0-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.3.0_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.3.0_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
@@ -519,6 +522,8 @@
     <li>Befehlszeile (als Administrator): <code>kripta update</code> prüft, <code>kripta update --install [--yes]</code> installiert. Das funktioniert auch, wenn Updates per Richtlinie ausgeschaltet sind. Downloads liegen in <code>updates/</code> neben der Systemkonfiguration.</li>
     <li>Die Prüfung nutzt nur HTTPS zu kripta.bytenooks.com und sendet keine Kennungen des Arbeitsplatzes.</li>
   </ul>
+  <h3>Öffnen außerhalb des Unternehmens (Öffnungs-Kit)</h3>
+  <p>Konsole › <b>Richtlinien</b> › <span class="ui">Öffnen außerhalb des Unternehmens erlauben</span> (Standard: nein). Wenn aktiviert, können Benutzer beim Verschlüsseln das Öffnungs-Kit hinzufügen und Firmen-Sticks mit dem Passwort auf Computern ohne Kripta öffnen. Wenn deaktiviert, bleiben Firmen-Sticks außerhalb des Unternehmens für alle, die nur Kripta verwenden, unlesbar; wer das Passwort kennt, kann sie jedoch immer mit VeraCrypt öffnen: Um das zu verhindern, verwenden Sie die automatische Entsperrung (zufälliges Passwort, das der Benutzer nicht kennt). Das Kit wird wie die Updates von <code>kripta.bytenooks.com</code> geladen (signierte Liste).</p>
   <h3 id="licenza">Softwarelizenz</h3>
   <p>Die von kripta.bytenooks.com heruntergeladene Anwendung Kripta ist kostenlos und darf von allen für jeden Zweck genutzt werden, auch beruflich oder kommerziell. Sie darf nur unverändert und unter Angabe von kripta.bytenooks.com als Quelle kostenlos weitergegeben werden; ein Verkauf ist nicht erlaubt. Der <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">Quellcode</a> wird zur Überprüfung unter der Lizenz <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> veröffentlicht: Er darf gelesen, kompiliert und für nicht kommerzielle Zwecke genutzt, aber nicht geändert oder weitergegeben werden. Die Software wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung jeglicher Art, einschließlich der Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten. Die Autoren haften in keinem Fall für Schäden, die aus der Nutzung der Software entstehen. Die Pakete enthalten unverändert die offiziellen Installationsprogramme von VeraCrypt (IDRIX, Apache License 2.0 und TrueCrypt License 3.0) und FUSE-T, die jeweils ihrer eigenen Lizenz unterliegen.</p>
 </section>
@@ -607,8 +612,8 @@
   </ol>
   <p>Installation auf den Arbeitsplätzen (die Datei wird importiert und anschließend gelöscht):</p>
   <ul>
-    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.2.4.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.3.0_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.3.0.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> oder <code>--yes</code> in Skripten).</li>
     <li><b>Ohne Datei bei der Installation:</b> Beim ersten Start wählt der Benutzer <span class="ui">Unternehmen</span> und gibt die Datei an.</li>
   </ul>
@@ -636,8 +641,8 @@
   <p>Wechsel von der integrierten Datenbank zu PostgreSQL oder SQL Server: Dienst anhalten, <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> ausführen (kopiert die Daten, vergleicht die Zählungen, aktualisiert die Konfiguration; der alte Speicher bleibt unverändert) und neu starten. Systemdienst: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.2.4_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.2.4_arm64.deb</pre>
+  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.3.0_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.3.0_arm64.deb</pre>
   <p>Danach startet der Server im <b>Einrichtungsmodus</b>. Öffnen Sie auf einem anderen Computer <code>https://&lt;adresse-des-raspberry&gt;/</code> (der Browser warnt vor dem vorläufigen Zertifikat: fortfahren) und geben Sie den <b>Einrichtungscode</b> ein, den die Installation anzeigt; Sie lesen ihn erneut mit <code>sudo cat /etc/kripta/server/setup-code</code>. Wählen Sie dann:</p>
   <ul>
     <li><span class="ui">Neuer Server</span>: dieselben Felder wie bei der grafischen Einrichtung (Name oder Adresse, Port, Organisation, Administrator).</li>

@@ -160,6 +160,11 @@
         <label class="check"><input type="checkbox" id="po-fido"> <span><b>Consenti le chiavette di sicurezza</b> (FIDO2: YubiKey,
           Feitian, Token2, Nitrokey…): gli utenti possono aprire le unità con la chiavetta e il suo PIN o impronta, in alternativa
           alla password. Le unità con sblocco automatico non ne hanno bisogno.</span></label>
+        <label class="check"><input type="checkbox" id="po-kit"> <span><b>Consenti l'apertura fuori dall'azienda</b> (kit di apertura):
+          alla cifratura l'utente può aggiungere alla chiavetta una piccola area in chiaro con Kripta portabile, per aprirla con la
+          password su computer senza Kripta (servono i diritti di amministratore). Se disattivato (predefinito) le chiavette
+          aziendali restano illeggibili fuori dall'azienda. Non si applica alle unità con sblocco automatico, la cui password
+          l'utente non conosce (con il profilo Massimo serve anche il keyfile esportato).</span></label>
         <label>Dischi Time Machine (solo Mac)
           <select id="po-tm">
             <option value="ignore">Ignorati sempre: nessun controllo, i backup partono normalmente</option>

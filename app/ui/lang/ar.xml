@@ -767,4 +767,20 @@
   <string id="err.upd_running">يوجد تثبيت قيد التنفيذ بالفعل.</string>
   <string id="err.upd_unsupported">هذه النسخة من Kripta لا تحدّث نفسها: نزّل الحزمة من kripta.bytenooks.com.</string>
   <string id="err.upd_managed">تحديثات هذا الجهاز يديرها قسم تقنية المعلومات.</string>
+  <string id="wiz.kit_check">إضافة حزمة الفتح للحواسيب التي لا تحتوي على Kripta (موصى به)</string>
+  <string id="wiz.kit_hint">يخصص Kripta مساحة 320 ميغابايت من الذاكرة لمنطقة غير مشفرة تحتوي على Kripta لنظامي Windows وMac. على حاسوب لا يحتوي على Kripta، افتح تلك المنطقة وشغّل Kripta وأدخل كلمة المرور: ستُفتح المنطقة المشفرة (تلزم صلاحيات المسؤول). تُنزَّل الحزمة من موقع Kripta: يلزم الاتصال بالإنترنت.</string>
+  <string id="wiz.kit_done">كُتبت حزمة الفتح في منطقة «KRIPTA» من الذاكرة: على حاسوب لا يحتوي على Kripta افتحها وشغّل Kripta (Kripta.exe على Windows وKripta على Mac).</string>
+  <string id="wiz.kit_failed">الذاكرة مشفرة، لكن لم تُكتب حزمة الفتح ({1}).</string>
+  <string id="kit.banner">شُغّل Kripta من الذاكرة. اضغط «فتح القفل» وأدخل كلمة المرور لفتح المنطقة المشفرة؛ واضغط «قفل» قبل نزع الذاكرة.</string>
+  <string id="kit.close_blocked">اقفل الوحدات المفتوحة قبل إغلاق Kripta: نزع الذاكرة والمنطقة المشفرة مفتوحة قد يتلف الملفات.</string>
+  <string id="prog.kit_download">جارٍ تنزيل حزمة الفتح: {1}%</string>
+  <string id="prog.kit_write">جارٍ كتابة حزمة الفتح…</string>
+  <string id="err.kit_policy">سياسة مؤسستك لا تسمح بحزمة الفتح.</string>
+  <string id="err.kit_disk">لا يمكن إضافة حزمة الفتح إلا إلى وحدة قابلة للإزالة سعتها 1 غيغابايت على الأقل وتحتوي على قسم واحد فقط.</string>
+  <string id="err.kit_download">تعذّر تنزيل حزمة الفتح ({1}). لم تُعدَّل الوحدة: أعد المحاولة أو ألغِ تحديد الحزمة.</string>
+  <string id="err.kit_unavailable">حزمة الفتح غير متوفرة على موقع Kripta. لم تُعدَّل الوحدة.</string>
+  <string id="err.kit_archive">أرشيف حزمة الفتح غير صالح.</string>
+  <string id="err.kit_write">تعذّرت كتابة {1} على الذاكرة.</string>
+  <string id="err.kit_mount">تعذّر فتح منطقة حزمة الفتح على الذاكرة.</string>
+  <string id="err.kit_partition">تعذّر إنشاء أقسام حزمة الفتح.</string>
 </kripta-language>

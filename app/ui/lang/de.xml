@@ -767,4 +767,20 @@
   <string id="err.upd_running">Es läuft bereits eine Installation.</string>
   <string id="err.upd_unsupported">Diese Kripta-Kopie kann sich nicht selbst aktualisieren: Paket von kripta.bytenooks.com herunterladen.</string>
   <string id="err.upd_managed">Die Updates dieses Computers werden von der IT verwaltet.</string>
+  <string id="wiz.kit_check">Öffnungs-Kit für Computer ohne Kripta hinzufügen (empfohlen)</string>
+  <string id="wiz.kit_hint">Kripta reserviert 320 MB des Sticks für einen unverschlüsselten Bereich mit Kripta für Windows und Mac. Auf einem Computer ohne Kripta öffnen Sie diesen Bereich, starten Kripta und geben das Passwort ein: Der verschlüsselte Bereich wird geöffnet (Administratorrechte erforderlich). Das Kit wird von der Kripta-Website geladen: Eine Internetverbindung ist nötig.</string>
+  <string id="wiz.kit_done">Öffnungs-Kit in den Bereich „KRIPTA“ des Sticks geschrieben: Auf einem Computer ohne Kripta öffnen Sie ihn und starten Kripta (Kripta.exe unter Windows, Kripta auf dem Mac).</string>
+  <string id="wiz.kit_failed">Der Stick ist verschlüsselt, aber das Öffnungs-Kit wurde nicht geschrieben ({1}).</string>
+  <string id="kit.banner">Kripta wurde vom Stick gestartet. Klicken Sie auf „Entsperren“ und geben Sie das Passwort ein, um den verschlüsselten Bereich zu öffnen; klicken Sie vor dem Abziehen des Sticks auf „Sperren“.</string>
+  <string id="kit.close_blocked">Sperren Sie die geöffneten Laufwerke, bevor Sie Kripta schließen: Wird der Stick mit geöffnetem verschlüsseltem Bereich abgezogen, können Dateien beschädigt werden.</string>
+  <string id="prog.kit_download">Öffnungs-Kit wird geladen: {1} %</string>
+  <string id="prog.kit_write">Öffnungs-Kit wird geschrieben…</string>
+  <string id="err.kit_policy">Das Öffnungs-Kit ist durch die Richtlinien Ihrer Organisation nicht erlaubt.</string>
+  <string id="err.kit_disk">Das Öffnungs-Kit kann nur einem Wechseldatenträger mit mindestens 1 GB und einer einzigen Partition hinzugefügt werden.</string>
+  <string id="err.kit_download">Das Öffnungs-Kit konnte nicht geladen werden ({1}). Das Laufwerk wurde nicht verändert: Versuchen Sie es erneut oder deaktivieren Sie das Kit.</string>
+  <string id="err.kit_unavailable">Das Öffnungs-Kit ist auf der Kripta-Website nicht verfügbar. Das Laufwerk wurde nicht verändert.</string>
+  <string id="err.kit_archive">Ungültiges Archiv des Öffnungs-Kits.</string>
+  <string id="err.kit_write">{1} kann nicht auf den Stick geschrieben werden.</string>
+  <string id="err.kit_mount">Der Bereich des Öffnungs-Kits auf dem Stick kann nicht geöffnet werden.</string>
+  <string id="err.kit_partition">Die Partitionen des Öffnungs-Kits können nicht erstellt werden.</string>
 </kripta-language>

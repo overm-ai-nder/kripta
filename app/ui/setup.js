@@ -150,6 +150,11 @@
   function route(st) {
     if (!st) return;
     const busy = !$('view-wizard').classList.contains('hidden') || !$('view-part').classList.contains('hidden');
+    // Avviato dal kit di apertura di una chiavetta: nessuna configurazione, solo apertura.
+    if (st.kit_mode && !st.role) {
+      if (!$('view-setup').classList.contains('hidden')) showView('home');
+      return 'kit';
+    }
     if (!st.role) {
       if ($('view-setup').classList.contains('hidden') && !busy) startSetup();
       return 'setup';

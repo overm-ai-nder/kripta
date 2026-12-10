@@ -172,6 +172,7 @@
   <p>概要を確認し、<span class="ui">ファイルを保存しました。このドライブを消去して暗号化します</span>にチェックを入れ、<span class="ui">消去して暗号化</span>を押します。
   システムが管理者の承認を求める場合があります。</p>
   <div class="note"><b>完全な安全消去（任意）</b><span class="ui">完全な安全消去</span> を選択すると、Kripta は暗号化の前にドライブ全体をランダムなデータで上書きします。専門ツールでも古いファイルは復元できなくなりますが、大容量ドライブでは数時間かかることがあります。選択しない場合、暗号化は数秒で終わります。古いファイルは見えなくなりますが、専門ツールで復元される可能性があります。会社のコンピューターでは、ヘルプデスクによってあらかじめ選択されている場合があります。</div>
+  <div class="note"><b>オープンキット（推奨）</b>パーティションが 1 つだけのドライブでは、Kripta が<b>オープンキット</b>の追加を提案します：ドライブの 320 MB が「KRIPTA」という暗号化されていない領域になり、Windows 用と Mac 用の Kripta と説明ファイル <code>LEGGIMI.html</code>（9 言語）が入ります。これで Kripta のないコンピューターでもパスワードでドライブを開けます（第 10 章）。キットは暗号化中に Kripta のサイトからダウンロードされます：インターネット接続が必要です。会社のコンピューターでは、Help Desk が許可している場合のみ使用できます。</div>
   <h3>ステップ 4 — 暗号化</h3>
   <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>速度と残り時間付きの進行状況。</figcaption></figure>
   <p>Kripta はドライブを準備し、安全消去を選んだ場合はドライブ全体をランダムなデータで上書きし（最も時間のかかる段階）、exFAT の暗号化ボリュームを作成し、
@@ -318,8 +319,8 @@
       <tr><td>Kripta はあるが<b>企業構成がない</b>（自宅など）</td><td>パスワードの入力画面は表示され、ドライブのロックを解除できます。
         VeraCrypt がなければ、Kripta が<span class="ui">今すぐインストール</span>を提案します。構成がないと、新しいドライブの暗号化やパスワードの回復はできません。</td></tr>
       <tr><td>VeraCrypt のみ</td><td>VeraCrypt を開き、空きスロットを選んで<b>デバイスの選択</b>から USB メモリのパーティションを選び、<b>マウント</b>してパスワードを入力します。</td></tr>
-      <tr><td>Kripta も VeraCrypt もない</td><td>何も表示されません。OS は USB メモリからプログラムを自動起動しません。
-        システムがドライブの<b>フォーマット</b>を提案することがありますが、<b>必ず拒否してください</b>。Kripta（社内サイトから入手）をインストールして、ドライブを接続し直してください。</td></tr>
+      <tr><td>Kripta はないが、ドライブに<b>オープンキット</b>がある</td><td><b>KRIPTA</b> ドライブを開いて Kripta を起動します（Windows では <code>Kripta.exe</code>、Mac では <code>Kripta</code>。管理者権限を許可します）。VeraCrypt がない場合は<span class="ui">今すぐインストール</span>を押し、<span class="ui">ロック解除</span>を押してパスワードを入力します。ドライブを取り外す前に<span class="ui">ロック</span>を押します。</td></tr>
+      <tr><td>Kripta もキットも VeraCrypt もない</td><td>何も表示されません：OS は USB ドライブからプログラムを起動しません。バージョン 2.3 以降、暗号化パーティションはシステムがマウントしない種類になっているため、コンピューターが<b>フォーマットを提案することはなくなりました</b>。以前のバージョンで暗号化したドライブは、Kripta 2.3 で初めて開いたときに修正されます。それでもフォーマットを提案された場合は、<b>必ず拒否してください</b>。</td></tr>
     </tbody>
   </table>
   <div class="note"><b>管理者権限</b>どのコンピューターでも、暗号化ドライブを開くには管理者権限が必要です。VeraCrypt がシステムドライバーを使うためです。
@@ -461,6 +462,8 @@
   <h3>自動アップデート（2.2.4）</h3>
   <p>バージョン 2.2.4 から Kripta は自動的にアップデートされます。クライアントとサーバーの両方で、アプリ、サーバーコンソール、コマンドラインから実行できます（第 9 章、付録 A・B）。以前のバージョンは最後にもう一度手動でアップデートしてください。Mac では、アップデート後にメニューバーのアイコンとサーバーサービスが正しく再起動するようになりました。</p>
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>メインウィンドウの新しいバージョンの通知。</figcaption></figure>
+  <h3>オープンキット（2.3）</h3>
+  <p>暗号化したドライブに、Kripta のないコンピューターで開くためのオープンキットを入れられます（第 4 章・第 10 章）。暗号化パーティションは Windows、macOS、Linux が自動でマウントしない種類になりました：Kripta のないコンピューターがドライブのフォーマットを提案することはありません。</p>
 </section>
 
 <section class="chapter">
@@ -469,12 +472,12 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.4_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.4_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.4_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.4-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.2.4_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
-      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.2.4_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.0_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.0_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.0_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.0-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.3.0_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.3.0_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -510,6 +513,8 @@
     <li>コマンドライン（管理者として）: <code>kripta update</code> で確認、<code>kripta update --install [--yes]</code> でインストール。ポリシーでアップデートがオフでも使用できます。ダウンロードはシステム設定の隣の <code>updates/</code> に保存されます。</li>
     <li>確認は kripta.bytenooks.com への HTTPS のみを使用し、ワークステーションの識別情報は送信しません。</li>
   </ul>
+  <h3>社外での開封（オープンキット）</h3>
+  <p>コンソール › <b>ポリシー</b> › <span class="ui">社外での開封を許可する</span>（既定：いいえ）。有効にすると、ユーザーは暗号化時にオープンキットを追加し、Kripta のないコンピューターで会社のドライブをパスワードで開けます。無効にすると、Kripta だけを使う人にとって会社のドライブは社外では読めません。ただしパスワードを知っている人は VeraCrypt でいつでも開けます：これを防ぐには自動ロック解除（ユーザーが知らないランダムなパスワード）を使います。キットは更新と同様に <code>kripta.bytenooks.com</code> からダウンロードされます（署名付きリスト）。</p>
   <h3 id="licenza">ソフトウェアのライセンス</h3>
   <p>kripta.bytenooks.comからダウンロードした Kripta アプリケーションは無料で、誰でも、業務や商用を含むあらゆる目的に使用できます。再配布は無償で、改変せず、kripta.bytenooks.comを入手元として明記する場合に限り認められ、販売はできません。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">ソースコード</a>は検証のために <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> ライセンスで公開されています。読む、ビルドする、非商用目的で使用することはできますが、改変や再配布はできません。ソフトウェアは「現状のまま」提供され、商品性、特定目的への適合性、権利非侵害の保証を含め、明示または黙示を問わずいかなる保証もありません。作者はいかなる場合も、ソフトウェアの使用から生じた損害について責任を負いません。 パッケージには、VeraCrypt（IDRIX、Apache License 2.0 および TrueCrypt License 3.0）と FUSE-T の公式インストーラーが改変なしで含まれており、それぞれ固有のライセンスに従います。</p>
 </section>
@@ -598,8 +603,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.2.4.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.3.0_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.3.0.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>
@@ -627,8 +632,8 @@
   <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>Raspberry Pi</h3>
-  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.2.4_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
-  <pre>sudo apt install ./kripta-server_2.2.4_arm64.deb</pre>
+  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.3.0_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
+  <pre>sudo apt install ./kripta-server_2.3.0_arm64.deb</pre>
   <p>インストールが終わると、サーバーは<b>セットアップ モード</b>で起動します。別のコンピューターで <code>https://&lt;raspberry-のアドレス&gt;/</code> を開き（ブラウザーが一時的な証明書について警告しますが、そのまま進みます）、インストール時に表示された<b>セットアップ コード</b>を入力します。コードは <code>sudo cat /etc/kripta/server/setup-code</code> で再確認できます。続いて次のいずれかを選びます：</p>
   <ul>
     <li><span class="ui">新しいサーバー</span>：グラフィカルなセットアップと同じ項目（名前またはアドレス、ポート、組織、管理者）。</li>

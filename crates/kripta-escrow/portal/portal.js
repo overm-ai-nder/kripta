@@ -371,6 +371,7 @@ async function loadPolicy() {
     $('po-profile').value = r.policy.encryption_profile || 'standard'; $('po-auto').checked = !!r.policy.auto_unlock;
     $('po-cache').value = r.policy.unlock_cache_days ?? 7; $('po-company').checked = !!r.policy.company_usb_only;
     $('po-tm').value = r.policy.time_machine || 'ignore'; $('po-fido').checked = !!r.policy.allow_security_keys;
+    $('po-kit').checked = !!r.policy.open_kit;
     $('po-updates').value = r.policy.client_updates || 'notify';
     $('po-ok').textContent = r.issued_unix ? `Ultima modifica: ${fmtDate(r.issued_unix)}` : 'Criteri predefiniti (mai modificati).';
   } catch (e) { $('po-err').textContent = e.message; }
@@ -382,7 +383,7 @@ $('po-form').addEventListener('submit', async (e) => {
       block_autorun: $('po-autorun').checked, block_new_hid: $('po-hid').checked, av_scan: $('po-av').checked, av_action: $('po-action').value,
       encryption_profile: $('po-profile').value, auto_unlock: $('po-auto').checked,
       unlock_cache_days: Math.max(0, Math.min(90, parseInt($('po-cache').value, 10) || 0)), company_usb_only: $('po-company').checked,
-      time_machine: $('po-tm').value, allow_security_keys: $('po-fido').checked, client_updates: $('po-updates').value }) });
+      time_machine: $('po-tm').value, allow_security_keys: $('po-fido').checked, open_kit: $('po-kit').checked, client_updates: $('po-updates').value }) });
     $('po-ok').textContent = `Criteri salvati (${fmtDate(r.issued_unix)}): le postazioni li applicano al prossimo contatto con il server.`;
   } catch (err) { $('po-err').textContent = err.message; }
 });

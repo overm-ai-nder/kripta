@@ -767,4 +767,20 @@
   <string id="err.upd_running">インストールは既に実行中です。</string>
   <string id="err.upd_unsupported">この Kripta は自動アップデートできません: kripta.bytenooks.com からパッケージをダウンロードしてください。</string>
   <string id="err.upd_managed">このコンピューターのアップデートは IT 部門が管理しています。</string>
+  <string id="wiz.kit_check">Kripta のないコンピューター用のオープンキットを追加する（推奨）</string>
+  <string id="wiz.kit_hint">Kripta はドライブの 320 MB を、Windows 用と Mac 用の Kripta を収めた暗号化されていない領域にします。Kripta のないコンピューターでその領域を開き、Kripta を起動してパスワードを入力すると、暗号化領域が開きます（管理者権限が必要です）。キットは Kripta のサイトからダウンロードされます：インターネット接続が必要です。</string>
+  <string id="wiz.kit_done">オープンキットをドライブの「KRIPTA」領域に書き込みました：Kripta のないコンピューターでそれを開き、Kripta を起動してください（Windows では Kripta.exe、Mac では Kripta）。</string>
+  <string id="wiz.kit_failed">ドライブは暗号化されましたが、オープンキットは書き込まれませんでした（{1}）。</string>
+  <string id="kit.banner">Kripta はドライブから起動されました。「ロック解除」を押してパスワードを入力すると暗号化領域が開きます。ドライブを取り外す前に「ロック」を押してください。</string>
+  <string id="kit.close_blocked">Kripta を閉じる前に開いているドライブをロックしてください：暗号化領域を開いたままドライブを取り外すとファイルが損傷するおそれがあります。</string>
+  <string id="prog.kit_download">オープンキットをダウンロード中：{1}%</string>
+  <string id="prog.kit_write">オープンキットを書き込み中…</string>
+  <string id="err.kit_policy">組織のポリシーでオープンキットは許可されていません。</string>
+  <string id="err.kit_disk">オープンキットは、パーティションが 1 つだけの 1 GB 以上のリムーバブルドライブにのみ追加できます。</string>
+  <string id="err.kit_download">オープンキットをダウンロードできませんでした（{1}）。ドライブは変更されていません：もう一度試すか、キットのチェックを外してください。</string>
+  <string id="err.kit_unavailable">Kripta のサイトにオープンキットがありません。ドライブは変更されていません。</string>
+  <string id="err.kit_archive">オープンキットのアーカイブが無効です。</string>
+  <string id="err.kit_write">{1} をドライブに書き込めません。</string>
+  <string id="err.kit_mount">ドライブのオープンキット領域を開けません。</string>
+  <string id="err.kit_partition">オープンキットのパーティションを作成できません。</string>
 </kripta-language>

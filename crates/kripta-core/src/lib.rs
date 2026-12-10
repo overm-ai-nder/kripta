@@ -8,6 +8,7 @@ pub mod identity;
 pub mod policy;
 pub mod profile;
 pub mod provision;
+pub mod ptable;
 pub mod recovery;
 pub mod shamir;
 pub mod update;

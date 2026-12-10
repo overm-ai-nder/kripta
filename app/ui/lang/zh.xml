@@ -767,4 +767,20 @@
   <string id="err.upd_running">已有安装正在进行。</string>
   <string id="err.upd_unsupported">此 Kripta 副本无法自动更新：请从 kripta.bytenooks.com 下载软件包。</string>
   <string id="err.upd_managed">此计算机的更新由 IT 部门管理。</string>
+  <string id="wiz.kit_check">添加用于没有 Kripta 的电脑的开启套件（推荐）</string>
+  <string id="wiz.kit_hint">Kripta 会在 U 盘上保留 320 MB 的未加密区域，其中包含适用于 Windows 和 Mac 的 Kripta。在没有 Kripta 的电脑上，打开该区域，启动 Kripta 并输入密码，即可打开加密区域（需要管理员权限）。套件从 Kripta 网站下载：需要连接互联网。</string>
+  <string id="wiz.kit_done">开启套件已写入 U 盘的“KRIPTA”区域：在没有 Kripta 的电脑上打开它并启动 Kripta（Windows 上为 Kripta.exe，Mac 上为 Kripta）。</string>
+  <string id="wiz.kit_failed">U 盘已加密，但开启套件未能写入（{1}）。</string>
+  <string id="kit.banner">Kripta 是从 U 盘启动的。点击“解锁”并输入密码以打开加密区域；拔出 U 盘前请点击“锁定”。</string>
+  <string id="kit.close_blocked">关闭 Kripta 前请锁定已打开的驱动器：在加密区域打开时拔出 U 盘可能损坏文件。</string>
+  <string id="prog.kit_download">正在下载开启套件：{1}%</string>
+  <string id="prog.kit_write">正在写入开启套件…</string>
+  <string id="err.kit_policy">贵组织的策略不允许使用开启套件。</string>
+  <string id="err.kit_disk">开启套件只能添加到至少 1 GB、仅有一个分区的可移动驱动器。</string>
+  <string id="err.kit_download">无法下载开启套件（{1}）。驱动器未被更改：请重试或取消勾选套件。</string>
+  <string id="err.kit_unavailable">Kripta 网站上没有可用的开启套件。驱动器未被更改。</string>
+  <string id="err.kit_archive">开启套件归档无效。</string>
+  <string id="err.kit_write">无法将 {1} 写入 U 盘。</string>
+  <string id="err.kit_mount">无法打开 U 盘上的开启套件区域。</string>
+  <string id="err.kit_partition">无法创建开启套件的分区。</string>
 </kripta-language>

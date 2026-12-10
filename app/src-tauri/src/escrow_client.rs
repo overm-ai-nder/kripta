@@ -499,6 +499,8 @@ mod tests {
                 auto_unlock: true,
                 keyfile: false,
                 fido_cleared: 0,
+                kit: false,
+                kit_error: String::new(),
             };
             submit(&cfg, &build_submission(&r)).await.unwrap();
 

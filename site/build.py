@@ -17,7 +17,7 @@ import kripta_license as KLIC
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OUT = os.path.join(ROOT, 'site', 'out')
-VERSION = '2.2.4'
+VERSION = '2.3.0'
 LANGS = ['it', 'en', 'fr', 'es', 'de', 'ru', 'ar', 'zh', 'ja']
 NAMES = {'it': 'Italiano', 'en': 'English', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'ru': 'Русский', 'ar': 'العربية', 'zh': '中文', 'ja': '日本語'}
 RTL = {'ar'}
@@ -104,6 +104,9 @@ def collect():
             for it in items:
                 zf.write(os.path.join(OUT, it[1]), os.path.basename(it[1]))
         files[name] = ('download/' + name, os.path.getsize(z))
+    kit = make_kit()
+    if kit:
+        files['kit'] = (copy(kit, 'kripta/' + os.path.basename(kit)), os.path.getsize(kit), sha256(kit))
     sums = '\n'.join(f'{p[3]}  {os.path.basename(p[1])}' for p in files['packages'])
     open(os.path.join(OUT, 'download', 'kripta', 'SHA256SUMS.txt'), 'w').write(sums + '\n')
     return files
@@ -258,12 +261,56 @@ SITE_URL = 'https://kripta.bytenooks.com'
 RELEASE_KEY = os.path.expanduser('~/.kripta-release/release.key')
 # Note di rilascio mostrate nell'avviso di aggiornamento (le altre lingue ricevono l'inglese).
 RELEASE_NOTES = {
-    'it': 'Aggiornamenti automatici di Kripta (client e server, app e riga di comando). Su macOS l\'icona nella barra dei menu e il servizio del server ripartono correttamente dopo un aggiornamento.',
-    'en': 'Automatic Kripta updates (client and server, app and command line). On macOS the menu bar icon and the server service now restart correctly after an update.',
-    'fr': 'Mises à jour automatiques de Kripta (client et serveur, application et ligne de commande). Sur macOS, l\'icône de la barre des menus et le service du serveur redémarrent correctement après une mise à jour.',
-    'es': 'Actualizaciones automáticas de Kripta (cliente y servidor, app y línea de comandos). En macOS el icono de la barra de menús y el servicio del servidor se reinician correctamente tras una actualización.',
-    'de': 'Automatische Kripta-Updates (Client und Server, App und Befehlszeile). Unter macOS starten das Menüleistensymbol und der Serverdienst nach einem Update jetzt korrekt neu.',
+    'it': 'Kit di apertura: le chiavette cifrate si aprono con la password anche su computer senza Kripta. Windows non propone più di formattare le chiavette cifrate.',
+    'en': 'Opening kit: encrypted drives can be opened with the password even on computers without Kripta. Windows no longer offers to format encrypted drives.',
+    'fr': 'Kit d\'ouverture : les clés chiffrées s\'ouvrent avec le mot de passe même sur des ordinateurs sans Kripta. Windows ne propose plus de formater les clés chiffrées.',
+    'es': 'Kit de apertura: las memorias cifradas se abren con la contraseña incluso en ordenadores sin Kripta. Windows ya no propone formatear las memorias cifradas.',
+    'de': 'Öffnungs-Kit: Verschlüsselte Sticks lassen sich mit dem Passwort auch auf Computern ohne Kripta öffnen. Windows bietet nicht mehr an, verschlüsselte Sticks zu formatieren.',
 }
+
+
+# Kit di apertura (area in chiaro delle chiavette): Kripta portabile per Windows con gli installer di
+# VeraCrypt (x64), Kripta.app per Mac, LEGGIMI.html. Elencato nell'elenco firmato come «open-kit».
+def make_kit():
+    import kit_readme
+    exe = os.path.join(ROOT, 'dist/windows/kripta-portable.exe')
+    app = os.path.join(ROOT, 'dist/macos/Kripta.app')
+    vc = os.path.join(ROOT, 'app/src-tauri/resources/veracrypt/windows')
+    if not (os.path.exists(exe) and os.path.isdir(app)):
+        print('ATTENZIONE: kripta-portable.exe o Kripta.app mancanti in dist/: kit di apertura NON creato')
+        return None
+    out = os.path.join(ROOT, 'dist/kit', f'Kripta-kit-{VERSION}.zip')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    man = json.load(open(os.path.join(vc, 'manifest.json')))
+    man['files'] = [f for f in man['files'] if f['target'] == 'windows-x64']
+    fixed = (2024, 1, 1, 0, 0, 0)  # data fissa: archivio riproducibile
+    def add(zf, name, data=None, src=None):
+        zi = zipfile.ZipInfo(name, fixed)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.external_attr = (0o755 << 16)
+        zf.writestr(zi, data if data is not None else open(src, 'rb').read())
+    with zipfile.ZipFile(out + '.tmp', 'w') as zf:
+        add(zf, 'LEGGIMI.html', kit_readme.render().encode('utf-8'))
+        add(zf, '.kripta-kit', json.dumps({'format': 'kripta-kit/1', 'version': VERSION}).encode())
+        add(zf, 'Kripta.exe', src=exe)
+        add(zf, 'veracrypt/manifest.json', json.dumps(man, indent=2).encode())
+        for f in [man['sums'], man['sums_sig']] + [f['file'] for f in man['files']]:
+            add(zf, 'veracrypt/' + f, src=os.path.join(vc, f))
+        for dirpath, dirs, names in os.walk(app):
+            dirs.sort()
+            for n in sorted(names):
+                if n == '.DS_Store' or n.startswith('._'):
+                    continue
+                p = os.path.join(dirpath, n)
+                if os.path.islink(p):
+                    raise SystemExit(f'collegamento simbolico nel bundle (non supportato su FAT32): {p}')
+                add(zf, 'Kripta.app/' + os.path.relpath(p, app), src=p)
+    os.replace(out + '.tmp', out)
+    total = sum(i.file_size for i in zipfile.ZipFile(out).infolist())
+    if total > 300 * 1024 * 1024:
+        raise SystemExit(f'kit di apertura troppo grande per la partizione da 320 MiB: {total} byte')
+    print(f'Kit di apertura: {os.path.relpath(out, ROOT)} ({size(os.path.getsize(out))}, {size(total)} estratto)')
+    return out
 
 
 def update_manifest(files):
@@ -276,6 +323,9 @@ def update_manifest(files):
         if kind:
             name = os.path.basename(rel)
             pk[kind] = {'file': name, 'url': f'{SITE_URL}/{rel}', 'size': sz, 'sha256': digest}
+    if files.get('kit'):
+        rel, sz, digest = files['kit']
+        pk['open-kit'] = {'file': os.path.basename(rel), 'url': f'{SITE_URL}/{rel}', 'size': sz, 'sha256': digest}
     import datetime
     m = {'format': 'kripta-update/1', 'version': VERSION, 'date': datetime.date.today().isoformat(), 'notes': RELEASE_NOTES, 'packages': pk}
     d = os.path.join(OUT, 'update')

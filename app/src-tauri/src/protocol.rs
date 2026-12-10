@@ -17,6 +17,10 @@ pub enum Request {
         #[zeroize(skip)]
         #[serde(default)]
         full_wipe: Option<bool>,
+        /// Aggiunge il kit di apertura (partizione in chiaro con Kripta portabile): ripartiziona il disco.
+        #[zeroize(skip)]
+        #[serde(default)]
+        kit: bool,
     },
     Probe { target: String },
     Unlock {
@@ -145,6 +149,12 @@ pub struct KeyEscrowResult {
     /// Chiavette di sicurezza rimosse perché custodivano la vecchia password (recupero).
     #[serde(default)]
     pub fido_cleared: usize,
+    /// Kit di apertura scritto sulla partizione in chiaro.
+    #[serde(default)]
+    pub kit: bool,
+    /// Kit richiesto ma non scritto (la cifratura è comunque riuscita).
+    #[serde(default)]
+    pub kit_error: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

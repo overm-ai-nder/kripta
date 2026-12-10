@@ -26,6 +26,8 @@ pub mod kind {
     pub const LINUX_RPM_X86_64: &str = "linux-rpm-x86_64";
     pub const LINUX_APPIMAGE_AMD64: &str = "linux-appimage-amd64";
     pub const SERVER_DEB_ARM64: &str = "server-deb-arm64";
+    /// Kit di apertura da copiare sulle chiavette (non è un aggiornamento).
+    pub const OPEN_KIT: &str = "open-kit";
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

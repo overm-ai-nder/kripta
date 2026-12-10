@@ -176,6 +176,7 @@
   <p>راجع الملخص، وحدّد <span class="ui">لقد حفظت ملفاتي وأريد مسح هذا المحرك وتشفيره</span> ثم اضغط
   <span class="ui">مسح وتشفير</span>. قد يطلب النظام تفويض المسؤول.</p>
   <div class="note"><b>مسح آمن كامل (اختياري)</b>إذا حددت <span class="ui">مسح آمن كامل</span>، يكتب Kripta بيانات عشوائية فوق محرك الأقراص بالكامل قبل تشفيره: لن يمكن استعادة الملفات القديمة حتى بالأدوات المتخصصة، لكن ذلك قد يستغرق ساعات على المحركات الكبيرة. بدون هذا الخيار يستغرق التشفير بضع ثوانٍ: لم تعد الملفات القديمة ظاهرة، لكن قد يمكن استعادتها بأدوات متخصصة. على أجهزة الشركة قد يكون الخيار محددًا مسبقًا من قِبل مكتب الدعم.</div>
+  <div class="note"><b>حزمة الفتح (موصى بها)</b>على ذاكرة تحتوي على قسم واحد يقترح Kripta إضافة <b>حزمة الفتح</b>: تصبح 320 ميغابايت من الذاكرة منطقة غير مشفرة باسم «KRIPTA» تحتوي على Kripta لنظامي Windows وMac وملف التعليمات <code>LEGGIMI.html</code> (بتسع لغات). وبذلك تُفتح الذاكرة بكلمة المرور حتى على حاسوب لا يحتوي على Kripta (الفصل 10). تُنزَّل الحزمة من موقع Kripta أثناء التشفير: يلزم الاتصال بالإنترنت. على حواسيب الشركة لا تتوفر إلا إذا سمح بها مكتب الدعم.</div>
   <h3>الخطوة 4 — التشفير</h3>
   <figure><img src="img/{L}/wiz4.png" alt=""><figcaption>التقدّم مع السرعة والوقت المتبقي.</figcaption></figure>
   <p>يجهّز Kripta محرك الأقراص، ويكتب فوقه بالكامل بيانات عشوائية إذا اخترت المسح الآمن (أطول مرحلة)، وينشئ وحدة التخزين المشفرة exFAT، ويولّد
@@ -325,8 +326,8 @@
       <tr><td>مع Kripta مثبّت لكن <b>دون إعدادات المؤسسة</b> (في المنزل مثلاً)</td><td>يظهر طلب كلمة المرور رغم ذلك
         ويُفتح المحرك. إذا كان VeraCrypt مفقودًا، يعرض Kripta <span class="ui">تثبيت الآن</span>. دون إعدادات لا يمكنك تشفير محركات جديدة ولا استرداد كلمات المرور.</td></tr>
       <tr><td>مع VeraCrypt فقط</td><td>افتح VeraCrypt، واختر خانة فارغة، ثم <b>Select Device</b>، واختر قسم الذاكرة، ثم <b>Mount</b> وأدخل كلمة المرور.</td></tr>
-      <tr><td>دون Kripta ولا VeraCrypt</td><td>لا يظهر أي طلب: لا تشغّل أنظمة التشغيل البرامج من ذاكرات USB.
-        قد يعرض النظام <b>تهيئة</b> المحرك: <b>ارفض دائمًا</b>. ثبّت Kripta (من موقع المؤسسة) وصِل المحرك مجددًا.</td></tr>
+      <tr><td>بدون Kripta، مع <b>حزمة الفتح</b> على الذاكرة</td><td>افتح وحدة <b>KRIPTA</b> وشغّل Kripta (<code>Kripta.exe</code> على Windows و<code>Kripta</code> على Mac؛ اسمح بصلاحيات المسؤول). إذا كان VeraCrypt غير موجود فاضغط <span class="ui">تثبيت الآن</span>، ثم <span class="ui">فتح القفل</span> وأدخل كلمة المرور. اضغط <span class="ui">قفل</span> قبل نزع الذاكرة.</td></tr>
+      <tr><td>بدون Kripta وبدون حزمة وبدون VeraCrypt</td><td>لا يظهر أي طلب: أنظمة التشغيل لا تشغّل برامج من الذاكرات. منذ الإصدار 2.3 أصبح للقسم المشفر نوع لا تحمّله الأنظمة، لذلك <b>لم يعد الحاسوب يقترح تهيئته</b>؛ وتُصحَّح الوحدات المشفرة بإصدارات سابقة عند فتحها أول مرة باستخدام Kripta 2.3. إذا اقترح حاسوب مع ذلك تهيئة الوحدة، <b>فارفض دائمًا</b>.</td></tr>
     </tbody>
   </table>
   <div class="note"><b>صلاحيات المسؤول</b>يتطلب فتح محرك مشفّر على أي حاسوب صلاحيات المسؤول،
@@ -468,6 +469,8 @@
   <h3>التحديثات التلقائية (2.2.4)</h3>
   <p>بدءًا من الإصدار 2.2.4 يحدّث Kripta نفسه: العميل والخادم، من التطبيق ومن وحدة تحكم الخادم ومن سطر الأوامر (الفصل 9 والملحقان A وB). يجب تحديث الإصدارات السابقة يدويًا مرة أخيرة. وعلى Mac يُعاد الآن تشغيل أيقونة شريط القوائم وخدمة الخادم بشكل صحيح بعد التحديث.</p>
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>تنبيه الإصدار الجديد في النافذة الرئيسية.</figcaption></figure>
+  <h3>حزمة الفتح (2.3)</h3>
+  <p>يمكن أن تحتوي الذاكرات المشفرة على حزمة الفتح لفتحها على حواسيب لا تحتوي على Kripta (الفصلان 4 و10). أصبح للقسم المشفر الآن نوع لا يحمّله Windows وmacOS وLinux تلقائيًا: لم تعد الحواسيب التي لا تحتوي على Kripta تقترح تهيئة الذاكرة.</p>
 </section>
 
 <section class="chapter">
@@ -476,12 +479,12 @@
   <table>
     <thead><tr><th style="width:22%">النظام</th><th style="width:38%">الحزمة</th><th>ملاحظات</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.2.4_x64-setup.exe</code></td><td>تحتوي على ملفات MSI الرسمية لـ VeraCrypt (x64 وARM64). يبدأ التطبيق بصلاحيات المسؤول.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.2.4_universal.dmg</code></td><td>تحتوي على VeraCrypt (إصدارا FUSE-T وmacFUSE) وFUSE-T الذي لا يحتاج إلى امتدادات للنواة.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.2.4_amd64.deb</code></td><td>تحتوي على VeraCrypt لـ Ubuntu 22.04/24.04 وDebian 12/13؛ للإصدارات الأخرى ينزّل Kripta الحزمة الموثّقة.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.2.4-1.x86_64.rpm</code></td><td>تحتوي على VeraCrypt لـ Fedora 44؛ ثبّت أيضًا <code>exfatprogs</code>.</td></tr>
-      <tr><td>توزيعات أخرى</td><td><code>Kripta_2.2.4_amd64.AppImage</code></td><td>ملف تنفيذي محمول.</td></tr>
-      <tr><td>Raspberry Pi (الخادم فقط)</td><td><code>kripta-server_2.2.4_arm64.deb</code></td><td>Kripta Server فقط، بلا واجهة رسومية: Raspberry Pi 4/5 مع Raspberry Pi OS بنظام 64 بت (bookworm أو أحدث) وأنظمة Linux arm64 الأخرى المبنية على Debian/Ubuntu. انظر الملحق B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.0_x64-setup.exe</code></td><td>تحتوي على ملفات MSI الرسمية لـ VeraCrypt (x64 وARM64). يبدأ التطبيق بصلاحيات المسؤول.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.0_universal.dmg</code></td><td>تحتوي على VeraCrypt (إصدارا FUSE-T وmacFUSE) وFUSE-T الذي لا يحتاج إلى امتدادات للنواة.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.0_amd64.deb</code></td><td>تحتوي على VeraCrypt لـ Ubuntu 22.04/24.04 وDebian 12/13؛ للإصدارات الأخرى ينزّل Kripta الحزمة الموثّقة.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.0-1.x86_64.rpm</code></td><td>تحتوي على VeraCrypt لـ Fedora 44؛ ثبّت أيضًا <code>exfatprogs</code>.</td></tr>
+      <tr><td>توزيعات أخرى</td><td><code>Kripta_2.3.0_amd64.AppImage</code></td><td>ملف تنفيذي محمول.</td></tr>
+      <tr><td>Raspberry Pi (الخادم فقط)</td><td><code>kripta-server_2.3.0_arm64.deb</code></td><td>Kripta Server فقط، بلا واجهة رسومية: Raspberry Pi 4/5 مع Raspberry Pi OS بنظام 64 بت (bookworm أو أحدث) وأنظمة Linux arm64 الأخرى المبنية على Debian/Ubuntu. انظر الملحق B.</td></tr>
     </tbody>
   </table>
   <h3>الإعدادات الموقّعة</h3>
@@ -518,6 +521,8 @@
     <li>سطر الأوامر (كمسؤول): <code>kripta update</code> للتحقق و<code>kripta update --install [--yes]</code> للتثبيت. يعمل حتى إن عطّلت السياسات التحديثات. تُحفظ التنزيلات في <code>updates/</code> بجانب إعدادات النظام.</li>
     <li>يستخدم التحقق HTTPS نحو kripta.bytenooks.com فقط ولا يرسل أي معرّف للمحطة.</li>
   </ul>
+  <h3>الفتح خارج الشركة (حزمة الفتح)</h3>
+  <p>وحدة التحكم › <b>السياسات</b> › <span class="ui">السماح بالفتح خارج الشركة</span> (الافتراضي: لا). عند التفعيل يمكن للمستخدمين إضافة حزمة الفتح أثناء التشفير وفتح ذاكرات الشركة بكلمة المرور على حواسيب لا تحتوي على Kripta. عند التعطيل تبقى ذاكرات الشركة غير قابلة للقراءة خارج الشركة لمن يستخدم Kripta فقط؛ لكن من يعرف كلمة المرور يمكنه دائمًا فتحها باستخدام VeraCrypt: لمنع ذلك استخدم الفتح التلقائي (كلمة مرور عشوائية لا يعرفها المستخدم). تُنزَّل الحزمة من <code>kripta.bytenooks.com</code> مثل التحديثات (قائمة موقّعة).</p>
   <h3 id="licenza">رخصة البرنامج</h3>
   <p>تطبيق Kripta الذي يُنزَّل من الموقع kripta.bytenooks.com مجاني، ويحق لأي شخص استخدامه لأي غرض، بما في ذلك الاستخدام المهني أو التجاري. لا يجوز إعادة توزيعه إلا مجانًا ودون تعديل ومع ذكر الموقع kripta.bytenooks.com مصدرًا له، ولا يجوز بيعه. <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">الشيفرة المصدرية</a> منشورة لأغراض التحقق بموجب ترخيص <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a>: يمكن قراءتها وبناؤها واستخدامها لأغراض غير تجارية، لكن لا يجوز تعديلها أو إعادة توزيعها. يُقدَّم البرنامج «كما هو» دون أي ضمانات صريحة أو ضمنية، بما في ذلك ضمانات القابلية للتسويق والملاءمة لغرض معيّن وعدم الانتهاك. ولا يتحمّل المؤلفون في أي حال المسؤولية عن الأضرار الناجمة عن استخدام البرنامج. تتضمن الحزم، دون تعديل، أدوات التثبيت الرسمية لـ VeraCrypt (من IDRIX، بترخيص Apache 2.0 وTrueCrypt License 3.0) ولـ FUSE-T، ويخضع كل منها لترخيصه الخاص.</p>
 </section>
@@ -606,8 +611,8 @@
   </ol>
   <p>التثبيت على محطات العمل (يُستورد الملف ثم يُحذف):</p>
   <ul>
-    <li><b>Windows:</b> الملف في مجلد المثبّت نفسه، أو بصمت: <code>Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> الملف في مجلد <code>Kripta-2.2.4.pkg</code> نفسه (أيضًا عبر MDM). السجل: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> الملف في مجلد المثبّت نفسه، أو بصمت: <code>Kripta_2.3.0_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> الملف في مجلد <code>Kripta-2.3.0.pkg</code> نفسه (أيضًا عبر MDM). السجل: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> أو <code>--yes</code> في السكربتات).</li>
     <li><b>بدون ملف عند التثبيت:</b> عند التشغيل الأول يختار المستخدم <span class="ui">الشركة</span> ويحدد الملف.</li>
   </ul>
@@ -635,8 +640,8 @@
   <p>للانتقال من قاعدة البيانات المدمجة إلى PostgreSQL أو SQL Server: أوقف الخدمة، ونفّذ <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (ينسخ البيانات ويقارن الأعداد ويحدّث الإعدادات؛ ويبقى المخزن القديم كما هو)، ثم أعد التشغيل. خدمة النظام: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>لمكتب صغير أو للمنزل يكفي <b>Raspberry Pi 4 أو 5</b> (ذاكرة 2 غيغابايت أو أكثر) مع <b>Raspberry Pi OS بنظام 64 بت</b> (bookworm أو أحدث)، ويُفضَّل استخدام قرص SSD عبر USB بدل بطاقة microSD وعنوان IP ثابت (حجز DHCP على الموجّه). تحتوي الحزمة <code>kripta-server_2.2.4_arm64.deb</code> على الخادم فقط بلا واجهة رسومية، وتعمل أيضًا على أنظمة Linux arm64 الأخرى المبنية على Debian أو Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.2.4_arm64.deb</pre>
+  <p>لمكتب صغير أو للمنزل يكفي <b>Raspberry Pi 4 أو 5</b> (ذاكرة 2 غيغابايت أو أكثر) مع <b>Raspberry Pi OS بنظام 64 بت</b> (bookworm أو أحدث)، ويُفضَّل استخدام قرص SSD عبر USB بدل بطاقة microSD وعنوان IP ثابت (حجز DHCP على الموجّه). تحتوي الحزمة <code>kripta-server_2.3.0_arm64.deb</code> على الخادم فقط بلا واجهة رسومية، وتعمل أيضًا على أنظمة Linux arm64 الأخرى المبنية على Debian أو Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.3.0_arm64.deb</pre>
   <p>عند الانتهاء يبدأ الخادم في <b>وضع الإعداد</b>. افتح من حاسوب آخر <code>https://&lt;عنوان-raspberry&gt;/</code> (ينبّه المتصفح إلى أن الشهادة مؤقتة: تابع) وأدخل <b>رمز الإعداد</b> الذي يعرضه التثبيت؛ ويمكن قراءته مجددًا بالأمر <code>sudo cat /etc/kripta/server/setup-code</code>. ثم اختر:</p>
   <ul>
     <li><span class="ui">خادم جديد</span>: الحقول نفسها في الإعداد الرسومي (الاسم أو العنوان، والمنفذ، والمؤسسة، والمسؤول).</li>

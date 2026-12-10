@@ -14,13 +14,14 @@
   <div class="pills">
     <span class="pill" id="pill-vc" data-i18n-title="pill.vc_title" title="Motore di cifratura">VeraCrypt</span>
     <span class="pill" id="pill-srv" data-i18n-title="pill.srv_title" title="Archivio chiavi di ripristino">Help Desk</span>
-    <button class="gear" id="btn-settings" type="button" data-i18n-title="set.title" data-i18n-aria="set.title" title="Impostazioni" aria-label="Impostazioni">
+    <button class="gear no-kit" id="btn-settings" type="button" data-i18n-title="set.title" data-i18n-aria="set.title" title="Impostazioni" aria-label="Impostazioni">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h4c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
     </button>
   </div>
 </header>
 
 <main id="view-home" class="view">
+  <div class="alert info kit-only" id="kit-banner"><div class="grow" data-i18n="kit.banner">Kripta è stato avviato dalla chiavetta. Premi «Sblocca» e inserisci la password per aprire l'area cifrata; prima di togliere la chiavetta premi «Blocca».</div></div>
   <div id="scan-alerts"></div>
   <div id="alerts"></div>
 
@@ -28,7 +29,7 @@
     <div class="hero-text">
       <h1 data-i18n="home.title">Proteggi i tuoi dati</h1>
       <p data-i18n="home.subtitle">Cifra una chiavetta USB o una partizione in pochi passaggi. Servirà la tua password per aprirla, su Windows, macOS e Linux.</p>
-      <div class="hero-actions">
+      <div class="hero-actions no-kit">
         <button class="btn primary big" id="btn-start" data-i18n="home.encrypt">Cifra un'unità</button>
         <button class="btn outline-light big" id="btn-part" data-i18n="home.partition">Suddividi in partizioni</button>
       </div>
@@ -45,7 +46,7 @@
     <p id="kripta-empty" class="muted" data-i18n="home.list_empty">Nessuna unità cifrata collegata. Inserisci una chiavetta cifrata con Kripta per sbloccarla.</p>
   </section>
 
-  <section class="features">
+  <section class="features no-kit">
     <div class="f-teal"><b data-i18n="home.f1_title">Cifratura AES-256</b><span data-i18n="home.f1_text">Standard VeraCrypt</span></div>
     <div class="f-orange"><b data-i18n="home.f2_title">File sempre riservati</b><span data-i18n="home.f2_text">Illeggibili senza password</span></div>
     <div class="f-blue"><b data-i18n="home.f3_title">Ovunque</b><span data-i18n="home.f3_text">Windows, macOS e Linux</span></div>
@@ -113,6 +114,10 @@
     <div class="wipe-opt">
       <label class="check"><input type="checkbox" id="wipe-chk"> <span data-i18n="wiz.wipe_check">Cancellazione sicura completa (facoltativa)</span></label>
       <p class="muted" data-i18n="wiz.wipe_hint">Sovrascrive tutta l'unità con dati casuali, così i vecchi file non si possono recuperare nemmeno con strumenti specialistici. Può richiedere molto tempo (anche ore per le unità grandi) e si può interrompere mentre è in corso. Senza, la cifratura richiede pochi secondi, ma i vecchi file potrebbero essere ancora recuperabili con strumenti specialistici.</p>
+    </div>
+    <div class="wipe-opt hidden" id="kit-opt">
+      <label class="check"><input type="checkbox" id="kit-chk" checked> <span data-i18n="wiz.kit_check">Aggiungi il kit di apertura per i computer senza Kripta (consigliato)</span></label>
+      <p class="muted" data-i18n="wiz.kit_hint">Kripta riserva 320 MB della chiavetta a un'area in chiaro con Kripta per Windows e Mac. Su un computer senza Kripta apri quell'area, avvia Kripta e inserisci la password: l'area cifrata si apre (servono i diritti di amministratore). Il kit si scarica dal sito di Kripta: serve la connessione a Internet.</p>
     </div>
     <div class="danger">
       <strong data-i18n="wiz.danger_title">Attenzione: tutti i dati presenti sull'unità verranno cancellati definitivamente.</strong>

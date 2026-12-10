@@ -81,6 +81,10 @@ pub struct Status {
     /// Proposta iniziale della cancellazione sicura completa nella procedura di cifratura
     /// (configurazione aziendale; uso personale: no, è facoltativa e lunga).
     full_wipe_default: bool,
+    /// Avviato dal kit di apertura di una chiavetta (computer senza Kripta).
+    kit_mode: bool,
+    /// Alla cifratura si può aggiungere il kit di apertura.
+    kit_allowed: bool,
 }
 
 /// Servizio privilegiato in ascolto (le chiamate al server passano da lì).
@@ -135,6 +139,8 @@ pub async fn status(state: State<'_, AppState>) -> CmdResult<Status> {
         secret_store: sync.secret_store,
         last_sync_unix: sync.last_sync_unix,
         full_wipe_default: !personal && cfg.as_ref().is_ok_and(|c| c.full_wipe),
+        kit_mode: crate::kit::kit_mode(),
+        kit_allowed: crate::kit::allowed(),
     })
 }
 
@@ -171,7 +177,8 @@ async fn privileged(app: &AppHandle, req: Request) -> CmdResult<Value> {
 
 /// Esito per l'interfaccia. Il deposito presso il server lo esegue il processo privilegiato.
 fn escrow(r: &KeyEscrowResult) -> Value {
-    let base = json!({ "volume_id": r.volume_id, "profile": r.profile, "auto_unlock": r.auto_unlock, "keyfile": r.keyfile });
+    let base = json!({ "volume_id": r.volume_id, "profile": r.profile, "auto_unlock": r.auto_unlock, "keyfile": r.keyfile,
+        "kit": r.kit, "kit_error": r.kit_error });
     let mut v = match &r.personal_key {
         // Modalità personale: nessun server, la chiave va mostrata all'utente.
         Some(k) => json!({ "personal": true, "recovery_key": k }),
@@ -190,11 +197,12 @@ pub async fn encrypt(
     target: String,
     password: String,
     full_wipe: Option<bool>,
+    kit: Option<bool>,
 ) -> CmdResult<Value> {
     let _g = acquire(&state)?;
     // Aziendale: registrazione e raggiungibilità del server sono verificate dal processo
     // privilegiato PRIMA di modificare il disco.
-    let v = privileged(&app, Request::Encrypt { target, password, full_wipe }).await?;
+    let v = privileged(&app, Request::Encrypt { target, password, full_wipe, kit: kit.unwrap_or(false) }).await?;
     let r: KeyEscrowResult = serde_json::from_value(v).map_err(e)?;
     Ok(escrow(&r))
 }

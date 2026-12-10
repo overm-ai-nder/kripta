@@ -353,3 +353,8 @@ body.server-role #set-cfg-card,body.server-role #set-setup-card{display:none}
 .wipe-stop .alert { flex-direction: column; align-items: stretch; gap: 10px; }
 .wipe-stop .alert p { margin: 0; }
 .wipe-stop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Kripta avviato dal kit di apertura di una chiavetta: solo apertura e chiusura delle unità. */
+.kit-only{display:none!important}
+body.kit .kit-only{display:flex!important}
+body.kit .no-kit{display:none!important}

@@ -2,6 +2,7 @@
 
 #[macro_use]
 mod i18n;
+mod kit;
 mod appupdate;
 mod autostart;
 mod cli;
@@ -13,6 +14,7 @@ mod engine;
 mod escrow_client;
 mod fido;
 mod helper;
+mod hidepart;
 mod languages;
 mod partition;
 mod protect;
@@ -199,8 +201,11 @@ fn run_gui(start_hidden: bool) {
             });
 
             // macOS: app da barra dei menu, senza icona nel Dock (come Wi-Fi, Bluetooth, ...).
+            // Avviato dal kit di apertura di una chiavetta: app normale (icona nel Dock).
             #[cfg(target_os = "macos")]
-            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+            if !kit::kit_mode() {
+                app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+            }
 
             // Menu dell'icona (barra dei menu su macOS, area di notifica su Windows e Linux).
             let open = MenuItem::with_id(app, "open", "Apri Kripta", true, None::<&str>)?;
@@ -254,12 +259,15 @@ fn run_gui(start_hidden: bool) {
             }
             // Avvio automatico all'accesso: registrato (o aggiornato col percorso attuale
             // dell'app) a ogni avvio, salvo che l'utente l'abbia disattivato.
+            // Mai dal kit di apertura: registrerebbe la copia sulla chiavetta di un computer altrui.
             let autostart_on = commands::load_settings(&app.state::<AppState>().settings_path).autostart;
-            std::thread::spawn(move || {
-                if let Err(err) = autostart::apply(autostart_on) {
-                    eprintln!("avvio automatico: {err:#}");
-                }
-            });
+            if !kit::kit_mode() {
+                std::thread::spawn(move || {
+                    if let Err(err) = autostart::apply(autostart_on) {
+                        eprintln!("avvio automatico: {err:#}");
+                    }
+                });
+            }
             watcher(app.handle().clone());
             pending_retry(app.handle().clone());
             update_check(app.handle().clone());
@@ -269,6 +277,18 @@ fn run_gui(start_hidden: bool) {
             // Chiudere la finestra la nasconde: Kripta resta attivo nell'area di notifica
             // per rilevare l'inserimento delle unità cifrate.
             if let WindowEvent::CloseRequested { api, .. } = event {
+                if kit::kit_mode() {
+                    // Kit di apertura: chiudere la finestra chiude Kripta, ma solo dopo aver chiuso le
+                    // aree cifrate (altrimenti la chiavetta verrebbe tolta con il volume aperto).
+                    let open = !window.app_handle().state::<AppState>().unlocked.lock().unwrap().is_empty();
+                    if open {
+                        api.prevent_close();
+                        let _ = window.emit("kit-close-blocked", ());
+                    } else {
+                        window.app_handle().exit(0);
+                    }
+                    return;
+                }
                 let _ = window.hide();
                 api.prevent_close();
             }

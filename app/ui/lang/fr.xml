@@ -767,4 +767,20 @@
   <string id="err.upd_running">Une installation est déjà en cours.</string>
   <string id="err.upd_unsupported">Cette copie de Kripta ne se met pas à jour toute seule : téléchargez le paquet sur kripta.bytenooks.com.</string>
   <string id="err.upd_managed">Les mises à jour de ce poste sont gérées par le service informatique.</string>
+  <string id="wiz.kit_check">Ajouter le kit d'ouverture pour les ordinateurs sans Kripta (recommandé)</string>
+  <string id="wiz.kit_hint">Kripta réserve 320 Mo de la clé à une zone non chiffrée contenant Kripta pour Windows et Mac. Sur un ordinateur sans Kripta, ouvrez cette zone, lancez Kripta et saisissez le mot de passe : la zone chiffrée s'ouvre (les droits d'administrateur sont nécessaires). Le kit est téléchargé depuis le site de Kripta : une connexion Internet est nécessaire.</string>
+  <string id="wiz.kit_done">Kit d'ouverture écrit dans la zone « KRIPTA » de la clé : sur un ordinateur sans Kripta, ouvrez-la et lancez Kripta (Kripta.exe sous Windows, Kripta sur Mac).</string>
+  <string id="wiz.kit_failed">La clé est chiffrée, mais le kit d'ouverture n'a pas été écrit ({1}).</string>
+  <string id="kit.banner">Kripta a été lancé depuis la clé. Appuyez sur « Déverrouiller » et saisissez le mot de passe pour ouvrir la zone chiffrée ; appuyez sur « Verrouiller » avant de retirer la clé.</string>
+  <string id="kit.close_blocked">Verrouillez les unités ouvertes avant de fermer Kripta : retirer la clé avec la zone chiffrée ouverte peut endommager les fichiers.</string>
+  <string id="prog.kit_download">Téléchargement du kit d'ouverture : {1} %</string>
+  <string id="prog.kit_write">Écriture du kit d'ouverture…</string>
+  <string id="err.kit_policy">Le kit d'ouverture n'est pas autorisé par les règles de votre organisation.</string>
+  <string id="err.kit_disk">Le kit d'ouverture ne peut être ajouté qu'à une unité amovible d'au moins 1 Go avec une seule partition.</string>
+  <string id="err.kit_download">Impossible de télécharger le kit d'ouverture ({1}). L'unité n'a pas été modifiée : réessayez ou décochez le kit.</string>
+  <string id="err.kit_unavailable">Le kit d'ouverture n'est pas disponible sur le site de Kripta. L'unité n'a pas été modifiée.</string>
+  <string id="err.kit_archive">Archive du kit d'ouverture non valide.</string>
+  <string id="err.kit_write">Impossible d'écrire {1} sur la clé.</string>
+  <string id="err.kit_mount">Impossible d'ouvrir la zone du kit d'ouverture sur la clé.</string>
+  <string id="err.kit_partition">Impossible de créer les partitions du kit d'ouverture.</string>
 </kripta-language>

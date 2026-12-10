@@ -22,7 +22,7 @@ CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacO
 LANGS = ['it', 'en', 'fr', 'es', 'de', 'ru', 'ar', 'zh', 'ja']
 SHOTS = {  # nome: altezza della finestra
     'home': 760, 'offline': 760, 'noconfig': 760, 'update': 760, 'setup': 760,
-    'wiz1': 760, 'wiz2': 760, 'wiz3': 820, 'wiz4': 760, 'wizstop': 760, 'done': 760,
+    'wiz1': 760, 'wiz2': 760, 'wiz3': 940, 'wiz4': 760, 'wizstop': 760, 'done': 760,
     'part1': 760, 'part2': 760, 'part3': 760, 'pdone': 760,
     'unlock': 760, 'recover': 860, 'change': 760,
     'settings': 1560, 'appupdate': 760, 'settings-update': 900, 'settings-lang': 760, 'cfgimport': 760,

@@ -767,4 +767,20 @@
   <string id="err.upd_running">An installation is already in progress.</string>
   <string id="err.upd_unsupported">This copy of Kripta cannot update itself: download the package from kripta.bytenooks.com.</string>
   <string id="err.upd_managed">Updates on this computer are managed by IT.</string>
+  <string id="wiz.kit_check">Add the opening kit for computers without Kripta (recommended)</string>
+  <string id="wiz.kit_hint">Kripta sets aside 320 MB of the drive for an unencrypted area with Kripta for Windows and Mac. On a computer without Kripta, open that area, start Kripta and enter the password: the encrypted area opens (administrator rights are required). The kit is downloaded from the Kripta website: an Internet connection is needed.</string>
+  <string id="wiz.kit_done">Opening kit written to the drive's “KRIPTA” area: on a computer without Kripta, open it and start Kripta (Kripta.exe on Windows, Kripta on Mac).</string>
+  <string id="wiz.kit_failed">The drive is encrypted, but the opening kit was not written ({1}).</string>
+  <string id="kit.banner">Kripta was started from the drive. Press “Unlock” and enter the password to open the encrypted area; press “Lock” before removing the drive.</string>
+  <string id="kit.close_blocked">Lock the open drives before closing Kripta: removing the drive while the encrypted area is open can damage your files.</string>
+  <string id="prog.kit_download">Downloading the opening kit: {1}%</string>
+  <string id="prog.kit_write">Writing the opening kit…</string>
+  <string id="err.kit_policy">The opening kit is not allowed by your organization's policy.</string>
+  <string id="err.kit_disk">The opening kit can only be added to a removable drive of at least 1 GB with a single partition.</string>
+  <string id="err.kit_download">The opening kit could not be downloaded ({1}). The drive has not been changed: try again or untick the kit.</string>
+  <string id="err.kit_unavailable">The opening kit is not available on the Kripta website. The drive has not been changed.</string>
+  <string id="err.kit_archive">Invalid opening kit archive.</string>
+  <string id="err.kit_write">Cannot write {1} to the drive.</string>
+  <string id="err.kit_mount">Cannot open the opening kit area on the drive.</string>
+  <string id="err.kit_partition">Cannot create the opening kit partitions.</string>
 </kripta-language>

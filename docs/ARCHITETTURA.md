@@ -132,12 +132,7 @@ Un volume VeraCrypt ha un'area header di 128 KiB: il header vero occupa i byte 0
 Conclusioni:
 * **Un popup automatico su un computer "vergine" non è realizzabile**, per scelta di sicurezza dei sistemi operativi. Inoltre l'apertura di un
   volume richiede comunque diritti di amministratore (driver VeraCrypt / FUSE / device-mapper).
-* La soluzione praticabile è un **kit di apertura** sulla chiavetta: una piccola partizione in chiaro (FAT32, ~300 MB, creata dal modello
-  "Area cifrata + area libera") con Kripta portabile per i tre sistemi, gli installer di VeraCrypt e un `LEGGIMI.html` multilingue.
-  L'utente apre la partizione, avvia Kripta, che chiede di installare VeraCrypt se manca e poi mostra la richiesta di password.
-  Rimane l'avviso di Windows "formattare l'unità?" sulla partizione cifrata: il LEGGIMI spiega di rifiutarlo.
-* Stato attuale: Kripta installato senza configurazione già sblocca e installa VeraCrypt; la creazione automatica del kit di apertura
-  durante la suddivisione è lo sviluppo consigliato successivo.
+* **Realizzato nella 2.3:** il *kit di apertura* (cap. 15) e il tipo di partizione che impedisce la proposta di formattazione.
 
 ## 8. Limiti noti e sviluppi consigliati
 * **Interoperabilità:** su macOS VeraCrypt richiede macFUSE/FUSE-T (Kripta installa FUSE-T, che non richiede estensioni del kernel).
@@ -490,3 +485,28 @@ Kripta scrive solo valori propri (es. `KriptaHID`) e li rimuove disattivando il 
 * **Limiti:** le installazioni su Windows (servizi fermati e riavviati dall'hook NSIS, attività pianificata riavviata) e su Linux
   rpm non sono state provate su sistemi reali; se la chiave dei rilasci va persa le copie installate non accettano più
   aggiornamenti automatici (serve una copia di sicurezza della chiave).
+
+## 15. Versione 2.3 — kit di apertura e partizione non montabile
+
+* **Tipo di partizione** (`kripta-core/src/ptable.rs`, `app/src-tauri/src/hidepart.rs`): la partizione cifrata è marcata GPT
+  `8C80F805-93E0-43E7-B8DF-E2E3B8C1BB5F` (GUID di Kripta) o MBR `0xDA`, che nessun sistema monta: Windows non propone più di
+  formattarla. Si cambia solo il tipo della voce (tabella GPT principale e di riserva con i CRC32; MBR primaria), senza toccare
+  posizione e dati: dopo la cifratura e, per le unità precedenti, alla prima apertura con Kripta 2.3 (prima del montaggio; mai in sola
+  lettura). macOS e Linux: scrittura diretta sul disco (offset da `diskutil info` / `/sys/class/block/*/start`); Windows:
+  `Set-Partition -GptType` / `-MbrType` (ripiego `diskpart set id=DA override`). L'elenco dei dischi su Windows ora include le
+  partizioni «Unknown» con il tipo di Kripta. VeraCrypt apre la partizione come prima (il tipo non conta).
+* **Kit di apertura** (`app/src-tauri/src/kit.rs`): opzione al passo 3 della cifratura per le unità rimovibili ≥ 900 MB con una sola
+  partizione. Il processo privilegiato scarica prima l'archivio `open-kit` dall'elenco firmato degli aggiornamenti (firma, dimensione,
+  SHA-256; copia in cache riusata se identica), poi ripartiziona il disco in GPT: `KRIPTA` FAT32 320 MiB + area cifrata; dopo la
+  cifratura estrae l'archivio nella partizione in chiaro (solo percorsi relativi, niente collegamenti). Un errore del kit dopo la
+  cifratura non blocca il risultato (`kit_error`): la chiave di ripristino viene comunque mostrata/depositata.
+* **Contenuto del kit** (`site/build.py` › `make_kit`, ~140 MB compressi, ~205 MB estratti): `Kripta.exe` (portabile) e
+  `veracrypt/` (installer x64 con lista firmata), `Kripta.app`, `LEGGIMI.html` in 9 lingue, `.kripta-kit` (marcatore).
+* **Modalità kit:** se l'eseguibile si trova accanto a `.kripta-kit` Kripta non chiede il ruolo, non registra l'avvio automatico,
+  mostra solo Sblocca/Blocca e gli avvisi su VeraCrypt; le operazioni privilegiate passano dall'helper elevato su richiesta
+  (UAC / richiesta della password del Mac). Chiudere la finestra chiude Kripta solo con le unità bloccate.
+* **Aziendale:** criterio firmato `open_kit` (console › Criteri › «Consenti l'apertura fuori dall'azienda», predefinito no; omesso
+  dal JSON se falso per la compatibilità della firma). Mai con lo sblocco automatico (password sconosciuta all'utente).
+  Limite: senza sblocco automatico chi conosce la password può sempre aprire l'unità con VeraCrypt.
+* **Limiti:** Windows (Set-Partition, elenco con il tipo nuovo, kit da Windows) e Linux non provati su sistemi reali; su un Mac
+  altrui il kit richiede di installare VeraCrypt e FUSE-T (diritti di amministratore).

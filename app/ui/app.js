@@ -54,6 +54,7 @@ function renderStatus() {
   const isServer = status?.role?.role === 'server';
   document.body.classList.toggle('personal', !!personal);
   document.body.classList.toggle('server-role', !!isServer);
+  document.body.classList.toggle('kit', !!status?.kit_mode);
   vc.className = 'pill ' + (status?.veracrypt.found ? 'ok' : 'bad');
   vc.title = status?.veracrypt.found ? `VeraCrypt ${status.veracrypt.version || status.veracrypt.path}` : t('pill.vc_missing');
   srv.className = 'pill ' + (status?.server_ok ? 'ok' : 'bad');
@@ -72,9 +73,10 @@ function renderStatus() {
   if (!status) return;
   // Nuova versione di Kripta (anche nel ruolo Server).
   if (status.role && window.kriptaUpdate) window.kriptaUpdate.alerts(alert, button);
-  if (!status.role || isServer) return;
+  // Dal kit di apertura (computer senza Kripta) servono solo gli avvisi su VeraCrypt.
+  if (isServer || (!status.role && !status.kit_mode)) return;
   if (status.device === 'revoked') alert('err', t('alert.device_revoked'));
-  if (!status.config_ok) {
+  if (!status.config_ok && !status.kit_mode) {
     alert('err', t('alert.no_config', errText(status.config_error)),
       button(t('alert.import_config'), 'primary', () => window.kriptaSettings.importConfig()));
   }
@@ -91,7 +93,7 @@ function renderStatus() {
     alert('info', t('alert.vc_update', setup.veracrypt.version || '?', target),
       button(t('alert.update_now'), 'primary', () => window.kriptaSettings.install()));
   }
-  if (status.config_ok && !status.server_ok && !personal) alert('warn', t('alert.server_down'));
+  if (status.config_ok && !status.server_ok && !personal && status.role) alert('warn', t('alert.server_down'));
   if (status.pending > 0) {
     const b = button(t('alert.retry_now'), 'ghost', async () => { b.disabled = true; try { await invoke('retry_pending'); } catch (_) {} refreshStatus(); });
     alert('warn', t('alert.pending', status.pending), b);
@@ -136,7 +138,7 @@ function renderKriptaList() {
       const u = el('button', 'btn primary small', t('unlock.go')); u.onclick = () => tryUnlock(tg);
       const c = el('button', 'btn ghost small', t('chg.title')); c.onclick = () => openChange(tg);
       const k = el('button', 'btn ghost small', t('fido.manage')); k.onclick = () => openFido(tg);
-      btns.append(k, c, u);
+      if (status && status.kit_mode) btns.append(u); else btns.append(k, c, u);
     }
     row.append(icon, info, tag, btns);
     list.append(row);
@@ -163,7 +165,7 @@ function goStep(n) {
 /* Avvia la cifratura con una partizione già scelta (dopo la suddivisione di un disco). */
 async function startWizardWith(path) {
   selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false;
-  $('wipe-chk').checked = !!(status && status.full_wipe_default);
+  $('wipe-chk').checked = !!(status && status.full_wipe_default); $('kit-chk').checked = true;
   updatePw(); showView('wizard'); goStep(1); loadEncPolicy();
   await loadDeviceStep();
   const row = [...document.querySelectorAll('.target')].find((r) => r.dataset.path === path);
@@ -174,7 +176,7 @@ async function startWizardWith(path) {
 
 function startWizard() {
   selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false;
-  $('wipe-chk').checked = !!(status && status.full_wipe_default);
+  $('wipe-chk').checked = !!(status && status.full_wipe_default); $('kit-chk').checked = true;
   updatePw(); showView('wizard'); goStep(1); loadDeviceStep(); loadEncPolicy();
 }
 
@@ -270,6 +272,15 @@ function fillSummary() {
   add(t('sum.encryption'), t('sum.enc_' + prof));
   if (autoPw()) add(t('sum.unlock'), t('sum.unlock_auto'));
   add(t('sum.recovery'), t('sum.recovery_value'));
+  $('kit-opt').classList.toggle('hidden', !kitEligible());
+}
+
+/* Kit di apertura: consentito (uso personale o criterio aziendale) e chiavetta con la sola
+   partizione scelta, abbastanza capiente (Kripta ripartiziona tutta la chiavetta). */
+function kitEligible() {
+  if (!status || !status.kit_allowed || !selected || autoPw()) return false;
+  const d = disks.find((x) => x.targets.some((tg) => tg.path === selected.path));
+  return !!d && d.removable && d.size >= 900e6 && d.targets.length === 1;
 }
 
 /* Cancellazione sicura completa: facoltativa (proposta dalla configurazione aziendale), interrompibile. */
@@ -315,7 +326,8 @@ async function runEncryption() {
   setPhase('prepare'); setProgress(0, t('wiz.waiting_auth'));
   const password = autoPw() ? '' : $('pw1').value;
   try {
-    const res = await invoke('encrypt', { target: selected.path, password, fullWipe });
+    const kit = !$('kit-opt').classList.contains('hidden') && $('kit-chk').checked;
+    const res = await invoke('encrypt', { target: selected.path, password, fullWipe, kit });
     setPhase('escrow'); setProgress(100, '');
     document.querySelectorAll('#phases li').forEach((li) => li.classList.add('done'));
     showEncryptDone(res);
@@ -341,6 +353,8 @@ function showEncryptDone(res) {
   } else if (res.escrowed) esc.append(el('div', 'alert okbox', t('wiz.escrow_ok')));
   else esc.append(el('div', 'alert warn', t('wiz.escrow_pending', errText(res.escrow_error))));
   if (res.auto_unlock) esc.append(el('div', 'alert info', t('wiz.auto_done')));
+  if (res.kit) esc.append(el('div', 'alert info', t('wiz.kit_done')));
+  if (res.kit_error) esc.append(el('div', 'alert warn', t('wiz.kit_failed', errText(res.kit_error))));
   if (res.keyfile && res.personal) esc.append(keyfileBox(res.volume_id));
 }
 
@@ -652,12 +666,15 @@ async function lockAll() {
   await refreshDevices();
   if (failed.length) alert(t('home.lock_failed') + '\n' + failed.join('\n'));
 }
+listen('kit-close-blocked', () => { showView('home'); refreshDevices(); alert(t('kit.close_blocked')); });
 listen('tray-action', (ev) => {
   // Non interrompere una cifratura o una suddivisione in corso.
   const busyEnc = !$('view-wizard').classList.contains('hidden') && step === 4;
   const busyPart = !$('view-part').classList.contains('hidden') && window.kriptaPartition && document.querySelector('.pstep[data-pstep="4"]:not(.hidden)');
   if (busyEnc || busyPart) return;
   if (document.querySelector('dialog[open]')) document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+  // Dal kit di apertura solo apertura e chiusura delle unità.
+  if (status && status.kit_mode && ev.payload !== 'lock_all') { showView('home'); return; }
   if (ev.payload === 'encrypt') { if (!$('btn-start').disabled) startWizard(); else showView('home'); }
   if (ev.payload === 'partition') window.kriptaPartition.start();
   if (ev.payload === 'lock_all') lockAll();

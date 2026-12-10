@@ -11,7 +11,7 @@ Su un computer sempre acceso (Windows, macOS o Linux: i client di qualsiasi sist
   ```
   Si usa lo stesso pacchetto delle postazioni (`.deb`, `.rpm`, `.pkg`, `.exe`).
 * **Raspberry Pi (piccoli uffici, casa):** Raspberry Pi 4/5 con Raspberry Pi OS 64 bit (bookworm o successivo), meglio con SSD USB e
-  IP fisso. `sudo apt install ./kripta-server_2.2.4_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
+  IP fisso. `sudo apt install ./kripta-server_2.3.0_arm64.deb`, poi da un altro computer `https://<indirizzo-del-raspberry>/`:
   codice di configurazione (`sudo cat /etc/kripta/server/setup-code`), quindi *Nuovo server* o *Importa da un server esistente*.
   Servizio `kripta-server` (`journalctl -u kripta-server`); comandi con `sudo kripta-escrow --config /etc/kripta/server/kripta-escrow.toml …`.
   `apt remove` conserva l'archivio, `apt purge` cancella tutto.
@@ -152,6 +152,15 @@ Il vecchio server deve avere Kripta 2.2+. Le postazioni non vanno toccate: stess
   di Kripta, più recenti della versione in uso e con lo SHA-256 dell'elenco. Le postazioni ancora alla 2.2.3 o precedenti vanno
   aggiornate a mano un'ultima volta.
 
+## Chiavette su computer senza Kripta (dalla 2.3)
+
+* La partizione cifrata ha un tipo che Windows/macOS/Linux non montano: i computer senza Kripta **non propongono più di
+  formattarla**. Le chiavette cifrate prima della 2.3 si correggono da sole alla prima apertura con Kripta 2.3.
+* **Kit di apertura:** alla cifratura (chiavetta con una sola partizione, ≥ 1 GB) Kripta aggiunge un'area in chiaro «KRIPTA» con
+  Kripta per Windows e Mac: sul computer senza Kripta si avvia `Kripta.exe` / `Kripta.app`, si inserisce la password (servono i
+  diritti di amministratore). Sulle postazioni aziendali solo con console › Criteri › *Consenti l'apertura fuori dall'azienda*
+  (predefinito no) e mai con lo sblocco automatico.
+
 ## Disinstallare Kripta
 La disinstallazione cancella **tutta** la configurazione della postazione (tutti gli utenti, identità, keyfile, cache, criteri USB,
 servizi, avvio automatico): una reinstallazione riparte da zero. Unità cifrate e VeraCrypt restano.
@@ -172,8 +181,8 @@ Il file `.kripta-config` viene importato durante l'installazione e poi **cancell
 
 * **Windows:** mettere il file nella stessa cartella dell'installer e avviarlo, oppure scegliere il file quando l'installer lo chiede.
   L'installer mostra organizzazione, server e impronta del firmatario da confermare. Installazione silenziosa:
-  `Kripta_2.2.4_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
-* **macOS:** mettere il file nella stessa cartella di `Kripta-2.2.4.pkg` (anche via MDM) e installare il pacchetto.
+  `Kripta_2.3.0_x64-setup.exe /S /CONFIG=C:\percorso\acme.kripta-config /FINGERPRINT="348E 1CBD …"`.
+* **macOS:** mettere il file nella stessa cartella di `Kripta-2.3.0.pkg` (anche via MDM) e installare il pacchetto.
   Registro: `/Library/Logs/Kripta/install.log`.
 * **Linux:** installare il pacchetto, poi `sudo kripta setup --role client --mode enterprise --config acme.kripta-config`
   (chiede conferma dell'impronta; `--fingerprint "…"` o `--yes` per gli script).

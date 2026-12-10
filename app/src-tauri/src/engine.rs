@@ -53,8 +53,8 @@ fn progress(emit: Emit, phase: &str, pct: f64, detail: impl Into<String>) {
 /// `cancel`: richiesta di interruzione che l'interfaccia può impostare durante l'esecuzione.
 pub fn handle_with_cancel(req: &Request, emit: Emit, cancel: &AtomicU8) {
     let r = match req {
-        Request::Encrypt { target, password, full_wipe } => {
-            encrypt(target, password, *full_wipe, emit, cancel).map(|r| serde_json::to_value(r).unwrap())
+        Request::Encrypt { target, password, full_wipe, kit } => {
+            encrypt(target, password, *full_wipe, *kit, emit, cancel).map(|r| serde_json::to_value(r).unwrap())
         }
         Request::Probe { target } => probe(target).map(|r| serde_json::to_value(r).unwrap()),
         Request::Unlock { target, password, uid, gid, keyfile } => {
@@ -357,6 +357,8 @@ fn seal_key(cfg: Option<&Config>, key: &RecoveryKey, slot: &Slot, t: &Target) ->
         auto_unlock: false,
         keyfile: slot.params.keyfile,
         fido_cleared: 0,
+        kit: false,
+        kit_error: String::new(),
     })
 }
 
@@ -511,7 +513,43 @@ fn wipe_cancellable(dev: &mut RawDevice, from: u64, to: u64, emit: Emit, pct_fro
 }
 
 /// `full_wipe`: scelta dell'utente (None = impostazione della configurazione aziendale, o rapida).
-fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, emit: Emit, cancel: &AtomicU8) -> Result<KeyEscrowResult> {
+/// Kit di apertura: scarica l'archivio (prima di toccare il disco), poi divide il disco in
+/// partizione del kit (FAT32) + area da cifrare. Restituisce il percorso dell'area da cifrare e
+/// il lavoro da completare dopo la cifratura (partizione del kit, archivio).
+fn prepare_kit(path: &str, emit: Emit) -> Result<(String, (String, std::path::PathBuf))> {
+    use crate::kit;
+    if !kit::allowed() {
+        bail!(m!("err.kit_policy"));
+    }
+    let disk = devices::list()?
+        .into_iter()
+        .find(|d| d.path == path || d.targets.iter().any(|t| t.path == path))
+        .with_context(|| m!("err.device_not_found", path))?;
+    if !kit::eligible(&disk, path) {
+        bail!(m!("err.kit_disk"));
+    }
+    progress(emit, "prepare", 1.0, m!("prog.kit_download", 0));
+    let zip = kit::fetch(&|f| progress(emit, "prepare", 1.0 + f, m!("prog.kit_download", (f * 100.0) as u32)))?;
+    let _writes = crate::protect::allow_kripta_writes();
+    let parts = vec![
+        crate::partition::PartSpec { label: kit::KIT_LABEL.into(), size: kit::KIT_SIZE, filesystem: "fat32".into(), encrypt: false },
+        crate::partition::PartSpec { label: kit::DATA_LABEL.into(), size: 0, filesystem: "exfat".into(), encrypt: true },
+    ];
+    let scaled = |ev: Event| {
+        if let Event::Progress { pct, detail, .. } = ev {
+            progress(emit, "prepare", 2.0 + pct * 0.01, detail);
+        }
+    };
+    let mut targets = crate::partition::execute(&disk.path, disk.size, "gpt", &parts, &scaled)?;
+    if targets.len() < 2 {
+        bail!(m!("err.kit_partition"));
+    }
+    targets.sort_by_key(|t| t.size);
+    let data = targets.last().map(|t| t.path.clone()).unwrap_or_default();
+    Ok((data, (targets[0].path.clone(), zip)))
+}
+
+fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, kit: bool, emit: Emit, cancel: &AtomicU8) -> Result<KeyEscrowResult> {
     // Tutte le verifiche prima di toccare il disco.
     let cfg = mode_config()?;
     let (profile, auto, cache_days) = encryption_choice(cfg.as_ref());
@@ -533,7 +571,13 @@ fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, emit: Emit, canc
     }
     let full_wipe = full_wipe.unwrap_or_else(|| cfg.as_ref().is_some_and(|c| c.full_wipe));
     let vc = vc_path(cfg.as_ref())?;
-    let t = devices::find_target(path)?;
+    let (path, kit_job) = if kit {
+        let (p, job) = prepare_kit(path, emit)?;
+        (p, Some(job))
+    } else {
+        (path.to_string(), None)
+    };
+    let t = devices::find_target(&path)?;
     if t.time_machine {
         bail!(m!("err.time_machine"));
     }
@@ -598,8 +642,19 @@ fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, emit: Emit, canc
         write_org(&mut dev, c, volume_id, &secret, auto)?;
         crate::company::remember(&volume_id, auto.then_some(secret.password.as_str()), secret.keyfile.as_deref().map(|k| k.as_slice()), cache_days);
     }
+    drop(dev);
+    // Tipo di partizione che nessun sistema monta da solo: niente proposta di formattazione.
+    crate::hidepart::hide_quietly(&t);
     let mut res = seal_key(cfg.as_ref(), &key, &slot, &t)?;
     res.auto_unlock = auto;
+    if let Some((kit_path, zip)) = &kit_job {
+        // La cifratura è riuscita: un errore del kit non deve far perdere la chiave di ripristino.
+        progress(emit, "recovery", 98.0, m!("prog.kit_write"));
+        match crate::kit::populate(kit_path, zip) {
+            Ok(()) => res.kit = true,
+            Err(e) => res.kit_error = format!("{e:#}"),
+        }
+    }
     progress(emit, "escrow", 99.0, m!("prog.recovery_done"));
     Ok(deposit(cfg.as_ref(), res))
 }
@@ -711,6 +766,9 @@ fn unlock(path: &str, password: &str, keyfile: Option<&str>, uid: u32, gid: u32)
         open_header_with(&mut dev, &secret, &slot.params)?;
     }
     let readonly = company_only() && !res.as_ref().is_some_and(|r| r.company);
+    if !readonly {
+        crate::hidepart::hide_quietly(&t);
+    }
     let mp = do_mount(&vc, &t, &vid, &secret, &slot.params, readonly, uid, gid)?;
     Ok(UnlockResult { volume_id: vid, mount_point: mp, readonly, auto: String::new() })
 }
@@ -741,6 +799,7 @@ fn auto_unlock(path: &str, uid: u32, gid: u32) -> Result<UnlockResult> {
         let mut dev = RawDevice::open(&t.path, false)?;
         open_header_with(&mut dev, &secret, &slot.params).context(m!("err.auto_unlock_mismatch"))?;
     }
+    crate::hidepart::hide_quietly(&t);
     let mp = do_mount(&vc, &t, &vid, &secret, &slot.params, false, uid, gid)?;
     Ok(UnlockResult { volume_id: vid, mount_point: mp, readonly: false, auto: res.source.into() })
 }
@@ -930,6 +989,9 @@ fn fido_unlock(path: &str, pin: Option<&str>, uid: u32, gid: u32, emit: Emit, au
     let res = company_status(cfg.as_ref(), vid, org.as_ref());
     let readonly = company_only() && !res.as_ref().is_some_and(|r| r.company);
     progress(emit, "fido", 70.0, m!("prog.fido_mount"));
+    if !readonly {
+        crate::hidepart::hide_quietly(&t);
+    }
     let mp = do_mount(&vc, &t, &vid, &secret, &slot.params, readonly, uid, gid)?;
     Ok(UnlockResult { volume_id: vid, mount_point: mp, readonly, auto: "fido".into() })
 }

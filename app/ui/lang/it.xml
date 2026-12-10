@@ -767,4 +767,20 @@
   <string id="err.upd_running">Installazione già in corso.</string>
   <string id="err.upd_unsupported">Questa copia di Kripta non si aggiorna da sola: scarica il pacchetto da kripta.bytenooks.com.</string>
   <string id="err.upd_managed">Gli aggiornamenti di questa postazione sono gestiti dall'IT.</string>
+  <string id="wiz.kit_check">Aggiungi il kit di apertura per i computer senza Kripta (consigliato)</string>
+  <string id="wiz.kit_hint">Kripta riserva 320 MB della chiavetta a un'area in chiaro con Kripta per Windows e Mac. Su un computer senza Kripta apri quell'area, avvia Kripta e inserisci la password: l'area cifrata si apre (servono i diritti di amministratore). Il kit si scarica dal sito di Kripta: serve la connessione a Internet.</string>
+  <string id="wiz.kit_done">Kit di apertura scritto nell'area «KRIPTA» della chiavetta: su un computer senza Kripta aprila e avvia Kripta (Kripta.exe su Windows, Kripta su Mac).</string>
+  <string id="wiz.kit_failed">La chiavetta è cifrata, ma il kit di apertura non è stato scritto ({1}).</string>
+  <string id="kit.banner">Kripta è stato avviato dalla chiavetta. Premi «Sblocca» e inserisci la password per aprire l'area cifrata; prima di togliere la chiavetta premi «Blocca».</string>
+  <string id="kit.close_blocked">Prima di chiudere Kripta blocca le unità aperte: togliere la chiavetta con l'area cifrata aperta può danneggiare i file.</string>
+  <string id="prog.kit_download">Download del kit di apertura: {1}%</string>
+  <string id="prog.kit_write">Scrittura del kit di apertura…</string>
+  <string id="err.kit_policy">Il kit di apertura non è consentito dai criteri dell'organizzazione.</string>
+  <string id="err.kit_disk">Il kit di apertura si può aggiungere solo a un'unità rimovibile di almeno 1 GB con una sola partizione.</string>
+  <string id="err.kit_download">Impossibile scaricare il kit di apertura ({1}). Il disco non è stato modificato: riprova o togli la spunta dal kit.</string>
+  <string id="err.kit_unavailable">Il kit di apertura non è disponibile sul sito di Kripta. Il disco non è stato modificato.</string>
+  <string id="err.kit_archive">Archivio del kit di apertura non valido.</string>
+  <string id="err.kit_write">Impossibile scrivere {1} sulla chiavetta.</string>
+  <string id="err.kit_mount">Impossibile aprire l'area del kit di apertura sulla chiavetta.</string>
+  <string id="err.kit_partition">Impossibile creare le partizioni del kit di apertura.</string>
 </kripta-language>

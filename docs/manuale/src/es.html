@@ -480,12 +480,12 @@
   <table>
     <thead><tr><th style="width:22%">Sistema</th><th style="width:38%">Paquete</th><th>Notas</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.0_x64-setup.exe</code></td><td>Contiene los MSI oficiales de VeraCrypt (x64 y ARM64). La aplicación se inicia con permisos de administrador.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.0_universal.dmg</code></td><td>Contiene VeraCrypt (versiones FUSE-T y macFUSE) y FUSE-T, que no requiere extensiones del kernel.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.0_amd64.deb</code></td><td>Contiene VeraCrypt para Ubuntu 22.04/24.04 y Debian 12/13; para otras versiones Kripta descarga el paquete verificado.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.0-1.x86_64.rpm</code></td><td>Contiene VeraCrypt para Fedora 44; instalar también <code>exfatprogs</code>.</td></tr>
-      <tr><td>Otras distribuciones</td><td><code>Kripta_2.3.0_amd64.AppImage</code></td><td>Ejecutable portátil.</td></tr>
-      <tr><td>Raspberry Pi (solo servidor)</td><td><code>kripta-server_2.3.0_arm64.deb</code></td><td>Solo Kripta Server, sin interfaz gráfica: Raspberry Pi 4/5 con Raspberry Pi OS de 64 bits (bookworm o posterior) y otros Linux arm64 Debian/Ubuntu. Véase el apéndice B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>Contiene los MSI oficiales de VeraCrypt (x64 y ARM64). La aplicación se inicia con permisos de administrador.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>Contiene VeraCrypt (versiones FUSE-T y macFUSE) y FUSE-T, que no requiere extensiones del kernel.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>Contiene VeraCrypt para Ubuntu 22.04/24.04 y Debian 12/13; para otras versiones Kripta descarga el paquete verificado.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>Contiene VeraCrypt para Fedora 44; instalar también <code>exfatprogs</code>.</td></tr>
+      <tr><td>Otras distribuciones</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>Ejecutable portátil.</td></tr>
+      <tr><td>Raspberry Pi (solo servidor)</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>Solo Kripta Server, sin interfaz gráfica: Raspberry Pi 4/5 con Raspberry Pi OS de 64 bits (bookworm o posterior) y otros Linux arm64 Debian/Ubuntu. Véase el apéndice B.</td></tr>
     </tbody>
   </table>
   <h3>Configuración firmada</h3>
@@ -612,8 +612,8 @@
   </ol>
   <p>Instalación en los equipos (el archivo se importa y luego se elimina):</p>
   <ul>
-    <li><b>Windows:</b> archivo en la misma carpeta que el instalador, o en modo silencioso: <code>Kripta_2.3.0_x64-setup.exe /S /CONFIG=C:\ruta\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> archivo en la misma carpeta que <code>Kripta-2.3.0.pkg</code> (también vía MDM). Registro: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> archivo en la misma carpeta que el instalador, o en modo silencioso: <code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\ruta\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> archivo en la misma carpeta que <code>Kripta-2.3.1.pkg</code> (también vía MDM). Registro: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> o <code>--yes</code> en los scripts).</li>
     <li><b>Sin archivo en la instalación:</b> en el primer inicio el usuario elige <span class="ui">Empresa</span> e indica el archivo.</li>
   </ul>
@@ -641,8 +641,8 @@
   <p>Para pasar de la base integrada a PostgreSQL o SQL Server: detén el servicio, ejecuta <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (copia los datos, compara los recuentos, actualiza la configuración; el almacén anterior queda intacto) y reinicia. Servicio del sistema: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Para una oficina pequeña o para casa basta una <b>Raspberry Pi 4 o 5</b> (2 GB de RAM o más) con <b>Raspberry Pi OS de 64 bits</b> (bookworm o posterior), mejor con un SSD USB en lugar de la tarjeta microSD y con una dirección IP fija (reserva DHCP en el router). El paquete <code>kripta-server_2.3.0_arm64.deb</code> contiene solo el servidor, sin interfaz gráfica, y funciona también en otros Linux arm64 Debian o Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.3.0_arm64.deb</pre>
+  <p>Para una oficina pequeña o para casa basta una <b>Raspberry Pi 4 o 5</b> (2 GB de RAM o más) con <b>Raspberry Pi OS de 64 bits</b> (bookworm o posterior), mejor con un SSD USB en lugar de la tarjeta microSD y con una dirección IP fija (reserva DHCP en el router). El paquete <code>kripta-server_2.3.1_arm64.deb</code> contiene solo el servidor, sin interfaz gráfica, y funciona también en otros Linux arm64 Debian o Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
   <p>Al terminar, el servidor arranca en <b>modo de configuración</b>. Desde otro equipo abra <code>https://&lt;direccion-de-la-raspberry&gt;/</code> (el navegador avisa de que el certificado es provisional: continúe) e introduzca el <b>código de configuración</b> que muestra la instalación; puede volver a leerlo con <code>sudo cat /etc/kripta/server/setup-code</code>. Después elija:</p>
   <ul>
     <li><span class="ui">Servidor nuevo</span>: los mismos campos que la configuración gráfica (nombre o dirección, puerto, organización, administrador).</li>

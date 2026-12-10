@@ -1123,9 +1123,21 @@ impl Db {
         self.reset_on_error(r).await
     }
 
-    pub async fn touch_device(&self, id: &str, ip: &str) -> Result<()> {
+    /// Aggiorna l'ultimo contatto e, se il client la comunica, la versione installata
+    /// (cambia con gli aggiornamenti automatici, dopo la registrazione).
+    pub async fn touch_device(&self, id: &str, ip: &str, version: Option<&str>) -> Result<()> {
         let r = async {
-            self.lock().await?.exec("UPDATE devices SET last_seen_unix=?, last_ip=? WHERE id=?", &[now().into(), ip.into(), id.into()]).await?;
+            let mut c = self.lock().await?;
+            match version {
+                Some(v) => {
+                    c.exec(
+                        "UPDATE devices SET last_seen_unix=?, last_ip=?, app_version=? WHERE id=?",
+                        &[now().into(), ip.into(), v.into(), id.into()],
+                    )
+                    .await?
+                }
+                None => c.exec("UPDATE devices SET last_seen_unix=?, last_ip=? WHERE id=?", &[now().into(), ip.into(), id.into()]).await?,
+            };
             Ok(())
         }
         .await;

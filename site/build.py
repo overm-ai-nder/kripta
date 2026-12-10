@@ -17,7 +17,7 @@ import kripta_license as KLIC
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OUT = os.path.join(ROOT, 'site', 'out')
-VERSION = '2.3.0'
+VERSION = '2.3.1'
 LANGS = ['it', 'en', 'fr', 'es', 'de', 'ru', 'ar', 'zh', 'ja']
 NAMES = {'it': 'Italiano', 'en': 'English', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch', 'ru': 'Русский', 'ar': 'العربية', 'zh': '中文', 'ja': '日本語'}
 RTL = {'ar'}
@@ -261,11 +261,11 @@ SITE_URL = 'https://kripta.bytenooks.com'
 RELEASE_KEY = os.path.expanduser('~/.kripta-release/release.key')
 # Note di rilascio mostrate nell'avviso di aggiornamento (le altre lingue ricevono l'inglese).
 RELEASE_NOTES = {
-    'it': 'Kit di apertura: le chiavette cifrate si aprono con la password anche su computer senza Kripta. Windows non propone più di formattare le chiavette cifrate.',
-    'en': 'Opening kit: encrypted drives can be opened with the password even on computers without Kripta. Windows no longer offers to format encrypted drives.',
-    'fr': 'Kit d\'ouverture : les clés chiffrées s\'ouvrent avec le mot de passe même sur des ordinateurs sans Kripta. Windows ne propose plus de formater les clés chiffrées.',
-    'es': 'Kit de apertura: las memorias cifradas se abren con la contraseña incluso en ordenadores sin Kripta. Windows ya no propone formatear las memorias cifradas.',
-    'de': 'Öffnungs-Kit: Verschlüsselte Sticks lassen sich mit dem Passwort auch auf Computern ohne Kripta öffnen. Windows bietet nicht mehr an, verschlüsselte Sticks zu formatieren.',
+    'it': 'Kit di apertura: le chiavette cifrate si aprono con la password anche su computer senza Kripta. Windows non propone più di formattare le chiavette cifrate. La console del server mostra la versione di Kripta effettivamente installata sulle postazioni.',
+    'en': 'Opening kit: encrypted drives can be opened with the password even on computers without Kripta. Windows no longer offers to format encrypted drives. The server console now shows the Kripta version actually installed on each workstation.',
+    'fr': 'Kit d\'ouverture : les clés chiffrées s\'ouvrent avec le mot de passe même sur des ordinateurs sans Kripta. Windows ne propose plus de formater les clés chiffrées. La console du serveur affiche la version de Kripta réellement installée sur les postes.',
+    'es': 'Kit de apertura: las memorias cifradas se abren con la contraseña incluso en ordenadores sin Kripta. Windows ya no propone formatear las memorias cifradas. La consola del servidor muestra la versión de Kripta realmente instalada en los equipos.',
+    'de': 'Öffnungs-Kit: Verschlüsselte Sticks lassen sich mit dem Passwort auch auf Computern ohne Kripta öffnen. Windows bietet nicht mehr an, verschlüsselte Sticks zu formatieren. Die Server-Konsole zeigt die tatsächlich installierte Kripta-Version der Arbeitsplätze.',
 }
 
 

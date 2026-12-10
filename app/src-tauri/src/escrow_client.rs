@@ -81,7 +81,12 @@ fn tls_config(pin: &str, identity: Option<&DeviceIdentity>) -> Result<rustls::Cl
 }
 
 fn client(cfg: &Config) -> Result<reqwest::Client> {
-    let b = reqwest::Client::builder().timeout(Duration::from_secs(20)).connect_timeout(Duration::from_secs(8));
+    let mut headers = reqwest::header::HeaderMap::new();
+    headers.insert("x-kripta-version", reqwest::header::HeaderValue::from_static(env!("CARGO_PKG_VERSION")));
+    let b = reqwest::Client::builder()
+        .timeout(Duration::from_secs(20))
+        .connect_timeout(Duration::from_secs(8))
+        .default_headers(headers);
     if cfg.is_v2() {
         let pin = cfg.pin().context(m!("err.config_pin"))?;
         let ident = crate::config::device_identity();

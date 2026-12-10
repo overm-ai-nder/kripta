@@ -41,7 +41,7 @@
     server_ok: !noConfig && !offline,
     server_error: offline ? 'error sending request: connection refused' : '',
     veracrypt: vcMissing ? { found: false, path: '', version: '' } : { found: true, path: '/Applications/VeraCrypt.app', version: update ? '1.26.24' : '1.26.31' },
-    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.3.0', kit_allowed: true, kit_mode: false,
+    os: 'macOS', hostname: 'MBP-ROSSI', pending: offline ? 1 : 0, service: fidoShot, app_version: '2.3.1', kit_allowed: true, kit_mode: false,
     role: firstRun ? null : isServer ? { role: 'server', mode: null } : { role: 'client', mode: personal ? 'personal' : 'enterprise' },
     organization: 'ACME S.p.A.', device: noConfig ? '' : 'registered',
   };
@@ -73,7 +73,7 @@
     setup_status: () => setup,
     check_updates: () => setup,
     app_update_status: () => ({
-      check: { current: '2.3.0', latest: upAvail ? '2.3.1' : '2.3.0', date: '2026-12-20', available: upAvail, supported: true,
+      check: { current: '2.3.1', latest: upAvail ? '2.3.2' : '2.3.1', date: '2026-12-20', available: upAvail, supported: true,
         kind: 'macos-pkg', size: 90000000, checked_unix: 1797300000, error: '',
         notes: upAvail ? ({ it: 'Correzioni e miglioramenti.', en: 'Fixes and improvements.' }[LANG] || 'Fixes and improvements.') : '' },
       mode: personal ? 'notify' : 'notify', locked: !personal && !isServer && !firstRun, server: isServer, appimage: false,

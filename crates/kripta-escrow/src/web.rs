@@ -511,7 +511,7 @@ async fn submit_escrow(
                 return err_code(StatusCode::FORBIDDEN, "device_revoked", "postazione revocata dall'amministratore");
             }
             Ok(Some(d)) => {
-                let _ = st.db.touch_device(&d.id, &ip).await;
+                let _ = st.db.touch_device(&d.id, &ip, client_version(&headers).as_deref()).await;
                 device_id = Some(d.id);
             }
             _ => {}
@@ -1343,6 +1343,13 @@ async fn custody_export(
 // ---------------------------------------------------------------- Criteri di protezione USB
 
 /// Postazione registrata e non revocata che presenta il certificato.
+/// Versione del client dichiarata nell'intestazione X-Kripta-Version (dalla 2.3.1).
+fn client_version(headers: &HeaderMap) -> Option<String> {
+    let v = headers.get("x-kripta-version")?.to_str().ok()?.trim();
+    let ok = !v.is_empty() && v.len() <= 32 && v.chars().all(|c| c.is_ascii_alphanumeric() || ".-+".contains(c));
+    ok.then(|| v.to_string())
+}
+
 async fn registered_device(st: &AppState, peer: &PeerCert) -> Result<crate::db::DeviceRow, Response> {
     let Some(fp) = &peer.0 else {
         return Err(err_code(StatusCode::UNAUTHORIZED, "device_unknown", "postazione non registrata"));
@@ -1355,9 +1362,19 @@ async fn registered_device(st: &AppState, peer: &PeerCert) -> Result<crate::db::
 }
 
 /// Criteri firmati per la postazione (la firma è verificata dal processo privilegiato del client).
-async fn device_policy(State(st): St, Extension(peer): Extension<PeerCert>) -> Response {
-    if let Err(r) = registered_device(&st, &peer).await {
-        return r;
+async fn device_policy(
+    State(st): St,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    Extension(peer): Extension<PeerCert>,
+    headers: HeaderMap,
+) -> Response {
+    let d = match registered_device(&st, &peer).await {
+        Ok(d) => d,
+        Err(r) => return r,
+    };
+    if !frozen(&st) {
+        let ip = client_ip(&st, &headers, &addr);
+        let _ = st.db.touch_device(&d.id, &ip, client_version(&headers).as_deref()).await;
     }
     let Some(sk) = &st.signing_key else {
         return err(StatusCode::SERVICE_UNAVAILABLE, "server senza chiave di firma");
@@ -1398,7 +1415,7 @@ async fn device_report(
         _ => return err(StatusCode::BAD_REQUEST, "tipo di segnalazione sconosciuto"),
     };
     let ip = client_ip(&st, &headers, &addr);
-    let _ = st.db.touch_device(&d.id, &ip).await;
+    let _ = st.db.touch_device(&d.id, &ip, client_version(&headers).as_deref()).await;
     let detail = format!("{}@{}: {}", d.username, d.hostname, clip(&req.detail, 2000));
     let _ = st.db.audit(&format!("postazione {}", d.hostname), kind, &d.id, &detail, &ip).await;
     if kind == "av-detection" {
@@ -1447,7 +1464,7 @@ async fn device_unlock(
             return r;
         }
     };
-    let _ = st.db.touch_device(&d.id, &ip).await;
+    let _ = st.db.touch_device(&d.id, &ip, client_version(&headers).as_deref()).await;
     let cache_days = st.policy.read().await.policy.unlock_cache_days;
     let company = match st.db.escrow_exists(&vol).await {
         Ok(b) => b,

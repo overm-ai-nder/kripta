@@ -465,12 +465,12 @@
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.0_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.0_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.0_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.0-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.3.0_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
-      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.3.0_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>
@@ -595,8 +595,8 @@
   </ol>
   <p>在工作站上安装（文件导入后即被删除）：</p>
   <ul>
-    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.3.0_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b>将文件放在 <code>Kripta-2.3.0.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b>将文件放在 <code>Kripta-2.3.1.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（脚本中使用 <code>--fingerprint "…"</code> 或 <code>--yes</code>）。</li>
     <li><b>安装时没有文件：</b>首次启动时用户选择<span class="ui">公司</span>并指定文件。</li>
   </ul>
@@ -624,8 +624,8 @@
   <p>从内置数据库迁移到 PostgreSQL 或 SQL Server：停止服务,执行 <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code>（复制数据、核对数量、更新配置;旧存储保持不变）,然后重启。系统服务：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>树莓派</h3>
-  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.3.0_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
-  <pre>sudo apt install ./kripta-server_2.3.0_arm64.deb</pre>
+  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.3.1_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
+  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
   <p>安装完成后，服务器以<b>配置模式</b>启动。在另一台电脑上打开 <code>https://&lt;树莓派地址&gt;/</code>（浏览器会提示证书是临时的：继续访问），输入安装时显示的<b>配置码</b>；可以用 <code>sudo cat /etc/kripta/server/setup-code</code> 再次查看。然后选择：</p>
   <ul>
     <li><span class="ui">新服务器</span>：与图形界面配置相同的字段（名称或地址、端口、组织、管理员）。</li>

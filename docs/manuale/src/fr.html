@@ -172,6 +172,7 @@
   <p>Le mot de passe doit comporter <b>au moins 12 caractères</b>, <b>au moins trois types</b> parmi minuscules, majuscules, chiffres et symboles, et
   <b>aucune lettre accentuée</b> (à, è, ü…), que d'autres systèmes pourraient saisir différemment. La barre colorée indique la robustesse ;
   le bouton 👁 affiche le mot de passe. Répétez-le dans le second champ et appuyez sur <span class="ui">Suivant</span>.</p>
+  <p>À cette étape, vous donnez aussi un <b>nom</b> au lecteur (11 caractères au maximum, « KRIPTA » par défaut, ou le nom de la partition) : c'est celui qu'affichent l'Explorateur de fichiers, le Finder et le gestionnaire de fichiers quand le lecteur est déverrouillé.</p>
   <div class="note"><b>Conseil</b>Une phrase de plusieurs mots reliés par des symboles et des chiffres (par exemple <code>Train-Lac-Vert-47</code>) est sûre et facile à retenir. N'utilisez pas le mot de passe de votre compte professionnel.</div>
   <h3>Étape 3 — Confirmation</h3>
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Récapitulatif et confirmation de l'effacement.</figcaption></figure>
@@ -236,11 +237,11 @@
 <section class="chapter">
   <h2><span class="num">6</span>Utiliser un lecteur chiffré</h2>
   <h3>Déverrouiller</h3>
-  <p>Lorsque vous branchez un lecteur chiffré alors que Kripta est en cours d'exécution, la demande de mot de passe apparaît automatiquement.</p>
+  <p>Quand vous branchez un lecteur chiffré alors que Kripta est en cours d'exécution, une <b>petite fenêtre</b> apparaît avec la seule demande du mot de passe, sans la fenêtre principale de Kripta (si Kripta est déjà ouvert à l'écran, la demande y apparaît). Sur les ordinateurs de l'entreprise avec déverrouillage automatique, le lecteur s'ouvre tout seul, sans aucune fenêtre.</p>
   <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Demande de mot de passe au branchement.</figcaption></figure>
   <ol class="steps">
     <li>Saisissez le mot de passe et appuyez sur <span class="ui">Déverrouiller</span> (ou Entrée).</li>
-    <li>Le lecteur s'ouvre comme un disque normal dans l'Explorateur de fichiers, le Finder ou le gestionnaire de fichiers Linux.</li>
+    <li>Le lecteur reste monté et apparaît dans l'Explorateur de fichiers, le Finder ou le gestionnaire de fichiers de Linux comme un disque ordinaire : ouvrez-le d'un double-clic quand vous en avez besoin (Kripta n'ouvre pas de fenêtre tout seul).</li>
     <li>Avec <span class="ui">Ignorer</span>, vous le déverrouillerez plus tard depuis la fenêtre principale.</li>
   </ol>
   <h3>Travailler avec les fichiers et verrouiller</h3>
@@ -409,7 +410,7 @@
   <p>Avec Élevé et Maximum, la copie de fichiers est 2 à 3 fois plus lente et le déverrouillage prend quelques secondes de plus.</p>
   <figure><img src="img/{L}/protect.png" alt=""><figcaption>Paramètres en usage personnel : protection USB et profil de chiffrement.</figcaption></figure>
   <h3>Ordinateurs de l'entreprise : déverrouillage automatique</h3>
-  <p>Si l'entreprise l'a activé, les nouveaux supports reçoivent un mot de passe aléatoire que personne ne connaît : à l'étape 2 vous n'en choisissez pas. Sur les ordinateurs de l'entreprise, le support s'ouvre tout seul dès qu'il est branché (Kripta demande le mot de passe au serveur ; sans réseau, une autorisation enregistrée reste valable quelques jours). Ailleurs il est illisible ; si nécessaire, le Help Desk vous aide avec la procédure de récupération (chapitre 8).</p>
+  <p>Si l'entreprise l'a activé, les nouveaux supports reçoivent un mot de passe aléatoire que personne ne connaît : à l'étape 2 vous n'en choisissez pas. Sur les ordinateurs de l'entreprise, le support s'ouvre tout seul dès qu'il est branché (Kripta demande le mot de passe au serveur ; sans réseau, une autorisation enregistrée reste valable quelques jours). Ailleurs il est illisible ; si nécessaire, le Help Desk vous aide avec la procédure de récupération (chapitre 8). Si l'entreprise autorise aussi l'<b>ouverture hors de l'entreprise</b>, vous choisissez quand même un mot de passe à l'étape 2 : sur les ordinateurs de l'entreprise le lecteur s'ouvre tout seul, ailleurs vous l'ouvrez avec le mot de passe et le kit d'ouverture. Les lecteurs chiffrés auparavant avec un mot de passe aléatoire en reçoivent un de votre choix grâce à la procédure de récupération (chapitre 8).</p>
   <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Étape 2 avec le déverrouillage automatique actif.</figcaption></figure>
   <p>Si l'entreprise n'autorise l'écriture <b>que sur ses supports</b>, les autres clés USB (même chiffrées à la maison) s'ouvrent en <b>lecture seule</b> : vous pouvez lire les fichiers mais pas en copier de nouveaux.</p>
   <h3>Support avec fichier clé sur un autre ordinateur</h3>
@@ -473,6 +474,8 @@
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>L'avis de nouvelle version dans la fenêtre principale.</figcaption></figure>
   <h3>Kit d'ouverture (2.3)</h3>
   <p>Les clés chiffrées peuvent contenir le kit d'ouverture pour les ouvrir sur des ordinateurs sans Kripta (chapitres 4 et 10). La partition chiffrée a désormais un type que Windows, macOS et Linux ne montent pas d'eux-mêmes : les ordinateurs sans Kripta ne proposent plus de formater la clé.</p>
+  <h3>Version 2.3.2</h3>
+  <p>Au déverrouillage, Kripta n'ouvre plus de lui-même une fenêtre du Finder : le lecteur reste monté et visible, vous l'ouvrez d'un double-clic. Si une clé est retirée sans être verrouillée, le déverrouillage (ou verrouillage) suivant libère automatiquement le montage resté actif. Avec le déverrouillage automatique et l'ouverture hors de l'entreprise tous deux activés, l'utilisateur choisit un mot de passe pour ouvrir les clés d'entreprise aussi sur des ordinateurs sans Kripta. Quand vous branchez une clé alors que Kripta est masqué, seule une petite fenêtre de mot de passe apparaît, et sur les ordinateurs de l'entreprise avec déverrouillage automatique le lecteur s'ouvre sans fenêtre. Le nom du lecteur se choisit lors du chiffrement. Postes et fichiers de configuration peuvent être supprimés dans la console du serveur.</p>
 </section>
 
 <section class="chapter">
@@ -481,12 +484,12 @@
   <table>
     <thead><tr><th style="width:22%">Système</th><th style="width:38%">Paquet</th><th>Remarques</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
-      <tr><td>Autres distributions</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
-      <tr><td>Raspberry Pi (serveur seul)</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>Kripta Server seul, sans interface graphique : Raspberry Pi 4/5 avec Raspberry Pi OS 64 bits (bookworm ou ultérieur) et autres Linux arm64 Debian/Ubuntu. Voir l'annexe B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.2_x64-setup.exe</code></td><td>Contient les MSI officiels de VeraCrypt (x64 et ARM64). L'application démarre avec les droits d'administrateur.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.2_universal.dmg</code></td><td>Contient VeraCrypt (versions FUSE-T et macFUSE) et FUSE-T, qui ne nécessite aucune extension du noyau.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.2_amd64.deb</code></td><td>Contient VeraCrypt pour Ubuntu 22.04/24.04 et Debian 12/13 ; pour les autres versions, Kripta télécharge le paquet vérifié.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.2-1.x86_64.rpm</code></td><td>Contient VeraCrypt pour Fedora 44 ; installer aussi <code>exfatprogs</code>.</td></tr>
+      <tr><td>Autres distributions</td><td><code>Kripta_2.3.2_amd64.AppImage</code></td><td>Exécutable portable.</td></tr>
+      <tr><td>Raspberry Pi (serveur seul)</td><td><code>kripta-server_2.3.2_arm64.deb</code></td><td>Kripta Server seul, sans interface graphique : Raspberry Pi 4/5 avec Raspberry Pi OS 64 bits (bookworm ou ultérieur) et autres Linux arm64 Debian/Ubuntu. Voir l'annexe B.</td></tr>
     </tbody>
   </table>
   <h3>Configuration signée</h3>
@@ -524,7 +527,7 @@
     <li>La vérification utilise uniquement HTTPS vers kripta.bytenooks.com et n'envoie aucun identifiant du poste.</li>
   </ul>
   <h3>Ouverture hors de l'entreprise (kit d'ouverture)</h3>
-  <p>Console › <b>Règles</b> › <span class="ui">Autoriser l'ouverture hors de l'entreprise</span> (par défaut : non). Si activé, les utilisateurs peuvent ajouter le kit d'ouverture lors du chiffrement et ouvrir les clés de l'entreprise avec le mot de passe sur des ordinateurs sans Kripta. Si désactivé, les clés de l'entreprise restent illisibles hors de l'entreprise pour qui n'utilise que Kripta ; qui connaît le mot de passe peut toutefois toujours les ouvrir avec VeraCrypt : pour l'empêcher, utilisez le déverrouillage automatique (mot de passe aléatoire inconnu de l'utilisateur). Le kit est téléchargé depuis <code>kripta.bytenooks.com</code> comme les mises à jour (liste signée).</p>
+  <p>Console › <b>Règles</b> › <span class="ui">Autoriser l'ouverture hors de l'entreprise</span> (par défaut : non). Si activé, les utilisateurs peuvent ajouter le kit d'ouverture lors du chiffrement et ouvrir les clés de l'entreprise avec le mot de passe sur des ordinateurs sans Kripta. Si désactivé, les clés de l'entreprise restent illisibles hors de l'entreprise pour qui n'utilise que Kripta ; qui connaît le mot de passe peut toutefois toujours les ouvrir avec VeraCrypt : pour l'empêcher, utilisez le déverrouillage automatique (mot de passe aléatoire inconnu de l'utilisateur). Le kit est téléchargé depuis <code>kripta.bytenooks.com</code> comme les mises à jour (liste signée). Depuis la 2.3.2, avec le déverrouillage automatique et cette option tous deux activés, l'utilisateur choisit quand même un mot de passe lors du chiffrement : dans l'entreprise le lecteur s'ouvre tout seul, ailleurs avec le mot de passe et le kit.</p>
   <h3 id="licenza">Licence du logiciel</h3>
   <p>L'application Kripta téléchargée depuis kripta.bytenooks.com est gratuite et peut être utilisée par quiconque, à toute fin, y compris professionnelle ou commerciale. Elle peut être redistribuée gratuitement uniquement sans modification et en indiquant kripta.bytenooks.com comme source ; elle ne peut pas être vendue. Le <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">code source</a> est publié à des fins de vérification sous la licence <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> : vous pouvez le lire, le compiler et l'utiliser à des fins non commerciales, mais pas le modifier ni le redistribuer. Le logiciel est fourni « en l'état », sans garantie d'aucune sorte, expresse ou implicite, y compris les garanties de qualité marchande, d'adéquation à un usage particulier et d'absence de contrefaçon. En aucun cas les auteurs ne pourront être tenus responsables des dommages découlant de l'utilisation du logiciel. Les paquets incluent, sans modification, les installateurs officiels de VeraCrypt (IDRIX, licence Apache 2.0 et TrueCrypt License 3.0) et de FUSE-T, chacun soumis à sa propre licence.</p>
 </section>
@@ -603,6 +606,7 @@
       <tr><td>Journal d'audit</td><td>administrateurs</td><td>toutes les opérations, avec adresse d'origine</td></tr>
     </tbody>
   </table>
+  <p>Dans les onglets <b>Postes</b> et <b>Jetons et configurations</b>, les administrateurs peuvent aussi <span class="ui">Supprimer</span> un poste (avec son certificat) ou un fichier de configuration, révoqués ou non, pour qu'ils ne restent pas dans la liste. Un poste supprimé ne peut plus utiliser le serveur tant qu'il ne s'enregistre pas de nouveau avec un fichier valide ; les clés de récupération déjà déposées restent. La suppression d'un fichier de configuration n'affecte pas les postes déjà enregistrés. Chaque suppression reste dans le journal.</p>
   <p>Utilisateurs de la console en ligne de commande : <code>kripta server user-add jean.martin</code> (opérateur), <code>kripta server user-add anne.durand admin</code> (administrateur), <code>kripta server user-disable jean.martin</code>.</p>
 
   <h3>Créer les fichiers de configuration des postes</h3>
@@ -613,8 +617,8 @@
   </ol>
   <p>Installation sur les postes (le fichier est importé puis supprimé) :</p>
   <ul>
-    <li><b>Windows :</b> fichier dans le même dossier que l'installateur, ou en mode silencieux : <code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\chemin\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS :</b> fichier dans le même dossier que <code>Kripta-2.3.1.pkg</code> (aussi via MDM). Journal : <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows :</b> fichier dans le même dossier que l'installateur, ou en mode silencieux : <code>Kripta_2.3.2_x64-setup.exe /S /CONFIG=C:\chemin\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS :</b> fichier dans le même dossier que <code>Kripta-2.3.2.pkg</code> (aussi via MDM). Journal : <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux :</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> ou <code>--yes</code> dans les scripts).</li>
     <li><b>Sans fichier à l'installation :</b> au premier lancement, l'utilisateur choisit <span class="ui">Entreprise</span> et indique le fichier.</li>
   </ul>
@@ -642,8 +646,8 @@
   <p>Pour passer de la base intégrée à PostgreSQL ou SQL Server : arrêtez le service, exécutez <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (copie les données, compare les comptages, met à jour la configuration ; l'ancien stockage reste intact) et redémarrez. Service système : <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Pour un petit bureau ou la maison, un <b>Raspberry Pi 4 ou 5</b> (2 Go de RAM ou plus) avec <b>Raspberry Pi OS 64 bits</b> (bookworm ou ultérieur) suffit, de préférence avec un SSD USB à la place de la carte microSD et une adresse IP fixe (réservation DHCP sur le routeur). Le paquet <code>kripta-server_2.3.1_arm64.deb</code> ne contient que le serveur, sans interface graphique, et fonctionne aussi sur d'autres Linux arm64 Debian ou Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
+  <p>Pour un petit bureau ou la maison, un <b>Raspberry Pi 4 ou 5</b> (2 Go de RAM ou plus) avec <b>Raspberry Pi OS 64 bits</b> (bookworm ou ultérieur) suffit, de préférence avec un SSD USB à la place de la carte microSD et une adresse IP fixe (réservation DHCP sur le routeur). Le paquet <code>kripta-server_2.3.2_arm64.deb</code> ne contient que le serveur, sans interface graphique, et fonctionne aussi sur d'autres Linux arm64 Debian ou Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.3.2_arm64.deb</pre>
   <p>À la fin, le serveur démarre en <b>mode configuration</b>. Depuis un autre ordinateur, ouvrez <code>https://&lt;adresse-du-raspberry&gt;/</code> (le navigateur signale un certificat temporaire : continuez) et saisissez le <b>code de configuration</b> affiché par l'installation ; vous le relisez avec <code>sudo cat /etc/kripta/server/setup-code</code>. Choisissez ensuite :</p>
   <ul>
     <li><span class="ui">Nouveau serveur</span> : les mêmes champs que la configuration graphique (nom ou adresse, port, organisation, administrateur).</li>

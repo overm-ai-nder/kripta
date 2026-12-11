@@ -249,8 +249,10 @@ pub async fn serve(cfg: Config, shutdown: impl std::future::Future<Output = ()> 
         .route("/helpdesk/api/audit", get(audit))
         .route("/helpdesk/api/tokens", get(list_tokens).post(create_token))
         .route("/helpdesk/api/tokens/{id}/revoke", post(revoke_token))
+        .route("/helpdesk/api/tokens/{id}/delete", post(delete_token))
         .route("/helpdesk/api/devices", get(list_devices))
         .route("/helpdesk/api/devices/{id}/revoke", post(revoke_device))
+        .route("/helpdesk/api/devices/{id}/delete", post(delete_device))
         .route("/helpdesk/api/server", get(server_info))
         .route("/helpdesk/api/server/port", post(change_port))
         .route("/helpdesk/api/backup", get(backup_info))
@@ -955,6 +957,46 @@ async fn revoke_token(
             Json(json!({})).into_response()
         }
         Ok(None) => err(StatusCode::NOT_FOUND, "token non trovato"),
+        Err(_) => err(StatusCode::INTERNAL_SERVER_ERROR, "errore"),
+    }
+}
+
+async fn delete_token(
+    State(st): St,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Path(id): Path<i64>,
+) -> Response {
+    let user = match require_admin(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match st.db.delete_token(id).await {
+        Ok(Some(name)) => {
+            let _ = st.db.audit(&user, "token-deleted", &format!("#{id} {name}"), "", &client_ip(&st, &headers, &addr)).await;
+            Json(json!({})).into_response()
+        }
+        Ok(None) => err(StatusCode::NOT_FOUND, "token non trovato"),
+        Err(_) => err(StatusCode::INTERNAL_SERVER_ERROR, "errore"),
+    }
+}
+
+async fn delete_device(
+    State(st): St,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Response {
+    let user = match require_admin(&st, &headers, true) {
+        Ok(u) => u,
+        Err(r) => return r,
+    };
+    match st.db.delete_device(&id).await {
+        Ok(Some(host)) => {
+            let _ = st.db.audit(&user, "device-deleted", &id, &host, &client_ip(&st, &headers, &addr)).await;
+            Json(json!({})).into_response()
+        }
+        Ok(None) => err(StatusCode::NOT_FOUND, "postazione non trovata"),
         Err(_) => err(StatusCode::INTERNAL_SERVER_ERROR, "errore"),
     }
 }

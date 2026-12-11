@@ -358,3 +358,9 @@ body.server-role #set-cfg-card,body.server-role #set-setup-card{display:none}
 .kit-only{display:none!important}
 body.kit .kit-only{display:flex!important}
 body.kit .no-kit{display:none!important}
+
+/* Piccola finestra dello sblocco: solo la richiesta della password. */
+body.mini > :not(dialog) { display: none !important; }
+body.mini { background: #fff; min-height: 0; }
+body.mini dialog::backdrop { background: transparent; }
+body.mini dialog { box-shadow: none; border: 0; max-width: 100vw; width: 100vw; max-height: 100vh; margin: 0; padding: 22px 26px; border-radius: 0; }

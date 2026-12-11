@@ -163,6 +163,7 @@
   <figure><img src="img/{L}/wiz2.png" alt=""><figcaption>满足规则后，对应项会变成绿色。</figcaption></figure>
   <p>密码必须<b>至少 12 个字符</b>，包含小写字母、大写字母、数字和符号中的<b>至少三种</b>，并且<b>只能使用不带重音的拉丁字母</b>：
   中文等字符在其他系统上的输入方式可能不同。彩色条显示密码强度；👁 按钮可显示密码。在第二个输入框中再次输入，然后点击<span class="ui">下一步</span>。</p>
+  <p>在此步骤中还要为驱动器指定一个<b>名称</b>（最多 11 个字符，默认为“KRIPTA”或分区名称）：驱动器解锁后，文件资源管理器、Finder 和文件管理器中显示的就是这个名称。</p>
   <div class="note"><b>提示</b>用符号和数字连接几个单词组成的短语（例如 <code>Huoche-Hupo-Lvse-47</code>）既安全又好记。请勿使用公司帐户的密码。</div>
   <h3>第 3 步 — 确认</h3>
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>摘要和清除确认。</figcaption></figure>
@@ -225,11 +226,11 @@
 <section class="chapter">
   <h2><span class="num">6</span>使用加密驱动器</h2>
   <h3>解锁</h3>
-  <p>在 Kripta 运行时连接加密驱动器，会自动出现密码输入框。</p>
+  <p>在 Kripta 运行时连接加密驱动器，会出现一个只要求输入密码的<b>小窗口</b>，不显示 Kripta 主窗口（如果 Kripta 已在屏幕上打开，则请求显示在其中）。在启用自动解锁的公司电脑上，驱动器会自动打开，不出现任何窗口。</p>
   <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>插入驱动器时要求输入密码。</figcaption></figure>
   <ol class="steps">
     <li>输入密码并点击<span class="ui">解锁</span>（或按回车键）。</li>
-    <li>驱动器会像普通磁盘一样在文件资源管理器、访达或 Linux 文件管理器中打开。</li>
+    <li>驱动器保持挂载，并像普通磁盘一样显示在文件资源管理器、Finder 或 Linux 文件管理器中：需要时双击打开（Kripta 不会自行打开窗口）。</li>
     <li>点击<span class="ui">忽略</span>，可以稍后在主窗口中解锁。</li>
   </ol>
   <h3>使用文件和锁定</h3>
@@ -393,7 +394,7 @@
   <p>使用增强和最高配置时,复制文件慢 2–3 倍,解锁多几秒钟。</p>
   <figure><img src="img/{L}/protect.png" alt=""><figcaption>个人用途的设置:USB 防护和加密配置。</figcaption></figure>
   <h3>公司电脑:自动解锁</h3>
-  <p>如果公司启用了此功能,新驱动器会获得一个无人知晓的随机密码:第 2 步无需选择密码。在公司电脑上,驱动器插入后会自动打开(Kripta 向服务器索取密码;无网络时,已保存的授权在几天内有效)。在其他电脑上无法读取;如有需要,服务台会协助你完成恢复流程(第 8 章)。</p>
+  <p>如果公司启用了此功能,新驱动器会获得一个无人知晓的随机密码:第 2 步无需选择密码。在公司电脑上,驱动器插入后会自动打开(Kripta 向服务器索取密码;无网络时,已保存的授权在几天内有效)。在其他电脑上无法读取;如有需要,服务台会协助你完成恢复流程(第 8 章)。如果公司还允许<b>在公司外打开</b>，第 2 步中仍需设置密码：在公司电脑上驱动器会自动打开，在其他电脑上用密码和开启工具包打开。此前以随机密码加密的驱动器可通过恢复流程（第 8 章）设置您自己的密码。</p>
   <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>启用自动解锁时的第 2 步。</figcaption></figure>
   <p>如果公司只允许<b>写入公司驱动器</b>,其他 USB 驱动器(包括在家加密的)将以<b>只读</b>方式打开:可以读取文件,但不能复制新文件。</p>
   <h3>在其他电脑上使用带密钥文件的驱动器</h3>
@@ -457,6 +458,8 @@
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>主窗口中的新版本通知。</figcaption></figure>
   <h3>开启套件（2.3）</h3>
   <p>加密的 U 盘可以包含开启套件，以便在没有 Kripta 的电脑上打开（第 4 章和第 10 章）。加密分区现在使用 Windows、macOS 和 Linux 不会自动加载的类型：没有 Kripta 的电脑不再提示格式化 U 盘。</p>
+  <h3>版本 2.3.2</h3>
+  <p>解锁时 Kripta 不再自行打开 Finder 窗口：驱动器保持挂载且可见，由您双击打开。如果驱动器未锁定就被拔出，下一次解锁（或锁定）会自动清除残留的挂载。同时启用自动解锁和公司外打开时，用户会设置密码，以便在没有 Kripta 的电脑上也能打开公司驱动器。在 Kripta 隐藏时连接驱动器，只会出现一个输入密码的小窗口；在启用自动解锁的公司电脑上，驱动器会直接打开，不出现窗口。加密时可以设置驱动器名称。可以在服务器控制台中删除工作站和配置文件。</p>
 </section>
 
 <section class="chapter">
@@ -465,12 +468,12 @@
   <table>
     <thead><tr><th style="width:22%">系统</th><th style="width:38%">安装包</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
-      <tr><td>其他发行版</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
-      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.2_x64-setup.exe</code></td><td>包含 VeraCrypt 官方 MSI（x64 和 ARM64）。应用以管理员权限启动。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.2_universal.dmg</code></td><td>包含 VeraCrypt（FUSE-T 和 macFUSE 版本）以及无需内核扩展的 FUSE-T。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.2_amd64.deb</code></td><td>包含适用于 Ubuntu 22.04/24.04 和 Debian 12/13 的 VeraCrypt；其他版本由 Kripta 下载经验证的软件包。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.2-1.x86_64.rpm</code></td><td>包含适用于 Fedora 44 的 VeraCrypt；还需安装 <code>exfatprogs</code>。</td></tr>
+      <tr><td>其他发行版</td><td><code>Kripta_2.3.2_amd64.AppImage</code></td><td>便携式可执行文件。</td></tr>
+      <tr><td>树莓派（仅服务器）</td><td><code>kripta-server_2.3.2_arm64.deb</code></td><td>仅含 Kripta Server，无图形界面：装有 64 位 Raspberry Pi OS（bookworm 或更高版本）的树莓派 4/5，以及其他基于 Debian/Ubuntu 的 arm64 Linux。见附录 B。</td></tr>
     </tbody>
   </table>
   <h3>签名配置</h3>
@@ -506,7 +509,7 @@
     <li>检查仅通过 HTTPS 访问 kripta.bytenooks.com，不发送任何工作站标识。</li>
   </ul>
   <h3>在公司外打开（开启套件）</h3>
-  <p>控制台 › <b>策略</b> › <span class="ui">允许在公司外打开</span>（默认：否）。启用后，用户可以在加密时添加开启套件，并在没有 Kripta 的电脑上用密码打开公司 U 盘。禁用后，对只使用 Kripta 的人来说公司 U 盘在公司外无法读取；但知道密码的人始终可以用 VeraCrypt 打开：要防止这种情况，请使用自动解锁（用户不知道的随机密码）。套件与更新一样从 <code>kripta.bytenooks.com</code> 下载（签名列表）。</p>
+  <p>控制台 › <b>策略</b> › <span class="ui">允许在公司外打开</span>（默认：否）。启用后，用户可以在加密时添加开启套件，并在没有 Kripta 的电脑上用密码打开公司 U 盘。禁用后，对只使用 Kripta 的人来说公司 U 盘在公司外无法读取；但知道密码的人始终可以用 VeraCrypt 打开：要防止这种情况，请使用自动解锁（用户不知道的随机密码）。套件与更新一样从 <code>kripta.bytenooks.com</code> 下载（签名列表）。自 2.3.2 起，同时启用自动解锁和此选项时，用户在加密时仍会设置密码：在公司内驱动器自动打开，在其他地方用密码和工具包打开。</p>
   <h3 id="licenza">软件许可</h3>
   <p>从网站 kripta.bytenooks.com下载的 Kripta 应用免费提供，任何人均可将其用于任何用途，包括专业或商业用途。只能在不作修改并注明网站 kripta.bytenooks.com为来源的前提下免费再分发，不得出售。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">源代码</a>以 <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> 许可证公开，供查验之用：可以阅读、编译并用于非商业目的，但不得修改或再分发。本软件按“原样”提供，不附带任何明示或暗示的保证，包括但不限于适销性、特定用途适用性和不侵权的保证。在任何情况下，作者均不对因使用本软件而产生的损害承担责任。 安装包未经修改地包含 VeraCrypt（IDRIX，Apache 2.0 许可证和 TrueCrypt License 3.0）和 FUSE-T 的官方安装程序，它们各自受其许可证约束。</p>
 </section>
@@ -585,6 +588,7 @@
       <tr><td>审计日志</td><td>管理员</td><td>所有操作及来源地址</td></tr>
     </tbody>
   </table>
+  <p>在<b>工作站</b>和<b>令牌与配置</b>选项卡中，管理员还可以<span class="ui">删除</span>工作站（连同其证书）或配置文件，无论是否已吊销，使其不再留在列表中。被删除的工作站在使用有效文件重新注册之前无法再使用服务器；已存放的恢复密钥会保留。删除配置文件不影响已注册的工作站。每次删除都会记录在审计日志中。</p>
   <p>通过命令行管理控制台用户：<code>kripta server user-add zhang.wei</code>（操作员）、<code>kripta server user-add li.na admin</code>（管理员）、<code>kripta server user-disable zhang.wei</code>。</p>
 
   <h3>为工作站创建配置文件</h3>
@@ -595,8 +599,8 @@
   </ol>
   <p>在工作站上安装（文件导入后即被删除）：</p>
   <ul>
-    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b>将文件放在 <code>Kripta-2.3.1.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>将文件放在安装程序所在文件夹,或静默安装：<code>Kripta_2.3.2_x64-setup.exe /S /CONFIG=C:\路径\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b>将文件放在 <code>Kripta-2.3.2.pkg</code> 所在文件夹（也可通过 MDM）。日志：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（脚本中使用 <code>--fingerprint "…"</code> 或 <code>--yes</code>）。</li>
     <li><b>安装时没有文件：</b>首次启动时用户选择<span class="ui">公司</span>并指定文件。</li>
   </ul>
@@ -624,8 +628,8 @@
   <p>从内置数据库迁移到 PostgreSQL 或 SQL Server：停止服务,执行 <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code>（复制数据、核对数量、更新配置;旧存储保持不变）,然后重启。系统服务：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>树莓派</h3>
-  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.3.1_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
-  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
+  <p>小型办公室或家庭使用一台<b>树莓派 4 或 5</b>（2 GB 内存或以上）并安装 <b>64 位 Raspberry Pi OS</b>（bookworm 或更高版本）即可，最好用 USB 固态硬盘代替 microSD 卡，并使用固定 IP 地址（在路由器上设置 DHCP 保留）。安装包 <code>kripta-server_2.3.2_arm64.deb</code> 只包含服务器，没有图形界面，也适用于其他基于 Debian 或 Ubuntu 的 arm64 Linux。</p>
+  <pre>sudo apt install ./kripta-server_2.3.2_arm64.deb</pre>
   <p>安装完成后，服务器以<b>配置模式</b>启动。在另一台电脑上打开 <code>https://&lt;树莓派地址&gt;/</code>（浏览器会提示证书是临时的：继续访问），输入安装时显示的<b>配置码</b>；可以用 <code>sudo cat /etc/kripta/server/setup-code</code> 再次查看。然后选择：</p>
   <ul>
     <li><span class="ui">新服务器</span>：与图形界面配置相同的字段（名称或地址、端口、组织、管理员）。</li>

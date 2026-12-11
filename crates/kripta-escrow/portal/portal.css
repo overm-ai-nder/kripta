@@ -61,3 +61,5 @@ legend{font-weight:700;padding:0 6px}
 .narrow.wide{max-width:620px}
 .choice{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
 ol.small{padding-left:20px}
+.rowbtns{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+button.danger{color:#b42318;border-color:#f1b4ae}

@@ -82,7 +82,14 @@
     <h2 data-i18n="wiz.pw_title">Scegli la password</h2>
     <p class="muted ent-only" data-i18n="wiz.pw_hint">Ti servirà ogni volta che colleghi l'unità. Se la dimentichi, l'Help Desk potrà aiutarti a reimpostarla.</p>
     <p class="muted personal-only" data-i18n="wiz.pw_hint_personal">Ti servirà ogni volta che colleghi l'unità. Se la dimentichi, potrai reimpostarla con la chiave di ripristino che Kripta ti mostrerà alla fine.</p>
+    <div class="vol-name">
+    <label class="field"><span data-i18n="wiz.name">Nome dell'unità</span>
+      <input id="vol-name" maxlength="11" spellcheck="false" autocomplete="off" value="KRIPTA">
+    </label>
+    <p class="muted small" data-i18n="wiz.name_hint">Compare in Esplora file, nel Finder e nel file manager quando l'unità è sbloccata (al massimo 11 caratteri).</p>
+    </div>
     <div id="pw-auto" class="alert info hidden" data-i18n="wiz.pw_auto">Sblocco automatico attivo: Kripta assegna all'unità una password casuale che nessuno conosce. L'unità si aprirà da sola sui computer dell'azienda e resterà illeggibile altrove.</div>
+    <div id="pw-auto-user" class="alert info hidden" data-i18n="wiz.pw_auto_user">Sblocco automatico attivo: sui computer dell'azienda l'unità si aprirà da sola. Scegli comunque una password: ti servirà per aprirla su computer senza Kripta, con il kit di apertura.</div>
     <div id="pw-block">
     <label class="field"><span data-i18n="common.password">Password</span>
       <div class="pw-wrap">

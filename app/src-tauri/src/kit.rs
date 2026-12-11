@@ -21,7 +21,7 @@ pub const KIT_LABEL: &str = "KRIPTA";
 pub const DATA_LABEL: &str = "KRIPTA-DATI";
 
 /// Il kit si può aggiungere? Uso personale sempre; aziendale solo se lo consente il criterio
-/// firmato del server e le unità non hanno lo sblocco automatico (password sconosciuta all'utente).
+/// firmato del server (con lo sblocco automatico l'utente sceglie comunque una password).
 pub fn allowed() -> bool {
     let Some(role) = crate::role::load() else { return false };
     if role.is_personal() {
@@ -31,7 +31,7 @@ pub fn allowed() -> bool {
         return false;
     }
     let e = crate::config::effective_policy();
-    e.policy.open_kit && !e.policy.auto_unlock
+    e.locked && e.policy.open_kit
 }
 
 /// Il disco può ricevere il kit? Rimovibile, con la sola partizione scelta e abbastanza capiente.

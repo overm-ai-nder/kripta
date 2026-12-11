@@ -683,6 +683,12 @@
   <string id="sum.unlock_auto">Automatico sui computer dell'azienda (password casuale)</string>
   <string id="wiz.pw_auto">Sblocco automatico attivo: Kripta assegna all'unità una password casuale che nessuno conosce. L'unità si aprirà da sola sui computer dell'azienda e resterà illeggibile altrove.</string>
   <string id="wiz.auto_done">L'unità si aprirà automaticamente sui computer dell'azienda, senza password.</string>
+  <string id="wiz.pw_auto_user">Sblocco automatico attivo: sui computer dell'azienda l'unità si aprirà da sola. Scegli comunque una password: ti servirà per aprirla su computer senza Kripta, con il kit di apertura.</string>
+  <string id="sum.unlock_auto_pw">Automatico sui computer dell'azienda; altrove con la password</string>
+  <string id="wiz.auto_done_pw">L'unità si aprirà automaticamente sui computer dell'azienda; altrove si apre con la tua password.</string>
+  <string id="wiz.name">Nome dell'unità</string>
+  <string id="wiz.name_hint">Compare in Esplora file, nel Finder e nel file manager quando l'unità è sbloccata (al massimo 11 caratteri).</string>
+  <string id="sum.name">Nome</string>
   <string id="kf.save_hint">Profilo Massimo: salva una copia del keyfile in un posto sicuro (non sull'unità stessa). Ti serve per aprire l'unità su un altro computer.</string>
   <string id="kf.save">Salva il keyfile…</string>
   <string id="kf.saved">Keyfile salvato</string>

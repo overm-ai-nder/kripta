@@ -506,7 +506,10 @@ Kripta scrive solo valori propri (es. `KriptaHID`) e li rimuove disattivando il 
   mostra solo Sblocca/Blocca e gli avvisi su VeraCrypt; le operazioni privilegiate passano dall'helper elevato su richiesta
   (UAC / richiesta della password del Mac). Chiudere la finestra chiude Kripta solo con le unità bloccate.
 * **Aziendale:** criterio firmato `open_kit` (console › Criteri › «Consenti l'apertura fuori dall'azienda», predefinito no; omesso
-  dal JSON se falso per la compatibilità della firma). Mai con lo sblocco automatico (password sconosciuta all'utente).
-  Limite: senza sblocco automatico chi conosce la password può sempre aprire l'unità con VeraCrypt.
+  dal JSON se falso per la compatibilità della firma). Dalla 2.3.2, con lo sblocco automatico attivo e `open_kit` consentito,
+  l'utente sceglie comunque una password alla cifratura (sigillata nel blocco dell'organizzazione come prima): in azienda
+  l'unità si apre da sola, altrove con la password e il kit. Recupero e cambio password funzionano allo stesso modo (il cambio
+  riscrive il blocco dell'organizzazione). Con `open_kit` disattivato resta la password casuale sconosciuta all'utente.
+  Limite: chi conosce la password può sempre aprire l'unità con VeraCrypt.
 * **Limiti:** Windows (Set-Partition, elenco con il tipo nuovo, kit da Windows) e Linux non provati su sistemi reali; su un Mac
   altrui il kit richiede di installare VeraCrypt e FUSE-T (diritti di amministratore).

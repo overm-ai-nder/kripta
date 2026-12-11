@@ -136,13 +136,23 @@ fn watcher(app: AppHandle) {
                 let now: HashSet<String> = candidates.keys().cloned().collect();
                 if let Some(prev) = &known {
                     for p in now.difference(prev) {
-                        let _ = app.emit("device-inserted", &candidates[p]);
-                        show_main(&app);
+                        on_insert(&app, candidates[p].clone());
                     }
                     if prev != &now {
-                        // Unità rimosse: dimentica lo stato "sbloccata".
+                        // Unità tolte senza bloccarle: si chiude il volume rimasto montato (altrimenti
+                        // resta appeso e impedisce il blocco e lo sblocco successivi).
                         let state = app.state::<AppState>();
-                        state.unlocked.lock().unwrap().retain(|k, _| now.contains(k));
+                        let gone: Vec<String> = state.unlocked.lock().unwrap().keys().filter(|k| !now.contains(*k)).cloned().collect();
+                        for target in gone {
+                            let app2 = app.clone();
+                            tauri::async_runtime::spawn(async move {
+                                let st = app2.state::<AppState>();
+                                if commands::lock(app2.clone(), st.clone(), target.clone()).await.is_err() {
+                                    st.unlocked.lock().unwrap().remove(&target);
+                                }
+                                let _ = app2.emit("devices-changed", ());
+                            });
+                        }
                         let _ = app.emit("devices-changed", ());
                     }
                 }
@@ -151,6 +161,71 @@ fn watcher(app: AppHandle) {
             std::thread::sleep(Duration::from_secs(3));
         }
     });
+}
+
+/// Unità Kripta inserita. Con la finestra principale aperta (o dal kit di apertura) ci pensa la
+/// finestra; altrimenti Kripta non compare a schermo: le unità aziendali con sblocco automatico si
+/// aprono da sole, per le altre compare solo la piccola finestra della password.
+fn on_insert(app: &AppHandle, t: devices::Target) {
+    let main_visible = app.get_webview_window("main").and_then(|w| w.is_visible().ok()).unwrap_or(false);
+    let prompt_in_main = main_visible || kit::kit_mode();
+    let _ = app.emit("device-inserted", serde_json::json!({ "target": &t, "prompt": prompt_in_main }));
+    if kit::kit_mode() {
+        show_main(app);
+        return;
+    }
+    if prompt_in_main || app.state::<AppState>().busy.load(std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    let enterprise = crate::role::load().is_some_and(|r| r.is_enterprise());
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        let err = if enterprise {
+            let st = app.state::<AppState>();
+            match commands::auto_unlock(app.clone(), st, t.path.clone()).await {
+                Ok(_) => {
+                    let _ = app.emit("devices-changed", ());
+                    return;
+                }
+                Err(e) if e.contains("err.auto_unlock_unavailable") => String::new(),
+                Err(e) => e,
+            }
+        } else {
+            String::new()
+        };
+        open_mini(&app, &t.path, &err);
+    });
+}
+
+/// Piccola finestra con la sola richiesta della password (senza la finestra principale).
+pub(crate) fn open_mini(app: &AppHandle, target: &str, err: &str) {
+    const LABEL: &str = "unlock";
+    if let Some(w) = app.get_webview_window(LABEL) {
+        let _ = w.destroy();
+    }
+    let init = format!("window.__KRIPTA_MINI__ = {};", serde_json::json!({ "target": target, "err": err }));
+    let built = tauri::WebviewWindowBuilder::new(app, LABEL, tauri::WebviewUrl::App("index.html".into()))
+        .title("Kripta")
+        .inner_size(560.0, 400.0)
+        .resizable(false)
+        .minimizable(false)
+        .maximizable(false)
+        .always_on_top(true)
+        .center()
+        .focused(true)
+        .initialization_script(&init)
+        .build();
+    match built {
+        Ok(w) => {
+            let _ = w.set_focus();
+        }
+        Err(e) => {
+            // Ripiego: la finestra principale con la richiesta della password.
+            eprintln!("finestra di sblocco: {e}");
+            show_main(app);
+            let _ = app.emit_to("main", "open-unlock", target);
+        }
+    }
 }
 
 fn pending_retry(app: AppHandle) {
@@ -277,6 +352,10 @@ fn run_gui(start_hidden: bool) {
             // Chiudere la finestra la nasconde: Kripta resta attivo nell'area di notifica
             // per rilevare l'inserimento delle unità cifrate.
             if let WindowEvent::CloseRequested { api, .. } = event {
+                // Finestra piccola dello sblocco: si chiude davvero.
+                if window.label() != "main" {
+                    return;
+                }
                 if kit::kit_mode() {
                     // Kit di apertura: chiudere la finestra chiude Kripta, ma solo dopo aver chiuso le
                     // aree cifrate (altrimenti la chiavetta verrebbe tolta con il volume aperto).
@@ -316,6 +395,8 @@ fn run_gui(start_hidden: bool) {
             commands::qr_svg,
             commands::retry_pending,
             commands::open_path,
+            commands::close_mini,
+            commands::mini_forgot,
             commands::open_disk_access_settings,
             commands::partition_options,
             commands::partition,

@@ -198,11 +198,13 @@ pub async fn encrypt(
     password: String,
     full_wipe: Option<bool>,
     kit: Option<bool>,
+    label: Option<String>,
 ) -> CmdResult<Value> {
     let _g = acquire(&state)?;
+    let label = crate::veracrypt::volume_label(label.as_deref().unwrap_or(""));
     // Aziendale: registrazione e raggiungibilità del server sono verificate dal processo
     // privilegiato PRIMA di modificare il disco.
-    let v = privileged(&app, Request::Encrypt { target, password, full_wipe, kit: kit.unwrap_or(false) }).await?;
+    let v = privileged(&app, Request::Encrypt { target, password, full_wipe, kit: kit.unwrap_or(false), label }).await?;
     let r: KeyEscrowResult = serde_json::from_value(v).map_err(e)?;
     Ok(escrow(&r))
 }
@@ -268,9 +270,9 @@ pub async fn auto_unlock(app: AppHandle, state: State<'_, AppState>, target: Str
 fn finish_unlock(app: &AppHandle, state: &AppState, target: String, v: Value) -> CmdResult<UnlockResult> {
     let r: UnlockResult = serde_json::from_value(v).map_err(e)?;
     state.unlocked.lock().unwrap().insert(target.clone(), r.mount_point.clone());
-    // Controllo antivirus del contenuto appena sbloccato (in background), poi apertura.
+    // Controllo antivirus del contenuto appena sbloccato (in background). Nessuna finestra del
+    // file manager: l'unità resta montata e visibile, la apre l'utente (o il pulsante «Apri»).
     spawn_scan(app, r.mount_point.clone(), target, "unlock");
-    let _ = open_path(r.mount_point.clone());
     Ok(r)
 }
 
@@ -411,6 +413,21 @@ pub async fn migrate_user_queue(app: &AppHandle, state: &AppState) {
     }
 }
 
+/// Chiude la piccola finestra dello sblocco.
+#[tauri::command]
+pub fn close_mini(window: tauri::WebviewWindow) {
+    if window.label() != "main" {
+        let _ = window.destroy();
+    }
+}
+
+/// Dalla piccola finestra: «Ho dimenticato la password» apre il recupero nella finestra principale.
+#[tauri::command]
+pub fn mini_forgot(app: AppHandle, target: String) {
+    crate::show_main(&app);
+    let _ = app.emit_to("main", "open-recover", target);
+}
+
 #[tauri::command]
 pub fn open_path(path: String) -> CmdResult<()> {
     #[cfg(target_os = "macos")]
@@ -419,7 +436,12 @@ pub fn open_path(path: String) -> CmdResult<()> {
     let r = crate::util::command("xdg-open").arg(&path).spawn();
     #[cfg(windows)]
     let r = crate::util::command("explorer.exe").arg(&path).spawn();
-    r.map(|_| ()).map_err(e)
+    // Il processo termina subito: va raccolto, altrimenti resta «zombie» finché Kripta è aperto.
+    let mut child = r.map_err(e)?;
+    std::thread::spawn(move || {
+        let _ = child.wait();
+    });
+    Ok(())
 }
 
 /// macOS: apre Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco.

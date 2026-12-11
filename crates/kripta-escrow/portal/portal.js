@@ -100,12 +100,18 @@ async function loadDevices() {
   $('dev-empty').classList.toggle('hidden', rows.length > 0);
   for (const d of rows) {
     const tr = document.createElement('tr');
-    const action = (me.role === 'admin' && !d.revoked)
-      ? btn('Revoca…', 'ghost small', async () => {
-        if (!confirm(`Revocare la postazione ${d.hostname}?\nNon potrà più depositare chiavi finché non riceve un nuovo file di configurazione.`)) return;
-        try { await api(`/helpdesk/api/devices/${encodeURIComponent(d.id)}/revoke`, { method: 'POST' }); } catch (e) { alert(e.message); }
-        loadDevices();
-      }) : document.createTextNode('');
+    const action = document.createElement('div'); action.className = 'rowbtns';
+    if (me.role === 'admin' && !d.revoked) action.append(btn('Revoca…', 'ghost small', async () => {
+      if (!confirm(`Revocare la postazione ${d.hostname}?\nNon potrà più depositare chiavi finché non riceve un nuovo file di configurazione.`)) return;
+      try { await api(`/helpdesk/api/devices/${encodeURIComponent(d.id)}/revoke`, { method: 'POST' }); } catch (e) { alert(e.message); }
+      loadDevices();
+    }));
+    if (me.role === 'admin') action.append(btn('Elimina…', 'ghost small danger', async () => {
+      const warn = d.revoked ? '' : '\nLa postazione è ancora attiva: come con la revoca non potrà più usare il server finché non si registra di nuovo con un file di configurazione valido.';
+      if (!confirm(`Eliminare la postazione ${d.hostname} e il suo certificato?${warn}\nLe chiavi di ripristino già depositate restano. L'operazione resta nel registro.`)) return;
+      try { await api(`/helpdesk/api/devices/${encodeURIComponent(d.id)}/delete`, { method: 'POST' }); } catch (e) { alert(e.message); }
+      loadDevices();
+    }));
     const host = document.createElement('div'); host.textContent = `${d.hostname} · ${d.os}`;
     const id = document.createElement('div'); id.className = 'muted mono'; id.textContent = d.id;
     tr.append(cell(host, id), td(d.username), td(fmtDate(d.enrolled_unix)), td(fmtDate(d.last_seen_unix) + (d.last_ip ? ' · ' + d.last_ip : '')),
@@ -127,11 +133,18 @@ async function loadTokens() {
     const full = k.max_uses && k.uses >= k.max_uses;
     const active = !k.revoked && !expired && !full;
     const state = k.revoked ? 'Revocato' : expired ? 'Scaduto' : full ? 'Esaurito' : 'Attivo';
-    const action = !k.revoked ? btn('Revoca', 'ghost small', async () => {
+    const action = document.createElement('div'); action.className = 'rowbtns';
+    if (!k.revoked) action.append(btn('Revoca', 'ghost small', async () => {
       if (!confirm(`Revocare il token "${k.name}"?\nLe postazioni già registrate continuano a funzionare; il file non potrà più registrarne di nuove.`)) return;
       try { await api(`/helpdesk/api/tokens/${k.id}/revoke`, { method: 'POST' }); } catch (e) { alert(e.message); }
       loadTokens();
-    }) : document.createTextNode('');
+    }));
+    action.append(btn('Elimina…', 'ghost small danger', async () => {
+      const warn = active ? '\nIl file è ancora valido: dopo l\'eliminazione non potrà più registrare postazioni.' : '';
+      if (!confirm(`Eliminare il file di configurazione "${k.name}"?${warn}\nLe postazioni già registrate continuano a funzionare. L'operazione resta nel registro.`)) return;
+      try { await api(`/helpdesk/api/tokens/${k.id}/delete`, { method: 'POST' }); } catch (e) { alert(e.message); }
+      loadTokens();
+    }));
     const tr = document.createElement("tr");
     tr.append(td(k.name), td(fmtDate(k.created_unix) + ' · ' + k.created_by), td(k.expires_unix ? fmtDate(k.expires_unix) : 'Nessuna'),
       td(k.uses + ' / ' + (k.max_uses || '∞')), cell(badge(active, state, state)), cell(action));

@@ -53,8 +53,8 @@ fn progress(emit: Emit, phase: &str, pct: f64, detail: impl Into<String>) {
 /// `cancel`: richiesta di interruzione che l'interfaccia può impostare durante l'esecuzione.
 pub fn handle_with_cancel(req: &Request, emit: Emit, cancel: &AtomicU8) {
     let r = match req {
-        Request::Encrypt { target, password, full_wipe, kit } => {
-            encrypt(target, password, *full_wipe, *kit, emit, cancel).map(|r| serde_json::to_value(r).unwrap())
+        Request::Encrypt { target, password, full_wipe, kit, label } => {
+            encrypt(target, password, *full_wipe, *kit, label, emit, cancel).map(|r| serde_json::to_value(r).unwrap())
         }
         Request::Probe { target } => probe(target).map(|r| serde_json::to_value(r).unwrap()),
         Request::Unlock { target, password, uid, gid, keyfile } => {
@@ -400,6 +400,14 @@ fn write_org(dev: &mut RawDevice, cfg: &Config, vid: uuid::Uuid, s: &VolSecret, 
     dev.sync()
 }
 
+/// Sblocco automatico con password scelta dall'utente? Sì se il criterio aziendale consente
+/// l'apertura fuori dall'azienda (kit di apertura): in azienda l'unità si apre da sola, altrove
+/// con la password. Altrimenti la password è casuale e l'utente non la conosce.
+fn auto_user_password() -> bool {
+    let e = crate::config::effective_policy();
+    e.locked && e.policy.open_kit
+}
+
 /// Profilo e sblocco automatico in vigore per le nuove unità.
 fn encryption_choice(cfg: Option<&Config>) -> (Profile, bool, u32) {
     let e = crate::config::effective_policy();
@@ -549,13 +557,13 @@ fn prepare_kit(path: &str, emit: Emit) -> Result<(String, (String, std::path::Pa
     Ok((data, (targets[0].path.clone(), zip)))
 }
 
-fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, kit: bool, emit: Emit, cancel: &AtomicU8) -> Result<KeyEscrowResult> {
+fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, kit: bool, label: &str, emit: Emit, cancel: &AtomicU8) -> Result<KeyEscrowResult> {
     // Tutte le verifiche prima di toccare il disco.
     let cfg = mode_config()?;
     let (profile, auto, cache_days) = encryption_choice(cfg.as_ref());
     let params = profile.params();
     let secret = VolSecret {
-        password: if auto {
+        password: if auto && !auto_user_password() {
             kripta_core::profile::generate_volume_password()
         } else {
             validate_password(password).map_err(|e| anyhow::anyhow!(e))?;
@@ -612,6 +620,10 @@ fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, kit: bool, emit:
     {
         let _ = host_size;
         veracrypt::create(&vc, &t.path, &secret.password, &opts)?;
+        // Nome dell'unità: un errore qui non deve far perdere la cifratura appena completata.
+        if let Err(e) = veracrypt::set_label(&vc, &t.path, &secret.password, &opts, label) {
+            eprintln!("{}: nome dell'unità non impostato: {e:#}", t.path);
+        }
     }
     #[cfg(windows)]
     {
@@ -622,7 +634,7 @@ fn encrypt(path: &str, password: &str, full_wipe: Option<bool>, kit: bool, emit:
         }
         progress(emit, "format", 94.0, m!("prog.format"));
         let root = veracrypt::mount(&vc, &t.path, &secret.password, &opts)?;
-        let fmt = veracrypt::format_exfat(&root, "KRIPTA");
+        let fmt = veracrypt::format_exfat(&root, label);
         let _ = veracrypt::dismount(&vc, &root);
         fmt?;
     }
@@ -825,9 +837,11 @@ fn recover(path: &str, recovery_key: &str, new_password: &str, emit: Emit) -> Re
         (Some(c), Some(o)) => o.belongs_to(&parse_public_key(&c.server_public_key)?),
         _ => false,
     };
-    // Unità con sblocco automatico: nuova password casuale (l'utente non ne digita una).
+    // Unità con sblocco automatico: nuova password casuale (l'utente non ne digita una), salvo
+    // che il criterio consenta l'apertura fuori dall'azienda (password scelta dall'utente).
     let auto = ours && org.as_ref().is_some_and(|o| o.auto_unlock);
-    if !auto {
+    let random_pw = auto && !auto_user_password();
+    if !random_pw {
         validate_password(new_password).map_err(|e| anyhow::anyhow!(e))?;
     }
     progress(emit, "recover", 20.0, m!("prog.recovery_check"));
@@ -844,7 +858,7 @@ fn recover(path: &str, recovery_key: &str, new_password: &str, emit: Emit) -> Re
         }
     }
     let secret = VolSecret {
-        password: if auto { kripta_core::profile::generate_volume_password() } else { Zeroizing::new(new_password.to_string()) },
+        password: if random_pw { kripta_core::profile::generate_volume_password() } else { Zeroizing::new(new_password.to_string()) },
         keyfile,
     };
     progress(emit, "recover", 50.0, m!("prog.new_password"));
@@ -880,7 +894,10 @@ fn change_password(path: &str, old_password: &str, new_password: &str, keyfile: 
     let mut dev = RawDevice::open(&t.path, true)?;
     let slot = require_kripta(&mut dev)?;
     let org = read_org(&mut dev)?;
-    if org.as_ref().is_some_and(|o| o.auto_unlock) {
+    // Sblocco automatico: la password si cambia solo se l'utente la conosce (criterio che consente
+    // l'apertura fuori dall'azienda); il blocco dell'organizzazione viene aggiornato.
+    let auto = org.as_ref().is_some_and(|o| o.auto_unlock);
+    if auto && !auto_user_password() {
         bail!(m!("err.auto_unlock_no_password"));
     }
     let vid = slot.volume_id;
@@ -895,6 +912,15 @@ fn change_password(path: &str, old_password: &str, new_password: &str, keyfile: 
     let new = VolSecret { password: Zeroizing::new(new_password.to_string()), keyfile: old.keyfile.clone() };
     write_headers_with(&mut dev, &header, &new, &slot.params)?;
     open_header_with(&mut dev, &new, &slot.params).context(m!("err.new_password_verify"))?;
+    if auto {
+        if let Some(c) = cfg.as_ref().filter(|c| c.is_v2()) {
+            let pk = parse_public_key(&c.server_public_key)?;
+            if org.as_ref().is_some_and(|o| o.belongs_to(&pk)) {
+                write_org(&mut dev, c, vid, &new, true)?;
+                crate::company::remember(&vid, Some(new.password.as_str()), new.keyfile.as_deref().map(|k| k.as_slice()), encryption_choice(Some(c)).2);
+            }
+        }
+    }
     clear_fido(&mut dev)
 }
 

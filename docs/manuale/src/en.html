@@ -171,6 +171,7 @@
   <p>The password must have <b>at least 12 characters</b>, <b>at least three kinds</b> among lowercase, uppercase, digits and symbols, and
   <b>no accented letters</b> (à, è, ü…), which other systems might type differently. The coloured bar shows the strength;
   the 👁 button shows the password. Repeat it in the second field and press <span class="ui">Next</span>.</p>
+  <p>In this step you also give the drive a <b>name</b> (up to 11 characters, “KRIPTA” by default, or the partition name): it is what File Explorer, Finder and the file manager show when the drive is unlocked.</p>
   <div class="note"><b>Tip</b>A phrase of several words joined by symbols and digits (for example <code>Train-Lake-Green-47</code>) is secure and easy to remember. Do not use your company account password.</div>
   <h3>Step 3 — Confirm</h3>
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Summary and confirmation of the erase.</figcaption></figure>
@@ -235,11 +236,11 @@
 <section class="chapter">
   <h2><span class="num">6</span>Using an encrypted drive</h2>
   <h3>Unlocking</h3>
-  <p>When you connect an encrypted drive while Kripta is running, the password request appears automatically.</p>
+  <p>When you connect an encrypted drive while Kripta is running, a <b>small window</b> appears with just the password request, without Kripta's main window (if Kripta is already open on screen, the request appears there). On company computers with automatic unlock the drive opens by itself, with no window at all.</p>
   <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Password request when the drive is inserted.</figcaption></figure>
   <ol class="steps">
     <li>Type the password and press <span class="ui">Unlock</span> (or Enter).</li>
-    <li>The drive opens like a normal disk in File Explorer, Finder or the Linux file manager.</li>
+    <li>The drive stays mounted and appears in File Explorer, Finder or the Linux file manager like a normal disk: open it with a double-click when you need it (Kripta does not open windows by itself).</li>
     <li>With <span class="ui">Ignore</span> you unlock it later from the main window.</li>
   </ol>
   <h3>Working with files and locking</h3>
@@ -408,7 +409,7 @@
   <p>With High and Maximum, copying files to the drive is 2–3 times slower and unlocking takes a few extra seconds.</p>
   <figure><img src="img/{L}/protect.png" alt=""><figcaption>Settings in personal use: USB protection and encryption profile.</figcaption></figure>
   <h3>Company computers: automatic unlock</h3>
-  <p>If your organization enabled it, new drives get a random password that nobody knows: in step 2 you don't choose one. On company computers the drive opens by itself as soon as you plug it in (Kripta asks the server for the password; without network a saved authorization is valid for a few days). On any other computer the drive is unreadable; if needed, the Help Desk helps you with the recovery procedure (chapter 8).</p>
+  <p>If your organization enabled it, new drives get a random password that nobody knows: in step 2 you don't choose one. On company computers the drive opens by itself as soon as you plug it in (Kripta asks the server for the password; without network a saved authorization is valid for a few days). On any other computer the drive is unreadable; if needed, the Help Desk helps you with the recovery procedure (chapter 8). If the company also allows <b>opening outside the company</b>, you still choose a password in step 2: on company computers the drive opens by itself, elsewhere you open it with the password and the opening kit. Drives encrypted earlier with a random password get one of your own through the recovery procedure (chapter 8).</p>
   <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Step 2 with automatic unlock active.</figcaption></figure>
   <p>If your organization allows writing <b>only to company drives</b>, other USB drives (even those encrypted at home) open <b>read-only</b>: you can read files but not copy new ones.</p>
   <h3>Drives with a keyfile on another computer</h3>
@@ -472,6 +473,8 @@
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>The new-version notice in the main window.</figcaption></figure>
   <h3>Opening kit (2.3)</h3>
   <p>Encrypted drives can contain the opening kit to open them on computers without Kripta (chapters 4 and 10). The encrypted partition now has a type that Windows, macOS and Linux do not mount on their own: computers without Kripta no longer offer to format the drive.</p>
+  <h3>Version 2.3.2</h3>
+  <p>When unlocking, Kripta no longer opens a Finder window by itself: the drive stays mounted and visible and you open it with a double-click. If a drive is removed without locking it, the next unlock (or lock) clears the leftover mount automatically. With automatic unlock and opening outside the company both enabled, users choose a password to open company drives on computers without Kripta too. When you connect a drive while Kripta is hidden, only a small password window appears, and on company computers with automatic unlock the drive opens with no window. You choose the drive name during encryption. Workstations and configuration files can be deleted in the server console.</p>
 </section>
 
 <section class="chapter">
@@ -480,12 +483,12 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Package</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
-      <tr><td>Other distributions</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>Portable executable.</td></tr>
-      <tr><td>Raspberry Pi (server only)</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>Kripta Server only, without a graphical interface: Raspberry Pi 4/5 with 64-bit Raspberry Pi OS (bookworm or later) and other arm64 Debian/Ubuntu Linux. See Appendix B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.2_x64-setup.exe</code></td><td>Contains the official VeraCrypt MSIs (x64 and ARM64). The app starts with administrator rights.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.2_universal.dmg</code></td><td>Contains VeraCrypt (FUSE-T and macFUSE builds) and FUSE-T, which needs no kernel extension.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.2_amd64.deb</code></td><td>Contains VeraCrypt for Ubuntu 22.04/24.04 and Debian 12/13; for other versions Kripta downloads the verified package.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.2-1.x86_64.rpm</code></td><td>Contains VeraCrypt for Fedora 44; also install <code>exfatprogs</code>.</td></tr>
+      <tr><td>Other distributions</td><td><code>Kripta_2.3.2_amd64.AppImage</code></td><td>Portable executable.</td></tr>
+      <tr><td>Raspberry Pi (server only)</td><td><code>kripta-server_2.3.2_arm64.deb</code></td><td>Kripta Server only, without a graphical interface: Raspberry Pi 4/5 with 64-bit Raspberry Pi OS (bookworm or later) and other arm64 Debian/Ubuntu Linux. See Appendix B.</td></tr>
     </tbody>
   </table>
   <h3>Signed configuration</h3>
@@ -523,7 +526,7 @@
     <li>The check uses HTTPS to kripta.bytenooks.com only and sends no workstation identifiers.</li>
   </ul>
   <h3>Opening outside the company (opening kit)</h3>
-  <p>Console › <b>Policies</b> › <span class="ui">Allow opening outside the company</span> (default: no). When enabled, users can add the opening kit during encryption and open company drives with the password on computers without Kripta. When disabled, company drives stay unreadable outside the company for anyone using only Kripta; anyone who knows the password can still open them with VeraCrypt, though: to prevent that, use automatic unlock (a random password the user does not know). The kit is downloaded from <code>kripta.bytenooks.com</code> like updates (signed list).</p>
+  <p>Console › <b>Policies</b> › <span class="ui">Allow opening outside the company</span> (default: no). When enabled, users can add the opening kit during encryption and open company drives with the password on computers without Kripta. When disabled, company drives stay unreadable outside the company for anyone using only Kripta; anyone who knows the password can still open them with VeraCrypt, though: to prevent that, use automatic unlock (a random password the user does not know). The kit is downloaded from <code>kripta.bytenooks.com</code> like updates (signed list). Since 2.3.2, with automatic unlock and this option both enabled, users still choose a password during encryption: at the company the drive opens by itself, elsewhere with the password and the kit.</p>
   <h3 id="licenza">Software licence</h3>
   <p>The Kripta application downloaded from kripta.bytenooks.com is free and may be used by anyone, for any purpose, including professional or commercial use. It may be redistributed free of charge only unmodified and naming kripta.bytenooks.com as the source; it may not be sold. The <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">source code</a> is published for verification under the <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> license: you may read it, build it and use it for noncommercial purposes, but not modify or redistribute it. The software is provided “as is”, without warranty of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. In no event shall the authors be liable for damages arising from the use of the software. The packages include, unmodified, the official installers of VeraCrypt (IDRIX, Apache License 2.0 and TrueCrypt License 3.0) and of FUSE-T, each subject to its own licence.</p>
 </section>
@@ -602,6 +605,7 @@
       <tr><td>Audit log</td><td>administrators</td><td>all operations, with source address</td></tr>
     </tbody>
   </table>
+  <p>In the <b>Workstations</b> and <b>Tokens and configurations</b> tabs administrators can also <span class="ui">Delete</span> a workstation (with its certificate) or a configuration file, revoked or not, so they do not stay in the list. A deleted workstation can no longer use the server until it enrolls again with a valid file; recovery keys already deposited remain. Deleting a configuration file does not affect workstations already enrolled. Every deletion stays in the audit log.</p>
   <p>Console users from the command line: <code>kripta server user-add john.smith</code> (operator), <code>kripta server user-add anna.green admin</code> (administrator), <code>kripta server user-disable john.smith</code>.</p>
 
   <h3>Creating configuration files for the workstations</h3>
@@ -612,8 +616,8 @@
   </ol>
   <p>Installation on the workstations (the file is imported and then deleted):</p>
   <ul>
-    <li><b>Windows:</b> file in the same folder as the installer, or silently: <code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> file in the same folder as <code>Kripta-2.3.1.pkg</code> (also via MDM). Log: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> file in the same folder as the installer, or silently: <code>Kripta_2.3.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> file in the same folder as <code>Kripta-2.3.2.pkg</code> (also via MDM). Log: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> or <code>--yes</code> in scripts).</li>
     <li><b>No file at installation:</b> at first launch the user chooses <span class="ui">Company</span> and selects the file.</li>
   </ul>
@@ -641,8 +645,8 @@
   <p>To move from the built-in database to PostgreSQL or SQL Server: stop the service, run <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> (copies the data, compares the counts, updates the configuration; the old storage stays intact) and restart. System service: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>For a small office or a home a <b>Raspberry Pi 4 or 5</b> (2 GB of RAM or more) with <b>64-bit Raspberry Pi OS</b> (bookworm or later) is enough, preferably with a USB SSD instead of the microSD card and a fixed IP address (DHCP reservation on the router). The package <code>kripta-server_2.3.1_arm64.deb</code> contains only the server, without a graphical interface, and also works on other arm64 Debian or Ubuntu Linux.</p>
-  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
+  <p>For a small office or a home a <b>Raspberry Pi 4 or 5</b> (2 GB of RAM or more) with <b>64-bit Raspberry Pi OS</b> (bookworm or later) is enough, preferably with a USB SSD instead of the microSD card and a fixed IP address (DHCP reservation on the router). The package <code>kripta-server_2.3.2_arm64.deb</code> contains only the server, without a graphical interface, and also works on other arm64 Debian or Ubuntu Linux.</p>
+  <pre>sudo apt install ./kripta-server_2.3.2_arm64.deb</pre>
   <p>When it finishes, the server starts in <b>setup mode</b>. From another computer open <code>https://&lt;raspberry-address&gt;/</code> (the browser warns that the certificate is temporary: continue) and enter the <b>setup code</b> shown by the installation; you can read it again with <code>sudo cat /etc/kripta/server/setup-code</code>. Then choose:</p>
   <ul>
     <li><span class="ui">New server</span>: the same fields as the graphical setup (name or address, port, organization, administrator).</li>

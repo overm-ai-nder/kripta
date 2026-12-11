@@ -683,6 +683,12 @@
   <string id="sum.unlock_auto">Automatic on company computers (random password)</string>
   <string id="wiz.pw_auto">Automatic unlock is active: Kripta gives the drive a random password that nobody knows. The drive will open by itself on company computers and stay unreadable elsewhere.</string>
   <string id="wiz.auto_done">The drive will open automatically on company computers, without a password.</string>
+  <string id="wiz.pw_auto_user">Automatic unlock is active: on company computers the drive will open by itself. Choose a password anyway: you will need it to open the drive on computers without Kripta, with the opening kit.</string>
+  <string id="sum.unlock_auto_pw">Automatic on company computers; elsewhere with the password</string>
+  <string id="wiz.auto_done_pw">The drive will open automatically on company computers; elsewhere it opens with your password.</string>
+  <string id="wiz.name">Drive name</string>
+  <string id="wiz.name_hint">Shown in File Explorer, Finder and the file manager when the drive is unlocked (up to 11 characters).</string>
+  <string id="sum.name">Name</string>
   <string id="kf.save_hint">Maximum profile: save a copy of the keyfile somewhere safe (not on the drive itself). You need it to open the drive on another computer.</string>
   <string id="kf.save">Save the keyfile…</string>
   <string id="kf.saved">Keyfile saved</string>

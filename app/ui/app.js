@@ -37,7 +37,13 @@ let dlgTarget = null;  // target dei dialoghi sblocco/recupero/cambio
 let encPolicy = null;  // criteri in vigore all'avvio del wizard (profilo, sblocco automatico)
 const readonlyUnlocked = new Set(); // unità sbloccate in sola lettura
 const isEnterprise = () => !!(status && status.role && status.role.role === 'client' && status.role.mode === 'enterprise');
-const autoPw = () => !!(encPolicy && encPolicy.locked && encPolicy.policy.auto_unlock);
+/* Sblocco automatico aziendale. Con l'apertura fuori dall'azienda consentita (kit) l'utente sceglie
+   comunque una password, per aprire l'unità altrove; altrimenti la password è casuale. */
+/* Piccola finestra dello sblocco (unità inserita con Kripta nascosto): solo la richiesta della password. */
+const MINI = window.__KRIPTA_MINI__ || null;
+const autoUnlockOn = () => !!(encPolicy && encPolicy.locked && encPolicy.policy.auto_unlock);
+const autoUserPw = () => autoUnlockOn() && !!encPolicy.policy.open_kit;
+const autoPw = () => autoUnlockOn() && !autoUserPw();
 
 /* ------------------------------------------------------------- Stato generale */
 
@@ -164,7 +170,7 @@ function goStep(n) {
 
 /* Avvia la cifratura con una partizione già scelta (dopo la suddivisione di un disco). */
 async function startWizardWith(path) {
-  selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false;
+  selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false; $('vol-name').value = 'KRIPTA';
   $('wipe-chk').checked = !!(status && status.full_wipe_default); $('kit-chk').checked = true;
   updatePw(); showView('wizard'); goStep(1); loadEncPolicy();
   await loadDeviceStep();
@@ -175,7 +181,7 @@ async function startWizardWith(path) {
 }
 
 function startWizard() {
-  selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false;
+  selected = null; $('pw1').value = ''; $('pw2').value = ''; $('confirm-chk').checked = false; $('vol-name').value = 'KRIPTA';
   $('wipe-chk').checked = !!(status && status.full_wipe_default); $('kit-chk').checked = true;
   updatePw(); showView('wizard'); goStep(1); loadDeviceStep(); loadEncPolicy();
 }
@@ -185,6 +191,7 @@ async function loadEncPolicy() {
   encPolicy = window.kriptaProtect ? await window.kriptaProtect.policy() : null;
   const auto = autoPw();
   $('pw-auto').classList.toggle('hidden', !auto);
+  $('pw-auto-user').classList.toggle('hidden', !autoUserPw());
   $('pw-block').classList.toggle('hidden', auto);
   document.querySelectorAll('#view-wizard [data-step="2"] > p.muted').forEach((p) => { p.style.display = auto ? 'none' : ''; });
   updatePw();
@@ -228,6 +235,7 @@ function renderDeviceStep() {
       }
       radio.onchange = () => {
         selected = tg;
+        $('vol-name').value = defaultVolName(tg);
         document.querySelectorAll('.target').forEach((x) => x.classList.toggle('selected', x === row));
         $('next-1').disabled = false;
       };
@@ -261,16 +269,34 @@ async function updatePw() {
   $('next-2').disabled = !!serverErr || !q || p !== q;
 }
 
+/* Nome dell'unità (etichetta exFAT): al massimo 11 caratteri, senza caratteri riservati. */
+function cleanVolName(v) {
+  let out = '';
+  for (const c of String(v).replace(/[\u0000-\u001f"*/:<>?\\|]/g, '')) {
+    if ((out + c).length > 11) break;
+    out += c;
+  }
+  return out;
+}
+function defaultVolName(tg) {
+  const l = (!tg.maybe_kripta && tg.label) ? cleanVolName(tg.label).trim() : '';
+  return l || 'KRIPTA';
+}
+$('vol-name').addEventListener('input', (e) => { const c = cleanVolName(e.target.value); if (c !== e.target.value) e.target.value = c; });
+const volName = () => cleanVolName($('vol-name').value).trim() || 'KRIPTA';
+
 function fillSummary() {
   const s = $('summary'); s.replaceChildren();
   const add = (k, v) => { s.append(el('dt', null, k), el('dd', null, v)); };
   add(t('sum.drive'), targetName(selected));
   add(t('sum.path'), selected.path);
+  add(t('sum.name'), volName());
   add(t('sum.capacity'), fmtSize(selected.size));
   add(t('sum.content'), selected.filesystem ? `${selected.filesystem}${selected.label ? ' “' + selected.label + '”' : ''}` : t('sum.no_fs'));
   const prof = (encPolicy && encPolicy.policy.encryption_profile) || 'standard';
   add(t('sum.encryption'), t('sum.enc_' + prof));
   if (autoPw()) add(t('sum.unlock'), t('sum.unlock_auto'));
+  else if (autoUserPw()) add(t('sum.unlock'), t('sum.unlock_auto_pw'));
   add(t('sum.recovery'), t('sum.recovery_value'));
   $('kit-opt').classList.toggle('hidden', !kitEligible());
 }
@@ -327,7 +353,7 @@ async function runEncryption() {
   const password = autoPw() ? '' : $('pw1').value;
   try {
     const kit = !$('kit-opt').classList.contains('hidden') && $('kit-chk').checked;
-    const res = await invoke('encrypt', { target: selected.path, password, fullWipe, kit });
+    const res = await invoke('encrypt', { target: selected.path, password, fullWipe, kit, label: volName() });
     setPhase('escrow'); setProgress(100, '');
     document.querySelectorAll('#phases li').forEach((li) => li.classList.add('done'));
     showEncryptDone(res);
@@ -352,7 +378,7 @@ function showEncryptDone(res) {
     window.kriptaSetup.renderPersonalKey(esc, res.recovery_key, res.volume_id, targetName(selected), (ok) => { finish.disabled = !ok; });
   } else if (res.escrowed) esc.append(el('div', 'alert okbox', t('wiz.escrow_ok')));
   else esc.append(el('div', 'alert warn', t('wiz.escrow_pending', errText(res.escrow_error))));
-  if (res.auto_unlock) esc.append(el('div', 'alert info', t('wiz.auto_done')));
+  if (res.auto_unlock) esc.append(el('div', 'alert info', t(autoUserPw() ? 'wiz.auto_done_pw' : 'wiz.auto_done')));
   if (res.kit) esc.append(el('div', 'alert info', t('wiz.kit_done')));
   if (res.kit_error) esc.append(el('div', 'alert warn', t('wiz.kit_failed', errText(res.kit_error))));
   if (res.keyfile && res.personal) esc.append(keyfileBox(res.volume_id));
@@ -418,8 +444,8 @@ $('form-unlock').addEventListener('submit', async (ev) => {
   try {
     const r = await invoke('unlock', { target: dlgTarget.path, password: pw, keyfile: $('unlock-kf').value || null });
     if (r.readonly) readonlyUnlocked.add(dlgTarget.path); else readonlyUnlocked.delete(dlgTarget.path);
-    $('dlg-unlock').close(); refreshDevices();
     if (r.readonly) alert(t('unlock.readonly'));
+    $('dlg-unlock').close(); refreshDevices();
   } catch (e) {
     setErr($('unlock-err'), e);
     if (String(e).includes('err.keyfile_needed') && $('unlock-kf-row').classList.contains('hidden')) {
@@ -432,7 +458,11 @@ $('unlock-kf-pick').onclick = async () => {
   const path = await window.__TAURI__.dialog.open({ multiple: false, directory: false, title: t('unlock.kf_pick') });
   if (path) $('unlock-kf').value = path;
 };
-$('unlock-forgot').onclick = () => { $('dlg-unlock').close(); openRecover(dlgTarget); };
+$('unlock-forgot').onclick = async () => {
+  // Finestra piccola: il recupero si apre nella finestra principale.
+  if (MINI) { await invoke('mini_forgot', { target: dlgTarget.path }).catch(() => {}); $('dlg-unlock').close(); return; }
+  $('dlg-unlock').close(); openRecover(dlgTarget);
+};
 
 /* ------------------------------------------------------------- Chiavette di sicurezza (FIDO2) */
 
@@ -444,8 +474,8 @@ $('unlock-fido-go').onclick = async () => {
   try {
     const r = await invoke('fido_unlock', { target: dlgTarget.path, pin: $('unlock-pin').value || null });
     if (r.readonly) readonlyUnlocked.add(dlgTarget.path); else readonlyUnlocked.delete(dlgTarget.path);
-    $('dlg-unlock').close(); refreshDevices();
     if (r.readonly) alert(t('unlock.readonly'));
+    $('dlg-unlock').close(); refreshDevices();
   } catch (e) { setErr($('unlock-err'), e); fidoStatusEl.textContent = ''; }
   finally { $('unlock-pin').value = ''; b.disabled = false; $('unlock-go').disabled = false; fidoStatusEl = null; }
 };
@@ -541,7 +571,12 @@ function openRecover(tg) {
   $('dlg-recover').showModal();
   // Unità aziendale con sblocco automatico: nessuna nuova password da scegliere.
   if (isEnterprise()) {
-    invoke('probe', { target: tg.path }).then((r) => { if (r.kripta) $('rec-id').textContent = r.volume_id; setRecAuto(!!r.auto_unlock); }).catch(() => {});
+    // Con l'apertura fuori dall'azienda consentita l'utente sceglie la nuova password anche qui.
+    const pol = window.kriptaProtect ? window.kriptaProtect.policy().catch(() => null) : Promise.resolve(null);
+    Promise.all([invoke('probe', { target: tg.path }), pol]).then(([r, p]) => {
+      if (r.kripta) $('rec-id').textContent = r.volume_id;
+      setRecAuto(!!r.auto_unlock && !(p && p.locked && p.policy.open_kit));
+    }).catch(() => {});
   }
 }
 let recAuto = false;
@@ -577,7 +612,7 @@ $('form-recover').addEventListener('submit', async (ev) => {
       const close = $('dlg-recover').querySelector('[data-close]');
       window.kriptaSetup.renderPersonalKey($('rec-newkey'), r.recovery_key, r.volume_id, dlgTarget.model || dlgTarget.path, (ok) => { if (close) close.disabled = !ok; });
     } else {
-      $('rec-ok').textContent = (r.auto_unlock ? t('rec.ok_auto') : t('rec.ok')) + ' ' + (r.escrowed ? t('rec.ok_escrowed') : t('rec.ok_pending'));
+      $('rec-ok').textContent = (r.auto_unlock && recAuto ? t('rec.ok_auto') : t('rec.ok')) + ' ' + (r.escrowed ? t('rec.ok_escrowed') : t('rec.ok_pending'));
     }
     if (r.fido_cleared) $('rec-ok').textContent += ' ' + t('chg.fido_cleared', r.fido_cleared);
     if (r.keyfile && r.personal) $('rec-newkey').append(keyfileBox(r.volume_id));
@@ -639,13 +674,20 @@ listen('op-progress', (ev) => {
   if (step === 4) { setPhase(phase); setProgress(pct, detail); }
 });
 listen('device-inserted', (ev) => {
+  if (MINI) return;
   refreshDevices();
+  // Con Kripta nascosto la richiesta compare nella finestra piccola (o lo sblocco è automatico).
+  if (!ev.payload.prompt) return;
   // Non interrompere il wizard di cifratura in corso.
   if (!$('view-wizard').classList.contains('hidden') && step === 4) return;
   if (!$('view-part').classList.contains('hidden')) return;
   if (document.querySelector('dialog[open]')) return;
-  tryUnlock(ev.payload);
+  tryUnlock(ev.payload.target);
 });
+/* Dalla finestra piccola: recupero o sblocco nella finestra principale. */
+const findTarget = (path) => disks.flatMap((d) => d.targets).find((x) => x.path === path) || { path, size: 0 };
+listen('open-recover', async (ev) => { if (MINI) return; showView('home'); await refreshDevices(); openRecover(findTarget(ev.payload)); });
+listen('open-unlock', async (ev) => { if (MINI) return; showView('home'); await refreshDevices(); openUnlock(findTarget(ev.payload)); });
 listen('devices-changed', () => {
   refreshDevices();
   if (!$('view-wizard').classList.contains('hidden') && step === 1) loadDeviceStep();
@@ -692,6 +734,19 @@ function rerenderDynamic() {
 /* Avvio (dopo il caricamento di tutti gli script): lingua → stato → dispositivi. */
 window.addEventListener('DOMContentLoaded', async () => {
   await window.kriptaSettings.initLanguage();
+  if (MINI) {
+    document.body.classList.add('mini');
+    try { status = await invoke('status'); } catch (_) { status = null; }
+    await refreshDevices();
+    openUnlock(findTarget(MINI.target));
+    if (MINI.err) setErr($('unlock-err'), MINI.err);
+    $('dlg-unlock').addEventListener('close', () => invoke('close_mini'));
+    // La finestra segue l'altezza del dialogo (keyfile, chiavetta di sicurezza, errori).
+    const T = window.__TAURI__, LS = (T.dpi || T.window).LogicalSize;
+    const fit = () => { const h = Math.ceil($('dlg-unlock').getBoundingClientRect().height); if (h > 0) T.window.getCurrentWindow().setSize(new LS(560, h)).catch(() => {}); };
+    new ResizeObserver(fit).observe($('dlg-unlock'));
+    return;
+  }
   refreshStatus();
   refreshDevices();
   setInterval(refreshStatus, 60000);

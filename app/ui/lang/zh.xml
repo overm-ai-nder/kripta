@@ -683,6 +683,12 @@
   <string id="sum.unlock_auto">在公司电脑上自动(随机密码)</string>
   <string id="wiz.pw_auto">已启用自动解锁:Kripta 为驱动器设置一个无人知晓的随机密码。驱动器在公司电脑上会自动打开,在其他地方无法读取。</string>
   <string id="wiz.auto_done">该驱动器将在公司电脑上自动打开,无需密码。</string>
+  <string id="wiz.pw_auto_user">已启用自动解锁：在公司电脑上，驱动器会自动打开。但仍请设置一个密码：在没有 Kripta 的电脑上用开启工具包打开驱动器时需要它。</string>
+  <string id="sum.unlock_auto_pw">在公司电脑上自动解锁；在其他电脑上使用密码</string>
+  <string id="wiz.auto_done_pw">驱动器在公司电脑上会自动打开；在其他电脑上用您的密码打开。</string>
+  <string id="wiz.name">驱动器名称</string>
+  <string id="wiz.name_hint">驱动器解锁后显示在文件资源管理器、Finder 和文件管理器中（最多 11 个字符）。</string>
+  <string id="sum.name">名称</string>
   <string id="kf.save_hint">最高配置:请将密钥文件副本保存在安全的地方(不要放在驱动器本身)。在其他电脑上打开驱动器时需要它。</string>
   <string id="kf.save">保存密钥文件…</string>
   <string id="kf.saved">密钥文件已保存</string>

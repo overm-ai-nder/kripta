@@ -166,6 +166,7 @@
   <p>パスワードは<b>12 文字以上</b>で、英小文字・英大文字・数字・記号のうち<b>3 種類以上</b>を含み、<b>アクセント記号のない半角英字のみ</b>を使います。
   日本語などの文字は他のシステムで異なる入力になることがあります。色付きのバーは強度を示し、👁 ボタンでパスワードを表示できます。
   2 つ目の欄にもう一度入力して<span class="ui">次へ</span>を押します。</p>
+  <p>この手順ではドライブの<b>名前</b>も付けます（最大 11 文字、既定は「KRIPTA」またはパーティション名）。ドライブのロック解除時に、エクスプローラー、Finder、ファイルマネージャーに表示される名前です。</p>
   <div class="note"><b>ヒント</b>複数の単語を記号と数字でつないだフレーズ（例：<code>Densha-Mizuumi-Midori-47</code>）は安全で覚えやすいです。会社アカウントのパスワードは使わないでください。</div>
   <h3>ステップ 3 — 確認</h3>
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>概要と消去の確認。</figcaption></figure>
@@ -230,11 +231,11 @@
 <section class="chapter">
   <h2><span class="num">6</span>暗号化ドライブの使用</h2>
   <h3>ロック解除</h3>
-  <p>Kripta の起動中に暗号化ドライブを接続すると、パスワードの入力画面が自動的に表示されます。</p>
+  <p>Kripta の実行中に暗号化ドライブを接続すると、Kripta のメインウィンドウなしで、パスワード入力だけの<b>小さなウィンドウ</b>が表示されます（Kripta がすでに画面に開いている場合は、そこに表示されます）。自動ロック解除が有効な会社のコンピューターでは、ウィンドウを一切出さずにドライブが自動的に開きます。</p>
   <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>接続時のパスワード入力。</figcaption></figure>
   <ol class="steps">
     <li>パスワードを入力して<span class="ui">ロック解除</span>（または Enter）を押します。</li>
-    <li>ドライブはエクスプローラー、Finder、Linux のファイルマネージャーで通常のディスクとして開きます。</li>
+    <li>ドライブはマウントされたままで、エクスプローラー、Finder、Linux のファイルマネージャーに通常のディスクとして表示されます。必要なときにダブルクリックで開いてください（Kripta が自動でウィンドウを開くことはありません）。</li>
     <li><span class="ui">無視</span>を押すと、後でメインウィンドウからロック解除できます。</li>
   </ol>
   <h3>ファイルの操作とロック</h3>
@@ -400,7 +401,7 @@
   <p>高と最大では、ファイルのコピーが 2~3 倍遅くなり、ロック解除に数秒余分にかかります。</p>
   <figure><img src="img/{L}/protect.png" alt=""><figcaption>個人用の設定:USB 保護と暗号化プロファイル。</figcaption></figure>
   <h3>社内コンピューター:自動ロック解除</h3>
-  <p>組織が有効にしている場合、新しいドライブには誰も知らないランダムなパスワードが設定され、手順 2 でパスワードを選ぶ必要はありません。社内コンピューターではドライブを接続すると自動的に開きます(Kripta がサーバーにパスワードを要求します。ネットワークがない場合は保存された承認が数日間有効です)。それ以外のコンピューターでは読めません。必要に応じてヘルプデスクが回復手順を案内します(第 8 章)。</p>
+  <p>組織が有効にしている場合、新しいドライブには誰も知らないランダムなパスワードが設定され、手順 2 でパスワードを選ぶ必要はありません。社内コンピューターではドライブを接続すると自動的に開きます(Kripta がサーバーにパスワードを要求します。ネットワークがない場合は保存された承認が数日間有効です)。それ以外のコンピューターでは読めません。必要に応じてヘルプデスクが回復手順を案内します(第 8 章)。会社が<b>社外での開封</b>も許可している場合は、手順 2 でパスワードを設定してください。会社のコンピューターではドライブが自動的に開き、その他ではパスワードとオープンキットで開きます。以前ランダムなパスワードで暗号化したドライブは、回復手順（第 8 章）で自分のパスワードを設定できます。</p>
   <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>自動ロック解除が有効なときの手順 2。</figcaption></figure>
   <p>組織が<b>社内ドライブへの書き込みのみ</b>を許可している場合、その他の USB ドライブ(自宅で暗号化したものも含む)は<b>読み取り専用</b>で開きます。ファイルを読むことはできますが、新しいファイルはコピーできません。</p>
   <h3>キーファイル付きのドライブを別のコンピューターで使う</h3>
@@ -464,6 +465,8 @@
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>メインウィンドウの新しいバージョンの通知。</figcaption></figure>
   <h3>オープンキット（2.3）</h3>
   <p>暗号化したドライブに、Kripta のないコンピューターで開くためのオープンキットを入れられます（第 4 章・第 10 章）。暗号化パーティションは Windows、macOS、Linux が自動でマウントしない種類になりました：Kripta のないコンピューターがドライブのフォーマットを提案することはありません。</p>
+  <h3>バージョン 2.3.2</h3>
+  <p>ロック解除時に Kripta が Finder のウィンドウを自動で開くことはなくなりました。ドライブはマウントされたまま表示され、ダブルクリックで開きます。ロックせずにドライブを取り外した場合も、次回のロック解除（またはロック）で残ったマウントが自動的に解放されます。自動ロック解除と社外での開封の両方が有効な場合、ユーザーはパスワードを設定し、Kripta のないコンピューターでも会社のドライブを開けます。Kripta が非表示のときにドライブを接続すると、パスワード入力用の小さなウィンドウだけが表示されます。自動ロック解除が有効な会社のコンピューターでは、ウィンドウなしでドライブが開きます。暗号化時にドライブ名を設定できます。サーバーのコンソールでワークステーションと構成ファイルを削除できます。</p>
 </section>
 
 <section class="chapter">
@@ -472,12 +475,12 @@
   <table>
     <thead><tr><th style="width:22%">システム</th><th style="width:38%">パッケージ</th><th>備考</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
-      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
-      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.2_x64-setup.exe</code></td><td>VeraCrypt の公式 MSI（x64 と ARM64）を同梱。アプリは管理者権限で起動します。</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.2_universal.dmg</code></td><td>VeraCrypt（FUSE-T 版と macFUSE 版）と、カーネル拡張不要の FUSE-T を同梱。</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.2_amd64.deb</code></td><td>Ubuntu 22.04/24.04 と Debian 12/13 用の VeraCrypt を同梱。その他のバージョンでは Kripta が検証済みパッケージをダウンロードします。</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.2-1.x86_64.rpm</code></td><td>Fedora 44 用の VeraCrypt を同梱。<code>exfatprogs</code> もインストールしてください。</td></tr>
+      <tr><td>その他のディストリビューション</td><td><code>Kripta_2.3.2_amd64.AppImage</code></td><td>ポータブル実行ファイル。</td></tr>
+      <tr><td>Raspberry Pi（サーバーのみ）</td><td><code>kripta-server_2.3.2_arm64.deb</code></td><td>Kripta Server のみ、グラフィカル インターフェースなし：64 ビット版 Raspberry Pi OS（bookworm 以降）の Raspberry Pi 4/5、およびその他の Debian/Ubuntu 系 arm64 Linux。付録 B を参照。</td></tr>
     </tbody>
   </table>
   <h3>署名付き構成</h3>
@@ -514,7 +517,7 @@
     <li>確認は kripta.bytenooks.com への HTTPS のみを使用し、ワークステーションの識別情報は送信しません。</li>
   </ul>
   <h3>社外での開封（オープンキット）</h3>
-  <p>コンソール › <b>ポリシー</b> › <span class="ui">社外での開封を許可する</span>（既定：いいえ）。有効にすると、ユーザーは暗号化時にオープンキットを追加し、Kripta のないコンピューターで会社のドライブをパスワードで開けます。無効にすると、Kripta だけを使う人にとって会社のドライブは社外では読めません。ただしパスワードを知っている人は VeraCrypt でいつでも開けます：これを防ぐには自動ロック解除（ユーザーが知らないランダムなパスワード）を使います。キットは更新と同様に <code>kripta.bytenooks.com</code> からダウンロードされます（署名付きリスト）。</p>
+  <p>コンソール › <b>ポリシー</b> › <span class="ui">社外での開封を許可する</span>（既定：いいえ）。有効にすると、ユーザーは暗号化時にオープンキットを追加し、Kripta のないコンピューターで会社のドライブをパスワードで開けます。無効にすると、Kripta だけを使う人にとって会社のドライブは社外では読めません。ただしパスワードを知っている人は VeraCrypt でいつでも開けます：これを防ぐには自動ロック解除（ユーザーが知らないランダムなパスワード）を使います。キットは更新と同様に <code>kripta.bytenooks.com</code> からダウンロードされます（署名付きリスト）。2.3.2 以降、自動ロック解除とこのオプションの両方が有効な場合も、ユーザーは暗号化時にパスワードを設定します。社内ではドライブが自動的に開き、社外ではパスワードとキットで開きます。</p>
   <h3 id="licenza">ソフトウェアのライセンス</h3>
   <p>kripta.bytenooks.comからダウンロードした Kripta アプリケーションは無料で、誰でも、業務や商用を含むあらゆる目的に使用できます。再配布は無償で、改変せず、kripta.bytenooks.comを入手元として明記する場合に限り認められ、販売はできません。<a href="https://github.com/overm-ai-nder/kripta" rel="noopener">ソースコード</a>は検証のために <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> ライセンスで公開されています。読む、ビルドする、非商用目的で使用することはできますが、改変や再配布はできません。ソフトウェアは「現状のまま」提供され、商品性、特定目的への適合性、権利非侵害の保証を含め、明示または黙示を問わずいかなる保証もありません。作者はいかなる場合も、ソフトウェアの使用から生じた損害について責任を負いません。 パッケージには、VeraCrypt（IDRIX、Apache License 2.0 および TrueCrypt License 3.0）と FUSE-T の公式インストーラーが改変なしで含まれており、それぞれ固有のライセンスに従います。</p>
 </section>
@@ -593,6 +596,7 @@
       <tr><td>監査ログ</td><td>管理者</td><td>接続元アドレスを含むすべての操作</td></tr>
     </tbody>
   </table>
+  <p><b>ワークステーション</b>タブと<b>トークンと構成</b>タブでは、管理者がワークステーション（証明書を含む）や構成ファイルを、失効済みかどうかにかかわらず<span class="ui">削除</span>して、一覧に残らないようにできます。削除したワークステーションは、有効なファイルで再登録するまでサーバーを使用できません。預けた回復キーは残ります。構成ファイルを削除しても、登録済みのワークステーションには影響しません。削除はすべて監査ログに残ります。</p>
   <p>コマンドラインでのコンソールユーザー管理：<code>kripta server user-add taro.yamada</code>（オペレーター）、<code>kripta server user-add hanako.sato admin</code>（管理者）、<code>kripta server user-disable taro.yamada</code>。</p>
 
   <h3>端末用の構成ファイルを作成する</h3>
@@ -603,8 +607,8 @@
   </ol>
   <p>端末へのインストール（ファイルはインポート後に削除されます）：</p>
   <ul>
-    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS：</b><code>Kripta-2.3.1.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
+    <li><b>Windows：</b>インストーラーと同じフォルダーにファイルを置くか、サイレントインストール：<code>Kripta_2.3.2_x64-setup.exe /S /CONFIG=C:\path\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS：</b><code>Kripta-2.3.2.pkg</code> と同じフォルダーにファイルを置きます（MDM 経由も可）。ログ：<code>/Library/Logs/Kripta/install.log</code>。</li>
     <li><b>Linux：</b><code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code>（スクリプトでは <code>--fingerprint "…"</code> または <code>--yes</code>）。</li>
     <li><b>インストール時にファイルがない場合：</b>初回起動時にユーザーが<span class="ui">会社用</span>を選び、ファイルを指定します。</li>
   </ul>
@@ -632,8 +636,8 @@
   <p>内蔵データベースから PostgreSQL または SQL Server へ移行するには、サービスを停止して <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> を実行し（データのコピー、件数の照合、構成の更新を行います。旧保管先はそのまま残ります）、再起動します。システムサービス：<code>kripta server service install</code> / <code>uninstall</code>。</p>
 
   <h3>Raspberry Pi</h3>
-  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.3.1_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
-  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
+  <p>小規模オフィスや家庭なら、<b>64 ビット版 Raspberry Pi OS</b>（bookworm 以降）をインストールした <b>Raspberry Pi 4 または 5</b>（RAM 2 GB 以上）で十分です。microSD カードの代わりに USB SSD を使い、固定 IP アドレス（ルーターでの DHCP 予約）にすることをお勧めします。パッケージ <code>kripta-server_2.3.2_arm64.deb</code> にはグラフィカル インターフェースのないサーバーだけが含まれ、Debian または Ubuntu 系のその他の arm64 Linux でも動作します。</p>
+  <pre>sudo apt install ./kripta-server_2.3.2_arm64.deb</pre>
   <p>インストールが終わると、サーバーは<b>セットアップ モード</b>で起動します。別のコンピューターで <code>https://&lt;raspberry-のアドレス&gt;/</code> を開き（ブラウザーが一時的な証明書について警告しますが、そのまま進みます）、インストール時に表示された<b>セットアップ コード</b>を入力します。コードは <code>sudo cat /etc/kripta/server/setup-code</code> で再確認できます。続いて次のいずれかを選びます：</p>
   <ul>
     <li><span class="ui">新しいサーバー</span>：グラフィカルなセットアップと同じ項目（名前またはアドレス、ポート、組織、管理者）。</li>

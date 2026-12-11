@@ -147,9 +147,10 @@
           standard. Le cascate sono 2–3 volte più lente in lettura/scrittura (senza accelerazione hardware) e con un PIM alto lo sblocco
           richiede qualche secondo in più. Nel profilo Massimo il keyfile è custodito dalla postazione e dal server (nel blocco sigillato
           dell'unità): l'utente non deve gestirlo.</p>
-        <label class="check"><input type="checkbox" id="po-auto"> <span><b>Sblocco automatico sui PC aziendali</b>: le nuove unità ricevono una
-          password casuale che nessuno conosce. Su una postazione registrata si aprono da sole chiedendo la password al server
-          (la postazione deve essere registrata e non revocata); su un PC estraneo restano illeggibili. Senza server la chiave di
+        <label class="check"><input type="checkbox" id="po-auto"> <span><b>Sblocco automatico sui PC aziendali</b>: su una postazione registrata
+          (e non revocata) le unità si aprono da sole chiedendo la password al server. Se l'apertura fuori dall'azienda non è
+          consentita (vedi sotto) le nuove unità ricevono una password casuale che nessuno conosce e su un PC estraneo restano
+          illeggibili; se è consentita, l'utente sceglie comunque una password per aprirle altrove. Senza server la chiave di
           ripristino dell'Help Desk resta l'unica via.</span></label>
         <label>Cache offline dello sblocco automatico (giorni, 0 = solo con il server raggiungibile)
           <input type="number" id="po-cache" min="0" max="90" step="1">
@@ -163,8 +164,9 @@
         <label class="check"><input type="checkbox" id="po-kit"> <span><b>Consenti l'apertura fuori dall'azienda</b> (kit di apertura):
           alla cifratura l'utente può aggiungere alla chiavetta una piccola area in chiaro con Kripta portabile, per aprirla con la
           password su computer senza Kripta (servono i diritti di amministratore). Se disattivato (predefinito) le chiavette
-          aziendali restano illeggibili fuori dall'azienda. Non si applica alle unità con sblocco automatico, la cui password
-          l'utente non conosce (con il profilo Massimo serve anche il keyfile esportato).</span></label>
+          aziendali restano illeggibili fuori dall'azienda. Con lo sblocco automatico attivo, l'utente sceglie comunque una password
+          alla cifratura: in azienda l'unità si apre da sola, altrove con la password (con il profilo Massimo serve anche il keyfile
+          esportato). Le unità già cifrate con password casuale la ottengono con il recupero tramite la chiave dell'Help Desk.</span></label>
         <label>Dischi Time Machine (solo Mac)
           <select id="po-tm">
             <option value="ignore">Ignorati sempre: nessun controllo, i backup partono normalmente</option>

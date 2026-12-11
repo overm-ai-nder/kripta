@@ -683,6 +683,12 @@
   <string id="sum.unlock_auto">社内コンピューターで自動(ランダムなパスワード)</string>
   <string id="wiz.pw_auto">自動ロック解除が有効です。Kripta は誰も知らないランダムなパスワードをドライブに設定します。社内コンピューターでは自動的に開き、それ以外では読めません。</string>
   <string id="wiz.auto_done">このドライブは社内コンピューターでパスワードなしで自動的に開きます。</string>
+  <string id="wiz.pw_auto_user">自動ロック解除が有効です：会社のコンピューターではドライブが自動的に開きます。それでもパスワードを設定してください：Kripta のないコンピューターでオープンキットを使ってドライブを開くときに必要です。</string>
+  <string id="sum.unlock_auto_pw">会社のコンピューターでは自動、その他ではパスワード</string>
+  <string id="wiz.auto_done_pw">ドライブは会社のコンピューターでは自動的に開き、その他ではあなたのパスワードで開きます。</string>
+  <string id="wiz.name">ドライブ名</string>
+  <string id="wiz.name_hint">ドライブのロック解除時にエクスプローラー、Finder、ファイルマネージャーに表示されます（最大 11 文字）。</string>
+  <string id="sum.name">名前</string>
   <string id="kf.save_hint">最大プロファイル:キーファイルのコピーを安全な場所に保存してください(ドライブ自体には置かないこと)。別のコンピューターで開くときに必要です。</string>
   <string id="kf.save">キーファイルを保存…</string>
   <string id="kf.saved">キーファイルを保存しました</string>

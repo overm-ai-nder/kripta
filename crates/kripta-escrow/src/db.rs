@@ -1083,6 +1083,21 @@ impl Db {
         self.reset_on_error(r).await
     }
 
+    /// Elimina un token (file di configurazione), revocato o no: non registra più postazioni, quelle
+    /// già registrate restano. Restituisce il nome (None se inesistente).
+    pub async fn delete_token(&self, id: i64) -> Result<Option<String>> {
+        let r = async {
+            let mut t = self.lock().await?;
+            let name = t.query_one("SELECT name FROM tokens WHERE id=?", &[id.into()]).await?.map(|r| r[0].s());
+            if name.is_some() {
+                t.exec("DELETE FROM tokens WHERE id=?", &[id.into()]).await?;
+            }
+            Ok(name)
+        }
+        .await;
+        self.reset_on_error(r).await
+    }
+
     /// Registra una postazione con un token: verifica e consumo del token in un'unica transazione.
     pub async fn enroll(&self, token_sha256: &str, d: &NewDevice<'_>) -> Result<(EnrollOutcome, i64)> {
         let r = async {
@@ -1167,6 +1182,22 @@ impl Db {
             let host = t.query_one("SELECT hostname FROM devices WHERE id=?", &[id.into()]).await?.map(|r| r[0].s());
             t.exec("UPDATE devices SET revoked=1, revoked_unix=?, revoked_by=? WHERE id=? AND revoked=0", &[now().into(), by.into(), id.into()])
                 .await?;
+            Ok(host)
+        }
+        .await;
+        self.reset_on_error(r).await
+    }
+
+    /// Elimina una postazione (e il suo certificato), revocata o no: il server non la riconosce più
+    /// (come dopo la revoca); può registrarsi di nuovo solo con un file di configurazione valido.
+    /// Le chiavi di ripristino già depositate restano. Restituisce il nome host (None se inesistente).
+    pub async fn delete_device(&self, id: &str) -> Result<Option<String>> {
+        let r = async {
+            let mut t = self.lock().await?;
+            let host = t.query_one("SELECT hostname FROM devices WHERE id=?", &[id.into()]).await?.map(|r| r[0].s());
+            if host.is_some() {
+                t.exec("DELETE FROM devices WHERE id=?", &[id.into()]).await?;
+            }
             Ok(host)
         }
         .await;
@@ -1516,6 +1547,33 @@ pub mod tests {
         assert_eq!(b.list_tokens().await.unwrap().len(), 2);
         b.create_token("nuovo", "h9", "admin", 0, 0).await.unwrap();
         assert!(b.import_all(&data).await.is_err(), "destinazione non vuota");
+    }
+
+    /// Eliminazione di postazioni e file di configurazione (revocati o no).
+    #[tokio::test]
+    async fn delete_devices_and_tokens() {
+        let db = Db::open(Path::new(":memory:")).await.unwrap();
+        let t1 = db.create_token("Uno", "h1", "admin", 0, 0).await.unwrap();
+        let t2 = db.create_token("Due", "h2", "admin", 0, 0).await.unwrap();
+        db.enroll("h1", &dev("a", "ca")).await.unwrap();
+        db.enroll("h1", &dev("b", "cb")).await.unwrap();
+        db.revoke_device("a", "admin").await.unwrap();
+        // Revocata e attiva: entrambe eliminabili; il server non le riconosce più.
+        assert_eq!(db.delete_device("a").await.unwrap().as_deref(), Some("pc"));
+        assert_eq!(db.delete_device("b").await.unwrap().as_deref(), Some("pc"));
+        assert_eq!(db.delete_device("b").await.unwrap(), None);
+        assert!(db.device_by_cert("cb").await.unwrap().is_none());
+        assert!(db.list_devices("").await.unwrap().is_empty());
+        // Si può registrare di nuovo con un file valido.
+        assert_eq!(db.enroll("h2", &dev("b", "cb")).await.unwrap().0, EnrollOutcome::Enrolled);
+        // Token revocato e token attivo; la postazione registrata resta.
+        db.revoke_token(t1).await.unwrap();
+        assert_eq!(db.delete_token(t1).await.unwrap().as_deref(), Some("Uno"));
+        assert_eq!(db.delete_token(t2).await.unwrap().as_deref(), Some("Due"));
+        assert_eq!(db.delete_token(t2).await.unwrap(), None);
+        assert!(db.list_tokens().await.unwrap().is_empty());
+        assert_eq!(db.enroll("h2", &dev("c", "cc")).await.unwrap().0, EnrollOutcome::TokenInvalid);
+        assert_eq!(db.list_devices("").await.unwrap().len(), 1);
     }
 
     #[test]

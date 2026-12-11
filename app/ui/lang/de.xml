@@ -683,6 +683,12 @@
   <string id="sum.unlock_auto">Automatisch auf Firmencomputern (zufälliges Passwort)</string>
   <string id="wiz.pw_auto">Automatisches Entsperren aktiv: Kripta vergibt ein zufälliges Passwort, das niemand kennt. Das Laufwerk öffnet sich auf Firmencomputern von selbst und bleibt anderswo unlesbar.</string>
   <string id="wiz.auto_done">Das Laufwerk öffnet sich auf Firmencomputern automatisch, ohne Passwort.</string>
+  <string id="wiz.pw_auto_user">Automatisches Entsperren ist aktiv: Auf Firmencomputern öffnet sich das Laufwerk von selbst. Wählen Sie trotzdem ein Passwort: Sie brauchen es, um das Laufwerk mit dem Öffnungskit auf Computern ohne Kripta zu öffnen.</string>
+  <string id="sum.unlock_auto_pw">Automatisch auf Firmencomputern; anderswo mit dem Passwort</string>
+  <string id="wiz.auto_done_pw">Das Laufwerk öffnet sich auf Firmencomputern automatisch; anderswo öffnet es sich mit Ihrem Passwort.</string>
+  <string id="wiz.name">Name des Laufwerks</string>
+  <string id="wiz.name_hint">Wird im Datei-Explorer, im Finder und im Dateimanager angezeigt, wenn das Laufwerk entsperrt ist (höchstens 11 Zeichen).</string>
+  <string id="sum.name">Name</string>
   <string id="kf.save_hint">Profil Maximal: Speichern Sie eine Kopie der Schlüsseldatei an einem sicheren Ort (nicht auf dem Laufwerk selbst). Sie wird zum Öffnen auf einem anderen Computer benötigt.</string>
   <string id="kf.save">Schlüsseldatei speichern…</string>
   <string id="kf.saved">Schlüsseldatei gespeichert</string>

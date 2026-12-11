@@ -21,6 +21,10 @@ pub enum Request {
         #[zeroize(skip)]
         #[serde(default)]
         kit: bool,
+        /// Nome dell'unità (etichetta del file system cifrato); vuoto = «KRIPTA».
+        #[zeroize(skip)]
+        #[serde(default)]
+        label: String,
     },
     Probe { target: String },
     Unlock {

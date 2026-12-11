@@ -683,6 +683,12 @@
   <string id="sum.unlock_auto">Automatique sur les ordinateurs de l'entreprise (mot de passe aléatoire)</string>
   <string id="wiz.pw_auto">Déverrouillage automatique actif : Kripta attribue au support un mot de passe aléatoire que personne ne connaît. Il s'ouvrira tout seul sur les ordinateurs de l'entreprise et restera illisible ailleurs.</string>
   <string id="wiz.auto_done">Le support s'ouvrira automatiquement sur les ordinateurs de l'entreprise, sans mot de passe.</string>
+  <string id="wiz.pw_auto_user">Le déverrouillage automatique est actif : sur les ordinateurs de l'entreprise, le lecteur s'ouvrira tout seul. Choisissez quand même un mot de passe : il vous servira à l'ouvrir sur des ordinateurs sans Kripta, avec le kit d'ouverture.</string>
+  <string id="sum.unlock_auto_pw">Automatique sur les ordinateurs de l'entreprise ; ailleurs avec le mot de passe</string>
+  <string id="wiz.auto_done_pw">Le lecteur s'ouvrira automatiquement sur les ordinateurs de l'entreprise ; ailleurs, il s'ouvre avec votre mot de passe.</string>
+  <string id="wiz.name">Nom du lecteur</string>
+  <string id="wiz.name_hint">Affiché dans l'Explorateur de fichiers, le Finder et le gestionnaire de fichiers quand le lecteur est déverrouillé (11 caractères au maximum).</string>
+  <string id="sum.name">Nom</string>
   <string id="kf.save_hint">Profil Maximum : enregistrez une copie du fichier clé en lieu sûr (pas sur le support lui-même). Elle est nécessaire pour l'ouvrir sur un autre ordinateur.</string>
   <string id="kf.save">Enregistrer le fichier clé…</string>
   <string id="kf.saved">Fichier clé enregistré</string>

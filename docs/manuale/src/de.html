@@ -171,6 +171,7 @@
   <p>Das Passwort muss <b>mindestens 12 Zeichen</b>, <b>mindestens drei Arten</b> aus Klein-, Großbuchstaben, Ziffern und Symbolen und
   <b>keine Umlaute oder Akzente</b> (ä, é, ß…) enthalten, die andere Systeme anders eingeben könnten. Der farbige Balken zeigt die Stärke;
   die Schaltfläche 👁 zeigt das Passwort an. Wiederholen Sie es im zweiten Feld und klicken Sie auf <span class="ui">Weiter</span>.</p>
+  <p>In diesem Schritt geben Sie dem Laufwerk auch einen <b>Namen</b> (höchstens 11 Zeichen, standardmäßig „KRIPTA“ oder der Name der Partition): Er erscheint im Datei-Explorer, im Finder und im Dateimanager, wenn das Laufwerk entsperrt ist.</p>
   <div class="note"><b>Tipp</b>Ein Satz aus mehreren Wörtern mit Symbolen und Ziffern (zum Beispiel <code>Zug-See-Gruen-47</code>) ist sicher und leicht zu merken. Verwenden Sie nicht das Passwort Ihres Firmenkontos.</div>
   <h3>Schritt 3 — Bestätigung</h3>
   <figure><img src="img/{L}/wiz3.png" alt=""><figcaption>Zusammenfassung und Bestätigung des Löschens.</figcaption></figure>
@@ -235,11 +236,11 @@
 <section class="chapter">
   <h2><span class="num">6</span>Ein verschlüsseltes Laufwerk verwenden</h2>
   <h3>Entsperren</h3>
-  <p>Wenn Sie ein verschlüsseltes Laufwerk anschließen, während Kripta läuft, erscheint automatisch die Passwortabfrage.</p>
+  <p>Wenn Sie ein verschlüsseltes Laufwerk anschließen, während Kripta läuft, erscheint ein <b>kleines Fenster</b> nur mit der Passwortabfrage, ohne das Hauptfenster von Kripta (ist Kripta bereits auf dem Bildschirm geöffnet, erscheint die Abfrage dort). Auf Firmencomputern mit automatischem Entsperren öffnet sich das Laufwerk von selbst, ganz ohne Fenster.</p>
   <figure class="half"><img src="img/{L}/unlock.png" alt=""><figcaption>Passwortabfrage beim Anschließen.</figcaption></figure>
   <ol class="steps">
     <li>Geben Sie das Passwort ein und klicken Sie auf <span class="ui">Entsperren</span> (oder Eingabe).</li>
-    <li>Das Laufwerk öffnet sich wie ein normaler Datenträger im Explorer, im Finder oder im Linux-Dateimanager.</li>
+    <li>Das Laufwerk bleibt eingebunden und erscheint im Datei-Explorer, im Finder oder im Linux-Dateimanager wie ein normaler Datenträger: Öffnen Sie es bei Bedarf per Doppelklick (Kripta öffnet keine Fenster von selbst).</li>
     <li>Mit <span class="ui">Ignorieren</span> entsperren Sie es später im Hauptfenster.</li>
   </ol>
   <h3>Mit Dateien arbeiten und sperren</h3>
@@ -408,7 +409,7 @@
   <p>Mit Hoch und Maximal ist das Kopieren 2–3-mal langsamer und das Entsperren dauert einige Sekunden länger.</p>
   <figure><img src="img/{L}/protect.png" alt=""><figcaption>Einstellungen bei privater Nutzung: USB-Schutz und Verschlüsselungsprofil.</figcaption></figure>
   <h3>Firmencomputer: automatisches Entsperren</h3>
-  <p>Hat das Unternehmen es aktiviert, erhalten neue Laufwerke ein zufälliges Passwort, das niemand kennt: In Schritt 2 wählen Sie keines. Auf Firmencomputern öffnet sich das Laufwerk beim Anschließen von selbst (Kripta fragt den Server nach dem Passwort; ohne Netzwerk gilt eine gespeicherte Freigabe einige Tage). Anderswo ist es unlesbar; bei Bedarf hilft der Helpdesk mit der Wiederherstellung (Kapitel 8).</p>
+  <p>Hat das Unternehmen es aktiviert, erhalten neue Laufwerke ein zufälliges Passwort, das niemand kennt: In Schritt 2 wählen Sie keines. Auf Firmencomputern öffnet sich das Laufwerk beim Anschließen von selbst (Kripta fragt den Server nach dem Passwort; ohne Netzwerk gilt eine gespeicherte Freigabe einige Tage). Anderswo ist es unlesbar; bei Bedarf hilft der Helpdesk mit der Wiederherstellung (Kapitel 8). Erlaubt die Firma zusätzlich das <b>Öffnen außerhalb der Firma</b>, wählen Sie in Schritt 2 trotzdem ein Passwort: Auf Firmencomputern öffnet sich das Laufwerk von selbst, anderswo öffnen Sie es mit dem Passwort und dem Öffnungs-Kit. Laufwerke, die früher mit einem Zufallspasswort verschlüsselt wurden, erhalten über die Wiederherstellung (Kapitel 8) ein eigenes Passwort.</p>
   <figure><img src="img/{L}/wizauto.png" alt=""><figcaption>Schritt 2 mit aktivem automatischem Entsperren.</figcaption></figure>
   <p>Erlaubt das Unternehmen Schreiben <b>nur auf Firmenlaufwerken</b>, öffnen sich andere USB-Laufwerke (auch privat verschlüsselte) <b>schreibgeschützt</b>: Sie können Dateien lesen, aber keine neuen kopieren.</p>
   <h3>Laufwerke mit Schlüsseldatei auf einem anderen Computer</h3>
@@ -472,6 +473,8 @@
   <figure class="half"><img src="img/{L}/appupdate.png" alt=""><figcaption>Der Hinweis auf eine neue Version im Hauptfenster.</figcaption></figure>
   <h3>Öffnungs-Kit (2.3)</h3>
   <p>Verschlüsselte Sticks können das Öffnungs-Kit enthalten, um sie auf Computern ohne Kripta zu öffnen (Kapitel 4 und 10). Die verschlüsselte Partition hat jetzt einen Typ, den Windows, macOS und Linux nicht selbst einbinden: Computer ohne Kripta bieten nicht mehr an, den Stick zu formatieren.</p>
+  <h3>Version 2.3.2</h3>
+  <p>Beim Entsperren öffnet Kripta kein Finder-Fenster mehr von selbst: Das Laufwerk bleibt eingebunden und sichtbar, Sie öffnen es per Doppelklick. Wurde ein Stick ohne Sperren abgezogen, räumt das nächste Entsperren (oder Sperren) die verbliebene Einbindung selbst auf. Sind automatisches Entsperren und das Öffnen außerhalb der Firma beide aktiv, wählt der Benutzer ein Passwort, um Firmen-Sticks auch auf Computern ohne Kripta zu öffnen. Wird ein Stick angeschlossen, während Kripta ausgeblendet ist, erscheint nur ein kleines Passwortfenster, und auf Firmencomputern mit automatischem Entsperren öffnet sich das Laufwerk ohne Fenster. Den Namen des Laufwerks wählen Sie beim Verschlüsseln. In der Server-Konsole lassen sich Arbeitsplätze und Konfigurationsdateien löschen.</p>
 </section>
 
 <section class="chapter">
@@ -480,12 +483,12 @@
   <table>
     <thead><tr><th style="width:22%">System</th><th style="width:38%">Paket</th><th>Hinweise</th></tr></thead>
     <tbody>
-      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.1_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
-      <tr><td>macOS 11+</td><td><code>Kripta_2.3.1_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
-      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.1_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
-      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.1-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
-      <tr><td>Andere Distributionen</td><td><code>Kripta_2.3.1_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
-      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.3.1_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
+      <tr><td>Windows 10/11 (x64)</td><td><code>Kripta_2.3.2_x64-setup.exe</code></td><td>Enthält die offiziellen VeraCrypt-MSI (x64 und ARM64). Die App startet mit Administratorrechten.</td></tr>
+      <tr><td>macOS 11+</td><td><code>Kripta_2.3.2_universal.dmg</code></td><td>Enthält VeraCrypt (FUSE-T- und macFUSE-Variante) und FUSE-T, das keine Kernel-Erweiterung benötigt.</td></tr>
+      <tr><td>Debian / Ubuntu</td><td><code>Kripta_2.3.2_amd64.deb</code></td><td>Enthält VeraCrypt für Ubuntu 22.04/24.04 und Debian 12/13; für andere Versionen lädt Kripta das geprüfte Paket herunter.</td></tr>
+      <tr><td>Fedora / RHEL</td><td><code>Kripta-2.3.2-1.x86_64.rpm</code></td><td>Enthält VeraCrypt für Fedora 44; zusätzlich <code>exfatprogs</code> installieren.</td></tr>
+      <tr><td>Andere Distributionen</td><td><code>Kripta_2.3.2_amd64.AppImage</code></td><td>Portable Programmdatei.</td></tr>
+      <tr><td>Raspberry Pi (nur Server)</td><td><code>kripta-server_2.3.2_arm64.deb</code></td><td>Nur Kripta Server, ohne grafische Oberfläche: Raspberry Pi 4/5 mit 64-Bit-Raspberry-Pi-OS (bookworm oder neuer) und andere arm64-Linux-Systeme mit Debian/Ubuntu. Siehe Anhang B.</td></tr>
     </tbody>
   </table>
   <h3>Signierte Konfiguration</h3>
@@ -523,7 +526,7 @@
     <li>Die Prüfung nutzt nur HTTPS zu kripta.bytenooks.com und sendet keine Kennungen des Arbeitsplatzes.</li>
   </ul>
   <h3>Öffnen außerhalb des Unternehmens (Öffnungs-Kit)</h3>
-  <p>Konsole › <b>Richtlinien</b> › <span class="ui">Öffnen außerhalb des Unternehmens erlauben</span> (Standard: nein). Wenn aktiviert, können Benutzer beim Verschlüsseln das Öffnungs-Kit hinzufügen und Firmen-Sticks mit dem Passwort auf Computern ohne Kripta öffnen. Wenn deaktiviert, bleiben Firmen-Sticks außerhalb des Unternehmens für alle, die nur Kripta verwenden, unlesbar; wer das Passwort kennt, kann sie jedoch immer mit VeraCrypt öffnen: Um das zu verhindern, verwenden Sie die automatische Entsperrung (zufälliges Passwort, das der Benutzer nicht kennt). Das Kit wird wie die Updates von <code>kripta.bytenooks.com</code> geladen (signierte Liste).</p>
+  <p>Konsole › <b>Richtlinien</b> › <span class="ui">Öffnen außerhalb des Unternehmens erlauben</span> (Standard: nein). Wenn aktiviert, können Benutzer beim Verschlüsseln das Öffnungs-Kit hinzufügen und Firmen-Sticks mit dem Passwort auf Computern ohne Kripta öffnen. Wenn deaktiviert, bleiben Firmen-Sticks außerhalb des Unternehmens für alle, die nur Kripta verwenden, unlesbar; wer das Passwort kennt, kann sie jedoch immer mit VeraCrypt öffnen: Um das zu verhindern, verwenden Sie die automatische Entsperrung (zufälliges Passwort, das der Benutzer nicht kennt). Das Kit wird wie die Updates von <code>kripta.bytenooks.com</code> geladen (signierte Liste). Seit 2.3.2 wählt der Benutzer bei aktivem automatischem Entsperren und aktiver Option trotzdem beim Verschlüsseln ein Passwort: In der Firma öffnet sich das Laufwerk von selbst, anderswo mit dem Passwort und dem Kit.</p>
   <h3 id="licenza">Softwarelizenz</h3>
   <p>Die von kripta.bytenooks.com heruntergeladene Anwendung Kripta ist kostenlos und darf von allen für jeden Zweck genutzt werden, auch beruflich oder kommerziell. Sie darf nur unverändert und unter Angabe von kripta.bytenooks.com als Quelle kostenlos weitergegeben werden; ein Verkauf ist nicht erlaubt. Der <a href="https://github.com/overm-ai-nder/kripta" rel="noopener">Quellcode</a> wird zur Überprüfung unter der Lizenz <a href="https://polyformproject.org/licenses/strict/1.0.0/" rel="noopener">PolyForm Strict 1.0.0</a> veröffentlicht: Er darf gelesen, kompiliert und für nicht kommerzielle Zwecke genutzt, aber nicht geändert oder weitergegeben werden. Die Software wird „wie besehen“ bereitgestellt, ohne ausdrückliche oder stillschweigende Gewährleistung jeglicher Art, einschließlich der Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten Zweck und der Nichtverletzung von Rechten. Die Autoren haften in keinem Fall für Schäden, die aus der Nutzung der Software entstehen. Die Pakete enthalten unverändert die offiziellen Installationsprogramme von VeraCrypt (IDRIX, Apache License 2.0 und TrueCrypt License 3.0) und FUSE-T, die jeweils ihrer eigenen Lizenz unterliegen.</p>
 </section>
@@ -602,6 +605,7 @@
       <tr><td>Audit-Protokoll</td><td>Administratoren</td><td>alle Vorgänge, mit Herkunftsadresse</td></tr>
     </tbody>
   </table>
+  <p>In den Registerkarten <b>Arbeitsplätze</b> und <b>Tokens und Konfigurationen</b> können Administratoren einen Arbeitsplatz (mit seinem Zertifikat) oder eine Konfigurationsdatei auch <span class="ui">Löschen</span>, widerrufen oder nicht, damit sie nicht in der Liste bleiben. Ein gelöschter Arbeitsplatz kann den Server erst wieder nutzen, wenn er sich mit einer gültigen Datei neu registriert; bereits hinterlegte Wiederherstellungsschlüssel bleiben erhalten. Das Löschen einer Konfigurationsdatei betrifft bereits registrierte Arbeitsplätze nicht. Jede Löschung bleibt im Protokoll.</p>
   <p>Konsolenbenutzer über die Kommandozeile: <code>kripta server user-add max.mueller</code> (Operator), <code>kripta server user-add anna.schmidt admin</code> (Administrator), <code>kripta server user-disable max.mueller</code>.</p>
 
   <h3>Konfigurationsdateien für die Arbeitsplätze erstellen</h3>
@@ -612,8 +616,8 @@
   </ol>
   <p>Installation auf den Arbeitsplätzen (die Datei wird importiert und anschließend gelöscht):</p>
   <ul>
-    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.3.1_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
-    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.3.1.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
+    <li><b>Windows:</b> Datei im selben Ordner wie das Installationsprogramm, oder unbeaufsichtigt: <code>Kripta_2.3.2_x64-setup.exe /S /CONFIG=C:\pfad\acme.kripta-config /FINGERPRINT="348E 1CBD …"</code></li>
+    <li><b>macOS:</b> Datei im selben Ordner wie <code>Kripta-2.3.2.pkg</code> (auch per MDM). Protokoll: <code>/Library/Logs/Kripta/install.log</code>.</li>
     <li><b>Linux:</b> <code>sudo kripta setup --role client --mode enterprise --config acme.kripta-config</code> (<code>--fingerprint "…"</code> oder <code>--yes</code> in Skripten).</li>
     <li><b>Ohne Datei bei der Installation:</b> Beim ersten Start wählt der Benutzer <span class="ui">Unternehmen</span> und gibt die Datei an.</li>
   </ul>
@@ -641,8 +645,8 @@
   <p>Wechsel von der integrierten Datenbank zu PostgreSQL oder SQL Server: Dienst anhalten, <code>kripta server storage migrate --db sqlserver --db-host … --db-name … --db-user …</code> ausführen (kopiert die Daten, vergleicht die Zählungen, aktualisiert die Konfiguration; der alte Speicher bleibt unverändert) und neu starten. Systemdienst: <code>kripta server service install</code> / <code>uninstall</code>.</p>
 
   <h3>Raspberry Pi</h3>
-  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.3.1_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
-  <pre>sudo apt install ./kripta-server_2.3.1_arm64.deb</pre>
+  <p>Für ein kleines Büro oder zu Hause genügt ein <b>Raspberry Pi 4 oder 5</b> (ab 2 GB RAM) mit <b>64-Bit-Raspberry-Pi-OS</b> (bookworm oder neuer), am besten mit einer USB-SSD statt der microSD-Karte und einer festen IP-Adresse (DHCP-Reservierung im Router). Das Paket <code>kripta-server_2.3.2_arm64.deb</code> enthält nur den Server, ohne grafische Oberfläche, und läuft auch auf anderen arm64-Linux-Systemen mit Debian oder Ubuntu.</p>
+  <pre>sudo apt install ./kripta-server_2.3.2_arm64.deb</pre>
   <p>Danach startet der Server im <b>Einrichtungsmodus</b>. Öffnen Sie auf einem anderen Computer <code>https://&lt;adresse-des-raspberry&gt;/</code> (der Browser warnt vor dem vorläufigen Zertifikat: fortfahren) und geben Sie den <b>Einrichtungscode</b> ein, den die Installation anzeigt; Sie lesen ihn erneut mit <code>sudo cat /etc/kripta/server/setup-code</code>. Wählen Sie dann:</p>
   <ul>
     <li><span class="ui">Neuer Server</span>: dieselben Felder wie bei der grafischen Einrichtung (Name oder Adresse, Port, Organisation, Administrator).</li>
